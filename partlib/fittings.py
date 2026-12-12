@@ -1,0 +1,146 @@
+"""Pipe fittings for fuel, oil and brake lines: banjo bolts, banjo eyes, their sealing washers and
+pipe union (tube) nuts.
+
+    from partlib import fittings
+    bolt = fittings.banjo_bolt("M12")            # head underside at Z = 0, shank down (-Z), as fasteners.hex_bolt
+    eye = fittings.banjo_eye("M12", pipe_d=8.0, tail=20.0)
+    washer = fittings.seal_washer("M12")
+    nut = fittings.union_nut("M12", pipe_d=6.0)
+
+Sizes are the usual ones for fine-thread fittings (banjo bolt DIN 7643, eye DIN 7642, washer
+DIN 7603, union nut DIN 3870 light series). They were entered from memory, not copied from the
+standards: good for a model's looks and clearances, to be checked against the standard before
+anything is made to them.
+"""
+from dataclasses import dataclass
+
+from build123d import Align, Cylinder, Pos, RegularPolygon, Rot, chamfer, extrude, Axis
+
+
+@dataclass(frozen=True)
+class Banjo:
+    name: str
+    d: float            # thread, nominal
+    hex_af: float       # bolt head across flats
+    head_k: float       # bolt head height
+    eye_od: float       # outside diameter of the eye (ring)
+    eye_w: float        # width of the eye along the bolt
+    washer_od: float    # sealing washer outside diameter
+    washer_t: float     # sealing washer thickness
+    nut_af: float       # union nut across flats for a pipe thread of this size
+    nut_l: float        # union nut length
+
+    def bolt_length(self, eyes=1, engagement=None):
+        """Length under the head: the eyes, a washer each side of every eye, and the thread engaged."""
+        engagement = self.d * 0.9 if engagement is None else engagement
+        return eyes * self.eye_w + (eyes + 1) * self.washer_t + engagement
+
+    def stack(self, eyes=1):
+        """Height of eyes and washers under the head."""
+        return eyes * self.eye_w + (eyes + 1) * self.washer_t
+
+
+_TABLE = {
+    #        d     AF    k    eye OD  eye w  washer OD  t    nut AF  nut L
+    "M6":  (6.0,  10.0, 4.0, 12.0,   8.0,   10.0,      1.0, 10.0,   10.0),
+    "M8":  (8.0,  12.0, 5.0, 14.0,   9.0,   12.0,      1.0, 12.0,   12.0),
+    "M10": (10.0, 14.0, 5.0, 17.0,   11.0,  14.0,      1.0, 14.0,   13.0),
+    "M12": (12.0, 17.0, 6.0, 20.0,   13.0,  16.0,      1.5, 17.0,   15.0),
+    "M14": (14.0, 19.0, 6.0, 22.0,   15.0,  18.0,      1.5, 19.0,   16.0),
+    "M16": (16.0, 22.0, 7.0, 26.0,   17.0,  22.0,      1.5, 22.0,   18.0),
+}
+
+
+def banjo(size):
+    """banjo("M12") -> Banjo. Raises KeyError with the known sizes if it is not in the table."""
+    try:
+        return Banjo(size, *_TABLE[size])
+    except KeyError:
+        raise KeyError(f"{size!r} is not in partlib.fittings; known: {', '.join(_TABLE)}. Add the row from the standard.") from None
+
+
+def hex_prism(af, length):
+    """Hexagonal bar standing on Z = 0, axis on Z, af across the flats, its top edge chamfered."""
+    body = extrude(RegularPolygon(af / 2, 6, major_radius=False), amount=length)
+    cone = Cylinder(af / 2 / 0.866 - 0.02, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    cone = chamfer(cone.edges().group_by(Axis.Z)[-1], min(af * 0.06, length / 3))
+    return body & cone
+
+
+def banjo_bolt(size, eyes=1, engagement=None):
+    """Banjo bolt: hexagon head with a thin collar, plain shank. Underside of the head at Z = 0,
+    shank down (-Z); the length is right for `eyes` eyes with a washer each side."""
+    b = banjo(size)
+    length = b.bolt_length(eyes, engagement)
+    head = hex_prism(b.hex_af, b.head_k)
+    shank = Pos(0, 0, -length) * Cylinder(b.d / 2, length + 0.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return head + shank
+
+
+def banjo_eye(size, pipe_d=0.0, tail=0.0, tail_deg=0.0):
+    """Banjo eye (ring) for a bolt of this size, centred on the origin with the bolt along Z
+    (Z from -eye_w/2 to +eye_w/2). With pipe_d and tail it has a pipe stub of that diameter
+    reaching `tail` out from the ring's outside, along +X turned by tail_deg about Z."""
+    b = banjo(size)
+    ring = Pos(0, 0, -b.eye_w / 2) * Cylinder(b.eye_od / 2, b.eye_w, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    if pipe_d and tail:
+        stub = Rot(0, 90, 0) * Cylinder(pipe_d / 2, b.eye_od / 2 + tail, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        ring += Rot(0, 0, tail_deg) * stub
+    return ring - Pos(0, 0, -b.eye_w / 2 - 1) * Cylinder(b.d / 2 + 0.15, b.eye_w + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
+def seal_washer(size):
+    """Copper sealing washer for a banjo of this size, lying on Z = 0 (Z from 0 to its thickness)."""
+    b = banjo(size)
+    disc = Cylinder(b.washer_od / 2, b.washer_t, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return disc - Pos(0, 0, -1) * Cylinder(b.d / 2 + 0.1, b.washer_t + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
+def union_nut(size, pipe_d, clearance=0.1):
+    """Pipe union (tube) nut for a male thread of this size: a hexagon with a short round skirt at
+    its open end. The open end is at Z = 0 and the nut stands up (+Z); the pipe (diameter pipe_d)
+    leaves through the top. Inside: a bore for the male thread (drawn plain, `clearance` over the
+    thread) and a hole for the pipe."""
+    b = banjo(size)
+    body = Cylinder(b.nut_af / 2 - 0.4, 2.5, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(0, 0, 2.5 - 0.01) * hex_prism(b.nut_af, b.nut_l - 2.5)
+    bore = Pos(0, 0, -1) * Cylinder(b.d / 2 + clearance / 2, b.nut_l - 3.0 + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    hole = Pos(0, 0, -1) * Cylinder(pipe_d / 2 + 0.1, b.nut_l + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return body - bore - hole
+
+
+def cap_nut(size, thread_depth=None):
+    """Domed cap nut for a banjo or stem end: hexagon with a rounded closed top, a plain blind
+    hole of the nominal thread diameter. Bearing face at Z = 0, dome up. The hexagon is the
+    banjo bolt's size for this thread; height about 1.5 x the thread."""
+    import math
+
+    from . import features
+    b = banjo(size)
+    hex_h = b.d * 0.8
+    depth = b.d * 1.1 if thread_depth is None else thread_depth
+    r = b.hex_af / 2 - 0.5
+    arc = [(r * math.cos(math.radians(a)), hex_h + r * 0.75 * math.sin(math.radians(a))) for a in range(0, 90, 10)]
+    top = hex_h + r * 0.75                             # a small flat on top: a cone point does not mesh closed
+    dome = features.turned([(0, hex_h - 0.5), (r, hex_h - 0.5)] + arc + [(2.0, top), (0, top)])
+    body = hex_prism(b.hex_af, hex_h) + dome
+    return body - Pos(0, 0, -1) * Cylinder(b.d / 2, depth + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
+TYRE_VALVE_D = 7.747        # 0.305-32 NS: the outside thread of a tyre valve stem (TRA "8V1", ISO 4570)
+TYRE_VALVE_TPI = 32
+TYRE_VALVE_BORE = 5.2       # the bore the valve core screws into (0.209-36 tap drill; from memory)
+
+
+def tyre_valve_stem(height, hex_af=11.0, hex_h=4.0, shank_d=0.0, shank_l=0.0):
+    """Tyre-type (Schrader, 8V1) charging valve stem, as on shock absorbers, accumulators and
+    aircraft struts: a hexagon at Z = 0 with the 0.305-32 stem standing `height` above it, bored
+    for the valve core, and an optional plain shank below (-Z) that screws into its seat. The
+    thread is drawn plain at its outside diameter. The core is not drawn."""
+    from . import features
+    body = hex_prism(hex_af, hex_h) + features.turned(
+        [(0, hex_h - 0.2), (TYRE_VALVE_D / 2, hex_h - 0.2), (TYRE_VALVE_D / 2, hex_h + height - 0.4),
+         (TYRE_VALVE_D / 2 - 0.4, hex_h + height), (0, hex_h + height)])
+    if shank_d and shank_l:
+        body += features.cyl_z(shank_d, -shank_l, 0.1)
+    return body - features.cyl_z(TYRE_VALVE_BORE, hex_h + 1.0, hex_h + height + 1) - features.cyl_z(2.5, -shank_l - 1, hex_h + 2)
+

@@ -1,0 +1,931 @@
+[
+  {
+    "id": "stock-lr",
+    "name": "Stock Land Rover twin-tube",
+    "maker": "Land Rover (Boge / Girling / Britpart pattern)",
+    "line": "Genuine STC3766 front, STC3767 rear",
+    "construction": "twin-tube hydraulic",
+    "pistonDiameterMm": 35.47,
+    "rodDiameterMm": 12.5,
+    "gasPressureBar": 0,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        260
+      ],
+      [
+        0.26,
+        760
+      ],
+      [
+        0.52,
+        1600
+      ],
+      [
+        1.0,
+        3250
+      ],
+      [
+        1.5,
+        5100
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        110
+      ],
+      [
+        0.26,
+        300
+      ],
+      [
+        0.52,
+        620
+      ],
+      [
+        1.0,
+        1250
+      ],
+      [
+        1.5,
+        1950
+      ]
+    ],
+    "frictionN": 40,
+    "thermalMassJperK": 1500,
+    "coolingWperK": 6,
+    "fadePerK": 0.002,
+    "aerationOnsetMs": 0.45,
+    "priceUsdEach": null,
+    "priceNote": "GBP 24.94 (Britpart) to GBP 184.08 (Genuine) each inc VAT at LR Direct",
+    "adjustable": null,
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "Defender Td5 workshop manual, general data: telescopic, double-acting, bore 35.47 mm",
+        "url": "https://workshop-manuals.com/landrover/defendertd5/general_specification_data/brakes/"
+      },
+      {
+        "label": "LR Direct STC3766 listing (prices)",
+        "url": "https://www.lrdirect.com/stc3766-shock-absorber-front"
+      }
+    ],
+    "notes": "Only the bore (35.47 mm) is published. No damping force figure was found for any stock Defender damper, so the curve is a class-typical soft, near-linear twin-tube curve set for a body damping ratio of about 0.3. Twin-tube with no gas charge is assumed; the rod diameter, thermal figures, fade and aeration onset are estimates."
+  },
+  {
+    "id": "bilstein-b4",
+    "name": "Bilstein B4",
+    "maker": "Bilstein",
+    "line": "B4 OE Replacement (19-061177 front, 19-061191 rear)",
+    "construction": "twin-tube gas",
+    "pistonDiameterMm": 32,
+    "rodDiameterMm": 12.5,
+    "gasPressureBar": 5,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        330
+      ],
+      [
+        0.26,
+        900
+      ],
+      [
+        0.52,
+        1750
+      ],
+      [
+        1.0,
+        3100
+      ],
+      [
+        1.5,
+        4400
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.1,
+        150
+      ],
+      [
+        0.26,
+        360
+      ],
+      [
+        0.52,
+        680
+      ],
+      [
+        1.0,
+        1250
+      ],
+      [
+        1.5,
+        1800
+      ]
+    ],
+    "frictionN": 50,
+    "thermalMassJperK": 1500,
+    "coolingWperK": 6,
+    "fadePerK": 0.0015,
+    "aerationOnsetMs": 1.0,
+    "priceUsdEach": 185,
+    "priceNote": "MSRP for the rear, 19-061191",
+    "adjustable": null,
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "Bilstein US, 19-061191: twin-tube, 340.0 / 549.5 mm, MSRP USD 185",
+        "url": "https://cart.bilsteinus.com/shock-19-061191.html"
+      }
+    ],
+    "notes": "Bilstein's page says twin-tube and gives lengths and price, nothing else. It does not state a gas charge; a low-pressure charge (5 bar) is assumed. Bore, rod, forces, thermal figures and aeration onset are class estimates: a little firmer than stock."
+  },
+  {
+    "id": "bilstein-b6-4600",
+    "name": "Bilstein B6 4600",
+    "maker": "Bilstein",
+    "line": "B6 4600 (24-188296 front, 24-188302 rear)",
+    "construction": "monotube",
+    "ownersCar": true,
+    "pistonDiameterMm": 46,
+    "rodDiameterMm": 14,
+    "gasPressureBar": 24.8,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        205
+      ],
+      [
+        0.1,
+        655
+      ],
+      [
+        0.2,
+        1785
+      ],
+      [
+        0.25,
+        1975
+      ],
+      [
+        0.33,
+        2160
+      ],
+      [
+        0.5,
+        2460
+      ],
+      [
+        0.66,
+        2710
+      ],
+      [
+        0.8,
+        2925
+      ],
+      [
+        1.0,
+        3220
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        265
+      ],
+      [
+        0.1,
+        335
+      ],
+      [
+        0.2,
+        410
+      ],
+      [
+        0.25,
+        450
+      ],
+      [
+        0.33,
+        500
+      ],
+      [
+        0.5,
+        625
+      ],
+      [
+        0.66,
+        755
+      ],
+      [
+        0.8,
+        860
+      ],
+      [
+        1.0,
+        1015
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 1300,
+    "coolingWperK": 9,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": 183,
+    "priceNote": "MSRP front; rear MSRP USD 162, seen at USD 109",
+    "adjustable": null,
+    "dataQuality": "scaled from published",
+    "sources": [
+      {
+        "label": "Bilstein US, 24-188296: monotube, 2.0 in body, 330.8 / 548.0 mm, MSRP USD 183",
+        "url": "https://cart.bilsteinus.com/shock-24-188296.html"
+      },
+      {
+        "label": "Bilstein Off-Road catalogue 2008: forces rated in newtons at 0.52 m/s, 255/70 valving = 2550 N rebound, 700 N compression; 46 mm piston, 14 mm rod, 360 psi",
+        "url": "https://www.therangerstation.com/tech_library/pdf_documents/Bilstein_OffRoad_application_guide_Jul08.pdf"
+      },
+      {
+        "label": "4WD Action shock comparison: dyno table for a Bilstein B6 Off-road (LandCruiser 100 rear), 0.05 to 1 m/s, cold and hot",
+        "url": "https://www.defender2.net/gallery/albums/userpics/11014/Shock%20reviews.pdf"
+      }
+    ],
+    "notes": "Bilstein does not publish the valving of the Defender part numbers. The curve takes its shape from the 4WD Action dyno of a B6 Off-road valved for a LandCruiser 100 rear (cold run, gas force offset of about 525 N removed, each value read to +/- 100 N), scaled to pass through Bilstein's catalogue 255/70 valving at 0.52 m/s (2550 N rebound, 700 N compression, seal friction included), which is what Bilstein suggests for a truck with a solid front axle. Scale factors: rebound 0.637, compression 0.790. Fade (9 % at 187 C) is from the same dyno test; gas pressure is the 360 psi Bilstein quotes for its 5150 series; thermal figures are estimates."
+  },
+  {
+    "id": "bilstein-b8-5100",
+    "name": "Bilstein B8 5100 (lifted)",
+    "maker": "Bilstein",
+    "line": "B8 5100 / 5125 universal (BE5-6252-H5, 255/70)",
+    "construction": "monotube",
+    "pistonDiameterMm": 46,
+    "rodDiameterMm": 14,
+    "gasPressureBar": 24.8,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        205
+      ],
+      [
+        0.1,
+        655
+      ],
+      [
+        0.2,
+        1785
+      ],
+      [
+        0.25,
+        1975
+      ],
+      [
+        0.33,
+        2160
+      ],
+      [
+        0.5,
+        2460
+      ],
+      [
+        0.66,
+        2710
+      ],
+      [
+        0.8,
+        2925
+      ],
+      [
+        1.0,
+        3220
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        265
+      ],
+      [
+        0.1,
+        335
+      ],
+      [
+        0.2,
+        410
+      ],
+      [
+        0.25,
+        450
+      ],
+      [
+        0.33,
+        500
+      ],
+      [
+        0.5,
+        625
+      ],
+      [
+        0.66,
+        755
+      ],
+      [
+        0.8,
+        860
+      ],
+      [
+        1.0,
+        1015
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 1350,
+    "coolingWperK": 9,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": null,
+    "priceNote": "no classic Defender part number or price found",
+    "adjustable": null,
+    "dataQuality": "scaled from published",
+    "sources": [
+      {
+        "label": "Bilstein Off-Road catalogue 2008: 5100 series 46 mm digressive piston, 14 mm rod; universal 5125 BE5-6252-H5 rated 255/70 (2550 N / 700 N at 0.52 m/s), 8.13 in travel",
+        "url": "https://www.therangerstation.com/tech_library/pdf_documents/Bilstein_OffRoad_application_guide_Jul08.pdf"
+      },
+      {
+        "label": "4WD Action shock comparison: dyno table for a Bilstein B6 Off-road (curve shape)",
+        "url": "https://www.defender2.net/gallery/albums/userpics/11014/Shock%20reviews.pdf"
+      }
+    ],
+    "notes": "No B8 5100 with a classic Defender fitment was found. This entry is the universal 5125 of similar length, whose 255/70 rating is published (2550 N rebound, 700 N compression at 0.52 m/s); the shape between the points comes from the 4WD Action B6 dyno, as for the B6 4600. Because both entries rest on the same 255/70 valving, their curves are identical here: in this model the two differ only in length, which the bench does not use."
+  },
+  {
+    "id": "fox-20-ifp",
+    "name": "Fox 2.0 Performance Series IFP",
+    "maker": "Fox",
+    "line": "2.0 Performance Series IFP (985-24-079 rear, 985-24-080 / -081 lifted)",
+    "construction": "monotube",
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 15.9,
+    "gasPressureBar": 13.8,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        950
+      ],
+      [
+        0.52,
+        1850
+      ],
+      [
+        1.0,
+        3100
+      ],
+      [
+        1.5,
+        4300
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        230
+      ],
+      [
+        0.26,
+        450
+      ],
+      [
+        0.52,
+        850
+      ],
+      [
+        1.0,
+        1450
+      ],
+      [
+        1.5,
+        2000
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 1300,
+    "coolingWperK": 11,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": 216.85,
+    "priceNote": "USD 433.69 per pair on sale (list USD 477.06 per pair)",
+    "adjustable": null,
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "Fox Australia, 985-24-079: 2.0 Performance Series IFP, Defender rear, lengths",
+        "url": "https://au.ridefox.com/products/land-rover-2-0-performance-series-2020bd0c"
+      },
+      {
+        "label": "Suspensionlifts, 985-24-079 pair price",
+        "url": "https://www.suspensionlifts.com/shop/other-2/fox-2-0-perf-0-1-rear-lift-shocks-1983-2014-land-rover-defender-4wd"
+      }
+    ],
+    "notes": "Fox publishes no dyno or force figures for these shocks. The 2.0 in aluminium body and 5/8 in (15.9 mm) shaft are published; the 46.6 mm piston, 200 psi (13.8 bar) charge, forces and thermal figures are estimates. The curve is a class-typical shim-stack curve, more linear than the Bilstein (owners describe Fox as linear and Bilstein as digressive)."
+  },
+  {
+    "id": "fox-20-rr",
+    "name": "Fox 2.0 Performance Series remote reservoir",
+    "maker": "Fox",
+    "line": "2.0 Performance Series reservoir (985-24-122 front, 985-24-123 rear)",
+    "construction": "monotube remote reservoir",
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 15.9,
+    "gasPressureBar": 13.8,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        950
+      ],
+      [
+        0.52,
+        1850
+      ],
+      [
+        1.0,
+        3100
+      ],
+      [
+        1.5,
+        4300
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        230
+      ],
+      [
+        0.26,
+        450
+      ],
+      [
+        0.52,
+        850
+      ],
+      [
+        1.0,
+        1450
+      ],
+      [
+        1.5,
+        2000
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 1800,
+    "coolingWperK": 14,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": 375.95,
+    "priceNote": "each; the front needs an aftermarket shock tower",
+    "adjustable": null,
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "Fox, 985-24-122: remote reservoir, Defender front, USD 375.95, aftermarket shock tower required",
+        "url": "https://ridefox.com/products/land-rover-2-0-performance-series-93c19621"
+      },
+      {
+        "label": "Poly Performance, 985-24-123: remote reservoir, Defender rear, lengths and price",
+        "url": "https://www.polyperformance.com/fox-985-24-123-83-95-defender-and-94-98-discovery-i-land-rover-rear-ps-rr-79-0-1-lift"
+      }
+    ],
+    "notes": "No published force figures. The same valving as the IFP version is assumed, so the two Fox curves are identical here; the reservoir version differs by its larger oil volume and cooling surface (both estimated)."
+  },
+  {
+    "id": "ome-nitrocharger-sport",
+    "name": "Old Man Emu Nitrocharger Sport",
+    "maker": "Old Man Emu (ARB)",
+    "line": "Nitrocharger Sport / Plus (60037 / 63037 front, 60038 / 63038 rear)",
+    "construction": "twin-tube gas",
+    "pistonDiameterMm": 35,
+    "rodDiameterMm": 18,
+    "gasPressureBar": 10,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        320
+      ],
+      [
+        0.1,
+        815
+      ],
+      [
+        0.2,
+        1745
+      ],
+      [
+        0.25,
+        2000
+      ],
+      [
+        0.33,
+        2360
+      ],
+      [
+        0.5,
+        3010
+      ],
+      [
+        0.66,
+        3555
+      ],
+      [
+        0.8,
+        4035
+      ],
+      [
+        1.0,
+        4710
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        410
+      ],
+      [
+        0.1,
+        625
+      ],
+      [
+        0.2,
+        775
+      ],
+      [
+        0.25,
+        830
+      ],
+      [
+        0.33,
+        915
+      ],
+      [
+        0.5,
+        1080
+      ],
+      [
+        0.66,
+        1235
+      ],
+      [
+        0.8,
+        1375
+      ],
+      [
+        1.0,
+        1555
+      ]
+    ],
+    "frictionN": 50,
+    "thermalMassJperK": 1700,
+    "coolingWperK": 6.5,
+    "fadePerK": 0.0015,
+    "aerationOnsetMs": 1.2,
+    "priceUsdEach": 127,
+    "priceNote": "rear 60038 at ARB USA; front 63037 GBP 130.19 inc VAT at LR Parts",
+    "adjustable": null,
+    "dataQuality": "scaled from published",
+    "sources": [
+      {
+        "label": "4WD Action shock comparison: dyno table for an OME Nitrocharger Sport (LandCruiser 100 rear), twin-tube, bore 35 mm, rod 18 mm, high gas pressure",
+        "url": "https://www.defender2.net/gallery/albums/userpics/11014/Shock%20reviews.pdf"
+      },
+      {
+        "label": "ARB USA, 60038: Defender rear, 18 mm rod, 560 / 346 mm, USD 127",
+        "url": "https://store.arbusa.com/rear-nitrocharger-sport-shock-60038"
+      },
+      {
+        "label": "LR Parts, 63037: Defender front, 553 / 329 mm",
+        "url": "https://www.lrparts.net/63037-nitrocharger-plus-shock-disco-arb.html"
+      }
+    ],
+    "notes": "The only published OME force figures are the 4WD Action dyno of a shock valved for a heavy LandCruiser 100 rear, far stiffer than a Defender needs. The curve here is that dyno curve (cold run, gas force offset of about 358 N removed, values read to +/- 100 N) multiplied by the same factors that take the LandCruiser Bilstein in that test to Bilstein's 255/70 truck valving (rebound 0.637, compression 0.790). That assumes OME softens its Defender valving in the same proportion, which is not confirmed. Fade (17 % at 157 C) is from the dyno test. The gas pressure value, thermal figures and aeration onset are estimates."
+  },
+  {
+    "id": "ome-bp51",
+    "name": "Old Man Emu BP-51",
+    "maker": "Old Man Emu (ARB)",
+    "line": "BP-51 (BP5160035 front, BP5160036 rear, Defender 110)",
+    "construction": "monotube internal bypass",
+    "pistonDiameterMm": 51,
+    "rodDiameterMm": 20,
+    "gasPressureBar": 13.8,
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        420
+      ],
+      [
+        0.13,
+        1000
+      ],
+      [
+        0.26,
+        1800
+      ],
+      [
+        0.52,
+        2900
+      ],
+      [
+        1.0,
+        4200
+      ],
+      [
+        1.5,
+        5300
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        200
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        800
+      ],
+      [
+        0.52,
+        1150
+      ],
+      [
+        1.0,
+        1700
+      ],
+      [
+        1.5,
+        2200
+      ]
+    ],
+    "positionSensitive": {
+      "midFraction": 0.4,
+      "midFactor": 0.6,
+      "endFraction": 0.2,
+      "endFactor": 1.5
+    },
+    "frictionN": 80,
+    "thermalMassJperK": 2600,
+    "coolingWperK": 16,
+    "fadePerK": 0.0005,
+    "aerationOnsetMs": null,
+    "priceUsdEach": null,
+    "priceNote": "no price captured",
+    "adjustable": "separate rebound and compression adjusters (modelled at one mid setting)",
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "ARB, BP-51: internal-bypass monotube with remote reservoir, 51 mm bore, rebound and compression adjusters",
+        "url": "https://www.arb.com.au/ome/products/shocks/bp-51/"
+      },
+      {
+        "label": "ARB, BP-51 fit kit for the Defender 110",
+        "url": "https://www.arb.com.au/product/vm80010037-old-man-emu-bp-51-fit-kit-land-rover-defender-110"
+      }
+    ],
+    "notes": "Internal bypass with a remote reservoir; the 51 mm bore and the two adjusters are published, nothing else. No force figures exist in public. The base curve is a class estimate; the bypass is modelled as damping x 0.6 inside the middle 40 % of travel each way and x 1.5 in the last 20 % at each end, with a smooth change between zones. The dyno card shows the base curve (the middle zone is 0.6 of it). Rod size, gas pressure and thermal figures are estimates. Defender 90 fitment is not confirmed."
+  },
+  {
+    "id": "diy-oleo-remote",
+    "name": "DIY oleo strut, remote reservoir (0.32 L)",
+    "maker": "This project",
+    "line": "v1 concept: 46.6 mm bore, 31.5 mm hollow rod, 0.32 L accumulator on a hose",
+    "construction": "oleo-pneumatic strut",
+    "projectDesign": true,
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 31.5,
+    "gasPressureBar": 25,
+    "gasSpring": {
+      "rodDiameterMm": 31.5,
+      "pressureRideBar": 25,
+      "gasVolumeRideCc": 190
+    },
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        950
+      ],
+      [
+        0.52,
+        1850
+      ],
+      [
+        1.0,
+        3100
+      ],
+      [
+        1.5,
+        4300
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        230
+      ],
+      [
+        0.26,
+        450
+      ],
+      [
+        0.52,
+        850
+      ],
+      [
+        1.0,
+        1450
+      ],
+      [
+        1.5,
+        2000
+      ]
+    ],
+    "frictionN": 120,
+    "thermalMassJperK": 3200,
+    "coolingWperK": 15,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": 902,
+    "priceNote": "parts per corner, accumulator and hose included; see the parts list",
+    "adjustable": "gas pressure sets ride height; shim stack can be re-valved",
+    "dataQuality": "estimated from class",
+    "sources": [],
+    "notes": "The project's own design, not built. The rod is the gas spring: 25 bar on the 31.5 mm rod carries about 1950 N at ride height, so the coil is unloaded by that much and the car sits at the same height. Gas volume at ride height 190 cc: the most a 0.32 L accumulator can hold at ride height and still reach 148 mm of droop without emptying. Damping is assumed equal to the Fox 2.0 shim-stack estimate, although the large rod leaves a smaller rebound area, so the real valving will need its own shim stack. Friction is 120 N for the big rod seal. The gas is separated from the oil, so it does not aerate. Large thermal mass: strut, hose and accumulator oil."
+  },
+  {
+    "id": "diy-oleo-emulsion",
+    "name": "DIY oleo strut, gas in strut",
+    "maker": "This project",
+    "line": "v1 concept: 46.6 mm bore, 31.5 mm hollow rod, gas and oil together in the strut",
+    "construction": "oleo-pneumatic strut",
+    "projectDesign": true,
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 31.5,
+    "gasPressureBar": 25,
+    "gasSpring": {
+      "rodDiameterMm": 31.5,
+      "pressureRideBar": 25,
+      "gasVolumeRideCc": 190
+    },
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        950
+      ],
+      [
+        0.52,
+        1850
+      ],
+      [
+        1.0,
+        3100
+      ],
+      [
+        1.5,
+        4300
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        230
+      ],
+      [
+        0.26,
+        450
+      ],
+      [
+        0.52,
+        850
+      ],
+      [
+        1.0,
+        1450
+      ],
+      [
+        1.5,
+        2000
+      ]
+    ],
+    "frictionN": 120,
+    "thermalMassJperK": 2200,
+    "coolingWperK": 10,
+    "fadePerK": 0.0008,
+    "aerationOnsetMs": 1.5,
+    "priceUsdEach": null,
+    "priceNote": "not costed",
+    "adjustable": "gas pressure sets ride height; shim stack can be re-valved",
+    "dataQuality": "estimated from class",
+    "sources": [],
+    "notes": "The project's own design, not built. Same strut with the gas held inside it (190 cc at ride height) instead of in a remote accumulator, as in a Fox air shock. Gas and oil share the chamber, so it is an emulsion shock: modelled with a mild aeration onset of 1.5 m/s. The smaller gas volume makes the gas spring rise faster. Damping, friction and thermal figures are estimates as for the remote version."
+  }
+]

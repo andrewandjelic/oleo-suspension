@@ -1,0 +1,7 @@
+# Drawing the parts
+build123d
+bd_warehouse
+numpy
+# Checking fits, the web model and the pictures
+trimesh
+pillow

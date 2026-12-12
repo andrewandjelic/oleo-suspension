@@ -1,0 +1,141 @@
+[
+  {
+    "id": "this-car-front",
+    "name": "This car: 110 with lowered shock mounts, front corner",
+    "default": true,
+    "sprungKg": 433,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 32,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 72,
+    "droopTravelMm": 148,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Travel figures supplied for this car with its lowered front turrets: 72 mm bump, 148 mm droop. Masses, coil and tyre as the standard 110 front corner; the car's own corner weights have not been measured.",
+    "dataQuality": "estimated",
+    "sources": []
+  },
+  {
+    "id": "this-car-rear",
+    "name": "This car: 110 with lowered shock mounts, rear corner",
+    "sprungKg": 434,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 57.8,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 52,
+    "droopTravelMm": 168,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Rear travel of 52 mm bump and 168 mm droop is assumed, not measured. Masses, coil and tyre as the standard 110 rear corner, unladen.",
+    "dataQuality": "estimated",
+    "sources": []
+  },
+  {
+    "id": "d110-front",
+    "name": "Defender 110 Station Wagon, front corner",
+    "sprungKg": 433,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 32,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 110,
+    "droopTravelMm": 100,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Sprung mass: 1734 kg for the whole car in the University of Pretoria Defender 110 model, split evenly (a published 110 model puts the centre of gravity at mid-wheelbase). Unsprung 229 kg per axle and tyre 250 N/mm from the same model (seen as a search summary only). Coil NRC8045 is listed as dual rate, 27.1 / 37.7 N/mm (155 / 215 lb/in); 32 N/mm is the middle. Bump and droop are estimates: only the 217 mm shock stroke is published, the split and the 30 mm bump-stop squash are assumed.",
+    "dataQuality": "scaled from published",
+    "sources": [
+      { "label": "University of Pretoria Defender 110 model: sprung 1734 kg, unsprung 229 kg per axle, tyre 250 N/mm (search summary)", "url": "https://repository.up.ac.za/server/api/core/bitstreams/05e8a681-808b-4c7b-a552-4028805392b9/content" },
+      { "label": "Defence Science Journal 66(5) 2016, Defender 110 model: 2125 kg, centre of gravity 1400 mm behind the front axle", "url": "https://pdfs.semanticscholar.org/f966/41f034630dbe59ba6fb052b69a0ef8c2d345.pdf" },
+      { "label": "Land Rover spring specifications compilation (red90.ca / Jim Allen)", "url": "https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" }
+    ]
+  },
+  {
+    "id": "d110-rear",
+    "name": "Defender 110 Station Wagon, rear corner",
+    "sprungKg": 434,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 57.8,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 100,
+    "droopTravelMm": 110,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Unladen. Sprung mass as the front (even split of 1734 kg). Coil NRC6904, 57.8 N/mm (330 lb/in). Bump and droop are estimates from the 210 mm shock stroke.",
+    "dataQuality": "scaled from published",
+    "sources": [
+      { "label": "University of Pretoria Defender 110 model (search summary)", "url": "https://repository.up.ac.za/server/api/core/bitstreams/05e8a681-808b-4c7b-a552-4028805392b9/content" },
+      { "label": "Land Rover spring specifications compilation (red90.ca / Jim Allen)", "url": "https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" }
+    ]
+  },
+  {
+    "id": "d110-rear-loaded",
+    "name": "Defender 110 Station Wagon, rear corner, loaded for a trip",
+    "sprungKg": 685,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 57.8,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 57,
+    "droopTravelMm": 153,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Rear axle at 1600 kg (the limit is 1750 to 1850 kg): 251 kg more on each rear corner than unladen. On the same 57.8 N/mm coil that sits 43 mm lower, so 43 mm of bump travel has moved to droop. The load figure is an assumption.",
+    "dataQuality": "estimated",
+    "sources": [
+      { "label": "Defender 300Tdi workshop manual: kerb weights and axle limits", "url": "https://workshop-manuals.com/landrover/defender300tdi/general_specification_data/eec_vehicle_kerb_weights/" }
+    ]
+  },
+  {
+    "id": "d130-rear-loaded",
+    "name": "Defender 130, rear corner, loaded",
+    "sprungKg": 885,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 82.3,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 70,
+    "droopTravelMm": 140,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Rear axle at 2000 kg (limit 2200 kg). Coil rate is the 57.8 N/mm main spring plus the 24.5 N/mm inner helper spring (RRC3266) taken as working together. Travel and the 110 axle mass are assumed.",
+    "dataQuality": "estimated",
+    "sources": [
+      { "label": "Defender 300Tdi workshop manual: kerb weights and axle limits", "url": "https://workshop-manuals.com/landrover/defender300tdi/general_specification_data/eec_vehicle_kerb_weights/" },
+      { "label": "Land Rover spring specifications compilation (red90.ca / Jim Allen)", "url": "https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" }
+    ]
+  },
+  {
+    "id": "d90-front",
+    "name": "Defender 90, front corner",
+    "sprungKg": 334,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 30.6,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 110,
+    "droopTravelMm": 100,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "90 station wagon kerb weight 1793 kg (300Tdi) less 229 kg per axle, split evenly between the four corners (the front to rear split is not published). Coil NRC9446 / NRC9447, 30.6 N/mm (175 lb/in). Travel is estimated.",
+    "dataQuality": "scaled from published",
+    "sources": [
+      { "label": "Defender 300Tdi workshop manual: kerb weights and axle limits", "url": "https://workshop-manuals.com/landrover/defender300tdi/general_specification_data/eec_vehicle_kerb_weights/" },
+      { "label": "Land Rover spring specifications compilation (red90.ca / Jim Allen)", "url": "https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" }
+    ]
+  },
+  {
+    "id": "d90-rear",
+    "name": "Defender 90, rear corner",
+    "sprungKg": 334,
+    "unsprungKg": 114.5,
+    "coilRateNmm": 39.4,
+    "tyreRateNmm": 250,
+    "bumpTravelMm": 100,
+    "droopTravelMm": 110,
+    "bumpStopGapMm": 30,
+    "tyreRadiusM": 0.40,
+    "note": "Unladen, even weight split assumed. Coil NRC9448 / NRC9449, 39.4 N/mm (225 lb/in). Travel is estimated.",
+    "dataQuality": "scaled from published",
+    "sources": [
+      { "label": "Defender 300Tdi workshop manual: kerb weights and axle limits", "url": "https://workshop-manuals.com/landrover/defender300tdi/general_specification_data/eec_vehicle_kerb_weights/" },
+      { "label": "Land Rover spring specifications compilation (red90.ca / Jim Allen)", "url": "https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" }
+    ]
+  }
+]

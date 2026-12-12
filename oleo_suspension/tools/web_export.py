@@ -1,0 +1,212 @@
+"""Write the strut as a web 3D model: web/model/strut.glb and web/model/parts.json.
+
+    python oleo_suspension/tools/web_export.py
+
+Reads   v3/remote reservoir/*.stl   one file per part, all in the car's frame (mm, Z up)
+        v3/layout.json              key heights and which parts move with the rod or the body
+        v3/finishes.json            which finish each part has (shared with blender/photo_scene.py)
+Writes  web/model/strut.glb         every part its own named node, crease-angle normals, a plain PBR material per finish,
+                                    simplified and meshopt-compressed by gltfpack (through npx; set GLTFPACK to use another)
+        web/model/parts.json        for the page: each part's group, finish, exploded position and what it is
+"""
+import json
+import math
+import os
+import pathlib
+import subprocess
+import tempfile
+
+import numpy as np
+import trimesh
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+V2 = ROOT / "v3"             # the current model version
+OUT = ROOT / "web" / "model"
+FOLDER = "remote reservoir"
+GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
+SIMPLIFY = "-si 0.75 -se 0.00012"
+CREASE = 32.0          # degrees: an edge sharper than this stays hard in the shading
+
+# finish -> (colour, metalness, roughness, label on the page)
+PBR = {
+    "chrome": ((0.93, 0.93, 0.95), 1.0, 0.07, "Hard chrome, ground"),
+    "machined alu": ((0.82, 0.83, 0.84), 1.0, 0.32, "Machined aluminium"),
+    "machined steel": ((0.58, 0.59, 0.60), 1.0, 0.36, "Machined steel"),
+    "ground steel": ((0.64, 0.65, 0.67), 1.0, 0.25, "Ground steel"),
+    "anodised black": ((0.03, 0.03, 0.035), 1.0, 0.45, "Black hard anodise"),
+    "anodised gold": ((0.86, 0.58, 0.16), 1.0, 0.32, "Gold anodise"),
+    "zinc": ((0.72, 0.75, 0.79), 1.0, 0.36, "Clear zinc plate"),
+    "zinc yellow": ((0.80, 0.62, 0.22), 1.0, 0.36, "Yellow zinc passivate"),
+    "black oxide": ((0.03, 0.03, 0.032), 1.0, 0.5, "Black oxide"),
+    "copper": ((0.93, 0.50, 0.33), 1.0, 0.3, "Copper"),
+    "shim": ((0.76, 0.77, 0.79), 1.0, 0.2, "Spring steel"),
+    "bronze": ((0.62, 0.43, 0.17), 1.0, 0.42, "Bronze-backed PTFE"),
+    "stainless": ((0.78, 0.78, 0.78), 1.0, 0.3, "Stainless steel"),
+    "braid": ((0.70, 0.71, 0.72), 1.0, 0.46, "PTFE hose, stainless braid"),
+    "rubber": ((0.02, 0.02, 0.022), 0.0, 0.62, "Nitrile rubber"),
+    "urethane amber": ((0.78, 0.42, 0.04), 0.0, 0.36, "Polyurethane"),
+    "urethane blue": ((0.03, 0.16, 0.55), 0.0, 0.38, "Polyurethane"),
+    "cushion orange": ((0.72, 0.16, 0.02), 0.0, 0.8, "Cellular urethane"),
+    "ptfe bronze": ((0.27, 0.16, 0.07), 0.0, 0.5, "Bronze-filled PTFE"),
+    "acetal": ((0.86, 0.85, 0.80), 0.0, 0.42, "Acetal"),
+    "nylon black": ((0.03, 0.03, 0.032), 0.0, 0.55, "Nylon"),
+    "plastic black": ((0.03, 0.03, 0.032), 0.0, 0.5, "Plastic"),
+    "paint black": ((0.02, 0.02, 0.022), 0.0, 0.25, "Gloss black paint on steel"),
+    "powder black": ((0.025, 0.025, 0.027), 0.0, 0.42, "Black powder coat"),
+    "chassis black": ((0.035, 0.035, 0.037), 0.0, 0.55, "Chassis black"),
+}
+
+# what each part is, where it comes from: first match on the start of the part name wins
+INFO = [
+    ("rod top adapter", "Top stem", "Screws into the top of the hollow rod and passes up through the turret. It is drilled through, so the oil reaches the hose through it, and its M16 tip is the banjo bolt.", "Make: turned from 4140 steel"),
+    ("rod bushing", "Rod bushing", "Split bronze-backed PTFE bush that guides the rod in the seal head.", "Buy: Fox DU bearing 1-1/4 in"),
+    ("rod seal", "Rod seal", "U-cup seal. It holds the full gas pressure in, so it is the part that decides how long a charge lasts.", "Buy: Fox air shock rebuild kit"),
+    ("rod wiper", "Rod wiper", "Keeps grit off the rod seal.", "Buy: Fox air shock rebuild kit"),
+    ("rod", "Hollow chrome rod", "This is the spring. Gas pressure times the rod's 7.79 cm2 section carries the car, and the oil the rod displaces is what squeezes the gas.", "Buy: Fox 2.0 air shock shaft, 1.240 in OD x 1.000 in ID"),
+    ("piston stem", "Piston stem", "Plugs the bottom of the hollow rod and carries the piston and both shim stacks.", "Make: turned from 4140 steel (the Fox shaft kit has one welded in)"),
+    ("piston wear band", "Wear band", "Bronze-filled PTFE band the piston slides on.", "Buy: Fox 2.0 wear band"),
+    ("piston nut", "Piston nut", "Clamps the shim stacks and the piston against the stem's shoulder.", "Buy: M12 nyloc"),
+    ("piston", "Damping piston", "Three kidney ports feed the compression stack and three round ports the rebound stack. It does no springing: the pressure is the same on both sides.", "Buy: Fox 2.0 piston"),
+    ("compression shim", "Compression shim", "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.", "Buy: 0.504 in bore valve shims"),
+    ("compression clamp", "Clamp washer", "Backs the smallest compression shim and sets where the stack bends.", "Buy: with the shim set"),
+    ("rebound shim", "Rebound shim", "One leaf of the stack that bends open when the wheel moves down.", "Buy: 0.504 in bore valve shims"),
+    ("rebound clamp", "Clamp washer", "Backs the smallest rebound shim.", "Buy: with the shim set"),
+    ("bottom-out cushion", "Bottom-out cushion", "Cellular urethane bump rubber for the last of the stroke, on top of the gas spring's own rise.", "Buy: 1-1/4 in shaft bump rubber"),
+    ("body tube", "Body tube", "Honed 46.6 mm bore (assumed), threaded both ends. Full of oil at ride pressure.", "Buy: Fox 2.0 smooth body tube, cut to length"),
+    ("end cap o-ring", "End cap O-ring", "Static seal at the bottom of the body.", "Buy: standard O-ring"),
+    ("seal head o-ring", "Seal head O-ring", "Static seal at the top of the body.", "Buy: standard O-ring"),
+    ("end cap", "End cap and lower stem", "Closes the bottom of the body. Its stem is the pin that goes through the axle bracket.", "Make: turned from 6061 or 4140"),
+    ("seal head", "Seal head", "Screws into the top of the body and holds the bushing, seal and wiper. Slots for a pin spanner.", "Buy: Fox bearing assembly for the 1-1/4 in shaft"),
+    ("top-out spacer", "Top-out spacer", "Stops the piston short of the seal head at full droop.", "Make: acetal, or from the rebuild kit"),
+    ("lower cup", "Cup washer", "Holds a bush on the lower pin.", "Buy: Defender shock washer kit"),
+    ("upper cup", "Cup washer", "Holds a bush on the top stem.", "Buy: Defender shock washer kit"),
+    ("lower bush", "Lower bush", "Polyurethane bush at the axle bracket.", "Buy: Defender shock bush kit"),
+    ("upper bush", "Upper bush", "Polyurethane bush at the turret.", "Buy: Defender shock bush kit"),
+    ("lower isolation", "Isolation washer", "Keeps the pin off the bracket's hole.", "Buy: Defender shock bush kit"),
+    ("upper isolation", "Isolation washer", "Keeps the stem off the turret's hole.", "Buy: Defender shock bush kit"),
+    ("lower nut", "Lower nut", "Nyloc nut on the lower pin.", "Buy: standard nut"),
+    ("upper nut", "Upper nut", "Clamps the top bushes.", "Buy: standard nut"),
+    ("banjo washer", "Copper washer", "Seals one face of the banjo.", "Buy: M16 copper washer"),
+    ("banjo eye", "Banjo fitting", "Takes the oil from the hollow stem out sideways to the hose. The rod end does not move with the wheel, so the hose barely flexes.", "Buy: M16 banjo to -6 hose"),
+    ("banjo cap nut", "Banjo cap nut", "Closes the top of the hollow stem and clamps the banjo.", "Make or buy: M16 domed nut"),
+    ("hose collar", "Hose ferrule", "Crimped end of the hose.", "Buy: with the hose"),
+    ("hose end", "Hose end", "Swivel nut end at the accumulator.", "Buy: -6 JIC hose end"),
+    ("hose", "High-pressure hose", "PTFE core with a stainless braid, -6 size. It carries oil, not gas.", "Buy: -6 PTFE braided hose, made up to length"),
+    ("accumulator adapter", "Accumulator adapter", "SAE-8 O-ring boss (3/4-16) to -6 JIC.", "Buy: hydraulic adapter"),
+    ("accumulator clamp ring", "Diaphragm clamp ring", "Holds the edge of the diaphragm inside the shell (drawn from HYDAC's cutaway picture).", "Part of the accumulator"),
+    ("accumulator diaphragm", "Diaphragm", "Rubber wall between the oil and the nitrogen. The gas can never mix into the oil.", "Part of the accumulator"),
+    ("accumulator valve plate", "Valve plate", "Metal button that closes the oil port if the accumulator empties.", "Part of the accumulator"),
+    ("gas valve cap", "Gas valve cap", "Screws over the gas valve to keep dirt out.", "Part of the accumulator"),
+    ("accumulator clamp", "Accumulator clamp", "Band clamp that holds the shell to its bracket.", "Buy: 93 mm accumulator clamp"),
+    ("accumulator bracket", "Accumulator bracket", "Plate that carries the clamp. Where it bolts to the car is not decided.", "Make: 4 mm steel plate"),
+    ("accumulator", "Diaphragm accumulator", "The gas spring's air volume: 0.32 l, rated 210 bar, welded shell. Its nitrogen pre-charge sets the ride height and rate.", "Buy: HYDAC SBO210-0.32E4/112S-210CK"),
+    ("gas valve", "Gas valve", "A tyre-type valve, as on a shock absorber. An ordinary nitrogen shock chuck screws onto it to charge or check the gas.", "Part of the accumulator"),
+    ("clamp bolt", "Clamp bolt", "Tightens the band clamp.", "Buy: M6"),
+    ("clamp nut", "Clamp nut", "Tightens the band clamp.", "Buy: M6"),
+    ("bracket bolt", "Bracket bolt", "Fixes the bracket.", "Buy: M8"),
+    ("front turret", "Front shock turret", "Terrafirma tubular turret, 2 in lowered: the top of the strut hangs from it.", "On the car: Terrafirma TF503"),
+    ("turret securing ring", "Turret securing ring", "Ring with four studs that clamps the turret to the chassis spring seat.", "On the car"),
+    ("turret nut", "Turret nut", "One of four.", "On the car"),
+    ("chassis spring seat", "Chassis spring seat", "Stand-in for the chassis: the top of the coil sits here.", "On the car"),
+    ("coil spring", "Coil spring", "The car's own coil. The strut can share the load with it or, with more pressure, replace it.", "On the car"),
+    ("axle shock bracket", "Axle bracket", "Stand-in for the bracket on the axle that takes the lower pin.", "On the car"),
+    ("axle spring seat", "Axle spring seat", "Stand-in for the seat on the axle.", "On the car"),
+]
+CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
+GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt")
+LOWER = ("lower cup", "lower bush", "lower isolation", "lower nut", "axle")
+SHIMS_C = [f"compression shim {i}" for i in range(6, 0, -1)]
+SHIMS_R = [f"rebound shim {i}" for i in range(1, 6)]
+EXPLODE_ORDER = (
+    ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
+     "end cap", "end cap o-ring", "body tube", "piston nut", "rebound clamp washer"] + SHIMS_R[::-1] +
+    ["piston wear band", "piston"] + SHIMS_C[::-1] + ["compression clamp washer", "piston stem", "rod", "top-out spacer",
+     "rod bushing", "seal head o-ring", "seal head", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
+     "upper cup washer 1", "upper bush 1", "upper isolation washer", "upper bush 2", "upper cup washer 2", "upper nut",
+     "banjo washer 1", "banjo eye", "banjo washer 2", "banjo cap nut"])
+RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye"}
+ACC_OUT = {"hose end": (40, 0), "accumulator adapter": (85, 0), "accumulator": (150, 0), "accumulator clamp": (150, 0),
+           "clamp bolt": (150, 0), "clamp nut": (150, 0), "accumulator valve plate": (150, -45), "accumulator diaphragm": (150, -75),
+           "accumulator clamp ring": (150, -105), "gas valve": (150, -150), "gas valve cap": (150, -185),
+           "accumulator bracket": (230, 0), "bracket bolt 1": (255, 0), "bracket bolt 2": (255, 0)}
+GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
+
+
+def first(table, name, col=1):
+    return next((row[col] if col is not None else row for row in table if name.startswith(row[0])), None)
+
+
+def main():
+    layout = json.loads((V2 / "layout.json").read_text())
+    front = layout["front"]
+    finishes = [tuple(r) for r in json.loads((V2 / "finishes.json").read_text())]
+    names = layout[FOLDER]["parts"]
+    scene = trimesh.Scene()
+    materials, zr, parts = {}, {}, []
+    for name in names:
+        mesh = trimesh.load(V2 / FOLDER / f"{name}.stl", force="mesh")
+        zr[name] = (float(mesh.bounds[0][2]), float(mesh.bounds[1][2]))
+        finish = first(finishes, name) or "machined steel"
+        colour, metal, rough, label = PBR[finish]
+        if finish not in materials:
+            materials[finish] = trimesh.visual.material.PBRMaterial(
+                name=finish, baseColorFactor=[*colour, 1.0], metallicFactor=metal, roughnessFactor=rough)
+        centre = mesh.bounds.mean(axis=0)
+        smooth = trimesh.graph.smooth_shade(mesh, angle=math.radians(CREASE))
+        smooth.apply_translation(-centre)             # each node turns about its own middle
+        smooth.visual = trimesh.visual.TextureVisuals(material=materials[finish])
+        scene.add_geometry(smooth, node_name=name, geom_name=name, transform=trimesh.transformations.translation_matrix(centre))
+        info = first(INFO, name, None) or (name, name.capitalize(), "", "")
+        group = ("car" if name.startswith(CAR) else "gas" if name.startswith(GAS) else "rod" if name in front["rod_group"]
+                 else "body" if name in front["body_group"] else "mount")
+        parts.append({"name": name, "title": info[1], "what": info[2], "source": info[3], "finish": label, "group": group,
+                      "moves": name in front["body_group"] or name.startswith(LOWER), "centre": [round(float(c), 2) for c in centre],
+                      "size": [round(float(v), 1) for v in mesh.extents], "explode": [0, 0, 0]})
+    # exploded positions: up the strut's axis, the gas side out to the side
+    shift, cursor = {}, None
+    for n in EXPLODE_ORDER:
+        z0, z1 = zr[n]
+        cursor = z0 if cursor is None else cursor
+        shift[n] = cursor - z0
+        cursor = z1 + shift[n] + next((g for key, g in GAPS.items() if key in n), 16.0)
+    for n, host in RIDES_WITH.items():
+        shift[n] = shift[host]
+    by_name = {p["name"]: p for p in parts}
+    for n, dz in shift.items():
+        by_name[n]["explode"] = [0, 0, round(dz, 1)]
+    for n, (dx, dz) in ACC_OUT.items():
+        by_name[n]["explode"] = [dx, 0, round(shift["banjo eye"] + dz, 1)]
+    OUT.mkdir(parents=True, exist_ok=True)
+    glb = OUT / "strut.glb"
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = pathlib.Path(tmp) / "raw.glb"
+        raw.write_bytes(scene.export(file_type="glb"))
+        r = subprocess.run(f'{GLTFPACK} -i "{raw}" -o "{glb}" {SIMPLIFY} -cc -kn -km', shell=True, capture_output=True, text=True)
+        if r.returncode:
+            print("PROBLEM gltfpack failed, writing the model uncompressed:", r.stderr.strip()[:300])
+            glb.write_bytes(raw.read_bytes())
+    meta = {"units": "mm", "frame": "Z up, strut axis at X = Y = 0, Z = 0 at the bottom of the lower pin's nut",
+            "travel": {"bump": front["BUMP_TRAVEL"], "droop": front["STROKE"] - front["BUMP_TRAVEL"],
+                       "spring_top": front["Z_SPRING_TOP"], "spring_length": front["SPRING_RIDE_L"]},
+            # what the viewer needs to move things truthfully: the coil as a helix, the cushion as it squashes,
+            # the accumulator's diaphragm as the gas volume changes
+            "spring": {"od": front["SPRING_OD"], "wire": front["SPRING_WIRE"], "bottom": front["Z_AXLE_PLATE"],
+                       "length": front["SPRING_RIDE_L"], "free": front["SPRING_FREE_L"],
+                       "soft": front["SPRING_RATE_SOFT"], "firm": front["SPRING_RATE_FIRM"],
+                       "turns": [front["SPRING_END_LOW"], front["SPRING_OPEN"], front["SPRING_TIGHT"], front["SPRING_END_TOP"]],
+                       "shut": front["SPRING_WIRE"] + front["SPRING_CLOSED_GAP"], "tight_travel": front["SPRING_TIGHT_TRAVEL"]},
+            "cushion": {"top": front["Z_FLANGE"], "free": front["CUSHION_FREE"], "squashed": front["CUSHION_SQUASHED"],
+                        "meets_at": round(front["Z_FLANGE"] - front["CUSHION_FREE"] - zr["rod wiper"][1], 1)},
+            "gas": {**layout["remote reservoir"]["marks"]["accumulator gas"],
+                    "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)},
+            "exploded_height": round(cursor, 1), "parts": parts}
+    (OUT / "parts.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    tris = sum(len(g.faces) for g in scene.geometry.values())
+    print(f"{len(parts)} parts, {tris} triangles, {glb.stat().st_size / 1e6:.2f} MB -> {glb}")
+    missing = [p["name"] for p in parts if not p["what"]]
+    if missing:
+        print("PROBLEM no description for:", missing)
+
+
+if __name__ == "__main__":
+    main()

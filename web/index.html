@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleo-pneumatic strut for the Defender</title>
+<meta name="description" content="A design study for a home-built gas-sprung suspension strut for the Land Rover Defender, made mostly of catalogue parts: 3D model, renders, parts list with costs, tuning calculator and a shock comparison bench.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://andrewandjelic.com/oleo/">
+<script>
+  // The page is published from GitHub (andrewandjelic/oleo-suspension) and shown on andrewandjelic.com/oleo/:
+  // anyone landing on the GitHub Pages copy goes there.
+  if (location.hostname.endsWith('github.io')) location.replace('https://andrewandjelic.com/oleo/' + location.hash);
+  // /oleo without the slash would break the page's relative links
+  else if (location.pathname.endsWith('/oleo')) location.replace(location.pathname + '/' + location.search + location.hash);
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oleo-pneumatic strut for the Defender">
+<meta property="og:description" content="A design study for a home-built gas-sprung suspension strut made mostly of catalogue parts: 3D model, parts list with costs, tuning calculator and a shock comparison bench.">
+<meta property="og:url" content="https://andrewandjelic.com/oleo/">
+<meta property="og:image" content="https://andrewandjelic.com/images/oleo-strut-1440.webp">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="bench/bench.css">
+<script type="importmap">{"imports": {"three": "./lib/three.module.js", "three/addons/": "./lib/addons/"}}</script>
+</head>
+<body>
+<header class="wrap top">
+  <p class="crumb"><a href="/">andrewandjelic.com</a> / projects</p>
+  <h1>Oleo-pneumatic strut for the Defender</h1>
+  <p class="lead">A design study for a home-built gas-sprung strut. The rod is the spring, nitrogen is the air in it, and nearly every part comes out of a catalogue.</p>
+  <p class="status"><strong>Status: a design, not a product.</strong> Nothing on this page has been built or pressure tested. The renders are computer images of the CAD model.</p>
+  <nav aria-label="On this page">
+    <a href="#model">3D model</a><a href="#renders">Renders</a><a href="#how">How it works</a><a href="#compare">Against a shock</a><a href="#detail">Pressure, heat, mounting</a><a href="#charging">Charging and upkeep</a><a href="#tune">Tuning calculator</a><a href="#bench">Shock bench</a><a href="#parts">Parts and cost</a><a href="#limits">Limits and safety</a>
+  </nav>
+</header>
+
+<main>
+<figure class="wrap hero">
+  <img src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 70rem) 100vw, 68rem" width="1600" height="2000" alt="Render of the strut inside a Defender front coil spring and tubular shock turret, with a braided hose running from its top to a small black accumulator.">
+  <figcaption>The front corner: the strut hangs from the lowered tubular turret inside the coil, and a hose from its top stem feeds a 0.32 litre diaphragm accumulator.</figcaption>
+</figure>
+
+<section class="wrap prose" id="why">
+  <h2>What it is for</h2>
+  <p>Oleo-pneumatic struts, such as the ones Nimbus and Fournales sell, replace or help the coil spring with a column of nitrogen. The ride height and the spring rate are then set with a gas bottle instead of a spring change, and the spring stiffens as it compresses. A set for a Defender costs about $5,880. This project asks how much of that can be done with parts anyone can order, plus some lathe work: four turned parts and a bracket per corner.</p>
+  <div class="two">
+    <div>
+      <h3>What it does well</h3>
+      <ul>
+        <li>Ride height and rate are adjusted with nitrogen pressure and the amount of oil, at home.</li>
+        <li>The gas spring rises steeply towards full bump, so it works as its own bump stop.</li>
+        <li>The wearing parts are Fox 2.0 air-shock parts: shaft, seal head, seals, piston and shims.</li>
+        <li>The nitrogen sits behind a rubber diaphragm in an industrial accumulator rated at 210 bar, so it cannot foam into the oil.</li>
+        <li>It has the same closed and open lengths as the shock it replaces (330 and 550 mm) and uses the same mounts.</li>
+        <li>The hose leaves from the top of the rod, which is fixed to the chassis, so it barely flexes.</li>
+        <li>Parts for four corners come to about $3,610. Oil and the nitrogen tools add about $490 once.</li>
+        <li>It charges through a tyre-type valve with an ordinary nitrogen shock chuck. No maker's charging unit is needed.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where it is weak</h3>
+      <ul>
+        <li>It is unbuilt. Fox publishes a fill range for its air shocks, not a burst rating, so every pressure part needs a water test before gas goes in. <a href="#pressure">More on the pressures below.</a></li>
+        <li>With the 31.5 mm rod and Fox's fill limit, the gas can carry about 270 kg. On a 110 that shares the load with the coil; it cannot replace the coil without a thicker rod.</li>
+        <li>Gas pressure follows temperature. Sharing the load with a coil, the corner rises about 10 mm when the strut is at 80 °C; on gas alone it would be about 40 mm.</li>
+        <li>A lost charge drops the corner onto the coil, or onto the bump stop if there is no coil.</li>
+        <li>The big rod seal drags more than a plain shock's, which costs some comfort on small bumps.</li>
+        <li>With 148 mm of droop, a 0.32 litre accumulator can hold only about 190 cc of gas at ride height before it runs empty at full droop.</li>
+        <li>Several sizes are still assumed (the piston's ports, the banjo, the inside of the accumulator), the threads of the Fox body are not known, and where the accumulator bolts to the car is not designed.</li>
+        <li>Nitrogen charging is not a walk-in service in most places, so in practice you own a cylinder, a regulator and a chuck. <a href="#charging">More on charging below.</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="model">
+  <h2>3D model</h2>
+  <p class="sub">71 parts at ride height, each one its own solid. Drag to turn, scroll to zoom, click a part. <strong>Wheel travel</strong> moves the axle: the coil closes up, the cushion squashes at full bump, and the diaphragm in the accumulator moves as the rod pushes oil in and out. <strong>Section</strong> cuts everything in half; <strong>X-ray</strong> fades the outer parts.</p>
+  <div id="viewer"></div>
+</section>
+
+<section class="wrap" id="renders">
+  <h2>Renders</h2>
+  <div class="gallery">
+    <figure class="wide"><img loading="lazy" src="img/exploded-1600.webp" srcset="img/exploded-800.webp 800w, img/exploded-1600.webp 1600w, img/exploded-3200.webp 3200w" sizes="(max-width: 70rem) 100vw, 68rem" alt="Every part of the strut laid out in a line in assembly order, the accumulator and hose above."><figcaption>Exploded in assembly order, top of the car at the left: banjo and top mount, top stem, seal head, rod, piston and shims, body, end cap and lower mount. The gas side sits above.</figcaption></figure>
+    <figure><img loading="lazy" src="img/cutaway-800.webp" srcset="img/cutaway-800.webp 800w, img/cutaway-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The strut and accumulator with a quarter cut away."><figcaption>A quarter cut away. Bare metal marks the cut faces.</figcaption></figure>
+    <figure><img loading="lazy" src="img/cutaway-accumulator-800.webp" srcset="img/cutaway-accumulator-800.webp 800w, img/cutaway-accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The accumulator cut open: a rubber diaphragm divides the steel shell."><figcaption>The accumulator: oil comes in at the top, nitrogen is below the diaphragm. The button on the diaphragm closes the oil port if it ever empties.</figcaption></figure>
+    <figure><img loading="lazy" src="img/cutaway-piston-800.webp" srcset="img/cutaway-piston-800.webp 800w, img/cutaway-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the piston inside the body tube."><figcaption>The damping piston on the end of the hollow rod, a shim stack on each face.</figcaption></figure>
+    <figure><img loading="lazy" src="img/cutaway-seal-head-800.webp" srcset="img/cutaway-seal-head-800.webp 800w, img/cutaway-seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the seal head."><figcaption>The seal head: wiper, rod seal and bushing, screwed into the body.</figcaption></figure>
+    <figure class="wide"><img loading="lazy" src="img/flat-lay-1600.webp" srcset="img/flat-lay-800.webp 800w, img/flat-lay-1600.webp 1600w" sizes="(max-width: 70rem) 100vw, 68rem" alt="Seals, the piston, both shim stacks and the top mount parts laid out flat."><figcaption>The service parts. Top row: wiper, rod seal, bushing, seal head, O-ring, top-out spacer, bottom-out cushion. Middle: the piston between its rebound and compression shim stacks. Bottom: the top mount and banjo seals.</figcaption></figure>
+    <figure><img loading="lazy" src="img/seal-head-800.webp" srcset="img/seal-head-800.webp 800w, img/seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Close view of the seal head and chrome rod."><figcaption>Seal head and rod, with the charge warning etched round the face.</figcaption></figure>
+    <figure><img loading="lazy" src="img/accumulator-800.webp" srcset="img/accumulator-800.webp 800w, img/accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Close view of the accumulator and its label."><figcaption>The accumulator. Its label is redrawn from HYDAC's catalogue data, not copied from a real unit.</figcaption></figure>
+    <figure><img loading="lazy" src="img/top-mount-800.webp" srcset="img/top-mount-800.webp 800w, img/top-mount-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The top of the strut at the turret."><figcaption>Top mount: the hollow stem passes through the turret and the banjo takes the oil off sideways.</figcaption></figure>
+    <figure><img loading="lazy" src="img/exploded-piston-800.webp" srcset="img/exploded-piston-800.webp 800w, img/exploded-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The piston, its two shim stacks, wear band, clamp washers and nut spread along the stem."><figcaption>The valving, spread out: stem, compression stack, piston, wear band, rebound stack, clamp washer and nut. The threads are cut into the model for the renders.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap prose" id="how">
+  <h2>How it works</h2>
+  <p><strong>The rod is the spring.</strong> The body is full of oil at the gas pressure. That pressure acts on both faces of the piston, so the piston itself carries nothing; the net push is the pressure times the section of the rod. A 31.5 mm rod has 7.79 cm², so 25 bar holds up 1,950 N, about 199 kg.</p>
+  <p><strong>The gas is the spring's air.</strong> As the wheel rises the rod enters the body and pushes its own volume of oil out through the hollow top stem, along the hose and into the accumulator, squeezing the nitrogen. 72 mm of bump moves 56 cc. The less gas there is to begin with, the faster the pressure climbs.</p>
+  <p><strong>The piston is only the damper.</strong> Oil has to pass through its ports and bend the shim stacks to get from one side to the other, just as in an ordinary monotube shock. Changing shims changes the damping without touching the spring.</p>
+  <p><strong>Two things are adjusted.</strong> The nitrogen pre-charge in the accumulator sets how much gas there is at ride height, and so the rate. The amount of oil pumped in sets how far the strut stands out, and so the ride height and how much of the load it takes from the coil.</p>
+  <h3>The standard setup on this page</h3>
+  <table class="plain">
+    <tbody>
+      <tr><th>Corner</th><td>Defender 110, front, 433 kg on the spring, 32 N/mm coil kept, lowered turret: 72 mm bump and 148 mm droop. The 110's front coil is dual-rate (27 then 38 N/mm, tight coils at the top); the sums use one figure between the two.</td></tr>
+      <tr><th>Strut</th><td>330 mm closed, 550 mm open, 220 mm stroke, 31.5 mm hollow rod, 46.6 mm (1.834 in) bore</td></tr>
+      <tr><th>Gas</th><td>25 bar at ride height, 190 cc of nitrogen in a 0.32 l accumulator, charged to 15.2 bar with the wheel hanging, 20 °C</td></tr>
+      <tr><th>Result</th><td>The gas carries 199 kg (46 % of the corner) and adds 10.4 N/mm to the coil: 42.4 N/mm, 1.57 Hz. Full bump reaches 39 bar and 1.8 times the corner's weight.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap prose" id="compare">
+  <h2>Against an ordinary shock, in plain English</h2>
+  <p>A shock absorber does one job: it slows the spring down. It carries none of the car's weight, and the car sits and rides on its coil whichever shock is fitted. A Bilstein, a Fox and an Old Man Emu differ in how firmly they damp, how they cope with heat and how long they last. This strut is a different kind of part: a shock with a second spring built into it.</p>
+  <div class="two">
+    <div>
+      <h3>What you would notice</h3>
+      <ul>
+        <li><strong>Firmer, and firmer still the deeper it goes.</strong> In the standard setup the gas adds a third to the coil's rate at ride height (32 to 42 N/mm) and pushes back with 1.8 times the corner's weight at full bump. The body should move less over big hits and bottom out less.</li>
+        <li><strong>Less roll and dive.</strong> The extra rate works in corners and under braking too.</li>
+        <li><strong>A busier ride on small bumps.</strong> The ride frequency goes from about 1.37 to 1.57 Hz, and the big rod seal, pressed by 25 bar, drags more than a shock's. A softer coil would win the comfort back; the calculator shows the trade.</li>
+        <li><strong>Height you can set.</strong> More oil lifts the corner, more gas softens it. No shock does that.</li>
+        <li><strong>A height that drifts a little with temperature.</strong> A shock's does not.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where a good shock is simply better</h3>
+      <ul>
+        <li><strong>Nothing to set up.</strong> Two nuts and it is fitted. This needs a nitrogen cylinder, a regulator, a chuck and an afternoon per axle.</li>
+        <li><strong>Nothing to lose.</strong> A shock that leaks still holds the car up. A strut that loses its gas drops that corner onto the coil alone.</li>
+        <li><strong>Proven.</strong> Bilstein and Old Man Emu have decades on Defenders. This has none.</li>
+        <li><strong>Cost.</strong> $130 to $380 a corner against about $900.</li>
+        <li><strong>Small-bump comfort</strong>, for the seal drag above.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bom-wrap">
+  <table class="plain cmp">
+    <thead><tr><th></th><th>Stock twin-tube</th><th>Bilstein B6</th><th>Old Man Emu Nitrocharger</th><th>Fox 2.0 remote reservoir</th><th>This strut</th></tr></thead>
+    <tbody>
+      <tr><th>Carries weight</th><td>No</td><td>No (its gas pushes with about 40 kg)</td><td>No</td><td>No</td><td>Yes: about 200 kg at 25 bar</td></tr>
+      <tr><th>Sets ride height</th><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes, with oil and gas</td></tr>
+      <tr><th>Adds spring rate</th><td>No</td><td>No</td><td>No</td><td>No</td><td>About 10 N/mm, rising with travel</td></tr>
+      <tr><th>Damping</th><td>Soft, fixed</td><td>Firm, fixed</td><td>Medium, fixed</td><td>Shim stack, can be re-valved</td><td>The same Fox shim stack, re-valved at home</td></tr>
+      <tr><th>Heat on long rough roads</th><td>Fades soonest: little oil, and it can foam</td><td>Good: gas kept apart from the oil</td><td>Fair: more oil, but it can foam</td><td>Best of these: extra oil and cooling area</td><td>Should be good: about as much oil, and the gas sits away from the hot body. Not tested.</td></tr>
+      <tr><th>If it fails</th><td>Bouncy ride</td><td>Bouncy ride</td><td>Bouncy ride</td><td>Bouncy ride</td><td>That corner sags onto its coil</td></tr>
+      <tr><th>Price each</th><td>£25 to £184</td><td>$183</td><td>$127</td><td>$376</td><td>About $900 in parts</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The <a href="#bench">shock bench</a> puts numbers on the damping side of this. Read them as a comparison of types: no maker publishes a force curve for a Defender shock, so each curve there is either scaled from a test of another fitment or estimated.</p>
+</section>
+
+<section class="wrap prose" id="detail">
+  <h2>Pressure, heat and where the gas goes</h2>
+
+  <h3 id="pressure">What the 500 psi figure means</h3>
+  <p>Fox's manual says its air shocks "can be filled with 10 to 500 psi of nitrogen". That is a range for filling, at full length. It is not a limit on the pressure inside, and Fox publishes no burst or test pressure. An air shock squeezes its gas as it closes: Fox quotes a standard compression ratio of 3 to 1, so one filled to 200 psi reaches about 600 psi at full bump, and one filled to the 500 psi maximum reaches about 1,500 psi (103 bar). Those are my sums from Fox's ratio.</p>
+  <p>This strut sits at 25 bar (363 psi) at ride height and reaches 39 bar (570 psi) at full bump, a ratio of 1.6 to 1. So the Fox parts see less here than they do in Fox's own shock at its normal fill. An earlier draft of this page called the 500 psi figure a rating that a hard bump would break; that was a misreading.</p>
+  <p>The same pressures are routine elsewhere:</p>
+  <table class="plain">
+    <tbody>
+      <tr><th>Nimbus</th><td>Every unit is held at 50 bar (725 psi) under water for 48 hours before it ships.</td></tr>
+      <tr><th>Fournales</th><td>Set at 27 bar, 37 bar maximum, on seals made for more than 200 bar.</td></tr>
+      <tr><th>ORI struts</th><td>300 to 400 psi of nitrogen on a 1-3/4 in rod, with seals rated 5,000 psi.</td></tr>
+      <tr><th>Citroën</th><td>Spheres charged up to 75 bar, on a circuit running at 150 to 180 bar.</td></tr>
+      <tr><th>Tractor front axles</th><td>Diaphragm accumulators pre-charged to 35 to 40 bar, rated 250 to 350 bar.</td></tr>
+      <tr><th>Catalogue parts</th><td>Polyurethane rod seals of this type are listed to 400 bar. Steel cylinder tube of 46 mm bore and 7 mm wall is rated 375 bar.</td></tr>
+    </tbody>
+  </table>
+  <p>The Fox body is the thinnest part. A 1.834 in bore inside a 2.0 in tube leaves a wall of about 2.1 mm. At 39 bar the stress round that wall is about 43 MPa. If the tube is 6061-T6, which Fox does not state, that is about a sixth of what it takes to stretch it. The weak points are the ends, where threads or a snap-ring groove cut into that thin wall. That is the reason for the water test, and it is the one part of this design where a thicker made tube might be the better answer.</p>
+
+  <h3 id="heat">Gas temperature and ride height</h3>
+  <p>Gas pressure follows absolute temperature: from 20 °C to 80 °C it rises by a fifth, whatever the size of the chamber. A bigger reservoir does not change that. Four things do help, and other makers use all of them.</p>
+  <ul>
+    <li><strong>Keep the gas away from the heat.</strong> The heat is made at the piston, in the body. In this design the gas is in the accumulator on the end of a hose, and only the oil that passes back and forth reaches it. This is also much of what the reservoirs on big Fox and King shocks are for: more oil, more surface to cool it, and the gas held apart from the oil so it cannot foam. King measured a finned reservoir running up to 107 °F cooler than a plain one in a race.</li>
+    <li><strong>Share the load with a coil.</strong> A coil does not care about temperature. With the gas carrying 46 % of the corner the rise at 80 °C is about 10 mm; on gas alone it would be about 40 mm.</li>
+    <li><strong>Correct with oil.</strong> Citroën's height corrector lets oil into the strut when the car sits low and out when it sits high, which cancels temperature and load together. Tractor front axles do the same with valves. Nothing like it is drawn here; it would need a pump.</li>
+    <li><strong>Live with it.</strong> One long-term Fox air shock owner found no measurable change in ride height between +15 and −15 °C. A builder's estimate for a Fox 2.0 in hard use is 8 to 13 mm. King's own advice is that air shocks stiffen as they heat and suit short, slow use better than long fast trails.</li>
+  </ul>
+  <p>The calculator's "hot" figure shows the rise for any setup.</p>
+
+  <h3 id="mounting">Where the accumulator goes</h3>
+  <p>The model shows it on a plain bracket beside the turret. That is a stand-in: it has not been placed on the car. This is where the makers of remote-reservoir shocks for the Defender, and owners, put theirs.</p>
+  <ul>
+    <li><strong>On the chassis rail beside the spring.</strong> Old Man Emu's BP-51 kit for the 110 does this at the front, on the steering box bolts on one side and two spare holes on the other, reservoir upright with the hose on top. Fox's instructions also say to use the frame. It is the strongest place and the lowest, which puts it in the mud.</li>
+    <li><strong>On the inner wing, inside the engine bay or the wheel arch.</strong> Several owners on Defender2 fix theirs there with rivet nuts to keep them clean and easy to reach.</li>
+    <li><strong>On the tubular turret itself.</strong> Kingpin Design and Fab sell a mount that bolts to the front face of a tubular turret through two small holes, and Terrafirma's sheet for its own reservoir shocks suggests the turret's side holes.</li>
+    <li><strong>At the rear,</strong> on or beside the chassis's upper spring seat (Old Man Emu lays it flat above the spring) or bolted to the chassis rail.</li>
+  </ul>
+  <p>For this strut the hose leaves the top stem above the turret, so the turret face or the inner wing next to it gives the shortest run, and the hose does not have to flex because that end is fixed to the chassis. The accumulator is 93 mm across, nearly twice a 2 in shock reservoir, so wherever it goes has to be checked with the wheel on full lock and at full bump. Fox gives the same warning. Either way up works for a diaphragm accumulator; oil port up is drawn.</p>
+</section>
+
+<section class="wrap prose" id="charging">
+  <h2>Charging and upkeep</h2>
+  <p>The accumulator is HYDAC's version with a tyre-type gas valve (gas valve "version 4", the same 8V1 valve used on shock absorbers and aircraft struts). An ordinary nitrogen shock chuck screws straight onto it. The standard HYDAC version has a sealing screw instead, which only HYDAC's own charging unit can open; that unit costs $770 to $1,300, and it is no longer needed.</p>
+
+  <h3>How it is filled</h3>
+  <p>No oil pump is needed, because the oil goes in before the gas. This is the plan; it has not been tried.</p>
+  <ol>
+    <li><strong>Hang the axle</strong> so the strut is at full length, with no gas in the accumulator.</li>
+    <li><strong>Fill with oil.</strong> Pour about 15 cc into the accumulator's port and connect the hose. Take the domed cap nut off the top stem, which is bored right through, fill the strut and hose to the brim there, and refit the nut. That is the highest point, so the air leaves there.</li>
+    <li><strong>Charge the nitrogen</strong> through the gas valve to 15.2 bar (220 psi), wheel still hanging.</li>
+    <li><strong>Lower the car.</strong> The rod pushes 115 cc of oil into the accumulator and the gas rises to 25 bar (363 psi) at ride height.</li>
+  </ol>
+  <p>Ride height is then trimmed with gas alone: each 1 bar (15 psi) more or less at step 3 moves the corner about 3 mm. A bigger change in height, or a change in rate, means changing the oil quantity. The 15 cc is a reserve that keeps the diaphragm's valve plate off the oil port when the wheel hangs.</p>
+
+  <h3>Is charging a service you can buy?</h3>
+  <p>Not reliably. Here is what I found for the United States.</p>
+  <table class="plain">
+    <tbody>
+      <tr><th>Tyre shops</th><td>No. Their nitrogen machines stop at about 145 to 160 psi, and deliver about 95 % nitrogen.</td></tr>
+      <tr><th>Off-road shock shops</th><td>They have the equipment: shocks are charged to 200 psi every day, and Fox air shocks up to 500 psi. None publishes a price for charging a customer's own part; only rebuild prices ($125 to $225 a shock) are listed.</td></tr>
+      <tr><th>Motorcycle suspension shops</th><td>The same equipment. One owner reported paying $20 a shock at a bike shop; another, in Los Angeles, could not find anyone and bought a cylinder.</td></tr>
+      <tr><th>Hydraulic repair shops</th><td>They pre-charge accumulators, by quote. No walk-in price found.</td></tr>
+      <tr><th>Aircraft maintenance shops</th><td>They service oleo struts with nitrogen through this same valve. One aircraft owner paid about $100.</td></tr>
+    </tbody>
+  </table>
+  <p>So a shock or motorcycle suspension shop is the likeliest, by phone first, and a home-built part may be turned away. With four corners and a check or two a year, owning the kit pays for itself within a few visits.</p>
+
+  <h3>Owning the kit</h3>
+  <p id="kit-cost">A small nitrogen cylinder, a regulator with a hose, and a no-loss chuck with a gauge. The <a href="#bom">parts list</a> has the prices.</p>
+  <ul>
+    <li><strong>How far a cylinder goes.</strong> A 20 cu ft cylinder holds about 566 litres of gas. One corner takes about 8 litres, so a cylinder does roughly 59 fills, or 14 sets of four. A refill or swap runs $17 to $40.</li>
+    <li><strong>Not a bicycle shock pump.</strong> A $55 pump reaches 600 psi, but it pumps air. HYDAC and Fox both say nitrogen only: air brings moisture and oxygen, and if a diaphragm ever failed it would put air and oil mist together under pressure.</li>
+  </ul>
+
+  <h3>Upkeep</h3>
+  <ul>
+    <li><strong>Check the gas</strong> after the first week, again after three to four months, then once a year. That is the accumulator makers' advice. The chuck's gauge reads the pressure at ride height directly.</li>
+    <li><strong>Expect a slow loss.</strong> A distributor's figure for diaphragm accumulators is about 10 % of the charge a year. On the standard setup that lowers the corner about 5 mm.</li>
+    <li><strong>Seals and oil</strong> are Fox's: the seal kit is $35 a corner and the oil about $18 a quart. Fox charges $175 to rebuild one of its 2.0 air shocks, as a guide to what a shop would ask.</li>
+    <li><strong>The diaphragm</strong> cannot be replaced in a welded accumulator. If it fails the accumulator is replaced.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="tune">
+  <h2>Tuning calculator</h2>
+  <p class="sub">One corner at a time. Pick the car, the load and what the gas should do; it gives the pressures, the rate, the pre-charge and a first damping target.</p>
+  <div id="calc"></div>
+</section>
+
+<section class="wrap" id="bench">
+  <h2>Shock bench</h2>
+  <p class="sub">A quarter-car simulator: one corner of the car driven over a bump, a pothole, washboard or a rock step, with up to five dampers side by side. None of the curves is a measured Defender damper: the Bilstein and Old Man Emu curves are scaled from a published dyno test of other fitments, and the stock, Fox and project struts are estimates. Each entry says which.</p>
+  <div id="shock-bench"></div>
+</section>
+
+<section class="wrap" id="parts">
+  <h2>Parts and cost</h2>
+  <p class="sub">Remote-reservoir version, as drawn. Prices in US dollars before shipping and tax, each read off the seller's page on 12 December 2026 unless it says estimate. Every line is marked <span class="kind kind-bought">Bought</span>, <span class="kind kind-modified">Bought, then altered</span> or <span class="kind kind-made">Made</span>. The pictures are of the model's parts, not the sellers' photographs; click one to enlarge it.</p>
+  <div id="bom"></div>
+</section>
+
+<section class="wrap prose" id="limits">
+  <h2>Limits and safety</h2>
+  <ul>
+    <li><strong>Stored energy.</strong> At 25 to 40 bar each unit holds real energy. Anything made for it has to be tested with water at 1.5 times its highest working pressure before gas goes in, and a charged unit is never opened.</li>
+    <li><strong>Nitrogen only.</strong> Compressed air and oil at these pressures can ignite.</li>
+    <li><strong>Ratings.</strong> Fox states a fill range of 10 to 500 psi for its air shocks and no burst pressure. Sellers quote 500 lb per shock; an article written with Fox's help says 1,000 lb of sprung weight per corner. The accumulator is rated 210 bar, an 8 : 1 pressure ratio and −15 to +82 °C.</li>
+    <li><strong>What is measured and what is not.</strong> Lengths, the rod, the shims and the accumulator come from data sheets. The turret and mounts are scaled from photographs. The body bore (1.834 in) is from a Fox wear-band listing. The piston's ports, the banjo, the accumulator's inside and how the coil's nine turns divide are assumed. The list is in <code>dimension-sources.md</code> in the repository.</li>
+    <li><strong>The car.</strong> Corner weights, ride height and bump-stop gaps on the car this is drawn for have not been measured yet; the figures used are book values for a 110.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul class="sources">
+    <li><a href="https://nimbus-suspensions.com/technology" rel="noopener">Nimbus: technology</a> and <a href="https://nimbus-suspensions.com/shop/deltap/system" rel="noopener">kit price</a></li>
+    <li><a href="https://www.kartek.com/parts-categories/20-air-shocks.html" rel="noopener">Kartek: Fox 2.0 air shocks and parts</a></li>
+    <li><a href="https://www.motion.com/products/sku/02651683" rel="noopener">Motion: HYDAC SBO210-0.32E4</a> and <a href="https://www.hydac.com/media/local_resources_usa/downloads/catalog/accumulators/accumulators-pdfs/diaphragm-accumulators_sbo.pdf" rel="noopener">HYDAC's US brochure</a> (sizes, gas valve versions, temperature range)</li>
+    <li>Charging: <a href="https://www.manualslib.com/manual/1594478/Branick-500.html?page=4" rel="noopener">a tyre-shop nitrogen machine's manual</a>; <a href="https://service.ridefox.com/pages/motorsports" rel="noopener">Fox service prices</a>; <a href="https://fordraptorforum.com/threads/where-to-get-shocks-filled.84951" rel="noopener">owners on finding a fill</a>; <a href="https://www.fst.com/-/media/files/maintenance_safety_guides/fst_acumlatr_oandm_071216v2.pdf" rel="noopener">accumulator pre-charge check intervals</a>; <a href="https://answers.airlinehyd.com/faq/what-is-gas-permeation-and-how-much-should-i-expect-from-my-accumulator" rel="noopener">gas loss per year</a>; <a href="https://www.aopa.org/news-and-media/all-news/2025/november/10/aircraft-maintenance-servicing-struts" rel="noopener">AOPA on servicing struts</a></li>
+    <li><a href="https://sdda.semadata.org/Standard/Fox%20Factory%20Inc/605-00-035_REV_B.pdf" rel="noopener">Fox air shock manual</a> (fill range) and <a href="http://www.billavista.com/tech/Articles/Fox_Airshox/index.html" rel="noopener">BillaVista on Fox air shocks</a> (3 : 1 ratio, load, temperature)</li>
+    <li><a href="https://www.mckenzies.com/products/fox-002-00-000-valving-piston-wearband-2-0-factory-series" rel="noopener">McKenzie's: Fox 2.0 wear band</a> (1.834 in bore)</li>
+    <li><a href="https://www.nimbus-suspensions.com/faq" rel="noopener">Nimbus FAQ</a> (50 bar test); <a href="https://www.arhcustom.co.uk/img/entries/products/pdf/0202934/2321.pdf" rel="noopener">Fournales instructions</a>; <a href="https://www.offroadelements.com/ori-stx-strut" rel="noopener">ORI STX</a>; <a href="https://en.wikipedia.org/wiki/Hydropneumatic_suspension" rel="noopener">Citroën hydropneumatic suspension</a></li>
+    <li><a href="https://shop.hansa-flex.com/en_GB/p/PR60-7ST52" rel="noopener">Hansa-Flex: 60 x 7 cylinder tube rating</a></li>
+    <li><a href="https://kingshocks.com/n-55-http-www-kingshocks-com-news-racing-cooler-by-design.html" rel="noopener">King: finned reservoir temperatures</a> and <a href="https://kingshocks.com/n-212-overview.html" rel="noopener">King on air shocks and heat</a>; <a href="https://rorty.net/some-info-on-air-shocks/" rel="noopener">Rorty: air shock height change</a>; <a href="https://accutuneoffroad.com/articles/the-difference-between-emulsion-remote-reservoir-shocks/" rel="noopener">AccuTune: emulsion and reservoir shocks</a></li>
+    <li><a href="https://landroverforums.com/forum/attachments/discovery-ii-18/53256d1547938582-springs-land-rover-spring-specifications.pdf" rel="noopener">Land Rover spring chart</a> and <a href="https://www.paddockspares.com/nrc8044-110in-driver-side-front-coil-spring-normal-duty.html" rel="noopener">Paddock: NRC8044</a> (110 front spring)</li>
+    <li>Reservoir mounting: <a href="https://sdda.semadata.org/Standard/Old%20Man%20EMu/BP5160035_FI_VM90010044_BP51_Defender_Front.pdf" rel="noopener">Old Man Emu BP-51 front</a> and <a href="https://sdda.semadata.org/Standard/Old%20Man%20EMu/BP5160036_FI_VM90010045_BP51_Defender_Rear.pdf" rel="noopener">rear</a> fitting sheets; <a href="https://sdda.semadata.org/Standard/Fox%20Factory%20Inc/605-01-149_REV_A.pdf" rel="noopener">Fox reservoir guide</a>; <a href="https://kingpindesignandfab.com.au/collections/suspension-components" rel="noopener">Kingpin Design and Fab</a>; <a href="https://www.defender2.net/forum/post889395.html" rel="noopener">Defender2 owners</a></li>
+    <li><a href="https://cart.bilsteinus.com/shock-24-188296.html" rel="noopener">Bilstein 24-188296</a> and <a href="https://cart.bilsteinus.com/shock-24-188302.html" rel="noopener">24-188302</a>: Defender 110 shock lengths</li>
+    <li><a href="https://gwynlewis4x4.co.uk/product/old-man-emu-standard-length-rear-eye-pin-shock-single-gl2003/" rel="noopener">Gwyn Lewis 4x4: Old Man Emu shock lengths</a></li>
+    <li><a href="https://www.lrdirect.com/tf503-skeleton-lowered-front-shock-turret" rel="noopener">LR Direct: Terrafirma TF503 lowered turret</a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Design study by <a href="/">Andrew Andjelic</a>. Not engineering advice: build and use at your own risk. The code for every part, the renders and this page are on GitHub at <a href="https://github.com/andrewandjelic/oleo-suspension">andrewandjelic/oleo-suspension</a>.</p>
+</footer>
+
+<script type="module">
+  import { mountViewer } from './viewer.js';
+  import { mountCalc } from './calc.js';
+  import { mountBom } from './bom.js';
+  import { mount as mountBench } from './bench/bench.js';
+  const say = (id) => (err) => { console.error(err); document.getElementById(id).textContent = 'This part of the page failed to load.'; };
+  mountViewer(document.getElementById('viewer')).catch(say('viewer'));
+  mountCalc(document.getElementById('calc')).catch(say('calc'));
+  mountBom(document.getElementById('bom')).catch(say('bom'));
+  mountBench(document.getElementById('shock-bench'), { base: './bench/' }).catch(say('shock-bench'));
+</script>
+</body>
+</html>

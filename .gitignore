@@ -1,0 +1,8 @@
+# Model files are built by the generators and are not kept here.
+*.stl
+*.step
+*.stp
+*.3mf
+*.blend
+*.blend1
+__pycache__/

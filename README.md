@@ -1,0 +1,119 @@
+# Oleo-pneumatic strut for the Defender
+
+A design study for a home-built gas-sprung suspension strut for the classic Land Rover Defender, made
+almost entirely of parts you can order from a catalogue. The rod is the spring, nitrogen is the air in it,
+and an industrial diaphragm accumulator on a hose holds the gas.
+
+**Open the page: [andrewandjelic.com/oleo](https://andrewandjelic.com/oleo/)** for the 3D model, the
+tuning calculator, the shock bench and the parts list.
+
+![The front corner: the strut inside the coil and turret, with its accumulator](media/hero.webp)
+
+**Status: a design, not a product.** Nothing here has been built or pressure tested. The pictures are
+computer renders of the CAD model.
+
+## What it is for
+
+Oleo-pneumatic struts such as the ones Nimbus and Fournales sell replace or help the coil spring with a
+column of nitrogen. Ride height and spring rate are then set with a gas bottle instead of a spring change,
+and the spring stiffens as it compresses. A set for a Defender costs about $5,880. This project works out
+how much of that can be done with off-the-shelf parts and some lathe work.
+
+## What it does well
+
+- **Adjustable at home.** Ride height and rate are set by nitrogen pressure and the amount of oil.
+- **Built-in bump stop.** The gas spring rises steeply towards full bump.
+- **Catalogue wearing parts.** Shaft, seal head, seals, piston and shims are Fox 2.0 air-shock parts.
+- **Gas kept out of the oil.** The nitrogen sits behind a rubber diaphragm in a 210 bar industrial
+  accumulator, so it cannot foam into the oil.
+- **Bolts to the existing mounts.** Same closed and open lengths as the shock it replaces (330 / 550 mm).
+- **A hose that barely moves.** It leaves from the top of the rod, which is fixed to the chassis.
+- **Parts for about $3,610** for four corners. Oil and nitrogen tools add about $490 once.
+- **Charged like a shock absorber.** The accumulator has a tyre-type gas valve, so an ordinary nitrogen
+  shock chuck fits it.
+
+## Where it is weak
+
+- **Unbuilt and untested.** Fox publishes a fill range for its air shocks, not a burst rating, so every
+  pressure part needs a water test first. The pressures themselves (25 bar at rest, 39 at full bump) are
+  below what Fox's own air shock reaches at its normal fill.
+- **You need your own nitrogen kit.** Charging at 220 psi is not a walk-in service in most places.
+  A cylinder, regulator and chuck come to about $430.
+- **It shares the load, it does not carry it.** With the 31.5 mm rod and Fox's fill limit the gas can
+  carry about 270 kg. On a 110 that helps the coil; replacing the coil needs a thicker rod.
+- **Ride height follows temperature.** About 10 mm at 80 °C when sharing with a coil, about 40 mm on gas alone.
+- **A lost charge drops the corner** onto the coil, or onto the bump stop if there is none.
+- **More seal friction** than a plain shock, which costs comfort on small bumps.
+- **A small accumulator runs out.** With 148 mm of droop, the 0.32 l size can hold only about 190 cc
+  of gas at ride height before it empties at full droop.
+- **Assumed sizes.** The piston's ports, the banjo and the inside of the accumulator are assumptions,
+  the Fox body's threads are not known, and where the accumulator mounts is not designed. `oleo_suspension/dimension-sources.md`
+  grades every size as published, scaled from a photo, or assumed.
+
+![Every part in assembly order](media/exploded.webp)
+
+## What is in the page
+
+- **3D model**: 71 parts, with explode, X-ray, section and wheel-travel controls; click a part to see
+  what it is and where it comes from.
+- **Tuning calculator**: pick the corner, the load, the rod and the gas volume; it gives pressures,
+  spring rate, ride frequency, accumulator pre-charge, how far the car rises when hot, and a first
+  damping target.
+- **Shock bench**: a quarter-car simulator that runs the strut against stock, Bilstein, Fox and Old Man
+  Emu dampers over a bump, a pothole, washboard and a rock step. None of its curves is a measured
+  Defender damper; each entry says whether it is scaled from a published test or estimated.
+- **Parts list**: every part with its number, seller, price and a picture you can enlarge, marked as bought,
+  bought then altered, or made.
+- **Plain-English comparison** with ordinary shocks, and notes on pressure, temperature and where the
+  accumulator can go on a Defender.
+
+![Quarter cutaway of the strut and accumulator](media/cutaway.webp)
+
+## How it works
+
+The body is full of oil at the gas pressure. That pressure acts on both faces of the piston, so the
+piston carries nothing; the net push is the pressure times the section of the rod. A 31.5 mm rod has
+7.79 cm², so 25 bar holds up 1,950 N. As the wheel rises the rod pushes its own volume of oil out through
+the hollow top stem and the hose into the accumulator, squeezing the nitrogen. The piston and its shim
+stacks only damp, as in an ordinary monotube shock.
+
+## Safety
+
+At 25 to 40 bar each unit stores real energy. Anything made for it must be tested with water at 1.5
+times its highest working pressure before gas goes in. Fill with nitrogen only: compressed air and oil
+at these pressures can ignite. Never open a charged unit. This is a study, not engineering advice.
+
+## How it is built
+
+Like my other projects, this is built by directing AI coding agents. Every part is Python, drawn with
+[build123d](https://github.com/gumyr/build123d), with standard parts from
+[bd_warehouse](https://github.com/gumyr/bd_warehouse) through a small shared library, `partlib/`.
+
+```
+oleo_suspension/
+  v1/                      first model: front and rear corner, remote-reservoir and gas-in-strut versions
+  v2/                      the detailed front strut, with the first accumulator (gas valve that needs HYDAC's own charging unit)
+  v3/oleo_strut_detailed.py   the current strut: one STL per part, a check that no two parts overlap
+  v3/layout.json           key heights, thread zones, which parts move with the rod or the body
+  blender/                 photo_scene.py (the renders: materials, cut threads, labels) and make_textures.py
+  tools/web_export.py      writes web/model/strut.glb and parts.json
+  tools/web_images.py      copies the renders into the page
+  dimension-sources.md     where every size comes from
+  parts-survey.md          the off-the-shelf parts found, with prices and links
+  reference/damper-data.md what is published about the dampers in the bench
+web/                       the page: viewer.js, calc.js, bom.js, bench/
+partlib/                   shared helpers: fasteners, fittings, export and clash check
+```
+
+Run a generator with `python oleo_suspension/v3/oleo_strut_detailed.py`; it writes the parts and reports
+clashes. The renders need Blender 5:
+`blender -b -P oleo_suspension/blender/photo_scene.py -- --preview`.
+
+## Sources
+
+Prices and sizes are from the sellers' and makers' own pages, listed in `parts-survey.md` and at the foot
+of the web page. HYDAC, Fox, Bilstein, Old Man Emu, Terrafirma, Nimbus and Land Rover are trademarks of
+their owners; this project is not connected with any of them. The accumulator label in the renders is
+redrawn from HYDAC's catalogue data and is not a copy of a real label.
+
+MIT licence, see `LICENSE`.

@@ -1,0 +1,1043 @@
+"""Photoreal renders of the oleo strut (oleo_suspension/v3) in Blender Cycles.
+
+    "F:/Programs/Blender/blender.exe" -b -P oleo_suspension/blender/photo_scene.py -- [--preview] [--shots a,b] [--save]
+
+What makes it look like hardware rather than CAD:
+  - every finish is a procedural material with its own grain: lathe marks and anisotropic sheen on
+    turned parts, mottled zinc and yellow passivate, orange peel in paint and powder coat, moulded
+    rubber and urethane, smudges and fine scratches in the roughness, a small bevel on every edge
+  - threads are cut into the meshes here (the CAD draws them plain), from the zones in layout.json
+  - the hose is rebuilt as a tube with a stainless braid map
+  - labels and marks from textures/ (make_textures.py) are wrapped onto the parts
+  - weld beads on the turret, a studio HDRI plus softboxes, depth of field on the close-ups
+"""
+import json
+import math
+import pathlib
+import sys
+
+import bmesh
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Matrix, Vector
+
+HERE = pathlib.Path(__file__).resolve().parent
+V2 = HERE.parent / "v3"       # the current model version
+TEX = HERE / "textures"
+OUT = HERE.parent / "renders"
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+PREVIEW = "--preview" in ARGS
+SAVE = "--save" in ARGS
+ONLY = [s.strip() for s in ARGS[ARGS.index("--shots") + 1].split(",")] if "--shots" in ARGS else None
+S = 0.001
+LAY = json.loads((V2 / "layout.json").read_text())
+FR = LAY["front"]
+HDRI = pathlib.Path(bpy.utils.resource_path("LOCAL")) / "datafiles" / "studiolights" / "world" / "studio.exr"
+
+
+# ------------------------------------------------------------------ node helpers
+class G:
+    """A few shortcuts for building a node tree."""
+
+    def __init__(self, nt):
+        self.nt = nt
+        self._p = None
+
+    def n(self, kind, **kw):
+        node = self.nt.nodes.new(kind)
+        for k, v in kw.items():
+            setattr(node, k, v)
+        return node
+
+    def put(self, sock, value):
+        if hasattr(value, "is_output") or isinstance(value, bpy.types.NodeSocket):
+            self.nt.links.new(value, sock)
+        else:
+            sock.default_value = value
+
+    def math(self, op, a, b=None, clamp=False):
+        node = self.n("ShaderNodeMath", operation=op, use_clamp=clamp)
+        self.put(node.inputs[0], a)
+        if b is not None:
+            self.put(node.inputs[1], b)
+        return node.outputs[0]
+
+    def P(self):
+        """Object coordinates in millimetres."""
+        if self._p is None:
+            tc = self.n("ShaderNodeTexCoord")
+            sc = self.n("ShaderNodeVectorMath", operation="SCALE")
+            self.nt.links.new(tc.outputs["Object"], sc.inputs[0])
+            sc.inputs["Scale"].default_value = 1000.0
+            self._p = sc.outputs[0]
+        return self._p
+
+    def stretch(self, vec, xyz):
+        node = self.n("ShaderNodeVectorMath", operation="MULTIPLY")
+        self.nt.links.new(vec, node.inputs[0])
+        node.inputs[1].default_value = xyz
+        return node.outputs[0]
+
+    def noise(self, vec, scale, detail=2.0, rough=0.5):
+        node = self.n("ShaderNodeTexNoise")
+        self.nt.links.new(vec, node.inputs["Vector"])
+        node.inputs["Scale"].default_value = scale
+        node.inputs["Detail"].default_value = detail
+        node.inputs["Roughness"].default_value = rough
+        return node.outputs[0]
+
+    def remap(self, v, a, b, c=0.0, d=1.0):
+        node = self.n("ShaderNodeMapRange")
+        self.put(node.inputs["Value"], v)
+        node.inputs["From Min"].default_value, node.inputs["From Max"].default_value = a, b
+        node.inputs["To Min"].default_value, node.inputs["To Max"].default_value = c, d
+        return node.outputs[0]
+
+    def mix(self, fac, c1, c2):
+        node = self.n("ShaderNodeMix", data_type="RGBA")
+        self.put(node.inputs[0], fac)
+        self.put(node.inputs[6], c1 if not isinstance(c1, tuple) else (*c1, 1.0)[:4])
+        self.put(node.inputs[7], c2 if not isinstance(c2, tuple) else (*c2, 1.0)[:4])
+        return node.outputs[2]
+
+    def bump(self, height, strength, distance, normal=None):
+        node = self.n("ShaderNodeBump")
+        node.inputs["Strength"].default_value = strength
+        node.inputs["Distance"].default_value = distance
+        self.put(node.inputs["Height"], height)
+        if normal is not None:
+            self.nt.links.new(normal, node.inputs["Normal"])
+        return node.outputs[0]
+
+    def bevel(self, radius_mm):
+        node = self.n("ShaderNodeBevel", samples=6)
+        node.inputs["Radius"].default_value = radius_mm * S
+        return node.outputs[0]
+
+    def radius_plus_z(self):
+        """r + z in mm: rings on a turned part's faces and lines round its diameters."""
+        sep = self.n("ShaderNodeSeparateXYZ")
+        self.nt.links.new(self.P(), sep.inputs[0])
+        r2 = self.math("ADD", self.math("POWER", sep.outputs[0], 2.0), self.math("POWER", sep.outputs[1], 2.0))
+        return self.math("ADD", self.math("SQRT", r2), sep.outputs[2])
+
+
+MATS = {}
+
+
+def new_mat(name):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(b.outputs[0], out.inputs[0])
+    MATS[name] = m
+    return m, G(nt), b
+
+
+def metal(name, color, rough, aniso=0.0, lathe=0.0, pitch=0.3, mottle=None, smudge=0.06, hairline=0.0, film=None,
+          bevel=0.25, ripple=None):
+    """A metal. lathe = strength of turning marks at `pitch` mm; mottle = (colour b, colour c, blotch size mm);
+    hairline = fine scratches running round the part; film = (nm, nm) thin-film range for a passivate's bloom."""
+    m, g, b = new_mat(name)
+    P = g.P()
+    big = g.noise(P, 1 / 28.0, 3.0, 0.6)
+    fine = g.noise(P, 5.0, 2.0)
+    b.inputs["Metallic"].default_value = 1.0
+    if mottle:
+        cb, cc, size = mottle
+        f1 = g.remap(g.noise(P, 1 / size, 4.0, 0.62), 0.32, 0.68)
+        f2 = g.remap(g.noise(g.stretch(P, (1.0, 1.0, 1.0)), 1 / (size * 0.7), 2.0, 0.45), 0.5, 0.85, 0.0, 0.7)
+        g.put(b.inputs["Base Color"], g.mix(f2, g.mix(f1, color, cb), cc))
+    else:
+        b.inputs["Base Color"].default_value = (*color, 1.0)
+    r = g.math("ADD", rough, g.math("MULTIPLY", g.math("SUBTRACT", big, 0.5), smudge * 2))
+    r = g.math("ADD", r, g.math("MULTIPLY", g.math("SUBTRACT", fine, 0.5), 0.05))
+    normal = g.bevel(bevel) if bevel else None
+    if hairline:
+        lines = g.remap(g.noise(g.stretch(P, (0.25, 0.25, 30.0)), 1.0, 2.0, 0.7), 0.55, 0.8)
+        r = g.math("ADD", r, g.math("MULTIPLY", lines, hairline))
+        normal = g.bump(lines, 0.05, 2e-6, normal)
+    if lathe:
+        t = g.math("ADD", g.math("MULTIPLY", g.radius_plus_z(), 2 * math.pi / pitch), g.math("MULTIPLY", fine, 2.5))
+        wave = g.math("MULTIPLY", g.math("SINE", t), g.remap(big, 0.3, 0.7, 0.5, 1.0))
+        normal = g.bump(wave, lathe, 6e-6, normal)
+        r = g.math("ADD", r, g.math("MULTIPLY", wave, 0.03))
+    if ripple:                                             # weld bead ripples along the UV's u
+        tc = g.n("ShaderNodeTexCoord")
+        sep = g.n("ShaderNodeSeparateXYZ")
+        g.nt.links.new(tc.outputs["UV"], sep.inputs[0])
+        w = g.math("SINE", g.math("ADD", g.math("MULTIPLY", sep.outputs[0], ripple * 2 * math.pi), g.math("MULTIPLY", fine, 3.0)))
+        lump = g.noise(P, 0.6, 3.0)
+        normal = g.bump(g.math("ADD", w, g.math("MULTIPLY", lump, 2.0)), 0.9, 4e-4, normal)
+        r = g.math("ADD", r, 0.1)
+    g.put(b.inputs["Roughness"], g.math("MAXIMUM", g.math("MINIMUM", r, 1.0), 0.015))
+    if normal is not None:
+        g.put(b.inputs["Normal"], normal)
+    if aniso:
+        b.inputs["Anisotropic"].default_value = aniso
+        tan = g.n("ShaderNodeTangent", direction_type="RADIAL", axis="Z")
+        g.put(b.inputs["Tangent"], tan.outputs[0])
+    if film and "Thin Film Thickness" in b.inputs:
+        g.put(b.inputs["Thin Film Thickness"], g.remap(g.noise(P, 1 / 9.0, 3.0, 0.6), 0.25, 0.75, film[0], film[1]))
+        b.inputs["Thin Film IOR"].default_value = 1.45
+    return m
+
+
+def plastic(name, color, rough, peel=0.0, peel_mm=1.6, grain=0.0, grain_mm=0.12, sss=0.0, sss_mm=3.0, coat=0.0,
+            speck=0.0, bevel=0.3, spec=0.5, colvar=0.0, sheen=0.0, transmission=0.0):
+    """Paint, powder coat, rubber, urethane, plastic. peel = orange-peel strength, grain = fine moulded texture,
+    speck = dust, colvar = patchy colour."""
+    m, g, b = new_mat(name)
+    P = g.P()
+    big = g.noise(P, 1 / 30.0, 3.0, 0.6)
+    col = (*color, 1.0)
+    if colvar:
+        col = g.mix(g.remap(big, 0.3, 0.7), color, tuple(min(1.0, c * (1 + colvar)) for c in color))
+    if speck:
+        dust = g.remap(g.noise(P, 2.2, 5.0, 0.7), 0.62, 0.8)
+        col = g.mix(g.math("MULTIPLY", dust, speck), col if not isinstance(col, tuple) else color, (0.55, 0.52, 0.47))
+    g.put(b.inputs["Base Color"], col)
+    r = g.math("ADD", rough, g.math("MULTIPLY", g.math("SUBTRACT", big, 0.5), 0.12))
+    g.put(b.inputs["Roughness"], g.math("MAXIMUM", g.math("MINIMUM", r, 1.0), 0.03))
+    b.inputs["Specular IOR Level"].default_value = spec
+    normal = g.bevel(bevel) if bevel else None
+    if peel:
+        normal = g.bump(g.noise(P, 1 / peel_mm, 2.0, 0.45), peel, 2.5e-5, normal)
+    if grain:
+        normal = g.bump(g.noise(P, 1 / grain_mm, 2.0, 0.6), grain, 6e-6, normal)
+    if normal is not None:
+        g.put(b.inputs["Normal"], normal)
+    if coat:
+        b.inputs["Coat Weight"].default_value = coat
+        b.inputs["Coat Roughness"].default_value = 0.08
+        g.put(b.inputs["Coat Normal"], g.bump(g.noise(P, 1 / (peel_mm * 1.5), 2.0), 0.25 if peel else 0.0, 2e-5))
+    if sss:
+        b.inputs["Subsurface Weight"].default_value = sss
+        b.inputs["Subsurface Radius"].default_value = (1.0, 0.6, 0.3)
+        b.inputs["Subsurface Scale"].default_value = sss_mm * S
+    if sheen:
+        b.inputs["Sheen Weight"].default_value = sheen
+        b.inputs["Sheen Roughness"].default_value = 0.4
+    if transmission:
+        b.inputs["Transmission Weight"].default_value = transmission
+    return m
+
+
+def image(path, clip=True, colorspace="sRGB"):
+    img = bpy.data.images.load(str(path), check_existing=True)
+    img.colorspace_settings.name = colorspace
+    return img
+
+
+def decal_mat(name, file, kind):
+    """sticker = printed vinyl; etch = laser mark on bare metal (the image's alpha is the mark)."""
+    m, g, b = new_mat(name)
+    tex = g.n("ShaderNodeTexImage", image=image(TEX / file), extension="CLIP")
+    if kind == "sticker":
+        g.put(b.inputs["Base Color"], tex.outputs["Color"])
+        g.put(b.inputs["Alpha"], tex.outputs["Alpha"])
+        b.inputs["Roughness"].default_value = 0.22
+        b.inputs["Coat Weight"].default_value = 0.4
+        b.inputs["Coat Roughness"].default_value = 0.12
+        g.put(b.inputs["Normal"], g.bump(g.noise(g.P(), 0.5, 2.0), 0.12, 1.5e-5))
+    else:
+        b.inputs["Base Color"].default_value = (0.05, 0.048, 0.045, 1.0)
+        b.inputs["Metallic"].default_value = 0.5
+        b.inputs["Roughness"].default_value = 0.75
+        g.put(b.inputs["Alpha"], g.math("MULTIPLY", tex.outputs["Alpha"], 0.88))
+    return m
+
+
+def braid_mat():
+    m, g, b = new_mat("braid")
+    tc = g.n("ShaderNodeTexCoord")
+    mp = g.n("ShaderNodeMapping")
+    g.nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+    mp.inputs["Scale"].default_value = (2.0, 2.0, 1.0)
+    col = g.n("ShaderNodeTexImage", image=image(TEX / "braid colour.png"))
+    hgt = g.n("ShaderNodeTexImage", image=image(TEX / "braid height.png", colorspace="Non-Color"))
+    for t in (col, hgt):
+        g.nt.links.new(mp.outputs[0], t.inputs["Vector"])
+    b.inputs["Metallic"].default_value = 1.0
+    g.put(b.inputs["Base Color"], col.outputs["Color"])
+    g.put(b.inputs["Roughness"], g.remap(hgt.outputs["Color"], 0.2, 1.0, 0.55, 0.26))
+    g.put(b.inputs["Normal"], g.bump(hgt.outputs["Color"], 1.0, 2.2e-4))
+    return m
+
+
+def build_materials():
+    metal("chrome", (0.93, 0.93, 0.95), 0.03, smudge=0.02, hairline=0.035, bevel=0.3)
+    metal("machined alu", (0.87, 0.88, 0.89), 0.2, aniso=0.75, lathe=0.55, pitch=0.28)
+    metal("machined steel", (0.60, 0.61, 0.62), 0.24, aniso=0.6, lathe=0.5, pitch=0.25)
+    metal("ground steel", (0.66, 0.67, 0.69), 0.16, aniso=0.5, lathe=0.2, pitch=0.12, hairline=0.06)
+    metal("anodised black", (0.022, 0.023, 0.026), 0.36, aniso=0.45, lathe=0.3, pitch=0.3, smudge=0.09)
+    metal("anodised gold", (0.86, 0.58, 0.16), 0.27, aniso=0.6, lathe=0.45, pitch=0.25)
+    metal("zinc", (0.74, 0.77, 0.81), 0.3, mottle=((0.80, 0.81, 0.82), (0.60, 0.67, 0.80), 7.0), smudge=0.1, film=(180, 320))
+    metal("zinc yellow", (0.80, 0.62, 0.22), 0.3, mottle=((0.70, 0.68, 0.27), (0.80, 0.54, 0.34), 22.0), smudge=0.1, film=(300, 380))
+    metal("zinc yellow weld", (0.74, 0.58, 0.24), 0.42, mottle=((0.60, 0.62, 0.30), (0.70, 0.46, 0.38), 5.0), ripple=22.0, bevel=0)
+    metal("black oxide", (0.02, 0.02, 0.022), 0.42, smudge=0.1)
+    metal("copper", (0.93, 0.50, 0.33), 0.27, mottle=((0.80, 0.42, 0.30), (0.95, 0.60, 0.42), 5.0), aniso=0.4, lathe=0.15)
+    metal("shim", (0.78, 0.79, 0.81), 0.1, aniso=0.55, hairline=0.08, smudge=0.05, bevel=0.03)
+    metal("bronze", (0.62, 0.43, 0.17), 0.38, mottle=((0.50, 0.38, 0.18), (0.66, 0.50, 0.24), 3.0))
+    metal("stainless", (0.80, 0.80, 0.80), 0.22, aniso=0.5, lathe=0.3, pitch=0.3)
+    metal("cut alu", (0.74, 0.745, 0.75), 0.4, smudge=0.04, hairline=0.05, bevel=0)
+    metal("cut steel", (0.58, 0.585, 0.59), 0.36, smudge=0.05, hairline=0.06, bevel=0)
+    metal("raw steel", (0.33, 0.33, 0.335), 0.46, aniso=0.4, lathe=0.4, pitch=0.5, smudge=0.12)
+    braid_mat()
+    plastic("rubber", (0.014, 0.014, 0.015), 0.5, grain=0.5, grain_mm=0.15, speck=0.25, sheen=0.15, bevel=0.2)
+    plastic("urethane amber", (0.78, 0.42, 0.04), 0.24, sss=0.7, sss_mm=6.0, grain=0.15, grain_mm=0.4, colvar=0.15, bevel=0.5)
+    plastic("urethane blue", (0.03, 0.16, 0.55), 0.3, sss=0.4, sss_mm=2.0, grain=0.2, bevel=0.2)
+    plastic("cushion orange", (0.72, 0.16, 0.02), 0.8, grain=1.0, grain_mm=0.35, sss=0.12, sss_mm=1.0, colvar=0.2, sheen=0.2)
+    plastic("ptfe bronze", (0.27, 0.16, 0.07), 0.42, grain=0.3, grain_mm=0.2, colvar=0.3, bevel=0.15)
+    plastic("acetal", (0.86, 0.85, 0.80), 0.36, sss=0.5, sss_mm=2.5, grain=0.15, bevel=0.3)
+    plastic("nylon black", (0.02, 0.02, 0.021), 0.48, grain=0.6, grain_mm=0.1, speck=0.2)
+    plastic("plastic black", (0.018, 0.018, 0.019), 0.42, grain=0.8, grain_mm=0.08, speck=0.25, bevel=0.4)
+    plastic("paint black", (0.012, 0.012, 0.013), 0.2, peel=0.5, peel_mm=1.3, coat=0.5, speck=0.18, bevel=0.5)
+    plastic("powder black", (0.013, 0.013, 0.014), 0.34, peel=0.75, peel_mm=0.9, coat=0.15, speck=0.3, bevel=0.6)
+    plastic("chassis black", (0.02, 0.02, 0.021), 0.5, peel=0.5, peel_mm=2.0, speck=0.5, bevel=0.5)
+    plastic("sweep", (0.27, 0.272, 0.28), 0.66, grain=0.3, grain_mm=0.5, bevel=0)
+    plastic("flag", (0.004, 0.004, 0.004), 0.9, bevel=0)
+    plastic("paper", (0.62, 0.615, 0.60), 0.7, grain=0.6, grain_mm=0.25, bevel=0)
+    decal_mat("hydac label", "hydac label.png", "sticker")
+    decal_mat("strut label", "strut label.png", "sticker")
+    decal_mat("seal head etch", "seal head etch.png", "etch")
+    decal_mat("bolt mark", "bolt 8.8.png", "etch")
+
+
+# which finish each part gets: first match on the start of the part name wins (shared with tools/web_export.py)
+FINISH = [tuple(row) for row in json.loads((V2 / "finishes.json").read_text())]
+
+CUT_FACE = {"anodised black": "cut alu", "machined alu": "cut alu", "paint black": "cut steel",
+            "zinc": "cut steel", "zinc yellow": "cut steel", "black oxide": "cut steel", "chrome": "cut steel",
+            "stainless": "cut steel", "machined steel": "cut steel", "ground steel": "cut steel"}
+BORE = {"rod": "raw steel", "accumulator": "raw steel"}        # parts whose inside is a different finish
+
+
+def finish_for(name):
+    return next((m for prefix, m in FINISH if name.startswith(prefix)), "machined steel")
+
+
+# ------------------------------------------------------------------ meshes
+def link_only(ob, coll):
+    for c in list(ob.users_collection):
+        c.objects.unlink(ob)
+    coll.objects.link(ob)
+
+
+def smooth(me, angle=32):
+    me.shade_smooth()
+    try:
+        me.set_sharp_from_angle(angle=math.radians(angle))
+    except Exception:
+        pass
+
+
+def mesh_object(name, verts, faces, coll, material=None, uvs=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    if uvs:
+        layer = me.uv_layers.new(name="UVMap")
+        for poly in me.polygons:
+            for li, vi in zip(poly.loop_indices, poly.vertices):
+                layer.data[li].uv = uvs[vi]
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    if material:
+        me.materials.append(MATS[material])
+    return ob
+
+
+def thread_cutter(zone, coll, steps=40):
+    """A helical V groove as a closed mesh, to subtract from a part drawn plain."""
+    d, p = zone["d"], zone["pitch"]
+    z0, z1, x, y = zone["z0"], zone["z1"], zone["x"], zone["y"]
+    h = 0.6134 * p
+    r_root, r_out = d / 2 - h, d / 2 + 0.3
+    hw = (r_out - r_root) * math.tan(math.radians(30))
+    n = max(2, int((z1 - z0) / p * steps))
+    verts, faces = [], []
+    for i in range(n + 1):
+        a = 2 * math.pi * i / steps
+        z = z0 + p * i / steps
+        c, s = math.cos(a), math.sin(a)
+        verts += [((x + r_root * c) * S, (y + r_root * s) * S, z * S), ((x + r_out * c) * S, (y + r_out * s) * S, (z - hw) * S),
+                  ((x + r_out * c) * S, (y + r_out * s) * S, (z + hw) * S)]
+    for i in range(n):
+        for k in range(3):
+            k2 = (k + 1) % 3
+            faces.append((3 * i + k, 3 * i + k2, 3 * i + 3 + k2, 3 * i + 3 + k))
+    faces += [(0, 2, 1), (3 * n, 3 * n + 1, 3 * n + 2)]
+    ob = mesh_object("thread cutter", verts, faces, coll)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    return ob
+
+
+def boolean_apply(ob, cutter, operation="DIFFERENCE"):
+    mod = ob.modifiers.new("cut", "BOOLEAN")
+    mod.operation = operation
+    mod.solver = "EXACT"
+    mod.object = cutter
+    dg = bpy.context.evaluated_depsgraph_get()
+    new = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.remove(mod)
+    old = ob.data
+    ob.data = new
+    new.name = old.name
+    bpy.data.meshes.remove(old)
+
+
+def recentre(ob):
+    """Move the object's origin to the middle of its bounding box (procedural textures then sit on the part's axis)."""
+    co = [v.co for v in ob.data.vertices]
+    lo = Vector((min(c.x for c in co), min(c.y for c in co), min(c.z for c in co)))
+    hi = Vector((max(c.x for c in co), max(c.y for c in co), max(c.z for c in co)))
+    mid = (lo + hi) / 2
+    ob.data.transform(Matrix.Translation(-mid))
+    ob.location = Vector(ob.location) + mid
+
+
+def load_part(path, coll, threads):
+    before = set(bpy.data.objects)
+    bpy.ops.wm.stl_import(filepath=str(path), global_scale=S, forward_axis="Y", up_axis="Z")
+    ob = next(o for o in bpy.data.objects if o not in before)
+    ob.name = path.stem
+    link_only(ob, coll)
+    ob.data.transform(ob.matrix_basis)                      # bake the importer's scale into the mesh
+    ob.matrix_basis = Matrix.Identity(4)
+    ob.data.materials.append(MATS[finish_for(path.stem)])
+    for zone in threads:
+        if zone["part"] == path.stem and not zone["internal"]:
+            cutter = thread_cutter(zone, coll)
+            bpy.context.view_layer.update()
+            boolean_apply(ob, cutter)
+            bpy.data.objects.remove(cutter)
+    smooth(ob.data)
+    recentre(ob)
+    if path.stem in BORE:                                   # faces that look in at the part's middle
+        ob.data.materials.append(MATS[BORE[path.stem]])
+        for poly in ob.data.polygons:
+            if poly.normal.dot(poly.center) < -1e-9:
+                poly.material_index = 1
+    return ob
+
+
+def load_folder(folder, coll_name, skip=()):
+    coll = bpy.data.collections.new(coll_name)
+    bpy.context.scene.collection.children.link(coll)
+    threads = LAY[folder]["threads"]
+    parts = {}
+    for f in sorted((V2 / folder).glob("*.stl")):
+        if f.stem.startswith(skip) if skip else False:
+            continue
+        parts[f.stem] = load_part(f, coll, threads)
+    bpy.context.view_layer.update()
+    return coll, parts
+
+
+def child_of(ob, parent):
+    ob.parent = parent
+    ob.matrix_parent_inverse = parent.matrix_world.inverted()
+
+
+def clone(ob, coll, prefix):
+    """Copy an object (sharing its mesh) with the decals and beads parented to it."""
+    new = ob.copy()
+    new.name = prefix + ob.name
+    coll.objects.link(new)
+    for ch in ob.children:
+        c2 = ch.copy()
+        c2.name = prefix + ch.name
+        coll.objects.link(c2)
+        c2.parent = new
+        c2.matrix_parent_inverse = ch.matrix_parent_inverse.copy()
+    return new
+
+
+def spline(points, per=28):
+    """Centripetal-free Catmull-Rom through the points, the ends running on straight."""
+    p = [Vector(q) for q in points]
+    p = [p[0] - (p[1] - p[0])] + p + [p[-1] + (p[-1] - p[-2])]
+    out = []
+    for i in range(1, len(p) - 2):
+        for k in range(per):
+            t = k / per
+            out.append(0.5 * ((2 * p[i]) + (-p[i - 1] + p[i + 1]) * t + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t * t
+                              + (-p[i - 1] + 3 * p[i] - 3 * p[i + 1] + p[i + 2]) * t ** 3))
+    out.append(p[-2])
+    return out
+
+
+def tube(name, points_mm, r_mm, coll, material, seg=40):
+    """A hose along a smooth path, with UVs: u along it in circumferences, v round it."""
+    path = spline(points_mm)
+    verts, uvs, faces = [], [], []
+    normal = None
+    length = 0.0
+    circ = 2 * math.pi * r_mm
+    for i, c in enumerate(path):
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        if normal is None:
+            normal = t.cross(Vector((0, 1, 0)))
+            if normal.length < 1e-6:
+                normal = t.cross(Vector((1, 0, 0)))
+        normal = (normal - t * normal.dot(t)).normalized()
+        binormal = t.cross(normal)
+        if i:
+            length += (c - path[i - 1]).length
+        for k in range(seg + 1):
+            a = 2 * math.pi * k / seg
+            v = c + (normal * math.cos(a) + binormal * math.sin(a)) * r_mm
+            verts.append(tuple(v * S))
+            uvs.append((length / circ, k / seg))
+    for i in range(len(path) - 1):
+        for k in range(seg):
+            a = i * (seg + 1) + k
+            faces.append((a, a + 1, a + seg + 2, a + seg + 1))
+    ob = mesh_object(name, verts, faces, coll, material, uvs)
+    ob.data.shade_smooth()
+    recentre(ob)
+    return ob
+
+
+def wrap_decal(name, target, material, cx, cy, z0, z1, a_mid_deg, width_mm, r_guess, coll, nu=72, nv=14, off=0.05):
+    """A label wrapped round a part: rays are cast in at the part from outside, between heights z0 and z1
+    (mm), over the angle that makes it width_mm wide. The image's left edge is on the viewer's left."""
+    inv = target.matrix_world.inverted()
+    span = width_mm / r_guess
+    a_mid = math.radians(a_mid_deg)
+    verts, uvs, faces, ok = [], [], [], True
+    for j in range(nv + 1):
+        z = z0 + (z1 - z0) * j / nv
+        for i in range(nu + 1):
+            a = a_mid + (i / nu - 0.5) * span
+            d = Vector((-math.cos(a), -math.sin(a), 0.0))
+            o = Vector(((cx - d.x * (r_guess + 40)) * S, (cy - d.y * (r_guess + 40)) * S, z * S))
+            hit, loc, nor, _ = target.ray_cast(inv @ o, inv.to_3x3() @ d)
+            if not hit:
+                ok = False
+                loc, nor = inv @ (o + d * 40 * S), -d
+            w = target.matrix_world @ loc + (target.matrix_world.to_3x3() @ nor).normalized() * off * S
+            verts.append(tuple(w))
+            uvs.append((i / nu, j / nv))
+    for j in range(nv):
+        for i in range(nu):
+            a = j * (nu + 1) + i
+            faces.append((a, a + 1, a + nu + 2, a + nu + 1))
+    if not ok:
+        print("WARNING decal", name, "missed the part in places")
+    ob = mesh_object(name, verts, faces, coll, material, uvs)
+    ob.data.shade_smooth()
+    ob.visible_shadow = False
+    child_of(ob, target)
+    return ob
+
+
+def ring_decal(name, target, material, cx, cy, z, r_in, r_out, coll, n=180, off=0.03):
+    """Etched text round a flat ring face, the letters' feet outwards so the near side reads upright."""
+    verts, uvs, faces = [], [], []
+    for i in range(n + 1):
+        a = 2 * math.pi * i / n
+        for r, v in ((r_in, 1.0), (r_out, 0.0)):
+            verts.append(((cx + r * math.cos(a)) * S, (cy + r * math.sin(a)) * S, (z + off) * S))
+            uvs.append((i / n, v))
+    for i in range(n):
+        faces.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+    ob = mesh_object(name, verts, faces, coll, material, uvs)
+    ob.visible_shadow = False
+    child_of(ob, target)
+    return ob
+
+
+def face_decal(name, target, material, centre_mm, normal, size_mm, coll, off=0.03):
+    n = Vector(normal).normalized()
+    u = n.cross(Vector((0, 0, 1))).normalized()
+    v = u.cross(n)
+    c = Vector(centre_mm) + n * off
+    h = size_mm / 2
+    verts = [tuple((c + u * a + v * b) * S) for a, b in ((-h, -h), (h, -h), (h, h), (-h, h))]
+    ob = mesh_object(name, verts, [(0, 1, 2, 3)], coll, material, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    ob.visible_shadow = False
+    child_of(ob, target)
+    return ob
+
+
+def weld_bead(name, target, centre_mm, major_mm, minor_mm, coll):
+    bpy.ops.mesh.primitive_torus_add(major_radius=major_mm * S, minor_radius=minor_mm * S, major_segments=72, minor_segments=14,
+                                     location=tuple(Vector(centre_mm) * S))
+    ob = bpy.context.active_object
+    ob.name = name
+    link_only(ob, coll)
+    ob.data.materials.append(MATS["zinc yellow weld"])
+    ob.data.shade_smooth()
+    child_of(ob, target)
+    return ob
+
+
+def dress(parts, coll, folder):
+    """Hose, labels, marks and weld beads for a loaded front-corner folder."""
+    marks = LAY[folder]["marks"]
+    bpy.context.view_layer.update()
+    if "hose" in parts:
+        old = parts["hose"]
+        bpy.data.objects.remove(old)
+        parts["hose"] = tube("hose", FR["hose_points"], FR["HOSE_OD"] / 2, coll, "braid")
+    if "accumulator" in parts and "accumulator label" in marks:
+        m = marks["accumulator label"]
+        z_mid = (marks["accumulator stamp"]["z0"] + marks["accumulator stamp"]["z1"]) / 2 + 4
+        wrap_decal("label hydac", parts["accumulator"], "hydac label", m["x"], 0, z_mid - 6.5, z_mid + 6.5, -52, 66, m["r"] * 0.93, coll)
+    if "body tube" in parts:
+        z = (FR["Z_FLOOR"] + FR["Z_SEAL_HEAD"]) / 2 + 60
+        wrap_decal("label strut", parts["body tube"], "strut label", 0, 0, z - 14, z + 14, -75, 58, FR["BODY_OD"] / 2, coll)
+    if "seal head" in parts and "seal head top" in marks:
+        m = marks["seal head top"]
+        ring_decal("etch seal head", parts["seal head"], "seal head etch", 0, 0, m["z"], 20.9, 25.1, coll)
+    for n, ob in parts.items():
+        if n.startswith("bracket bolt"):
+            bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+            x = min(v.x for v in bb) / S
+            c = sum(bb, Vector()) / 8 / S
+            face_decal("mark " + n, ob, "bolt mark", (x, c.y, c.z), (-1, 0, 0), 9.0, coll)
+    if "front turret" in parts:
+        z = FR["Z_TURRET"] + FR["TURRET_RING_T"] + 0.4
+        for i, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+            weld_bead(f"weld foot {i}", parts["front turret"], (sx * (FR["HOOP_BASE_X"] - 1.0), sy * FR["HOOP_BASE_Y"], z),
+                      FR["TURRET_TUBE_D"] / 2 + 1.2, FR["weld_r"], coll)
+    bpy.context.view_layer.update()
+
+
+def quarter_cut(objs, coll, angle_deg=-45.0, cx=0.0, cy=0.0):
+    """Cut the quadrant facing angle_deg (about the vertical through cx, cy, in mm) out of the objects.
+    Coated metal parts show raw metal on the cut."""
+    a = math.radians(angle_deg)
+    d = 0.25 * math.sqrt(2)
+    cutters = {}
+    for ob in objs:
+        face = CUT_FACE.get(ob.data.materials[0].name)
+        if face not in cutters:
+            bpy.ops.mesh.primitive_cube_add(size=1.0)
+            cutter = bpy.context.active_object
+            cutter.name = f"cutter {face}"
+            link_only(cutter, coll)
+            cutter.scale = (0.5, 0.5, 3.0)
+            cutter.location = (cx * S + d * math.cos(a), cy * S + d * math.sin(a), 0.3)
+            cutter.rotation_euler = (0, 0, a - math.radians(45))
+            cutter.hide_render = True
+            cutter.display_type = "WIRE"
+            if face:
+                cutter.data.materials.append(MATS[face])
+            cutters[face] = cutter
+        mod = ob.modifiers.new("cutaway", "BOOLEAN")
+        mod.operation = "DIFFERENCE"
+        mod.solver = "EXACT"
+        mod.object = cutters[face]
+        if face:
+            mod.material_mode = "TRANSFER"
+    bpy.context.view_layer.update()
+
+
+def trim_decal(ob, angle_deg=-45.0, cx=0.0, cy=0.0):
+    """Remove the part of a label or mark that lies in the cut-away quadrant (its own mesh copy)."""
+    ob.data = ob.data.copy()
+    a = math.radians(angle_deg)
+    u = Vector((math.cos(a - math.pi / 4), math.sin(a - math.pi / 4), 0))
+    v = Vector((math.cos(a + math.pi / 4), math.sin(a + math.pi / 4), 0))
+    o = Vector((cx * S, cy * S, 0))
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    gone = [f for f in bm.faces if (ob.matrix_world @ f.calc_center_median() - o).dot(u) > 0
+            and (ob.matrix_world @ f.calc_center_median() - o).dot(v) > 0]
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+# ------------------------------------------------------------------ studio
+def clear_rig():
+    for ob in [o for o in bpy.data.objects if o.name.startswith(("rig ", "cam "))]:
+        bpy.data.objects.remove(ob)
+
+
+def polar(target, az_deg, el_deg, dist):
+    a, e = math.radians(az_deg), math.radians(el_deg)
+    return (target[0] + dist * math.cos(e) * math.cos(a), target[1] + dist * math.cos(e) * math.sin(a),
+            target[2] + dist * math.sin(e))
+
+
+def area(name, loc, target, size, watts, color=(1, 1, 1), spread=180.0):
+    ld = bpy.data.lights.new(name, "AREA")
+    ld.shape = "RECTANGLE"
+    ld.size, ld.size_y = size
+    ld.energy = watts
+    ld.color = color
+    ld.spread = math.radians(spread)
+    ob = bpy.data.objects.new(name, ld)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return ob
+
+
+def backdrop(target, az_deg, floor_z, material="sweep", back=1.6):
+    """A paper sweep: floor, a curved rise and a wall behind the subject, as seen from azimuth az_deg."""
+    prof = [(-6.0, 0.0), (back, 0.0)]
+    R = 1.2
+    for i in range(1, 17):
+        t = math.pi / 2 * i / 16
+        prof.append((back + R * math.sin(t), R - R * math.cos(t)))
+    prof.append((back + R, 6.0))
+    verts, faces = [], []
+    for u, h in prof:
+        verts += [(u, -8.0, h), (u, 8.0, h)]
+    for i in range(len(prof) - 1):
+        faces.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+    ob = mesh_object("rig backdrop", verts, faces, bpy.context.scene.collection, material)
+    ob.data.shade_smooth()
+    ob.location = (target[0], target[1], floor_z)
+    ob.rotation_euler = (0, 0, math.radians(az_deg + 180))
+    return ob
+
+
+def studio(target, az, el, dist, lens, res, floor_z=0.0, span=0.6, fstop=None, material="sweep", focus=None, power=1.0):
+    """Camera looking at target from (az, el, dist), softboxes that follow it, and the paper sweep."""
+    clear_rig()
+    sc = bpy.context.scene
+    cd = bpy.data.cameras.new("cam")
+    cd.lens = lens
+    cd.sensor_width = 36
+    cd.clip_start, cd.clip_end = 0.01, 100
+    cam = bpy.data.objects.new("cam shot", cd)
+    sc.collection.objects.link(cam)
+    cam.location = polar(target, az, el, dist)
+    cam.rotation_euler = (Vector(target) - Vector(cam.location)).to_track_quat("-Z", "Y").to_euler()
+    if fstop:
+        cd.dof.use_dof = True
+        cd.dof.focus_distance = focus or dist
+        cd.dof.aperture_fstop = fstop
+    sc.camera = cam
+    sc.render.resolution_x, sc.render.resolution_y = res
+    d = max(1.5, span * 3.0)
+    k = 0.075 * (d / 1.95) ** 2 * (0.55 if span > 1.0 else 1.0) * power
+    area("rig key", polar(target, az + 52, 46, d), target, (span * 2.4, span * 3.2), 820 * k)
+    area("rig fill", polar(target, az - 64, 14, d * 1.25), target, (span * 2.8, span * 3.6), 210 * k, (0.92, 0.96, 1.0))
+    area("rig rim", polar(target, az + 150, 30, d * 1.1), target, (span * 0.7, span * 3.2), 900 * k)
+    area("rig strip", polar(target, az - 20, 4, d * 0.95), target, (span * 0.35, span * 3.4), 150 * k)
+    area("rig top", (target[0], target[1], target[2] + d), target, (span * 2.6, span * 2.6), 260 * k)
+    backdrop(target, az, floor_z, material)
+    for i, off in enumerate((-78, 100)):                   # black cards: dark edges in the chrome
+        c = polar(target, az + off, 0, span * 1.9 + 0.12)
+        f = mesh_object(f"rig flag {i}", [(-0.5, 0, -0.5), (0.5, 0, -0.5), (0.5, 0, 0.5), (-0.5, 0, 0.5)], [(0, 1, 2, 3)],
+                        bpy.context.scene.collection, "flag")
+        f.location = c
+        f.scale = (span * 1.1, 1, span * 4.0)
+        f.rotation_euler = (0, 0, math.radians(az + off + 90))
+        f.visible_camera = False
+    bpy.context.view_layer.update()
+    return cam
+
+
+def setup_render():
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    sc.cycles.device = "CPU"
+    for kind in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        if any(d.type == kind for d in prefs.devices):
+            for d in prefs.devices:
+                d.use = d.type == kind
+            sc.cycles.device = "GPU"
+            break
+    sc.cycles.samples = 48 if PREVIEW else 420
+    sc.cycles.use_adaptive_sampling = True
+    sc.cycles.adaptive_threshold = 0.03 if PREVIEW else 0.012
+    sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 12
+    sc.cycles.transparent_max_bounces = 16
+    sc.cycles.sample_clamp_indirect = 8.0
+    sc.render.resolution_percentage = 40 if PREVIEW else 100
+    sc.view_settings.view_transform = "AgX"
+    sc.view_settings.look = "AgX - Medium High Contrast"
+    sc.render.image_settings.file_format = "PNG"
+    world = bpy.data.worlds.new("world")
+    sc.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    bg = nt.nodes["Background"]
+    if HDRI.exists():
+        env = nt.nodes.new("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(str(HDRI))
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value = (0, 0, math.radians(110))
+        nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs[0], env.inputs["Vector"])
+        nt.links.new(env.outputs[0], bg.inputs["Color"])
+        bg.inputs["Strength"].default_value = 0.28
+    else:
+        bg.inputs["Color"].default_value = (0.05, 0.052, 0.056, 1)
+
+
+def only_render(*colls):
+    for c in bpy.data.collections:
+        c.hide_render = c not in colls
+        c.hide_viewport = c not in colls
+
+
+def render(name, labels=None, cam=None):
+    sc = bpy.context.scene
+    OUT.mkdir(exist_ok=True)
+    path = OUT / (name + (" preview" if PREVIEW else "") + ".png")
+    sc.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    if labels:
+        pts = {}
+        for key, ob in labels.items():
+            bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+            u = world_to_camera_view(sc, cam, sum(bb, Vector()) / 8)
+            pts[key] = [round(u.x, 4), round(1 - u.y, 4)]
+        (OUT / (name + " labels.json")).write_text(json.dumps(pts, indent=1))
+    print("RENDERED", path)
+
+
+def zrange(ob):
+    zs = [(ob.matrix_world @ v.co).z for v in ob.data.vertices]
+    return min(zs), max(zs)
+
+
+def new_collection(name):
+    c = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(c)
+    return c
+
+
+# ------------------------------------------------------------------ scenes
+CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
+BRACKET = ("accumulator bracket", "bracket bolt")
+SHIMS_C = [f"compression shim {i}" for i in range(6, 0, -1)]
+SHIMS_R = [f"rebound shim {i}" for i in range(1, 6)]
+EXPLODE_ORDER = (
+    ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
+     "end cap", "end cap o-ring", "body tube", "piston nut", "rebound clamp washer"] + SHIMS_R[::-1] +
+    ["piston wear band", "piston"] + SHIMS_C[::-1] + ["compression clamp washer", "piston stem", "rod", "top-out spacer",
+     "rod bushing", "seal head o-ring", "seal head", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
+     "upper cup washer 1", "upper bush 1", "upper isolation washer", "upper bush 2", "upper cup washer 2", "upper nut",
+     "banjo washer 1", "banjo eye", "banjo washer 2", "banjo cap nut"])
+GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
+RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye"}
+ACC_DROP = {"hose end": -40.0, "accumulator adapter": -85.0, "accumulator": -150.0, "accumulator clamp": -150.0,
+            "clamp bolt": -150.0, "clamp nut": -150.0, "accumulator valve plate": -150.0, "accumulator diaphragm": -150.0,
+            "accumulator clamp ring": -150.0, "gas valve": -205.0, "gas valve cap": -250.0}
+NO_CUT = ("rod seal", "rod wiper", "rod bushing", "lower nut", "upper nut", "piston nut", "compression shim", "rebound shim",
+          "clamp bolt", "clamp nut", "gas valve", "accumulator valve plate", "hose", "banjo cap nut")
+
+
+def gap_after(name):
+    return next((g for key, g in GAPS.items() if key in name), 16.0)
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    setup_render()
+    build_materials()
+    want = lambda n: ONLY is None or n in ONLY
+
+    front, fp = load_folder("remote reservoir", "Front corner")
+    dress(fp, front, "remote reservoir")
+    strut_names = [n for n in fp if not n.startswith(CAR) and not n.startswith(BRACKET)]
+    alone = new_collection("Strut alone")
+    for n in strut_names:
+        alone.objects.link(fp[n])
+        for ch in fp[n].children:
+            alone.objects.link(ch)
+
+    if want("hero front"):
+        only_render(front)
+        studio((0.05, 0, 0.305), -62, 14, 1.72, 85, (2400, 3000), floor_z=-0.001, span=0.65, fstop=16)
+        render("hero front")
+    if want("strut front"):
+        only_render(alone)
+        studio((0.07, 0, 0.305), -70, 10, 1.72, 85, (2400, 3000), floor_z=-0.001, span=0.65, fstop=16)
+        render("strut front")
+    if want("top mount"):
+        only_render(front)
+        studio((0.04, 0, 0.50), -58, 20, 1.0, 100, (2400, 2000), floor_z=-0.001, span=0.25, fstop=11)
+        render("top mount")
+    if want("seal head"):
+        only_render(alone)
+        z = (FR["Z_SEAL_HEAD"] + FR["SEAL_HEAD_T"] + 6) * S
+        studio((0.0, 0, z), -72, 32, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11, focus=0.478)
+        render("seal head")
+    if want("accumulator"):
+        only_render(alone)
+        studio((0.15, 0, 0.325), -58, 16, 0.95, 100, (2000, 2400), floor_z=-0.001, span=0.25, fstop=11)
+        render("accumulator")
+
+    # --- cutaway: copies with the quadrant facing the camera removed
+    if any(want(s) for s in ("cutaway", "cutaway piston", "cutaway seal head", "cutaway accumulator")) or SAVE:
+        cut = new_collection("Cutaway")
+        cp = {n: clone(fp[n], cut, "cut ") for n in strut_names}
+        for n, ob in cp.items():
+            ob.data = ob.data.copy()
+        bpy.context.view_layer.update()
+        on_axis = [ob for n, ob in cp.items() if not n.startswith(NO_CUT) and abs(ob.location.x) < 0.06
+                   and not n.startswith(("accumulator", "gas valve", "clamp"))]
+        on_acc = [ob for n, ob in cp.items() if n.startswith(("accumulator", "gas valve")) and not n.startswith(NO_CUT)]
+        decals = [ch for ob in cp.values() for ch in ob.children if ch.name.startswith(("cut label", "cut etch"))]
+        quarter_cut(on_axis, cut, angle_deg=-45)
+        quarter_cut(on_acc, cut, angle_deg=-45, cx=FR["ACC_X"])
+        for d in decals:
+            trim_decal(d, -45, FR["ACC_X"] if "hydac" in d.name else 0.0)
+        if want("cutaway"):
+            only_render(cut)
+            studio((0.06, 0, 0.305), -45, 8, 1.66, 85, (2200, 3200), floor_z=-0.001, span=0.65, fstop=16)
+            render("cutaway")
+        if want("cutaway piston"):
+            only_render(cut)
+            studio((0.0, 0, (FR["Z_ROD"] - 10) * S), -45, 16, 0.46, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11)
+            render("cutaway piston")
+        if want("cutaway seal head"):
+            only_render(cut)
+            studio((0.0, 0, (FR["Z_SEAL_HEAD"] + 12) * S), -45, 14, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11)
+            render("cutaway seal head")
+        if want("cutaway accumulator"):
+            only_render(cut)
+            studio((FR["ACC_X"] * S, 0, 0.318), -45, 12, 0.72, 100, (2000, 2400), floor_z=-0.001, span=0.2, fstop=11)
+            render("cutaway accumulator")
+
+    # --- exploded: copies drawn apart along the strut's axis, the gas side dropped below it, laid over on its side
+    if want("exploded") or want("exploded piston") or SAVE:
+        ex = new_collection("Exploded")
+        root = bpy.data.objects.new("exploded root", None)
+        ex.objects.link(root)
+        ep, shift = {}, {}
+        cursor = None
+        for n in EXPLODE_ORDER:
+            z0, z1 = (v / S for v in zrange(fp[n]))
+            cursor = z0 if cursor is None else cursor
+            shift[n] = cursor - z0
+            cursor = z1 + shift[n] + gap_after(n)
+        for n, host in RIDES_WITH.items():
+            shift[n] = shift[host]
+        for n, drop in ACC_DROP.items():
+            shift[n] = shift["banjo eye"] + drop
+        total = cursor
+        for n, dz in shift.items():
+            ob = clone(fp[n], ex, "ex ")
+            ob.parent = root
+            ob.location = Vector(fp[n].location) + Vector((0, 0, dz * S))
+            ep[n] = ob
+        root.rotation_euler = (0, math.radians(-90), 0)
+        root.location = (total / 2 * S, 0, 0.05)
+        bpy.context.view_layer.update()
+        if want("exploded"):
+            only_render(ex)
+            cam = studio((0.0, 0, 0.10), -90, 14, 6.9, 135, (4600, 1150), floor_z=0.0, span=1.2)
+            render("exploded", labels=ep, cam=cam)
+        if want("exploded piston"):
+            only_render(ex)
+            c = ep["piston"].matrix_world.translation
+            studio((c.x, c.y, c.z), -70, 18, 0.62, 100, (2800, 1500), floor_z=0.0, span=0.2, fstop=11)
+            render("exploded piston")
+
+    # --- flat lay: the valving and seal parts on paper, the way a rebuild kit is photographed
+    if want("flat lay") or SAVE:
+        fl = new_collection("Flat lay")
+        rows = [
+            (0.085, 14.0, ["rod wiper", "rod seal", "rod bushing", "seal head", "seal head o-ring", "top-out spacer", "bottom-out cushion"]),
+            (0.0, 9.0, ["piston nut", "rebound clamp washer"] + SHIMS_R + ["piston wear band", "piston"] + SHIMS_C + ["compression clamp washer"]),
+            (-0.075, 12.0, ["upper nut", "upper cup washer 2", "upper bush 2", "upper isolation washer", "upper bush 1",
+                            "upper cup washer 1", "banjo washer 1", "banjo washer 2", "banjo cap nut", "end cap o-ring"]),
+        ]
+        for y, gap, names in rows:
+            placed, x, lift = [], 0.0, 0.0
+            for i, n in enumerate(names):
+                w = fp[n].dimensions.x / S
+                fan = " shim " in n
+                last_of_fan = fan and not (i + 1 < len(names) and " shim " in names[i + 1])
+                lift = lift + 0.32 if fan else 0.0
+                placed.append((n, x + w / 2, lift))
+                x += w * 0.36 if fan and not last_of_fan else w + gap
+            shift = -(x - gap) / 2
+            for n, xc, lift in placed:
+                ob = clone(fp[n], fl, "lay ")
+                ob.location = Vector(((xc + shift) * S, y, fp[n].location.z - zrange(fp[n])[0] + lift * S))
+        bpy.context.view_layer.update()
+        if want("flat lay"):
+            only_render(fl)
+            studio((0.0, 0.045, 0.0), -90, 54, 1.32, 85, (3000, 1500), floor_z=0.0, span=0.34, fstop=13, material="paper", power=0.8)
+            render("flat lay")
+
+    if want("icons"):
+        # one small picture per line of the parts list (web/data/bom.json names the model parts for each)
+        from mathutils import Matrix
+        spec = json.loads((HERE.parent / "web" / "data" / "bom.json").read_text(encoding="utf-8"))
+        ic = new_collection("Icons")
+        (OUT / "icons").mkdir(parents=True, exist_ok=True)
+
+        def box(obs):
+            pts = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
+            return Vector([min(q[i] for q in pts) for i in range(3)]), Vector([max(q[i] for q in pts) for i in range(3)])
+
+        for item in [i for g in spec["groups"] for i in g["items"]]:
+            names = [n for n in item.get("model", []) if n in fp]
+            if not names:
+                continue
+            obs = [clone(fp[n], ic, "icon ") for n in names]
+            bpy.context.view_layer.update()
+            lo, hi = box(obs)
+            long = (hi - lo).z > 2.2 * max((hi - lo).x, (hi - lo).y)
+            if long:                                                    # long parts lie across the picture
+                c = (lo + hi) / 2
+                turn = Matrix.Translation(c) @ Matrix.Rotation(math.radians(62), 4, "Y") @ Matrix.Translation(-c)
+                for o in obs:
+                    o.matrix_world = turn @ o.matrix_world
+                bpy.context.view_layer.update()
+                lo, hi = box(obs)
+            c, r = (lo + hi) / 2, (hi - lo).length / 2
+            only_render(ic)
+            studio(tuple(c), -58, 32, max(0.22, r / 0.2116 * (0.86 if long else 1.06)), 85, (1080, 1080), floor_z=lo.z - 0.0003, span=max(0.2, r * 2.4))
+            render("icons/" + item["icon"])
+            for o in obs:
+                for ch in list(o.children):
+                    bpy.data.objects.remove(ch)
+                bpy.data.objects.remove(o)
+
+    if want("gas in rod top"):
+        g, gp = load_folder("gas in rod", "Front gas in rod")
+        dress(gp, g, "gas in rod")
+        only_render(g)
+        studio((0.0, 0, 0.51), -58, 18, 0.95, 100, (2000, 2400), floor_z=-0.001, span=0.25, fstop=11)
+        render("gas in rod top")
+
+    if SAVE:
+        clear_rig()
+        for c in bpy.data.collections:
+            c.hide_render = False
+            c.hide_viewport = False
+        studio((0.045, 0, 0.30), -62, 14, 2.55, 85, (2400, 3000), floor_z=-0.001, span=0.65)
+        offsets = {"Cutaway": (-0.7, 0, 0), "Flat lay": (0, 1.0, 0)}
+        for cname, off in offsets.items():
+            c = bpy.data.collections.get(cname)
+            for ob in (c.objects if c else []):
+                if ob.parent is None:
+                    ob.location = Vector(ob.location) + Vector(off)
+        if bpy.data.collections.get("Exploded"):
+            bpy.data.objects["exploded root"].location.y = -1.2
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "oleo strut photoreal.blend"))
+        print("SAVED", HERE / "oleo strut photoreal.blend")
+
+
+main()

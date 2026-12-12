@@ -1,0 +1,624 @@
+/* Shock bench. Every rule is scoped under .shock-bench. */
+
+.shock-bench {
+  --sb-bg: #ffffff;
+  --sb-ink: #141615;
+  --sb-ink2: #5a605d;
+  --sb-rule: #d9dcd9;
+  --sb-accent: #1c5a3a;
+  --sb-wash: #f5f6f5;
+  color: var(--sb-ink);
+  background: var(--sb-bg);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  box-sizing: border-box;
+  max-width: 100%;
+  accent-color: var(--sb-accent);
+}
+
+.shock-bench *,
+.shock-bench *::before,
+.shock-bench *::after {
+  box-sizing: border-box;
+}
+
+.shock-bench .sb-section {
+  border-top: 1px solid var(--sb-rule);
+  padding: 18px 0 22px;
+  margin: 0;
+}
+
+.shock-bench .sb-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.shock-bench .sb-h {
+  font-size: 1.05em;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--sb-ink);
+}
+
+.shock-bench .sb-sub {
+  color: var(--sb-ink2);
+  font-size: 0.87em;
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.shock-bench .sb-small {
+  color: var(--sb-ink2);
+  font-size: 0.82em;
+  margin: 4px 0 0;
+}
+
+.shock-bench .sb-loading,
+.shock-bench .sb-error {
+  padding: 16px 0;
+  color: var(--sb-ink2);
+}
+
+.shock-bench .sb-error {
+  color: var(--sb-ink);
+  border-left: 3px solid var(--sb-ink);
+  padding-left: 12px;
+}
+
+/* ---- controls ------------------------------------------------------------------------- */
+
+.shock-bench .sb-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px 22px;
+  align-items: start;
+}
+
+.shock-bench .sb-field {
+  min-width: 0;
+}
+
+.shock-bench .sb-field > label,
+.shock-bench fieldset > legend {
+  display: block;
+  font-weight: 600;
+  font-size: 0.87em;
+  margin: 0 0 4px;
+  padding: 0;
+  color: var(--sb-ink);
+}
+
+.shock-bench select,
+.shock-bench button {
+  font: inherit;
+  color: var(--sb-ink);
+}
+
+.shock-bench select {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--sb-ink2);
+  border-radius: 3px;
+  background: var(--sb-bg);
+}
+
+.shock-bench input[type="range"] {
+  width: 100%;
+  margin: 4px 0 0;
+  display: block;
+}
+
+.shock-bench .sb-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-ink);
+  font-size: 0.87em;
+}
+
+.shock-bench .sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.shock-bench button {
+  padding: 5px 12px;
+  border: 1px solid var(--sb-ink);
+  border-radius: 3px;
+  background: var(--sb-bg);
+  cursor: pointer;
+}
+
+.shock-bench button:hover {
+  background: var(--sb-wash);
+}
+
+.shock-bench button.sb-primary {
+  background: var(--sb-accent);
+  border-color: var(--sb-accent);
+  color: #ffffff;
+  min-width: 5.5em;
+}
+
+.shock-bench button.sb-primary:hover {
+  background: #17492f;
+}
+
+.shock-bench button.sb-link {
+  border: 0;
+  padding: 0 2px;
+  background: none;
+  color: var(--sb-accent);
+  text-decoration: underline;
+  font-size: 0.87em;
+}
+
+.shock-bench select:focus-visible,
+.shock-bench button:focus-visible,
+.shock-bench input:focus-visible,
+.shock-bench summary:focus-visible,
+.shock-bench .sb-scroll:focus-visible,
+.shock-bench a:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+
+.shock-bench fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.shock-bench .sb-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.shock-bench .sb-radios label,
+.shock-bench .sb-shock-option label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.shock-bench .sb-wide {
+  grid-column: 1 / -1;
+}
+
+.shock-bench .sb-shock-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px 22px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shock-bench .sb-shock-option {
+  min-width: 0;
+}
+
+.shock-bench .sb-shock-option input:disabled + span {
+  color: var(--sb-ink2);
+}
+
+.shock-bench .sb-shock-meta {
+  display: block;
+  color: var(--sb-ink2);
+  font-size: 0.82em;
+  margin-left: 22px;
+}
+
+.shock-bench .sb-swatch {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+}
+
+.shock-bench .sb-badge {
+  display: inline-block;
+  font-size: 0.78em;
+  line-height: 1.3;
+  padding: 0 6px;
+  border: 1px solid var(--sb-ink2);
+  border-radius: 9px;
+  color: var(--sb-ink);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.shock-bench .sb-badge[data-quality="estimated from class"],
+.shock-bench .sb-badge[data-quality="estimated"] {
+  border-style: dashed;
+  color: var(--sb-ink2);
+}
+
+.shock-bench .sb-badge[data-quality="published"] {
+  border-color: var(--sb-accent);
+  border-width: 2px;
+}
+
+.shock-bench .sb-tag {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--sb-accent);
+  white-space: nowrap;
+}
+
+/* ---- notices -------------------------------------------------------------------------- */
+
+.shock-bench .sb-notice {
+  border-left: 3px solid var(--sb-ink);
+  background: var(--sb-wash);
+  padding: 8px 12px;
+  margin: 14px 0 0;
+  font-size: 0.92em;
+}
+
+.shock-bench .sb-notice ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.shock-bench .sb-notice[hidden] {
+  display: none;
+}
+
+.shock-bench .sb-status {
+  min-height: 1.4em;
+  color: var(--sb-ink2);
+  font-size: 0.87em;
+  margin: 8px 0 0;
+}
+
+/* ---- charts --------------------------------------------------------------------------- */
+
+.shock-bench canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.shock-bench .sb-legend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px 22px;
+  font-size: 0.87em;
+}
+
+.shock-bench .sb-legend li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.shock-bench .sb-legend .sb-legend-note {
+  flex-basis: 100%;
+  color: var(--sb-ink2);
+  font-size: 0.94em;
+  margin-left: 44px;
+}
+
+.shock-bench .sb-trace {
+  margin: 0 0 6px;
+}
+
+.shock-bench .sb-trace[hidden] {
+  display: none;
+}
+
+.shock-bench .sb-trace-title {
+  font-size: 0.87em;
+  font-weight: 600;
+  margin: 8px 0 2px;
+}
+
+.shock-bench .sb-trace-title span {
+  font-weight: 400;
+  color: var(--sb-ink2);
+}
+
+.shock-bench .sb-trace canvas {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.shock-bench .sb-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+}
+
+.shock-bench .sb-player .sb-scrub {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+.shock-bench .sb-player .sb-scrub label {
+  display: block;
+  font-size: 0.82em;
+  color: var(--sb-ink2);
+}
+
+/* ---- tables --------------------------------------------------------------------------- */
+
+.shock-bench .sb-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.shock-bench table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.87em;
+  font-variant-numeric: tabular-nums;
+}
+
+.shock-bench th,
+.shock-bench td {
+  border-bottom: 1px solid var(--sb-rule);
+  padding: 5px 10px 5px 0;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.shock-bench thead th {
+  border-bottom: 1px solid var(--sb-ink);
+  font-weight: 600;
+  vertical-align: bottom;
+  white-space: normal;
+  min-width: 5.4em;
+}
+
+.shock-bench th:first-child,
+.shock-bench td:first-child,
+.shock-bench td.sb-text,
+.shock-bench th.sb-text {
+  text-align: left;
+}
+
+.shock-bench tbody th {
+  font-weight: 600;
+  white-space: normal;
+  min-width: 190px;
+}
+
+.shock-bench td.sb-text {
+  white-space: normal;
+  min-width: 220px;
+}
+
+.shock-bench .sb-score {
+  font-weight: 700;
+}
+
+.shock-bench .sb-unit {
+  display: block;
+  font-weight: 400;
+  color: var(--sb-ink2);
+  font-size: 0.92em;
+}
+
+.shock-bench .sb-row select {
+  width: auto;
+}
+
+/* ---- notes ---------------------------------------------------------------------------- */
+
+.shock-bench details {
+  margin: 10px 0 0;
+}
+
+.shock-bench summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sb-accent);
+}
+
+.shock-bench .sb-notes p,
+.shock-bench .sb-notes li,
+.shock-bench details p,
+.shock-bench details li {
+  max-width: 76ch;
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  margin: 6px 0;
+}
+
+.shock-bench .sb-notes ul,
+.shock-bench details ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+
+.shock-bench code {
+  font-size: 0.95em;
+  background: var(--sb-wash);
+  padding: 0 3px;
+}
+
+.shock-bench a {
+  color: var(--sb-accent);
+}
+
+.shock-bench .sb-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .shock-bench {
+    font-size: 14px;
+  }
+
+  .shock-bench .sb-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .shock-bench .sb-shock-list,
+  .shock-bench .sb-legend {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- steady figures ------------------------------------------------------------------- */
+
+/* every figure that changes uses fixed-width numerals, so a new digit never moves its neighbours */
+.shock-bench .sb-small,
+.shock-bench .sb-sub,
+.shock-bench .sb-status,
+.shock-bench .sb-define,
+.shock-bench input[type="number"],
+.shock-bench button.sb-chip {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the live table: fixed column widths, and each flag keeps its place whether it shows or not */
+.shock-bench table.sb-live {
+  table-layout: fixed;
+  min-width: 960px;
+}
+
+.shock-bench .sb-live .sb-col-name {
+  width: 21%;
+}
+
+.shock-bench .sb-live .sb-col-num {
+  width: 8%;
+  min-width: 0;
+}
+
+.shock-bench .sb-live .sb-col-flags {
+  width: 23%;
+}
+
+.shock-bench .sb-live tbody th,
+.shock-bench .sb-live td.sb-flags {
+  min-width: 0;
+}
+
+.shock-bench .sb-flag {
+  display: inline-block;
+  visibility: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.shock-bench .sb-flag.sb-on {
+  visibility: visible;
+}
+
+.shock-bench .sb-define {
+  max-width: 76ch;
+  font-size: 0.92em;
+  margin: 12px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--sb-accent);
+}
+
+/* ---- tyre set-up ---------------------------------------------------------------------- */
+
+.shock-bench .sb-tyre {
+  border-top: 1px solid var(--sb-rule);
+  padding-top: 12px;
+}
+
+.shock-bench .sb-tyre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px 22px;
+  align-items: start;
+}
+
+.shock-bench .sb-tyre-custom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin-top: 8px;
+}
+
+.shock-bench .sb-tyre-custom[hidden] {
+  display: none;
+}
+
+.shock-bench .sb-tyre-custom label {
+  display: block;
+  font-size: 0.82em;
+  color: var(--sb-ink2);
+}
+
+.shock-bench input[type="number"] {
+  font: inherit;
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid var(--sb-ink2);
+  border-radius: 3px;
+  background: var(--sb-bg);
+  color: var(--sb-ink);
+}
+
+.shock-bench .sb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.shock-bench button.sb-chip {
+  padding: 2px 9px;
+  font-size: 0.82em;
+  border-color: var(--sb-ink2);
+  border-radius: 12px;
+}
+
+.shock-bench button.sb-chip[aria-pressed="true"] {
+  background: var(--sb-accent);
+  border-color: var(--sb-accent);
+  color: #ffffff;
+}
+
+.shock-bench table.sb-tyre-out {
+  table-layout: fixed;
+}
+
+.shock-bench .sb-tyre-out caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 2px;
+}
+
+.shock-bench .sb-tyre-out th {
+  width: 58%;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.shock-bench .sb-tyre-out td {
+  width: 42%;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .shock-bench .sb-tyre-grid {
+    grid-template-columns: 1fr;
+  }
+}
