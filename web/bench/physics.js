@@ -32,6 +32,9 @@ export const CONSTANTS = Object.freeze({
   aerationDampingLoss: 0.5,    // damping x (1 - 0.5 a)
   nonGasAerationOnsetMs: 0.45, // onset used when a gas shock has lost its charge
   atmosphereBar: 1.0,          // floor for the cavitation limit when the gas charge is gone
+  oilDensityKgM3: 850,         // shock oil, for the pressure lost through a hole
+  holeCd: 0.7,                 // flow factor of a sharp-edged hole
+  blowOffRiseNsPerM: 150,      // how fast the force still climbs once a blow-off valve is open
   tyreDampingNsPerM: 350,     // my estimate, the same at every pressure
   tyreRadiusM: 0.40,
   contactLengthMinM: 0.08,     // floor and cap on the contact patch length
@@ -46,6 +49,9 @@ export const CONSTANTS = Object.freeze({
   settleBandM: 0.005,
   wornDampingFactor: 0.6,
   wornFrictionFactor: 0.5,
+  // gas mixed into the oil (see "Springy oil" below)
+  oilGasMinCc: 1,              // smallest pocket the model takes; less than this counts as none
+  oilGasMinRatio: 0.3,         // the pocket is never squeezed below this fraction of its volume
 });
 
 export const CONDITIONS = Object.freeze([
@@ -75,12 +81,21 @@ function washboard(s, length) {
 export const ROADS = Object.freeze([
   {
     id: 'speed-bump',
-    name: 'Speed bump',
-    description: '100 mm high, 400 mm long cosine bump',
+    name: 'Sharp speed bump',
+    description: '100 mm high, 400 mm long cosine bump: a tall car-park bump, far harsher than a street hump at any speed',
     defaultSpeedKmh: 30,
     endHeightM: 0,
     length: () => 0.4,
     profile: (s) => (s <= 0 || s >= 0.4) ? 0 : 0.05 * (1 - Math.cos(TWO_PI * s / 0.4)),
+  },
+  {
+    id: 'road-hump',
+    name: 'Road hump',
+    description: '75 mm high, 3.7 m long rounded hump, the usual street kind',
+    defaultSpeedKmh: 30,
+    endHeightM: 0,
+    length: () => 3.7,
+    profile: (s) => (s <= 0 || s >= 3.7) ? 0 : 0.0375 * (1 - Math.cos(TWO_PI * s / 3.7)),
   },
   {
     id: 'pothole',
@@ -307,6 +322,7 @@ export function gasSpringRate(gasSpring, n = CONSTANTS.gasExponent) {
 // ---------------------------------------------------------------------------------------------
 
 const isTwinTube = (shock) => /twin-tube/.test(shock.construction || '');
+const noDampingEarly = (options) => !!(options && options.noDamping);
 
 function compileTable(table) {
   const pts = (table && table.length ? table : [[0, 0]]).map((p) => [Number(p[0]), Number(p[1])]);
@@ -366,14 +382,44 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
     aerationOnset = Math.min(aerationOnset, CONSTANTS.nonGasAerationOnsetMs);
   }
 
-  // Cavitation: monotubes, reservoir shocks and oleo struts. Compression damping is capped at
-  // P_gas * A_piston (never less than one atmosphere on the piston).
+  // Cavitation: monotubes, reservoir shocks and oleo struts. In compression the oil above the
+  // piston (the ring between rod and bore) is what loses pressure, and it cannot go below zero,
+  // so compression damping is capped at P_gas * (A_piston - A_rod), never less than one
+  // atmosphere on that ring.
   const cavitates = !twin;
+  const ringArea = Math.max(pistonArea - rodArea, 0.05 * pistonArea);
   const cavitationCap = cavitates
-    ? Math.max(gasBar, CONSTANTS.atmosphereBar) * 1e5 * pistonArea : Infinity;
+    ? Math.max(gasBar, CONSTANTS.atmosphereBar) * 1e5 * ringArea : Infinity;
 
-  const ps = shock.positionSensitive || null;
+  // Springy oil: gas mixed into the oil above the piston (an emulsion strut). Only shocks whose
+  // catalogue entry has oilGasCc take part; options.oilGasCc overrides the entry's figure.
+  let oilGasV0 = 0;
+  if (shock.oilGasCc != null && !noDampingEarly(options)) {
+    const cc = Number(options.oilGasCc ?? shock.oilGasCc) || 0;
+    if (cc >= CONSTANTS.oilGasMinCc) oilGasV0 = cc * 1e-6;
+  }
+
+  // A bypass zone can be switched off for a run (options.bypass === false).
+  const ps = options.bypass === false ? null : (shock.positionSensitive || null);
   const noDamping = !!options.noDamping;
+
+  // Path between the strut and its accumulator, as one sharp-edged hole each way. Every bit of oil
+  // the rod pushes out has to pass it, so the pressure it costs, times the rod area, is a damping
+  // force that grows with the square of speed: F = k v^2, k = rho A_rod^3 / (2 Cd^2 A_hole^2).
+  // compressionHoleMm is the way in (the valve), returnHoleMm the way back (past the check valve),
+  // blowOffN an optional force at which a relief opens. options.accHoleMm overrides the way in.
+  let accKc = 0, accKr = 0, accBlowN = 0, accHoleMm = 0;
+  const ap = shock.accPath || null;
+  if (ap && !noDamping) {
+    const holeK = (dMm) => {
+      const A = areaFromDiameterMm(dMm);
+      return A > 0 ? CONSTANTS.oilDensityKgM3 * rodArea ** 3 / (2 * CONSTANTS.holeCd ** 2 * A * A) : 0;
+    };
+    accHoleMm = Number(options.accHoleMm ?? ap.compressionHoleMm) || 0;
+    accKc = holeK(accHoleMm);
+    accKr = holeK(Number(ap.returnHoleMm) || 0);
+    accBlowN = Number(options.accBlowOffN ?? ap.blowOffN) || 0;
+  }
 
   return {
     id: shock.id,
@@ -390,6 +436,9 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
     aerates: Number.isFinite(aerationOnset),
     aerationOnset,
     cavitates, cavitationCap,
+    ringArea, oilGasV0,
+    accKc, accKr, accBlowN, accHoleMm,
+    oilGasPressure: Math.max(gasBar, CONSTANTS.atmosphereBar) * 1e5,
     thermalMass: Number(shock.thermalMassJperK) || 1500,
     cooling: Number(shock.coolingWperK) || 0,
     fadePerK: Number(shock.fadePerK) || 0,
@@ -419,6 +468,19 @@ function positionFactor(c, x) {
     + (c.psEndFactor - 1) * smoothstep((u - end) / PS_BLEND + 0.5);
 }
 
+// Force from the path to the accumulator at shaft speed v (size only, it always opposes the motion).
+// On the way in a blow-off can limit it. The way back is limited by the caller: it cannot take
+// more than the gas pressure there is.
+function accPathForce(c, v, speed) {
+  if (v > 0) {
+    if (!c.accKc) return 0;
+    let f = c.accKc * speed * speed;
+    if (c.accBlowN > 0) { const top = c.accBlowN + CONSTANTS.blowOffRiseNsPerM * speed; if (f > top) f = top; }
+    return f;
+  }
+  return c.accKr ? c.accKr * speed * speed : 0;
+}
+
 function damperEval(c, v, tempC, aeration, x) {
   const speed = v < 0 ? -v : v;
   let fade = 1 - c.fadePerK * (tempC > CONSTANTS.fadeStartC ? tempC - CONSTANTS.fadeStartC : 0);
@@ -427,7 +489,10 @@ function damperEval(c, v, tempC, aeration, x) {
     * (1 - CONSTANTS.aerationDampingLoss * aeration);
   if (c.positionSensitive) hyd *= positionFactor(c, x);
   let cavitating = false;
-  if (v > 0 && hyd > c.cavitationCap) { hyd = c.cavitationCap; cavitating = true; }
+  const path = accPathForce(c, v, speed);
+  const cap = c.cavitationCap + (v > 0 ? path / c.rodArea * c.ringArea : 0);
+  if (v > 0 && hyd > cap) { hyd = cap; cavitating = true; }
+  hyd += path;
   const friction = c.friction * Math.tanh(v / CONSTANTS.frictionSmoothingMs);
   const hydraulic = v < 0 ? -hyd : hyd;
   return { force: hydraulic + friction, hydraulic, friction, fade, cavitating };
@@ -528,6 +593,8 @@ function roadGrid(road, speed, tyreRadius, nSteps, h, leadIn, contactLength = 0)
  *   coilRateNmm,           overrides the preset's coil rate
  *   ambientC, startTempC,
  *   durationS,             overrides the automatic run length
+ *   oilGasCc,              gas mixed into the oil above the piston, cc at ride height. Only used by
+ *                          shocks whose entry has oilGasCc (emulsion struts); 0 = solid oil.
  *   tyre,                  { widthMm, aspect, rimIn, pressurePsi }: stiffness, radius and contact
  *                          length from tyreModel(). Left out: the preset's fixed tyre rate and
  *                          radius, point contact.
@@ -571,7 +638,13 @@ export function simulate(config) {
   const kTop = CONSTANTS.topOutRateNPerM;
   const coilCanPull = !!opt.coilCanPull;
 
-  const c = compileShock(shock, condition, { bumpM: bump, droopM: droop }, opt);
+  const c = compileShock(shock, condition, { bumpM: bump, droopM: droop }, {
+    ...opt,
+    ...(config.oilGasCc != null ? { oilGasCc: config.oilGasCc } : {}),
+    ...(config.accHoleMm != null ? { accHoleMm: config.accHoleMm } : {}),
+    ...(config.accBlowOffN != null ? { accBlowOffN: config.accBlowOffN } : {}),
+    ...(config.bypass != null ? { bypass: config.bypass } : {}),
+  });
 
   // The coil is preloaded so that coil + design gas force = preset sprung weight at ride height.
   const coilPreload = msPreset * G - c.designRideForce;
@@ -670,6 +743,7 @@ export function simulate(config) {
   let vs = 0, vu = 0;
   let T = config.startTempC ?? ambient;
   let a = 0;
+  let e = 0;            // springy oil: see below
   let Ed = 0, Et = 0, Wr = 0;
 
   // shock numbers as locals for the hot loop
@@ -681,23 +755,119 @@ export function simulate(config) {
   const aerates = c.aerates, aerOnset = c.aerationOnset;
   const cavCap = c.cavitationCap;
   const posSens = c.positionSensitive;
+  const hasPath = c.accKc > 0 || c.accKr > 0;
+  const ringOverRod = c.ringArea / c.rodArea;
   const thermalMass = c.thermalMass, cooling = c.cooling;
   const invFs = 1 / CONSTANTS.frictionSmoothingMs;
+  // Springy oil. Part of the gas (oilV0 of the gas spring's ride volume) sits as a pocket in the
+  // oil above the piston instead of under it. Under the piston the pressure is the gas spring's;
+  // above it, the pocket's. Their difference on the ring area is the damping force, and that
+  // force is what pushes oil through the shims. So the shims are driven by the pocket, not
+  // directly by the shaft: a gas spring in series with the damper. Slow strokes are unchanged
+  // (the two pressures stay level and together act as the one gas spring); quick small strokes
+  // mostly squeeze and stretch the pocket. State e = how far the piston has run ahead of the oil
+  // through it, m: the pocket holds oilV0 + ring * e, the main gas loses ring * e.
+  const oilSpring = c.oilGasV0 > 0 && dampScale > 0;
+  const oilA = c.ringArea;
+  const oilV0 = hasGS ? Math.min(c.oilGasV0, 0.5 * gsV0) : c.oilGasV0;
+  const oilP0 = hasGS ? gsF0 / gsA : c.oilGasPressure;       // pressure at ride height, Pa
+  const gsVm = oilSpring && hasGS ? gsV0 - oilV0 : gsV0;      // gas left under the piston
+  const oilAg = oilSpring && hasGS ? oilA : 0;
+  const oilMin = CONSTANTS.oilGasMinRatio, atmPa = CONSTANTS.atmosphereBar * 1e5;
+  const eFloor = (oilMin - 1) * oilV0 / oilA;                 // pocket squeezed as far as it goes
+  // where the two pressures are level at compression x
+  const eLevel = (x) => {
+    if (!hasGS) return 0;
+    const q = -oilV0 * gsA * x / (gsV0 * oilA);
+    return q < eFloor ? eFloor : q;
+  };
+  // speed of oil through the shims that makes hydraulic force Fh (the force tables read backwards)
+  function valveSpeed(Fh, scale) {
+    const tb = Fh < 0 ? reb : cmp;
+    const want = (Fh < 0 ? -Fh : Fh) / scale;
+    const tf = tb.f, tnb = tb.n - 1;
+    let k = 0;
+    while (k < tnb && want > tf[k + 1]) k++;
+    const sl = tb.slope[k];
+    if (!(sl > 1e-9)) return NaN;
+    const m = tb.v[k] + (want - tf[k]) / sl;
+    return Fh < 0 ? -m : m;
+  }
+  // One step of the pocket: q = eNow + dx - dt * (oil speed through the shims at q), with the
+  // strut at compression xAt. Solved for q (Newton's method kept inside a bracket), so a small
+  // stiff pocket cannot make the run unstable. The left side rises steadily with q.
+  function stepOil(eNow, dx, xAt, dt, T_, a_) {
+    let fade = 1 - fadePerK * (T_ > fadeStart ? T_ - fadeStart : 0);
+    if (fade < fadeFloor) fade = fadeFloor;
+    let scale = dampScale * fade * (1 - aerLoss * a_);
+    if (posSens) scale *= positionFactor(c, xAt);
+    const base = eNow + dx;
+    const level = eLevel(xAt);
+    let lo = base < level ? base : level, hi = base < level ? level : base;
+    if (lo < eFloor) lo = eFloor;
+    if (hi <= lo) return lo;
+    let q = eNow < lo ? lo : (eNow > hi ? hi : eNow);
+    for (let it = 0; it < 40; it++) {
+      // pressures under and above the piston at q, and how fast each changes with q
+      let pU = oilP0, dpU = 0;
+      if (hasGS) {
+        const r = 1 - (gsA * xAt + oilA * q) / gsVm;
+        if (r > minRatio) { pU = oilP0 * Math.pow(r, -gasN); dpU = gasN * pU * oilA / (gsVm * r); }
+        else pU = oilP0 * Math.pow(minRatio, -gasN);
+      }
+      const rp = 1 + oilA * q / oilV0;
+      let pA, dpA = 0;
+      if (rp > oilMin) { pA = oilP0 * Math.pow(rp, -gasN); dpA = -gasN * pA * oilA / (oilV0 * rp); }
+      else pA = oilP0 * Math.pow(oilMin, -gasN);
+      const Fh = (pU - pA) * oilA;
+      // oil speed through the shims for that force: the force table read backwards
+      const tb = Fh < 0 ? reb : cmp;
+      const want = (Fh < 0 ? -Fh : Fh) / scale;
+      const tf = tb.f, tnb = tb.n - 1;
+      let k = 0;
+      while (k < tnb && want > tf[k + 1]) k++;
+      const sl = tb.slope[k];
+      let vd = 0, dvd = 0;
+      if (sl > 1e-9) {
+        const m = tb.v[k] + (want - tf[k]) / sl;
+        vd = Fh < 0 ? -m : m;
+        dvd = (dpU - dpA) * oilA / (sl * scale);
+      }
+      const g = q - base + dt * vd;
+      if (g > 0) hi = q; else lo = q;
+      if (g < 1e-11 && g > -1e-11) break;
+      let qn = q - g / (1 + dt * dvd);
+      if (!(qn > lo && qn < hi)) qn = 0.5 * (lo + hi);
+      if (hi - lo < 1e-12) { q = qn; break; }
+      q = qn;
+    }
+    return q;
+  }
+
+  // The pocket starts with the two pressures level, wherever the corner starts. From then on it
+  // is kept half a time step ahead of the body and wheel, so the force they feel during a step
+  // comes from the pocket as it is in the middle of that step.
+  if (oilSpring) {
+    const x0 = zu - zs, v0 = vu - vs, hStep = 1 / CONSTANTS.simHz;
+    e = stepOil(eLevel(x0), 0.5 * hStep * v0, x0 + 0.25 * hStep * v0, 0.5 * hStep, T, a);
+  }
 
   // derivative outputs (closure variables: no allocation in the loop)
   let dVs = 0, dVu = 0, dT = 0, dA = 0, pD = 0, pT = 0, pR = 0;
-  let oFd = 0, oFt = 0, oFade = 1, oCav = 0, oAcc = 0;
+  let oFd = 0, oFt = 0, oFade = 1, oCav = 0, oAcc = 0, oP = 0;
 
-  function deriv(zs_, vs_, zu_, vu_, T_, a_, zr, zrd) {
+  function deriv(zs_, vs_, zu_, vu_, T_, a_, e_, zr, zrd) {
     const x = zu_ - zs_;
     const v = vu_ - vs_;
     // springs and stops
     let F = ks * x + coilPreload;
     if (F < 0 && !coilCanPull) F = 0;
+    let pRel = 1;                       // gas pressure under the piston / its ride value
     if (hasGS) {
-      let r = 1 - gsA * x / gsV0;
+      let r = 1 - (gsA * x + oilAg * e_) / gsVm;
       if (r < minRatio) r = minRatio;
-      F += gsF0 * Math.pow(r, -gasN);
+      pRel = Math.pow(r, -gasN);
+      F += gsF0 * pRel;
     } else {
       F += rodForce;
     }
@@ -712,18 +882,47 @@ export function simulate(config) {
     const speedAbs = v < 0 ? -v : v;
     let fade = 1 - fadePerK * (T_ > fadeStart ? T_ - fadeStart : 0);
     if (fade < fadeFloor) fade = fadeFloor;
-    const tab = v < 0 ? reb : cmp;
-    const tv = tab.v, tn = tab.n - 1;
-    let i = 0;
-    while (i < tn && speedAbs > tv[i + 1]) i++;
-    let hyd = (tab.f[i] + tab.slope[i] * (speedAbs - tv[i])) * dampScale * fade * (1 - aerLoss * a_);
-    if (posSens) hyd *= positionFactor(c, x);
-    let cav = 0;
-    if (v > 0 && hyd > cavCap) { hyd = cavCap; cav = 1; }
     const u = v * invFs;
     const fr = u > 20 ? fric : (u < -20 ? -fric : fric * Math.tanh(u));
-    const Fd = (v < 0 ? -hyd : hyd) + fr;
-    const Pd = Fd * v;
+    let Fh = 0, cav = 0, Pd = 0, pTop = 0;
+    if (oilSpring) {
+      let scale = dampScale * fade * (1 - aerLoss * a_);
+      if (posSens) scale *= positionFactor(c, x);
+      let rp = 1 + oilA * e_ / oilV0;
+      const pinned = rp <= oilMin * (1 + 1e-9);
+      if (pinned) rp = oilMin;
+      const pAbove = oilP0 * Math.pow(rp, -gasN);
+      Fh = (oilP0 * pRel - pAbove) * oilA;           // + in compression, - in rebound
+      let vd = valveSpeed(Fh, scale);
+      // no usable table, or the pocket is squeezed flat: all the shaft's movement goes through the shims
+      if (vd !== vd || (pinned && v < vd)) vd = v;
+      if (pAbove < atmPa) cav = 1;
+      pTop = oilP0 * pRel > pAbove ? oilP0 * pRel : pAbove;
+      Pd = Fh * vd + fr * v;                         // heat: oil through the shims, plus seal drag
+    } else {
+      const tab = v < 0 ? reb : cmp;
+      const tv = tab.v, tn = tab.n - 1;
+      let i = 0;
+      while (i < tn && speedAbs > tv[i + 1]) i++;
+      let hyd = (tab.f[i] + tab.slope[i] * (speedAbs - tv[i])) * dampScale * fade * (1 - aerLoss * a_);
+      if (posSens) hyd *= positionFactor(c, x);
+      // the path to the accumulator: on the way in it raises the pressure in the whole strut, which
+      // also lets the piston do more; on the way back it can take no more than the gas pressure
+      let path = hasPath ? accPathForce(c, v, speedAbs) : 0;
+      const gasNow = hasGS ? gsF0 * pRel : 0;
+      if (v < 0 && path > gasNow) { path = gasNow; if (hasPath) cav = 1; }
+      // the limit follows the gas pressure, which climbs as a gas-spring strut closes up
+      const capNow = cavCap * pRel + (v > 0 ? path * ringOverRod : 0);
+      if (v > 0 && hyd > capNow) { hyd = capNow; cav = 1; }
+      Fh = v < 0 ? -hyd - path : hyd + path;
+      if (hasGS) {
+        const pMain = (gasNow + (v > 0 ? path : -path)) / gsA;       // under the piston
+        const pRing = pMain + (v > 0 ? -hyd : hyd) / c.ringArea;      // round the rod
+        pTop = pMain > pRing ? pMain : pRing;
+      }
+      Pd = (Fh + fr) * v;
+    }
+    const Fd = Fh + fr;
     const Fs = F + Fd;
     // tyre: a spring with a little damping that can only push
     const defl = zr - zu_ + d0;
@@ -741,7 +940,7 @@ export function simulate(config) {
     pD = Pd;
     pT = defl > 0 ? (Ft - kt * defl) * deflRate : 0;   // heat made in the tyre
     pR = Ft * zrd;                                     // work done by the road
-    oFd = Fd; oFt = Ft; oFade = fade; oCav = cav; oAcc = dVs;
+    oFd = Fd; oFt = Ft; oFade = fade; oCav = cav; oAcc = dVs; oP = pTop;
   }
 
   function mechEnergy(zr) {
@@ -753,7 +952,7 @@ export function simulate(config) {
   // --- running statistics (taken at the full 2000 Hz) ---------------------------------------
   const tWinEnd = Math.min(duration, tObsEnd + CONSTANTS.metricWindowAfterS);
   let peakAcc = 0, sumAcc2 = 0, sumTyre2 = 0, nWin = 0;
-  let maxX = xEq, minX = xEq, peakFd = 0, peakV = 0, minFade = 1, maxAer = 0;
+  let maxX = xEq, minX = xEq, peakFd = 0, peakV = 0, minFade = 1, maxAer = 0, peakP = 0;
   let cavSteps = 0, airSteps = 0, airStepsWin = 0, coilLooseSteps = 0, cavHold = 0, maxT = T;
 
   const mech0 = mechEnergy(rz[0]);
@@ -761,7 +960,7 @@ export function simulate(config) {
 
   for (let step = 0; step <= nSteps; step++) {
     const j = 2 * step;
-    deriv(zs, vs, zu, vu, T, a, rz[j], rzd[j]);
+    deriv(zs, vs, zu, vu, T, a, e, rz[j], rzd[j]);
 
     // statistics and output for the state at the start of this step
     const time = step * h;
@@ -780,6 +979,7 @@ export function simulate(config) {
     if (x < minX) minX = x;
     const fdAbs = oFd < 0 ? -oFd : oFd;
     if (fdAbs > peakFd) peakFd = fdAbs;
+    if (oP > peakP) peakP = oP;
     const vAbs = v < 0 ? -v : v;
     if (vAbs > peakV) peakV = vAbs;
     if (oFade < minFade) minFade = oFade;
@@ -805,15 +1005,15 @@ export function simulate(config) {
     const k1zs = vs, k1vs = dVs, k1zu = vu, k1vu = dVu, k1T = dT, k1a = dA;
     const k1D = pD, k1Tt = pT, k1R = pR;
     deriv(zs + h2 * k1zs, vs + h2 * k1vs, zu + h2 * k1zu, vu + h2 * k1vu, T + h2 * k1T, a + h2 * k1a,
-      rz[j + 1], rzd[j + 1]);
+      e, rz[j + 1], rzd[j + 1]);
     const k2zs = vs + h2 * k1vs, k2vs = dVs, k2zu = vu + h2 * k1vu, k2vu = dVu, k2T = dT, k2a = dA;
     const k2D = pD, k2Tt = pT, k2R = pR;
     deriv(zs + h2 * k2zs, vs + h2 * k2vs, zu + h2 * k2zu, vu + h2 * k2vu, T + h2 * k2T, a + h2 * k2a,
-      rz[j + 1], rzd[j + 1]);
+      e, rz[j + 1], rzd[j + 1]);
     const k3zs = vs + h2 * k2vs, k3vs = dVs, k3zu = vu + h2 * k2vu, k3vu = dVu, k3T = dT, k3a = dA;
     const k3D = pD, k3Tt = pT, k3R = pR;
     deriv(zs + h * k3zs, vs + h * k3vs, zu + h * k3zu, vu + h * k3vu, T + h * k3T, a + h * k3a,
-      rz[j + 2], rzd[j + 2]);
+      e, rz[j + 2], rzd[j + 2]);
     zs += h6 * (k1zs + 2 * k2zs + 2 * k3zs + (vs + h * k3vs));
     zu += h6 * (k1zu + 2 * k2zu + 2 * k3zu + (vu + h * k3vu));
     vs += h6 * (k1vs + 2 * k2vs + 2 * k3vs + dVs);
@@ -824,6 +1024,7 @@ export function simulate(config) {
     Ed += h6 * (k1D + 2 * k2D + 2 * k3D + pD);
     Et += h6 * (k1Tt + 2 * k2Tt + 2 * k3Tt + pT);
     Wr += h6 * (k1R + 2 * k2R + 2 * k3R + pR);
+    if (oilSpring) { const vNow = vu - vs; e = stepOil(e, h * vNow, zu - zs, h, T, a); }
   }
 
   const mechEnd = mechEnergy(rz[2 * nSteps]);
@@ -856,7 +1057,7 @@ export function simulate(config) {
       sprungKg: ms, unsprungKg: mu,
     },
     stats: {
-      peakAcc, sumAcc2, sumTyre2, nWin, maxX, minX, peakFd, peakV, minFade, maxAer, maxT,
+      peakAcc, sumAcc2, sumTyre2, nWin, maxX, minX, peakFd, peakV, minFade, maxAer, maxT, peakP,
       cavSteps, airSteps, airStepsWin, coilLooseSteps, endT: T, endAeration: a, h,
     },
     meta: {
@@ -866,6 +1067,7 @@ export function simulate(config) {
       roadEndHeightM: road.endHeightM || 0,
       bumpTravelMm: bump * 1e3, droopTravelMm: droop * 1e3, bumpStopAtMm: xStop * 1e3,
       aerates: c.aerates, cavitates: c.cavitates, hasGasSpring: !!shock.gasSpring,
+      oilGasCc: oilSpring ? oilV0 * 1e6 : 0,
       staticTyreDeflectionM: d0,
       tyreRateNmm: kt * 1e-3, tyreDampingNsPerM: ct, contactLengthM: contactLength,
       tyre: tyre ? { ...tyre } : null,
@@ -924,6 +1126,7 @@ export function metrics(run) {
     airShare,
     energyJ: run.energy.damperJ,
     peakDamperForceN: s.peakFd,
+    peakPressureBar: s.peakP > 0 ? s.peakP / 1e5 : null,   // highest oil pressure in a gas-spring strut
     peakShaftSpeedMs: s.peakV,
     endTempC: s.endT,
     peakTempC: s.maxT,
@@ -994,8 +1197,8 @@ export function warnings(m) {
  * Force-speed curve of a shock for the dyno card: arrays of speed, rebound force and compression
  * force (both as positive magnitudes), with seal friction left out.
  */
-export function dynoCurve(shock, { condition = 'new', maxSpeed = 1.5, points = 151, tempC = CONSTANTS.ambientC } = {}) {
-  const c = cachedCompile(shock, condition, null);
+export function dynoCurve(shock, { condition = 'new', maxSpeed = 1.5, points = 151, tempC = CONSTANTS.ambientC, options = null } = {}) {
+  const c = options ? compileShock(shock, condition, null, options) : cachedCompile(shock, condition, null);
   const v = new Float64Array(points), reb = new Float64Array(points), cmp = new Float64Array(points);
   let cavitatesFrom = null;
   for (let i = 0; i < points; i++) {
@@ -1008,6 +1211,25 @@ export function dynoCurve(shock, { condition = 'new', maxSpeed = 1.5, points = 1
   }
   return { v, rebound: reb, compression: cmp, cavitatesFromMs: cavitatesFrom };
 }
+
+// What the g figures feel like. The bands are the comfort ranges of ISO 2631-1 (vibration felt by
+// a seated person), turned from m/s2 into g. They are as commonly quoted, not read from the standard.
+export const G_GUIDE = Object.freeze({
+  rms: [
+    ['under 0.03 g', 'not uncomfortable'],
+    ['0.03 to 0.06 g', 'a little uncomfortable'],
+    ['0.05 to 0.10 g', 'fairly uncomfortable'],
+    ['0.08 to 0.16 g', 'uncomfortable'],
+    ['0.13 to 0.25 g', 'very uncomfortable'],
+    ['over 0.2 g', 'extremely uncomfortable'],
+  ],
+  peak: [
+    ['0.1 g', 'a lift starting to move: you notice it'],
+    ['0.3 to 0.5 g', 'a street hump at the posted speed: the body heaves, nothing bangs'],
+    ['1 g', 'for an instant you weigh double, or nothing: loose things leave the seat'],
+    ['2 g and up', 'a bang: the suspension has run onto its bump stop'],
+  ],
+});
 
 export const nmmToLbIn = (nmm) => nmm * 5.710147;
 export const lbInToNmm = (lbin) => lbin / 5.710147;

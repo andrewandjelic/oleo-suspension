@@ -320,11 +320,12 @@ export async function mountViewer(host, base = new URL('.', import.meta.url)) {
   }
 
   function frame(e) {
-    // assembled: about 0.56 m tall with the accumulator off to one side; exploded: a tall column
+    // assembled: about 0.56 m tall and 0.4 m wide with the valve and accumulator out to one side; exploded: a tall column
     const height = 0.6 + (meta.exploded_height / 1000 - 0.6) * e;
-    const target = new THREE.Vector3(0.05 + 0.04 * e, height / 2 - 0.02, 0);
-    const dist = (height / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.12
-      / Math.min(1, camera.aspect * 1.25);
+    const width = 0.46 + 0.08 * e;
+    const target = new THREE.Vector3(0.115 + 0.035 * e, height / 2 - 0.02, 0);
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const dist = Math.max(height / 2 / t, width / 2 / (t * camera.aspect)) * 1.12;
     const dir = new THREE.Vector3(0.42, 0.22, 1).normalize();
     controls.target.copy(target);
     camera.position.copy(target).addScaledVector(dir, dist);

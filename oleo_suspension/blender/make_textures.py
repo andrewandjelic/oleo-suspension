@@ -7,6 +7,8 @@
 - strut label.png      our own data and warning label on the strut body
 - seal head etch.png   laser-etched ring text on the seal head (white = etched, on transparent)
 - bolt 8.8.png, bolt 12.9.png   property-class marks for bolt heads
+- valve mark.png      the stamped marks on the damping valve's body, after the photograph in HYDAC's DV/DRV
+                       catalogue sheet (maker, pressure, the valve symbol between A and B, the type code)
 - braid height.png, braid colour.png   tileable stainless braid for the hose
 """
 import math
@@ -99,7 +101,7 @@ def seal_head_etch(r_in=20.9, r_out=25.1):
     f = font("bahnschrift.ttf", 2.55)
     half = W // 2
     for i, text in enumerate(("N2 ONLY  \u2022  RIDE 25 BAR  \u2022  \u00d831.5 ROD",
-                              "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V2")):
+                              "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V4")):
         d.text((i * half + half // 2, H // 2), text, font=f, fill=(255, 255, 255, 255), anchor="mm")
     im.save(OUT / "seal head etch.png")
     return W / H
@@ -138,8 +140,37 @@ def braid(n=1024, cells=8, wires=6):
     Image.fromarray(col, "RGB").save(OUT / "braid colour.png")
 
 
+def valve_mark(w_mm=18.0, h_mm=64.0):
+    """Stamped marks for one flat of the valve body, drawn to be read with the body upright: A (inlet)
+    at the top, B at the bottom. The picture is w_mm x h_mm."""
+    W, H = int(h_mm * PX), int(w_mm * PX)            # drawn lying down, turned at the end
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white = (255, 255, 255, 255)
+    d.text((int(3 * PX), int(5.2 * PX)), "HYDAC", font=font("arialbi.ttf", 4.6), fill=white, anchor="lm")
+    d.text((int(26 * PX), int(5.2 * PX)), "5000 psi", font=font("arial.ttf", 3.6), fill=white, anchor="lm")
+    d.text((int(3 * PX), int(12.6 * PX)), "DRV-12-01.X/12", font=font("arial.ttf", 3.9), fill=white, anchor="lm")
+    # the symbol: a box with a throttle and a check valve, A on its left and B on its right
+    x0, y0, x1, y1 = int(46 * PX), int(2.5 * PX), int(56 * PX), int(15.5 * PX)
+    lw = int(0.35 * PX)
+    d.rectangle((x0, y0, x1, y1), outline=white, width=lw)
+    ym, yc = int(6.2 * PX), int(12.2 * PX)
+    d.line((x0, ym, x1, ym), fill=white, width=lw)
+    d.arc((x0 + int(2.5 * PX), ym - int(4.2 * PX), x1 - int(2.5 * PX), ym - int(0.6 * PX)), 20, 160, fill=white, width=lw)
+    d.arc((x0 + int(2.5 * PX), ym + int(0.6 * PX), x1 - int(2.5 * PX), ym + int(4.2 * PX)), 200, 340, fill=white, width=lw)
+    d.line((x0, yc, x0 + int(3.6 * PX), yc), fill=white, width=lw)
+    d.line((x1 - int(3.2 * PX), yc, x1, yc), fill=white, width=lw)
+    d.ellipse((x0 + int(4.2 * PX), yc - int(1.0 * PX), x0 + int(6.2 * PX), yc + int(1.0 * PX)), outline=white, width=lw)
+    d.line((x0 + int(3.6 * PX), yc - int(1.6 * PX), x0 + int(5.4 * PX), yc, x0 + int(3.6 * PX), yc + int(1.6 * PX)), fill=white, width=lw)
+    d.text((x0 - int(3.2 * PX), int(9 * PX)), "A", font=font("arial.ttf", 4.4), fill=white, anchor="mm")
+    d.text((x1 + int(3.2 * PX), int(9 * PX)), "B", font=font("arial.ttf", 4.4), fill=white, anchor="mm")
+    im = im.filter(ImageFilter.GaussianBlur(1.2)).rotate(-90, expand=True)
+    im.save(OUT / "valve mark.png")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    valve_mark()
     hydac_label()
     strut_label()
     aspect = seal_head_etch()

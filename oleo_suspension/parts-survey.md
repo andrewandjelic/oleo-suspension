@@ -139,3 +139,39 @@ published for the reservoirs. Bore of a 2.0 body: not stated on any page read.
 - https://service.ridefox.com/pages/motorsports
 - https://en.wikipedia.org/wiki/Self-levelling_suspension
 - https://www.defender2.net/forum/topic99379.html
+
+## Version 4 additions (searched 13 December 2026)
+
+What was looked for: a damping adjuster between the strut and the accumulator, a line big enough for the
+rod's flow (about 47 l/min at 1 m/s), a low-friction rod seal, a softer piston, and a way to get a bypass zone.
+
+### Valve at the accumulator
+
+| Part | Number | Price | Notes |
+|---|---|---|---|
+| Throttle check valve, SAE-8, 350 bar, 90 l/min | HYDAC DRV-12-01.X/12 (705546) | $120.57 in a search result at Motion (the page asks for a quote); $134.05 seen elsewhere | **chosen.** 73 mm long, 35 mm across flats, 0.64 kg, check opens at 0.5 bar, about 1 bar at 40 l/min in free flow. [Sheet](https://www.hydac.com/media/local_resources_usa/downloads/catalog/accessories/accessories-valves-pdfs/dv_drv.pdf) |
+| Same kind of valve | Parker F1020S | $173 to $241 | 57 l/min, 101.6 mm long |
+| Same kind of valve | Prince WFC-800 | about $51 | sizes not found |
+| Blow-off round the needle | Sun RDDA-LAN cartridge $51.30 in an FAJ body $30.30; assembled RDDA-LAN-FEJ $98.60 | | aluminium body rated 210 bar; tees in parallel. No one inline body has both a needle and a blow-off |
+| Shock-style adjuster | Fox 815-00-074 nine-click reservoir cap | $165 | fits a Fox reservoir, not a hose |
+| Shock-style reservoir with adjuster | Fox 810-03-001-KIT, 2.5 x 8 DSC | $375 | -8 O-ring outlet |
+
+### Line
+
+| Part | Number | Price | Notes |
+|---|---|---|---|
+| Banjo M16 x 1.5 to -8 AN | Vibrant 11535 | $34.20 | **chosen**, aluminium, bore and rating not stated. Pegasus 3265-50 is $35.39. No -10 banjo for M16 found |
+| Hose, 1/2 in two-wire, -8 JIC swivels, 4,000 psi | Magister HHA-D08-08-FJS-12 | $20.00 | **chosen**, 12 in, out of stock when checked |
+| PTFE hose | -8: 2,000 psi; -10: 1,500 psi | | too low for a line that sees 95 bar and more |
+| Fitting bores | Brennan -6: 0.297 in; -8: 0.391 in. PTFE crimp nipples -6: 0.287 in; -8: 0.380 in | | the -6 line of v3 was the tight spot |
+| Union and elbow | Brennan 6464-08-08-O, 6801-08-08-NWO | not read | **chosen**; straight adapter 6400-08-08-O is $1.79 |
+
+### Seal, shaft, piston, bypass
+
+| Part | Number | Price | Notes |
+|---|---|---|---|
+| PTFE rod seal for a 1.250 in rod | CRC KR-12502 | $24.56 | **chosen.** Housing 1.671 in, groove 0.166 in, 5,000 psi, 12 ft/s, -40 to 220 °F. McMaster 1396N3 has the same groove. Rod must be 1.247 to 1.250 in; the Fox shaft is listed 1.240 in |
+| Wiper | McMaster 9422K26 | not read | groove 1.615 in, from a search result; the Fox kit's wiper is used instead |
+| Coated shaft | none sold in 1-1/4 in (no Kashima, no DLC) | | coating a customer's shaft with DLC: about $125 to $200, from forum posts |
+| Digressive piston for a 1.834 in bore | none found | | done with shim preload on the stock piston |
+| Bypass body or sleeve for a 2.0 shock | none sold alone | | Fox describes grooves in the body, a ported inner body, or outside tubes; no sizes published. Grooves are cut here |

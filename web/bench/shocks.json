@@ -772,9 +772,9 @@
   },
   {
     "id": "diy-oleo-remote",
-    "name": "DIY oleo strut, remote reservoir (0.32 L)",
+    "name": "DIY oleo strut v3, as first drawn",
     "maker": "This project",
-    "line": "v1 concept: 46.6 mm bore, 31.5 mm hollow rod, 0.32 L accumulator on a hose",
+    "line": "v3: 46.6 mm bore, 31.5 mm hollow rod, 0.32 L accumulator on a -6 hose, stock Fox rod seal",
     "construction": "oleo-pneumatic strut",
     "projectDesign": true,
     "pistonDiameterMm": 46.6,
@@ -843,11 +843,16 @@
     "fadePerK": 0.0006,
     "aerationOnsetMs": null,
     "priceUsdEach": 902,
-    "priceNote": "parts per corner, accumulator and hose included; see the parts list",
+    "priceNote": "parts per corner for the v3 parts list, accumulator and hose included",
     "adjustable": "gas pressure sets ride height; shim stack can be re-valved",
     "dataQuality": "estimated from class",
     "sources": [],
-    "notes": "The project's own design, not built. The rod is the gas spring: 25 bar on the 31.5 mm rod carries about 1950 N at ride height, so the coil is unloaded by that much and the car sits at the same height. Gas volume at ride height 190 cc: the most a 0.32 L accumulator can hold at ride height and still reach 148 mm of droop without emptying. Damping is assumed equal to the Fox 2.0 shim-stack estimate, although the large rod leaves a smaller rebound area, so the real valving will need its own shim stack. Friction is 120 N for the big rod seal. The gas is separated from the oil, so it does not aerate. Large thermal mass: strut, hose and accumulator oil."
+    "notes": "The project's own design, not built. The rod is the gas spring: 25 bar on the 31.5 mm rod carries about 1950 N at ride height, so the coil is unloaded by that much and the car sits at the same height. Gas volume at ride height 190 cc: the most a 0.32 L accumulator can hold at ride height and still reach 148 mm of droop without emptying. Damping is assumed equal to the Fox 2.0 shim-stack estimate, although the large rod leaves a smaller rebound area, so the real valving will need its own shim stack. Friction is 120 N for the big rod seal. The gas is separated from the oil, so it does not aerate. Large thermal mass: strut, hose and accumulator oil. The hose and fittings between the strut and the accumulator are counted as one 5.6 mm sharp-edged hole each way, my estimate from their listed bores (8 mm stem bore, one 5 mm cross drilling, a 7.3 mm hose nipple, a 7.5 mm adapter). This rod pushes 46 % of what the piston sweeps through that line, so the line itself damps fast hits and raises the oil pressure in the strut.",
+    "accPath": {
+      "compressionHoleMm": 5.6,
+      "returnHoleMm": 5.6,
+      "adjustable": false
+    }
   },
   {
     "id": "diy-oleo-emulsion",
@@ -921,11 +926,113 @@
     "coolingWperK": 10,
     "fadePerK": 0.0008,
     "aerationOnsetMs": 1.5,
+    "oilGasCc": 10,
     "priceUsdEach": null,
     "priceNote": "not costed",
     "adjustable": "gas pressure sets ride height; shim stack can be re-valved",
     "dataQuality": "estimated from class",
     "sources": [],
-    "notes": "The project's own design, not built. Same strut with the gas held inside it (190 cc at ride height) instead of in a remote accumulator, as in a Fox air shock. Gas and oil share the chamber, so it is an emulsion shock: modelled with a mild aeration onset of 1.5 m/s. The smaller gas volume makes the gas spring rise faster. Damping, friction and thermal figures are estimates as for the remote version."
+    "notes": "The project's own design, not built. Same strut with the gas held inside it (190 cc at ride height) instead of in a remote accumulator, as in a Fox air shock. Gas and oil share the chamber, so it is an emulsion shock: modelled with a mild aeration onset of 1.5 m/s, and with springy oil: 10 cc of gas mixed into the oil above the piston (my assumption, about a tenth of that oil; nobody publishes a figure), which softens quick small strokes and leaves slow ones alone. The smaller gas volume makes the gas spring rise faster. Damping, friction and thermal figures are estimates as for the remote version."
+  },
+  {
+    "id": "diy-oleo-tuned",
+    "name": "DIY oleo strut v4: low-friction seal, bypass zone, accumulator valve",
+    "maker": "This project",
+    "line": "v4: PTFE rod seal, softer shim stack, bypass grooves round ride height, HYDAC needle valve at the accumulator, -8 hose",
+    "construction": "oleo-pneumatic strut",
+    "projectDesign": true,
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 31.5,
+    "gasPressureBar": 25,
+    "gasSpring": {
+      "rodDiameterMm": 31.5,
+      "pressureRideBar": 25,
+      "gasVolumeRideCc": 190
+    },
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        880
+      ],
+      [
+        0.52,
+        1450
+      ],
+      [
+        1.0,
+        2200
+      ],
+      [
+        1.5,
+        2900
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        180
+      ],
+      [
+        0.26,
+        300
+      ],
+      [
+        0.52,
+        430
+      ],
+      [
+        1.0,
+        600
+      ],
+      [
+        1.5,
+        760
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 3200,
+    "coolingWperK": 15,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": 993,
+    "priceNote": "parts per corner, accumulator, valve and hose included; see the parts list",
+    "adjustable": "valve at the accumulator (a knob); gas pressure sets ride height; shim stack can be re-valved",
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "HYDAC DV/DRV flow control valves, catalogue sheet",
+        "url": "https://www.hydac.com/media/local_resources_usa/downloads/catalog/accessories/accessories-valves-pdfs/dv_drv.pdf"
+      },
+      {
+        "label": "CRC KR-12502 PTFE rod seal",
+        "url": "https://crconline.com/itemdetail/KR-12502"
+      }
+    ],
+    "notes": "The project's current design, not built. It is the v3 strut with four changes aimed at small bumps. 1. Rod seal friction 60 N instead of 120 N, for a bronze-filled PTFE seal (CRC KR-12502) in place of Fox's urethane U-cup: the 60 N is my assumption, nobody lists a drag figure. 2. A softer, more digressive shim stack: compression about 40 % and rebound about 70 % of the v3 forces at 1 m/s. 3. A bypass zone: grooves in the bore let oil past the piston for the first quarter of travel either side of ride height, modelled as 55 % of the shim force there, rising to 160 % over the last quarter. 4. A needle valve with a free-return check (HYDAC DRV-12) between the strut and the accumulator. The line and valve are modelled as one sharp-edged hole each way: force = k x speed squared, so it does little on washboard and a lot on a hard hit. The slider is that hole's size going in, 3 to 6 mm; 6 mm is the valve wide open, where the -8 line, the stem's drillings and the valve body are what is left (my estimate from listed bores and HYDAC's free-flow figure of about 1 bar at 40 l/min). Which knob position gives which hole has to be found on the car: HYDAC's curves are in turns, and I have not converted them. The peak oil pressure column is the price of this valve: closing it raises the pressure in the whole strut on a hard hit. Damping, friction, groove effect and thermal figures are all estimates.",
+    "positionSensitive": {
+      "midFraction": 0.25,
+      "midFactor": 0.55,
+      "endFraction": 0.25,
+      "endFactor": 1.6
+    },
+    "accPath": {
+      "compressionHoleMm": 5.0,
+      "returnHoleMm": 6.0,
+      "minHoleMm": 3.0,
+      "maxHoleMm": 6.0,
+      "adjustable": true
+    }
   }
 ]

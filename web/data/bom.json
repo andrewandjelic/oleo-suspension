@@ -1,6 +1,6 @@
 {
  "currency": "USD",
- "checked": "12 December 2026",
+ "checked": "13 December 2026",
  "reference": {
   "name": "Nimbus Erebus V1.1, set of four",
   "price": 5880,
@@ -35,7 +35,7 @@
      ]
     },
     {
-     "part": "Body tube, 2.0 in, 1.834 in bore, 13.1 in long, aluminium",
+     "part": "Body tube, 2.0 in, 1.834 in bore, 13.1 in long, aluminium, with bypass grooves cut in",
      "kind": "modified",
      "number": "Fox 207-14-080",
      "qty": 1,
@@ -43,14 +43,14 @@
      "basis": "listed",
      "seller": "Carver Performance",
      "url": "https://carverperformance.com/fox-replacement-shock-body-2-0-bore-13-100-length-207-14-080",
-     "note": "Cut to 308 mm. Threaded at both ends for Fox's caps; the seller does not state the thread, so the end cap and seal head get finished with the tube in hand. On backorder when checked.",
+     "note": "Cut to 308 mm, then four grooves are cut in the bore, 4 mm wide, 0.8 mm deep and about 71 mm long, round where the piston sits at ride height. The groove sizes are this project's choice: nobody publishes theirs. Threaded at both ends for Fox's caps; the seller does not state the thread, so the end cap and seal head threads are assumed.",
      "icon": "body",
      "model": [
       "body tube"
      ]
     },
     {
-     "part": "Seal head (bearing assembly) for the 1-1/4 in shaft",
+     "part": "Seal head (bearing assembly) for the 1-1/4 in shaft, groove re-cut for the PTFE seal",
      "kind": "modified",
      "number": "Fox 812-07-004-KIT",
      "qty": 1,
@@ -58,7 +58,7 @@
      "basis": "listed",
      "seller": "Kartek",
      "url": "https://www.kartek.com/parts/20-series-bearing-assemblies-1-14-shaft.html",
-     "note": "Comes with the bushing fitted. Fox holds it in with a snap ring; the model shows a screwed-in one with spanner slots, which would be made instead.",
+     "note": "Comes with the bushing fitted. A groove 1.671 in across and 0.166 in wide is cut in it for the PTFE seal below. Fox does not publish the head's inside sizes: if there is too little metal, a new head is turned from 6061 bar and the bushing pressed across. Fox holds it in with a snap ring; the model shows a screwed-in one with spanner slots.",
      "icon": "seal-head",
      "model": [
       "seal head",
@@ -66,7 +66,7 @@
      ]
     },
     {
-     "part": "Seal kit: rod seal, two wipers, O-ring",
+     "part": "Seal kit: wipers and O-rings",
      "kind": "bought",
      "number": "Fox 803-00-006-A",
      "qty": 1,
@@ -74,12 +74,27 @@
      "basis": "listed",
      "seller": "Kartek",
      "url": "https://www.kartek.com/parts/fox-20-air-shock-or-bump-stop-standard-o-ring-rebuild-kits-for-1-14-shaft-emulsion-no-reservoir.html",
-     "note": "",
+     "note": "Its rod seal, a urethane U-cup, is replaced by the PTFE seal below. The wipers and O-rings are used.",
      "icon": "seals",
      "model": [
-      "rod seal",
       "rod wiper",
       "seal head o-ring"
+     ]
+    },
+    {
+     "part": "Low-friction rod seal: bronze-filled PTFE ring on an O-ring, for a 1.250 in rod",
+     "kind": "bought",
+     "number": "CRC KR-12502",
+     "qty": 1,
+     "each": 24.56,
+     "basis": "listed",
+     "seller": "CRC Distribution",
+     "url": "https://crconline.com/itemdetail/KR-12502",
+     "note": "Slides on the rod with far less drag than a rubber lip. Rated 5,000 psi, -40 to 220 °F (104 °C). Made for a rod of 1.247 to 1.250 in; the Fox shaft is listed at 1.240 in, so measure the shaft before ordering. A leak here loses the gas charge.",
+     "icon": "ptfe-seal",
+     "model": [
+      "rod seal",
+      "rod seal energiser"
      ]
     },
     {
@@ -121,7 +136,7 @@
      "basis": "listed",
      "seller": "Kartek",
      "url": "https://www.kartek.com/parts/fox-shocks-rebound-or-compression-valving-shims-0010-thick-1250-outside-diameter-0504-id.html",
-     "note": "Six compression, five rebound. One page per size; buy spares a thickness either side for tuning.",
+     "note": "Six compression, five rebound. One page per size; buy spares a thickness either side for tuning. The small-bump setup runs a softer compression stack than drawn: which leaves is found on a shock dyno or by trial.",
      "icon": "shims",
      "model": [
       "compression shim 1",
@@ -156,7 +171,7 @@
      "basis": "bar stock, estimate",
      "seller": "Speedy Metals (4140 bar)",
      "url": "https://speedymetals.com/p-68-42r75.aspx",
-     "note": "Turned and drilled from 4140 steel. It plugs the rod, goes up through the turret and carries the oil to the banjo. The linked 3/4 in bar is an example; this part needs 1-3/4 in.",
+     "note": "Turned and drilled from 4140 steel. It plugs the rod, goes up through the turret and carries the oil to the banjo through an 8 mm bore and two 5.5 mm cross drillings. The linked 3/4 in bar is an example; this part needs 1-3/4 in.",
      "icon": "top-adapter",
      "model": [
       "rod top adapter"
@@ -314,15 +329,74 @@
      ]
     },
     {
-     "part": "Hose, -6 PTFE in stainless braid, 12 in, 2,500 psi",
+     "part": "Throttle check valve, SAE-8 ports, 350 bar: the damping adjuster",
      "kind": "bought",
-     "number": "Aeroquip 1PCH1",
+     "number": "HYDAC DRV-12-01.X/12 (705546)",
      "qty": 1,
-     "each": 50.29,
+     "each": 120.57,
+     "basis": "seen in a search result; the page asks for a quote",
+     "seller": "Motion",
+     "url": "https://www.motion.com/products/sku/03900901",
+     "note": "A needle valve with a one-way bypass. Oil pushed to the accumulator passes the needle, set by the knob; oil coming back lifts the check and returns freely. Rated 90 l/min, steel body, 0.64 kg, 73 mm long. A set screw locks the knob. Parker F1020S and Prince WFC-800 are the same kind of valve.",
+     "icon": "damping-valve",
+     "model": [
+      "damping valve",
+      "damping valve spindle",
+      "damping valve knob"
+     ]
+    },
+    {
+     "part": "Union, SAE-8 O-ring boss both ends, steel",
+     "kind": "bought",
+     "number": "Brennan 6464-08-08-O",
+     "qty": 1,
+     "each": 4,
+     "basis": "estimate (the price would not load)",
+     "seller": "Hydraulic Supply",
+     "url": "https://www.hydraulic-supply.com/6464-08-08-o.html",
+     "note": "Stands the valve on the accumulator's oil port. Its 0.391 in bore passes the flow.",
+     "icon": "union",
+     "model": [
+      "valve union"
+     ]
+    },
+    {
+     "part": "Elbow, 90 degrees, SAE-8 O-ring boss to -8 JIC, steel",
+     "kind": "bought",
+     "number": "Brennan 6801-08-08-NWO",
+     "qty": 1,
+     "each": 6,
+     "basis": "estimate (the price would not load)",
+     "seller": "Hydraulic Supply",
+     "url": "https://www.hydraulic-supply.com/6801-08-08-nwo.html",
+     "note": "Turns the hose into the top of the valve.",
+     "icon": "elbow",
+     "model": [
+      "valve elbow"
+     ]
+    },
+    {
+     "part": "Option: blow-off valve round the needle valve",
+     "kind": "bought",
+     "number": "Sun RDDA-LAN in an FEJ body",
+     "qty": 0,
+     "each": 98.6,
      "basis": "listed",
-     "seller": "Zoro",
-     "url": "https://www.zoro.com/aeroquip-ptfe-hose-516-idx12-in-l-ss-2500-psi-1pch1/i/G2785763/",
-     "note": "Female swivel both ends. The same hose with brass ends is $28.",
+     "seller": "Sun Hydraulics",
+     "url": "https://www.sunhydraulics.com/model/RDDA",
+     "note": "A relief valve teed in beside the needle valve, to cap the oil pressure on the hardest hits. Its aluminium body is rated 210 bar. Not drawn in the model.",
+     "pict": "valve"
+    },
+    {
+     "part": "Hose assembly, 1/2 in two-wire hydraulic hose, -8 JIC female swivel both ends, 4,000 psi",
+     "kind": "bought",
+     "number": "Magister HHA-D08-08-FJS-12",
+     "qty": 1,
+     "each": 20.0,
+     "basis": "listed (out of stock when checked)",
+     "seller": "Magister Hydraulics",
+     "url": "https://www.magisterhyd.com/product/hydraulic-hose-assembly-1-2-id-x-12-length-jic-swivel-female/",
+     "note": "A size up from the -6 hose of the last version, because this rod pushes about 47 litres a minute at 1 m/s. The linked one is 12 in long; the model's run is about 215 mm, which any hydraulic hose shop crimps to length. PTFE hose in this size is only rated 2,000 psi.",
      "icon": "hose",
      "model": [
       "hose",
@@ -331,15 +405,15 @@
      ]
     },
     {
-     "part": "Banjo, M16 x 1.5 to -6, with two washers",
+     "part": "Banjo, M16 x 1.5 to -8 AN, with two washers",
      "kind": "bought",
-     "number": "Vibrant 11525",
+     "number": "Vibrant 11535",
      "qty": 1,
-     "each": 66.45,
+     "each": 34.2,
      "basis": "listed",
-     "seller": "Zoro",
-     "url": "https://www.zoro.com/vibrant-performance-11525-16-mm-x-15-metric-to-6an-male-banjo-fitting-aluminum-plus-2-washers-11525/i/G304012614/",
-     "note": "Aluminium. A steel one exists (Kimball Midwest 3069X6X16) but its price needs a login.",
+     "seller": "GoTurbo",
+     "url": "https://goturbo.net/vib11535-vibrant-8an-male-banjo-fitting-16mm-x-1-5-metric-aluminum-2-washers-11535",
+     "note": "Aluminium, and neither its bore nor its pressure rating is stated. The hardest hits put about 110 bar in this line, so check it, or have a steel one made, before trusting it.",
      "icon": "banjo",
      "model": [
       "banjo eye",
@@ -360,21 +434,6 @@
      "icon": "cap-nut",
      "model": [
       "banjo cap nut"
-     ]
-    },
-    {
-     "part": "Adapter, SAE-8 O-ring boss to -6 JIC, steel",
-     "kind": "bought",
-     "number": "Brennan 6400-06-08-O",
-     "qty": 1,
-     "each": 1.68,
-     "basis": "listed",
-     "seller": "Hydraulic Supply",
-     "url": "https://www.hydraulic-supply.com/6400-06-08-o.html",
-     "note": "3/4-16 male with its O-ring into the accumulator, 9/16-18 male cone to the hose. 6,000 psi.",
-     "icon": "adapter",
-     "model": [
-      "accumulator adapter"
      ]
     }
    ]

@@ -20,7 +20,7 @@ import numpy as np
 import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V2 = ROOT / "v3"             # the current model version
+V2 = ROOT / "v4"             # the current model version
 OUT = ROOT / "web" / "model"
 FOLDER = "remote reservoir"
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
@@ -43,6 +43,7 @@ PBR = {
     "bronze": ((0.62, 0.43, 0.17), 1.0, 0.42, "Bronze-backed PTFE"),
     "stainless": ((0.78, 0.78, 0.78), 1.0, 0.3, "Stainless steel"),
     "braid": ((0.70, 0.71, 0.72), 1.0, 0.46, "PTFE hose, stainless braid"),
+    "rubber hose": ((0.03, 0.03, 0.032), 0.0, 0.66, "Synthetic rubber cover"),
     "rubber": ((0.02, 0.02, 0.022), 0.0, 0.62, "Nitrile rubber"),
     "urethane amber": ((0.78, 0.42, 0.04), 0.0, 0.36, "Polyurethane"),
     "urethane blue": ((0.03, 0.16, 0.55), 0.0, 0.38, "Polyurethane"),
@@ -58,9 +59,10 @@ PBR = {
 
 # what each part is, where it comes from: first match on the start of the part name wins
 INFO = [
-    ("rod top adapter", "Top stem", "Screws into the top of the hollow rod and passes up through the turret. It is drilled through, so the oil reaches the hose through it, and its M16 tip is the banjo bolt.", "Make: turned from 4140 steel"),
+    ("rod top adapter", "Top stem", "Screws into the top of the hollow rod and passes up through the turret. It is drilled through, with two cross drillings at the banjo, so the oil reaches the hose through it. Its M16 tip is the banjo bolt.", "Make: turned from 4140 steel"),
     ("rod bushing", "Rod bushing", "Split bronze-backed PTFE bush that guides the rod in the seal head.", "Buy: Fox DU bearing 1-1/4 in"),
-    ("rod seal", "Rod seal", "U-cup seal. It holds the full gas pressure in, so it is the part that decides how long a charge lasts.", "Buy: Fox air shock rebuild kit"),
+    ("rod seal energiser", "Seal O-ring", "The rubber ring behind the PTFE seal. It presses the seal onto the rod and seals the groove.", "Buy: comes with the CRC KR-12502 seal"),
+    ("rod seal", "Low-friction rod seal", "A bronze-filled PTFE ring that slides on the rod with far less drag than a rubber lip. It holds the gas pressure in. Made for a 1.250 in rod; the Fox shaft is listed at 1.240 in, so the fit has to be checked.", "Buy: CRC KR-12502"),
     ("rod wiper", "Rod wiper", "Keeps grit off the rod seal.", "Buy: Fox air shock rebuild kit"),
     ("rod", "Hollow chrome rod", "This is the spring. Gas pressure times the rod's 7.79 cm2 section carries the car, and the oil the rod displaces is what squeezes the gas.", "Buy: Fox 2.0 air shock shaft, 1.240 in OD x 1.000 in ID"),
     ("piston stem", "Piston stem", "Plugs the bottom of the hollow rod and carries the piston and both shim stacks.", "Make: turned from 4140 steel (the Fox shaft kit has one welded in)"),
@@ -72,11 +74,11 @@ INFO = [
     ("rebound shim", "Rebound shim", "One leaf of the stack that bends open when the wheel moves down.", "Buy: 0.504 in bore valve shims"),
     ("rebound clamp", "Clamp washer", "Backs the smallest rebound shim.", "Buy: with the shim set"),
     ("bottom-out cushion", "Bottom-out cushion", "Cellular urethane bump rubber for the last of the stroke, on top of the gas spring's own rise.", "Buy: 1-1/4 in shaft bump rubber"),
-    ("body tube", "Body tube", "Honed 46.6 mm bore (assumed), threaded both ends. Full of oil at ride pressure.", "Buy: Fox 2.0 smooth body tube, cut to length"),
+    ("body tube", "Body tube with bypass grooves", "Honed 46.6 mm bore (assumed), threaded both ends, full of oil at ride pressure. Four shallow grooves are cut in the bore round the piston's ride position: for the first quarter of travel either way oil slips past the piston, so small bumps meet less damping.", "Buy and modify: Fox 2.0 smooth body tube, cut to length, grooves cut in the bore"),
     ("end cap o-ring", "End cap O-ring", "Static seal at the bottom of the body.", "Buy: standard O-ring"),
     ("seal head o-ring", "Seal head O-ring", "Static seal at the top of the body.", "Buy: standard O-ring"),
     ("end cap", "End cap and lower stem", "Closes the bottom of the body. Its stem is the pin that goes through the axle bracket.", "Make: turned from 6061 or 4140"),
-    ("seal head", "Seal head", "Screws into the top of the body and holds the bushing, seal and wiper. Slots for a pin spanner.", "Buy: Fox bearing assembly for the 1-1/4 in shaft"),
+    ("seal head", "Seal head", "Screws into the top of the body and holds the bushing, seal and wiper. A groove is cut in it for the catalogue PTFE seal.", "Buy and modify: Fox bearing assembly, groove re-cut; or turned new from 6061 if the Fox head has too little metal"),
     ("top-out spacer", "Top-out spacer", "Stops the piston short of the seal head at full droop.", "Make: acetal, or from the rebuild kit"),
     ("lower cup", "Cup washer", "Holds a bush on the lower pin.", "Buy: Defender shock washer kit"),
     ("upper cup", "Cup washer", "Holds a bush on the top stem.", "Buy: Defender shock washer kit"),
@@ -87,12 +89,16 @@ INFO = [
     ("lower nut", "Lower nut", "Nyloc nut on the lower pin.", "Buy: standard nut"),
     ("upper nut", "Upper nut", "Clamps the top bushes.", "Buy: standard nut"),
     ("banjo washer", "Copper washer", "Seals one face of the banjo.", "Buy: M16 copper washer"),
-    ("banjo eye", "Banjo fitting", "Takes the oil from the hollow stem out sideways to the hose. The rod end does not move with the wheel, so the hose barely flexes.", "Buy: M16 banjo to -6 hose"),
+    ("banjo eye", "Banjo fitting", "Takes the oil from the hollow stem out sideways to the hose. The rod end does not move with the wheel, so the hose barely flexes.", "Buy: Vibrant 11535, M16 x 1.5 banjo to -8 AN"),
     ("banjo cap nut", "Banjo cap nut", "Closes the top of the hollow stem and clamps the banjo.", "Make or buy: M16 domed nut"),
-    ("hose collar", "Hose ferrule", "Crimped end of the hose.", "Buy: with the hose"),
-    ("hose end", "Hose end", "Swivel nut end at the accumulator.", "Buy: -6 JIC hose end"),
-    ("hose", "High-pressure hose", "PTFE core with a stainless braid, -6 size. It carries oil, not gas.", "Buy: -6 PTFE braided hose, made up to length"),
-    ("accumulator adapter", "Accumulator adapter", "SAE-8 O-ring boss (3/4-16) to -6 JIC.", "Buy: hydraulic adapter"),
+    ("hose collar", "Hose end, strut side", "Swivel nut and crimped ferrule on the banjo's -8 thread.", "Buy: part of the hose assembly"),
+    ("hose end", "Hose end, valve side", "Swivel nut and crimped ferrule on the elbow's -8 cone.", "Buy: part of the hose assembly"),
+    ("hose", "Hydraulic hose", "1/2 in two-wire rubber hydraulic hose rated 4000 psi, -8 JIC swivel ends. It carries oil, not gas. It is a size up from v3's hose because this rod pushes a lot of oil: about 47 litres a minute at 1 m/s.", "Buy: 1/2 in SAE 100R2 hose assembly, made to length (about 215 mm)"),
+    ("valve elbow", "Elbow", "90 degree fitting from the valve's inlet to the hose: SAE-8 O-ring boss to -8 JIC.", "Buy: Brennan 6801-08-08-NWO"),
+    ("damping valve knob", "Valve knob", "Turn it to set how hard the strut resists a big hit. A set screw locks it, and the scale on its edge lets a setting be repeated.", "Part of the valve"),
+    ("damping valve spindle", "Valve spindle", "Carries the needle that throttles the oil.", "Part of the valve"),
+    ("damping valve", "Accumulator valve", "A needle valve with a one-way bypass, between the strut and the accumulator. Oil pushed towards the accumulator has to pass the needle; oil coming back lifts the check valve and returns freely. Rated 350 bar, 90 l/min.", "Buy: HYDAC DRV-12-01.X/12, part 705546"),
+    ("valve union", "Union", "Short male-to-male fitting that stands the valve on the accumulator's oil port (SAE-8 O-ring boss both ends).", "Buy: Brennan 6464-08-08-O"),
     ("accumulator clamp ring", "Diaphragm clamp ring", "Holds the edge of the diaphragm inside the shell (drawn from HYDAC's cutaway picture).", "Part of the accumulator"),
     ("accumulator diaphragm", "Diaphragm", "Rubber wall between the oil and the nitrogen. The gas can never mix into the oil.", "Part of the accumulator"),
     ("accumulator valve plate", "Valve plate", "Metal button that closes the oil port if the accumulator empties.", "Part of the accumulator"),
@@ -113,7 +119,7 @@ INFO = [
     ("axle spring seat", "Axle spring seat", "Stand-in for the seat on the axle.", "On the car"),
 ]
 CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
-GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt")
+GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt", "damping valve", "valve union", "valve elbow")
 LOWER = ("lower cup", "lower bush", "lower isolation", "lower nut", "axle")
 SHIMS_C = [f"compression shim {i}" for i in range(6, 0, -1)]
 SHIMS_R = [f"rebound shim {i}" for i in range(1, 6)]
@@ -121,14 +127,16 @@ EXPLODE_ORDER = (
     ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
      "end cap", "end cap o-ring", "body tube", "piston nut", "rebound clamp washer"] + SHIMS_R[::-1] +
     ["piston wear band", "piston"] + SHIMS_C[::-1] + ["compression clamp washer", "piston stem", "rod", "top-out spacer",
-     "rod bushing", "seal head o-ring", "seal head", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
+     "rod bushing", "seal head o-ring", "seal head", "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
      "upper cup washer 1", "upper bush 1", "upper isolation washer", "upper bush 2", "upper cup washer 2", "upper nut",
      "banjo washer 1", "banjo eye", "banjo washer 2", "banjo cap nut"])
-RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye"}
-ACC_OUT = {"hose end": (40, 0), "accumulator adapter": (85, 0), "accumulator": (150, 0), "accumulator clamp": (150, 0),
-           "clamp bolt": (150, 0), "clamp nut": (150, 0), "accumulator valve plate": (150, -45), "accumulator diaphragm": (150, -75),
-           "accumulator clamp ring": (150, -105), "gas valve": (150, -150), "gas valve cap": (150, -185),
-           "accumulator bracket": (230, 0), "bracket bolt 1": (255, 0), "bracket bolt 2": (255, 0)}
+RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye", "hose end": "banjo eye"}
+# the gas side: out to the side of the banjo, then down the stack (elbow, valve, union, accumulator and its insides)
+ACC_OUT = {"valve elbow": (60, -30), "damping valve": (60, -75), "damping valve spindle": (60, -75), "damping valve knob": (60, -75),
+           "valve union": (60, -115), "accumulator": (60, -165), "accumulator clamp": (60, -165),
+           "clamp bolt": (60, -165), "clamp nut": (60, -165), "accumulator valve plate": (60, -210), "accumulator diaphragm": (60, -240),
+           "accumulator clamp ring": (60, -270), "gas valve": (60, -315), "gas valve cap": (60, -350),
+           "accumulator bracket": (140, -165), "bracket bolt 1": (165, -165), "bracket bolt 2": (165, -165)}
 GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
 
 

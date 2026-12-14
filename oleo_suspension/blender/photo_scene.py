@@ -1,4 +1,4 @@
-"""Photoreal renders of the oleo strut (oleo_suspension/v3) in Blender Cycles.
+"""Photoreal renders of the oleo strut (oleo_suspension/v4) in Blender Cycles.
 
     "F:/Programs/Blender/blender.exe" -b -P oleo_suspension/blender/photo_scene.py -- [--preview] [--shots a,b] [--save]
 
@@ -7,7 +7,7 @@ What makes it look like hardware rather than CAD:
     turned parts, mottled zinc and yellow passivate, orange peel in paint and powder coat, moulded
     rubber and urethane, smudges and fine scratches in the roughness, a small bevel on every edge
   - threads are cut into the meshes here (the CAD draws them plain), from the zones in layout.json
-  - the hose is rebuilt as a tube with a stainless braid map
+  - the hose is rebuilt as a smooth tube in wrapped black rubber (a two-wire hydraulic hose)
   - labels and marks from textures/ (make_textures.py) are wrapped onto the parts
   - weld beads on the turret, a studio HDRI plus softboxes, depth of field on the close-ups
 """
@@ -22,7 +22,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
 
 HERE = pathlib.Path(__file__).resolve().parent
-V2 = HERE.parent / "v3"       # the current model version
+V2 = HERE.parent / "v4"       # the current model version
 TEX = HERE / "textures"
 OUT = HERE.parent / "renders"
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -288,6 +288,7 @@ def build_materials():
     metal("raw steel", (0.33, 0.33, 0.335), 0.46, aniso=0.4, lathe=0.4, pitch=0.5, smudge=0.12)
     braid_mat()
     plastic("rubber", (0.014, 0.014, 0.015), 0.5, grain=0.5, grain_mm=0.15, speck=0.25, sheen=0.15, bevel=0.2)
+    plastic("rubber hose", (0.017, 0.017, 0.018), 0.58, grain=0.9, grain_mm=0.55, speck=0.3, sheen=0.25, bevel=0)
     plastic("urethane amber", (0.78, 0.42, 0.04), 0.24, sss=0.7, sss_mm=6.0, grain=0.15, grain_mm=0.4, colvar=0.15, bevel=0.5)
     plastic("urethane blue", (0.03, 0.16, 0.55), 0.3, sss=0.4, sss_mm=2.0, grain=0.2, bevel=0.2)
     plastic("cushion orange", (0.72, 0.16, 0.02), 0.8, grain=1.0, grain_mm=0.35, sss=0.12, sss_mm=1.0, colvar=0.2, sheen=0.2)
@@ -305,6 +306,7 @@ def build_materials():
     decal_mat("strut label", "strut label.png", "sticker")
     decal_mat("seal head etch", "seal head etch.png", "etch")
     decal_mat("bolt mark", "bolt 8.8.png", "etch")
+    decal_mat("valve mark", "valve mark.png", "etch")
 
 
 # which finish each part gets: first match on the start of the part name wins (shared with tools/web_export.py)
@@ -556,13 +558,14 @@ def ring_decal(name, target, material, cx, cy, z, r_in, r_out, coll, n=180, off=
     return ob
 
 
-def face_decal(name, target, material, centre_mm, normal, size_mm, coll, off=0.03):
+def face_decal(name, target, material, centre_mm, normal, size_mm, coll, off=0.03, height_mm=None):
+    """A flat decal size_mm wide (and height_mm tall, square if not given) on a face with this normal, its top up."""
     n = Vector(normal).normalized()
-    u = n.cross(Vector((0, 0, 1))).normalized()
-    v = u.cross(n)
+    u = Vector((0, 0, 1)).cross(n).normalized()      # to the right, seen from outside
+    v = n.cross(u)
     c = Vector(centre_mm) + n * off
-    h = size_mm / 2
-    verts = [tuple((c + u * a + v * b) * S) for a, b in ((-h, -h), (h, -h), (h, h), (-h, h))]
+    h, k = size_mm / 2, (height_mm or size_mm) / 2
+    verts = [tuple((c + u * a + v * b) * S) for a, b in ((-h, -k), (h, -k), (h, k), (-h, k))]
     ob = mesh_object(name, verts, [(0, 1, 2, 3)], coll, material, [(0, 0), (1, 0), (1, 1), (0, 1)])
     ob.visible_shadow = False
     child_of(ob, target)
@@ -588,7 +591,13 @@ def dress(parts, coll, folder):
     if "hose" in parts:
         old = parts["hose"]
         bpy.data.objects.remove(old)
-        parts["hose"] = tube("hose", FR["hose_points"], FR["HOSE_OD"] / 2, coll, "braid")
+        parts["hose"] = tube("hose", FR["hose_points"], FR["HOSE_OD"] / 2, coll, "rubber hose")
+    if "damping valve" in parts and "damping valve" in marks:
+        m = marks["damping valve"]                 # the flat next to the knob's, turned towards the cameras
+        a = math.radians(-30)
+        n = (math.cos(a), math.sin(a), 0)
+        c = (m["x"] + n[0] * m["af"] / 2, n[1] * m["af"] / 2, (m["z0"] + m["z1"]) / 2)
+        face_decal("etch valve", parts["damping valve"], "valve mark", c, n, 16.5, coll, height_mm=58.7)
     if "accumulator" in parts and "accumulator label" in marks:
         m = marks["accumulator label"]
         z_mid = (marks["accumulator stamp"]["z0"] + marks["accumulator stamp"]["z1"]) / 2 + 4
@@ -831,15 +840,17 @@ EXPLODE_ORDER = (
     ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
      "end cap", "end cap o-ring", "body tube", "piston nut", "rebound clamp washer"] + SHIMS_R[::-1] +
     ["piston wear band", "piston"] + SHIMS_C[::-1] + ["compression clamp washer", "piston stem", "rod", "top-out spacer",
-     "rod bushing", "seal head o-ring", "seal head", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
+     "rod bushing", "seal head o-ring", "seal head", "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "rod top adapter",
      "upper cup washer 1", "upper bush 1", "upper isolation washer", "upper bush 2", "upper cup washer 2", "upper nut",
      "banjo washer 1", "banjo eye", "banjo washer 2", "banjo cap nut"])
 GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
-RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye"}
-ACC_DROP = {"hose end": -40.0, "accumulator adapter": -85.0, "accumulator": -150.0, "accumulator clamp": -150.0,
-            "clamp bolt": -150.0, "clamp nut": -150.0, "accumulator valve plate": -150.0, "accumulator diaphragm": -150.0,
-            "accumulator clamp ring": -150.0, "gas valve": -205.0, "gas valve cap": -250.0}
-NO_CUT = ("rod seal", "rod wiper", "rod bushing", "lower nut", "upper nut", "piston nut", "compression shim", "rebound shim",
+RIDES_WITH = {"hose": "banjo eye", "hose collar": "banjo eye", "hose end": "banjo eye"}
+# the gas side hangs below the hose's far end: elbow, valve, union, accumulator, each dropped clear of the last
+ACC_DROP = {"valve elbow": -30.0, "damping valve": -75.0, "damping valve spindle": -75.0, "damping valve knob": -75.0,
+            "valve union": -115.0, "accumulator": -165.0, "accumulator clamp": -165.0,
+            "clamp bolt": -165.0, "clamp nut": -165.0, "accumulator valve plate": -165.0, "accumulator diaphragm": -165.0,
+            "accumulator clamp ring": -165.0, "gas valve": -220.0, "gas valve cap": -265.0}
+NO_CUT = ("rod wiper", "rod bushing", "lower nut", "upper nut", "piston nut", "compression shim", "rebound shim",
           "clamp bolt", "clamp nut", "gas valve", "accumulator valve plate", "hose", "banjo cap nut")
 
 
@@ -864,11 +875,11 @@ def main():
 
     if want("hero front"):
         only_render(front)
-        studio((0.05, 0, 0.305), -62, 14, 1.72, 85, (2400, 3000), floor_z=-0.001, span=0.65, fstop=16)
+        studio((0.10, 0, 0.305), -62, 14, 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("hero front")
     if want("strut front"):
         only_render(alone)
-        studio((0.07, 0, 0.305), -70, 10, 1.72, 85, (2400, 3000), floor_z=-0.001, span=0.65, fstop=16)
+        studio((0.12, 0, 0.305), -70, 10, 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("strut front")
     if want("top mount"):
         only_render(front)
@@ -881,7 +892,7 @@ def main():
         render("seal head")
     if want("accumulator"):
         only_render(alone)
-        studio((0.15, 0, 0.325), -58, 16, 0.95, 100, (2000, 2400), floor_z=-0.001, span=0.25, fstop=11)
+        studio((FR["ACC_X"] * S - 0.02, 0, 0.385), -58, 16, 1.12, 100, (2000, 2400), floor_z=-0.001, span=0.3, fstop=11)
         render("accumulator")
 
     # --- cutaway: copies with the quadrant facing the camera removed
@@ -901,7 +912,7 @@ def main():
             trim_decal(d, -45, FR["ACC_X"] if "hydac" in d.name else 0.0)
         if want("cutaway"):
             only_render(cut)
-            studio((0.06, 0, 0.305), -45, 8, 1.66, 85, (2200, 3200), floor_z=-0.001, span=0.65, fstop=16)
+            studio((0.11, 0, 0.305), -45, 8, 1.8, 85, (2400, 3200), floor_z=-0.001, span=0.75, fstop=16)
             render("cutaway")
         if want("cutaway piston"):
             only_render(cut)
@@ -913,7 +924,7 @@ def main():
             render("cutaway seal head")
         if want("cutaway accumulator"):
             only_render(cut)
-            studio((FR["ACC_X"] * S, 0, 0.318), -45, 12, 0.72, 100, (2000, 2400), floor_z=-0.001, span=0.2, fstop=11)
+            studio((FR["ACC_X"] * S, 0, 0.375), -45, 12, 1.02, 100, (2000, 2400), floor_z=-0.001, span=0.28, fstop=11)
             render("cutaway accumulator")
 
     # --- exploded: copies drawn apart along the strut's axis, the gas side dropped below it, laid over on its side
@@ -943,7 +954,7 @@ def main():
         bpy.context.view_layer.update()
         if want("exploded"):
             only_render(ex)
-            cam = studio((0.0, 0, 0.10), -90, 14, 6.9, 135, (4600, 1150), floor_z=0.0, span=1.2)
+            cam = studio((0.0, 0, 0.15), -90, 14, 7.5, 135, (4600, 1300), floor_z=0.0, span=1.2)
             render("exploded", labels=ep, cam=cam)
         if want("exploded piston"):
             only_render(ex)
@@ -955,7 +966,7 @@ def main():
     if want("flat lay") or SAVE:
         fl = new_collection("Flat lay")
         rows = [
-            (0.085, 14.0, ["rod wiper", "rod seal", "rod bushing", "seal head", "seal head o-ring", "top-out spacer", "bottom-out cushion"]),
+            (0.085, 14.0, ["rod wiper", "rod seal", "rod seal energiser", "rod bushing", "seal head", "seal head o-ring", "top-out spacer", "bottom-out cushion"]),
             (0.0, 9.0, ["piston nut", "rebound clamp washer"] + SHIMS_R + ["piston wear band", "piston"] + SHIMS_C + ["compression clamp washer"]),
             (-0.075, 12.0, ["upper nut", "upper cup washer 2", "upper bush 2", "upper isolation washer", "upper bush 1",
                             "upper cup washer 1", "banjo washer 1", "banjo washer 2", "banjo cap nut", "end cap o-ring"]),

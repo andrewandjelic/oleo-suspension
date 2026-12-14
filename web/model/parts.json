@@ -31,9 +31,9 @@
   "meets_at": 64.4
  },
  "gas": {
-  "x": 150.0,
-  "z_seam": 292.5,
-  "crown": 324.7406098090091,
+  "x": 270.0,
+  "z_seam": 314.5,
+  "crown": 346.7406098090091,
   "r": 36.0,
   "ro": 38.5,
   "t": 2.5,
@@ -42,167 +42,167 @@
   "roof": [
    [
     0.0,
-    349.75
+    371.75
    ],
    [
     0.96,
-    349.75
+    371.75
    ],
    [
     1.93,
-    349.75
+    371.75
    ],
    [
     2.89,
-    349.75
+    371.75
    ],
    [
     3.85,
-    349.75
+    371.75
    ],
    [
     4.81,
-    349.75
+    371.75
    ],
    [
     5.78,
-    349.75
+    371.75
    ],
    [
     6.74,
-    349.75
+    371.75
    ],
    [
     7.7,
-    349.75
+    371.75
    ],
    [
     8.66,
-    349.75
+    371.75
    ],
    [
     9.62,
-    349.75
+    371.75
    ],
    [
     10.59,
-    349.75
+    371.75
    ],
    [
     11.55,
-    349.75
+    371.75
    ],
    [
     12.51,
-    349.75
+    371.75
    ],
    [
     13.47,
-    349.75
+    371.75
    ],
    [
     14.44,
-    349.75
+    371.75
    ],
    [
     15.4,
-    349.75
+    371.75
    ],
    [
     16.36,
-    349.75
+    371.75
    ],
    [
     17.32,
-    349.75
+    371.75
    ],
    [
     18.29,
-    349.75
+    371.75
    ],
    [
     19.25,
-    349.75
+    371.75
    ],
    [
     20.21,
-    349.75
+    371.75
    ],
    [
     21.18,
-    349.75
+    371.75
    ],
    [
     22.14,
-    349.75
+    371.75
    ],
    [
     23.1,
-    349.75
+    371.75
    ],
    [
     24.06,
-    349.5
+    371.5
    ],
    [
     25.02,
-    348.75
+    370.75
    ],
    [
     25.99,
-    348.0
+    370.0
    ],
    [
     26.95,
-    347.25
+    369.25
    ],
    [
     27.91,
-    346.25
+    368.25
    ],
    [
     28.88,
-    345.25
+    367.25
    ],
    [
     29.84,
-    344.5
+    366.5
    ],
    [
     30.8,
-    343.5
+    365.5
    ],
    [
     31.76,
-    342.25
+    364.25
    ],
    [
     32.73,
-    341.0
+    363.0
    ],
    [
     33.69,
-    339.5
+    361.5
    ],
    [
     34.65,
-    338.0
+    360.0
    ],
    [
     35.61,
-    336.0
+    358.0
    ],
    [
     36.58,
-    334.0
+    356.0
    ],
    [
     37.54,
-    331.5
+    353.5
    ],
    [
     38.5,
-    329.0
+    351.0
    ]
   ],
   "cc_below_seam": 96.0,
@@ -212,7 +212,7 @@
   "cc_ride": 190.0,
   "rod_area_mm2": 779.3
  },
- "exploded_height": 1611.7,
+ "exploded_height": 1628.9,
  "parts": [
   {
    "name": "rod",
@@ -468,8 +468,8 @@
     171.8
    ],
    "size": [
-    46.6,
-    46.6,
+    46.5,
+    46.5,
     6.0
    ],
    "explode": [
@@ -667,14 +667,14 @@
    "explode": [
     0,
     0,
-    785.7
+    802.8
    ]
   },
   {
    "name": "body tube",
-   "title": "Body tube",
-   "what": "Honed 46.6 mm bore (assumed), threaded both ends. Full of oil at ride pressure.",
-   "source": "Buy: Fox 2.0 smooth body tube, cut to length",
+   "title": "Body tube with bypass grooves",
+   "what": "Honed 46.6 mm bore (assumed), threaded both ends, full of oil at ride pressure. Four shallow grooves are cut in the bore round the piston's ride position: for the first quarter of travel either way oil slips past the piston, so small bumps meet less damping.",
+   "source": "Buy and modify: Fox 2.0 smooth body tube, cut to length, grooves cut in the bore",
    "finish": "Black hard anodise",
    "group": "body",
    "moves": true,
@@ -721,8 +721,8 @@
   {
    "name": "seal head",
    "title": "Seal head",
-   "what": "Screws into the top of the body and holds the bushing, seal and wiper. Slots for a pin spanner.",
-   "source": "Buy: Fox bearing assembly for the 1-1/4 in shaft",
+   "what": "Screws into the top of the body and holds the bushing, seal and wiper. A groove is cut in it for the catalogue PTFE seal.",
+   "source": "Buy and modify: Fox bearing assembly, groove re-cut; or turned new from 6061 if the Fox head has too little metal",
    "finish": "Machined aluminium",
    "group": "body",
    "moves": true,
@@ -792,26 +792,50 @@
   },
   {
    "name": "rod seal",
-   "title": "Rod seal",
-   "what": "U-cup seal. It holds the full gas pressure in, so it is the part that decides how long a charge lasts.",
-   "source": "Buy: Fox air shock rebuild kit",
+   "title": "Low-friction rod seal",
+   "what": "A bronze-filled PTFE ring that slides on the rod with far less drag than a rubber lip. It holds the gas pressure in. Made for a 1.250 in rod; the Fox shaft is listed at 1.240 in, so the fit has to be checked.",
+   "source": "Buy: CRC KR-12502",
+   "finish": "Bronze-filled PTFE",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    362.91
+   ],
+   "size": [
+    36.3,
+    36.3,
+    4.0
+   ],
+   "explode": [
+    0,
+    0,
+    843.1
+   ]
+  },
+  {
+   "name": "rod seal energiser",
+   "title": "Seal O-ring",
+   "what": "The rubber ring behind the PTFE seal. It presses the seal onto the rod and seals the groove.",
+   "source": "Buy: comes with the CRC KR-12502 seal",
    "finish": "Nitrile rubber",
    "group": "body",
    "moves": true,
    "centre": [
     0.0,
     0.0,
-    363.86
+    362.91
    ],
    "size": [
-    39.5,
-    39.5,
-    5.9
+    42.4,
+    42.4,
+    3.0
    ],
    "explode": [
     0,
     0,
-    824.1
+    823.6
    ]
   },
   {
@@ -835,7 +859,7 @@
    "explode": [
     0,
     0,
-    834.1
+    851.2
    ]
   },
   {
@@ -1051,7 +1075,7 @@
    "explode": [
     0,
     0,
-    918.5
+    935.6
    ]
   },
   {
@@ -1075,7 +1099,7 @@
    "explode": [
     0,
     0,
-    930.5
+    947.6
    ]
   },
   {
@@ -1099,7 +1123,7 @@
    "explode": [
     0,
     0,
-    946.5
+    963.6
    ]
   },
   {
@@ -1123,7 +1147,7 @@
    "explode": [
     0,
     0,
-    956.5
+    973.6
    ]
   },
   {
@@ -1147,7 +1171,7 @@
    "explode": [
     0,
     0,
-    974.5
+    991.6
    ]
   },
   {
@@ -1171,13 +1195,13 @@
    "explode": [
     0,
     0,
-    984.5
+    1001.6
    ]
   },
   {
    "name": "rod top adapter",
    "title": "Top stem",
-   "what": "Screws into the top of the hollow rod and passes up through the turret. It is drilled through, so the oil reaches the hose through it, and its M16 tip is the banjo bolt.",
+   "what": "Screws into the top of the hollow rod and passes up through the turret. It is drilled through, with two cross drillings at the banjo, so the oil reaches the hose through it. Its M16 tip is the banjo bolt.",
    "source": "Make: turned from 4140 steel",
    "finish": "Machined steel",
    "group": "rod",
@@ -1195,7 +1219,7 @@
    "explode": [
     0,
     0,
-    813.7
+    830.8
    ]
   },
   {
@@ -1219,31 +1243,31 @@
    "explode": [
     0,
     0,
-    1000.5
+    1017.6
    ]
   },
   {
    "name": "banjo eye",
    "title": "Banjo fitting",
    "what": "Takes the oil from the hollow stem out sideways to the hose. The rod end does not move with the wheel, so the hose barely flexes.",
-   "source": "Buy: M16 banjo to -6 hose",
-   "finish": "Clear zinc plate",
+   "source": "Buy: Vibrant 11535, M16 x 1.5 banjo to -8 AN",
+   "finish": "Black hard anodise",
    "group": "mount",
    "moves": false,
    "centre": [
-    7.5,
+    8.0,
     0.0,
     528.6
    ],
    "size": [
-    41.0,
+    42.0,
     26.0,
     17.0
    ],
    "explode": [
     0,
     0,
-    1010.5
+    1027.6
    ]
   },
   {
@@ -1267,7 +1291,7 @@
    "explode": [
     0,
     0,
-    1026.5
+    1043.6
    ]
   },
   {
@@ -1291,103 +1315,199 @@
    "explode": [
     0,
     0,
-    1036.5
+    1053.6
    ]
   },
   {
    "name": "hose",
-   "title": "High-pressure hose",
-   "what": "PTFE core with a stainless braid, -6 size. It carries oil, not gas.",
-   "source": "Buy: -6 PTFE braided hose, made up to length",
-   "finish": "PTFE hose, stainless braid",
+   "title": "Hydraulic hose",
+   "what": "1/2 in two-wire rubber hydraulic hose rated 4000 psi, -8 JIC swivel ends. It carries oil, not gas. It is a size up from v3's hose because this rod pushes a lot of oil: about 47 litres a minute at 1 m/s.",
+   "source": "Buy: 1/2 in SAE 100R2 hose assembly, made to length (about 215 mm)",
+   "finish": "Synthetic rubber cover",
    "group": "gas",
    "moves": false,
    "centre": [
-    91.93,
+    135.0,
     0.0,
-    471.54
+    516.1
    ],
    "size": [
-    127.9,
-    11.7,
-    125.9
+    200.0,
+    20.6,
+    45.6
    ],
    "explode": [
     0,
     0,
-    1010.5
+    1027.6
    ]
   },
   {
    "name": "hose collar",
-   "title": "Hose ferrule",
-   "what": "Crimped end of the hose.",
-   "source": "Buy: with the hose",
-   "finish": "Stainless steel",
+   "title": "Hose end, strut side",
+   "what": "Swivel nut and crimped ferrule on the banjo's -8 thread.",
+   "source": "Buy: part of the hose assembly",
+   "finish": "Clear zinc plate",
    "group": "gas",
    "moves": false,
    "centre": [
-    29.0,
+    39.0,
     0.0,
     528.6
    ],
    "size": [
+    48.0,
     26.0,
-    17.0,
-    17.0
+    29.3
    ],
    "explode": [
     0,
     0,
-    1010.5
+    1027.6
    ]
   },
   {
    "name": "hose end",
-   "title": "Hose end",
-   "what": "Swivel nut end at the accumulator.",
-   "source": "Buy: -6 JIC hose end",
+   "title": "Hose end, valve side",
+   "what": "Swivel nut and crimped ferrule on the elbow's -8 cone.",
+   "source": "Buy: part of the hose assembly",
    "finish": "Clear zinc plate",
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    231.0,
     0.0,
-    410.1
+    503.6
    ],
    "size": [
-    20.2,
-    17.5,
-    41.0
+    48.0,
+    26.0,
+    29.3
    ],
    "explode": [
-    40,
     0,
-    1010.5
+    0,
+    1027.6
    ]
   },
   {
-   "name": "accumulator adapter",
-   "title": "Accumulator adapter",
-   "what": "SAE-8 O-ring boss (3/4-16) to -6 JIC.",
-   "source": "Buy: hydraulic adapter",
+   "name": "valve elbow",
+   "title": "Elbow",
+   "what": "90 degree fitting from the valve's inlet to the hose: SAE-8 O-ring boss to -8 JIC.",
+   "source": "Buy: Brennan 6801-08-08-NWO",
    "finish": "Clear zinc plate",
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    261.4,
     0.0,
-    384.6
+    491.05
+   ],
+   "size": [
+    42.8,
+    22.2,
+    44.9
+   ],
+   "explode": [
+    60,
+    0,
+    997.6
+   ]
+  },
+  {
+   "name": "damping valve",
+   "title": "Accumulator valve",
+   "what": "A needle valve with a one-way bypass, between the strut and the accumulator. Oil pushed towards the accumulator has to pass the needle; oil coming back lifts the check valve and returns freely. Rated 350 bar, 90 l/min.",
+   "source": "Buy: HYDAC DRV-12-01.X/12, part 705546",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    270.0,
+    -1.25,
+    443.1
+   ],
+   "size": [
+    40.4,
+    37.5,
+    73.0
+   ],
+   "explode": [
+    60,
+    0,
+    952.6
+   ]
+  },
+  {
+   "name": "damping valve spindle",
+   "title": "Valve spindle",
+   "what": "Carries the needle that throttles the oil.",
+   "source": "Part of the valve",
+   "finish": "Machined steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    270.0,
+    -28.64,
+    435.6
+   ],
+   "size": [
+    22.5,
+    45.3,
+    22.5
+   ],
+   "explode": [
+    60,
+    0,
+    952.6
+   ]
+  },
+  {
+   "name": "damping valve knob",
+   "title": "Valve knob",
+   "what": "Turn it to set how hard the strut resists a big hit. A set screw locks it, and the scale on its edge lets a setting be repeated.",
+   "source": "Part of the valve",
+   "finish": "Plastic",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    270.0,
+    -66.8,
+    435.6
+   ],
+   "size": [
+    38.0,
+    31.0,
+    38.0
+   ],
+   "explode": [
+    60,
+    0,
+    952.6
+   ]
+  },
+  {
+   "name": "valve union",
+   "title": "Union",
+   "what": "Short male-to-male fitting that stands the valve on the accumulator's oil port (SAE-8 O-ring boss both ends).",
+   "source": "Buy: Brennan 6464-08-08-O",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    270.0,
+    0.0,
+    403.6
    ],
    "size": [
     25.6,
     22.2,
-    34.0
+    28.0
    ],
    "explode": [
-    85,
+    60,
     0,
-    1010.5
+    912.6
    ]
   },
   {
@@ -1399,9 +1519,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    311.6
+    333.6
    ],
    "size": [
     95.2,
@@ -1409,9 +1529,9 @@
     134.0
    ],
    "explode": [
-    150,
+    60,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1423,9 +1543,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    292.5
+    314.5
    ],
    "size": [
     83.0,
@@ -1433,9 +1553,9 @@
     9.0
    ],
    "explode": [
-    150,
+    60,
     0,
-    905.5
+    757.6
    ]
   },
   {
@@ -1447,9 +1567,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    306.37
+    328.37
    ],
    "size": [
     77.0,
@@ -1457,9 +1577,9 @@
     36.7
    ],
    "explode": [
-    150,
+    60,
     0,
-    935.5
+    787.6
    ]
   },
   {
@@ -1471,9 +1591,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    326.34
+    348.34
    ],
    "size": [
     22.0,
@@ -1481,9 +1601,9 @@
     3.2
    ],
    "explode": [
-    150,
+    60,
     0,
-    965.5
+    817.6
    ]
   },
   {
@@ -1495,9 +1615,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    239.6
+    261.6
    ],
    "size": [
     12.7,
@@ -1505,9 +1625,9 @@
     26.0
    ],
    "explode": [
-    150,
+    60,
     0,
-    860.5
+    712.6
    ]
   },
   {
@@ -1519,9 +1639,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     0.0,
-    239.9
+    261.9
    ],
    "size": [
     28.0,
@@ -1529,9 +1649,9 @@
     33.4
    ],
    "explode": [
-    150,
+    60,
     0,
-    825.5
+    677.6
    ]
   },
   {
@@ -1543,9 +1663,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    150.0,
+    270.0,
     -10.01,
-    309.24
+    331.24
    ],
    "size": [
     98.0,
@@ -1553,9 +1673,9 @@
     25.0
    ],
    "explode": [
-    150,
+    60,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1567,9 +1687,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    153.0,
+    273.0,
     -60.0,
-    309.24
+    331.24
    ],
    "size": [
     31.0,
@@ -1577,9 +1697,9 @@
     10.2
    ],
    "explode": [
-    150,
+    60,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1591,9 +1711,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    159.1,
+    279.1,
     -60.0,
-    309.24
+    331.24
    ],
    "size": [
     5.2,
@@ -1601,9 +1721,9 @@
     11.5
    ],
    "explode": [
-    150,
+    60,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1615,9 +1735,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    201.0,
+    321.0,
     0.0,
-    309.24
+    331.24
    ],
    "size": [
     4.0,
@@ -1625,9 +1745,9 @@
     90.0
    ],
    "explode": [
-    230,
+    140,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1639,9 +1759,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    206.23,
+    326.23,
     -24.0,
-    277.24
+    299.24
    ],
    "size": [
     25.5,
@@ -1649,9 +1769,9 @@
     15.0
    ],
    "explode": [
-    255,
+    165,
     0,
-    1010.5
+    862.6
    ]
   },
   {
@@ -1663,9 +1783,9 @@
    "group": "gas",
    "moves": false,
    "centre": [
-    206.23,
+    326.23,
     24.0,
-    341.24
+    363.24
    ],
    "size": [
     25.5,
@@ -1673,9 +1793,9 @@
     15.0
    ],
    "explode": [
-    255,
+    165,
     0,
-    1010.5
+    862.6
    ]
   },
   {

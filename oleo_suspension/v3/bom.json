@@ -1,0 +1,461 @@
+{
+ "currency": "USD",
+ "checked": "12 December 2026",
+ "reference": {
+  "name": "Nimbus Erebus V1.1, set of four",
+  "price": 5880,
+  "url": "https://nimbus-suspensions.com/off-road",
+  "kit_name": "Nimbus's own nitrogen kit",
+  "kit_price": 759,
+  "kit_url": "https://nimbus-suspensions.com/shop/deltap/system"
+ },
+ "kinds": {
+  "bought": "Bought, used as it comes",
+  "modified": "Bought, then altered",
+  "made": "Made on a lathe"
+ },
+ "groups": [
+  {
+   "name": "Strut",
+   "per": "corner",
+   "items": [
+    {
+     "part": "Hollow chrome shaft, 1.240 in outside, 1.000 in bore, 8.5 in stroke",
+     "kind": "bought",
+     "number": "Fox 816-02-004-KIT",
+     "qty": 1,
+     "each": 200,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/fox-20-air-shock-replacement-1-14-diameter-welded-shaft-13-total-length-for-8-12-stroke.html",
+     "note": "The rod, and so the spring. Its ends come as Fox makes them; the two made parts below are turned to suit.",
+     "icon": "shaft",
+     "model": [
+      "rod"
+     ]
+    },
+    {
+     "part": "Body tube, 2.0 in, 1.834 in bore, 13.1 in long, aluminium",
+     "kind": "modified",
+     "number": "Fox 207-14-080",
+     "qty": 1,
+     "each": 129.95,
+     "basis": "listed",
+     "seller": "Carver Performance",
+     "url": "https://carverperformance.com/fox-replacement-shock-body-2-0-bore-13-100-length-207-14-080",
+     "note": "Cut to 308 mm. Threaded at both ends for Fox's caps; the seller does not state the thread, so the end cap and seal head get finished with the tube in hand. On backorder when checked.",
+     "icon": "body",
+     "model": [
+      "body tube"
+     ]
+    },
+    {
+     "part": "Seal head (bearing assembly) for the 1-1/4 in shaft",
+     "kind": "modified",
+     "number": "Fox 812-07-004-KIT",
+     "qty": 1,
+     "each": 60,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/20-series-bearing-assemblies-1-14-shaft.html",
+     "note": "Comes with the bushing fitted. Fox holds it in with a snap ring; the model shows a screwed-in one with spanner slots, which would be made instead.",
+     "icon": "seal-head",
+     "model": [
+      "seal head",
+      "rod bushing"
+     ]
+    },
+    {
+     "part": "Seal kit: rod seal, two wipers, O-ring",
+     "kind": "bought",
+     "number": "Fox 803-00-006-A",
+     "qty": 1,
+     "each": 35,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/fox-20-air-shock-or-bump-stop-standard-o-ring-rebuild-kits-for-1-14-shaft-emulsion-no-reservoir.html",
+     "note": "",
+     "icon": "seals",
+     "model": [
+      "rod seal",
+      "rod wiper",
+      "seal head o-ring"
+     ]
+    },
+    {
+     "part": "Damping piston, 1.834 in, 0.502 in bore",
+     "kind": "bought",
+     "number": "Fox 222-13-270",
+     "qty": 1,
+     "each": 15,
+     "basis": "listed",
+     "seller": "AccuTune Off-Road",
+     "url": "https://accutuneoffroad.com/products/piston-damping-20-fox-factory-series",
+     "note": "Has two 0.070 in bleed holes.",
+     "icon": "piston",
+     "model": [
+      "piston"
+     ]
+    },
+    {
+     "part": "Piston wear band, bronze-filled PTFE",
+     "kind": "bought",
+     "number": "Fox 002-02-054",
+     "qty": 1,
+     "each": 8,
+     "basis": "listed",
+     "seller": "McKenzie's",
+     "url": "https://www.mckenzies.com/products/fox-002-00-000-valving-piston-wearband-2-0-factory-series",
+     "note": "",
+     "icon": "wear-band",
+     "model": [
+      "piston wear band"
+     ]
+    },
+    {
+     "part": "Valve shims, 0.504 in bore, 0.800 to 1.600 in across",
+     "kind": "bought",
+     "number": "Fox 041-xx-xxx-A",
+     "qty": 11,
+     "each": 2,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/fox-shocks-rebound-or-compression-valving-shims-0010-thick-1250-outside-diameter-0504-id.html",
+     "note": "Six compression, five rebound. One page per size; buy spares a thickness either side for tuning.",
+     "icon": "shims",
+     "model": [
+      "compression shim 1",
+      "compression shim 2",
+      "compression shim 3",
+      "compression shim 4",
+      "compression shim 5",
+      "compression shim 6"
+     ]
+    },
+    {
+     "part": "End cap with the lower mounting pin",
+     "kind": "made",
+     "number": "",
+     "qty": 1,
+     "each": 12,
+     "basis": "bar stock, estimate",
+     "seller": "Speedy Metals (2-1/4 in 6061 bar)",
+     "url": "https://speedymetals.com/p-2466-2-14-rd-6061-t6511-aluminum-extruded.aspx",
+     "note": "Turned from 6061 bar: closes the bottom of the body and carries the M16 pin.",
+     "icon": "end-cap",
+     "model": [
+      "end cap"
+     ]
+    },
+    {
+     "part": "Rod top adapter: flange and hollow M16 stem",
+     "kind": "made",
+     "number": "",
+     "qty": 1,
+     "each": 8,
+     "basis": "bar stock, estimate",
+     "seller": "Speedy Metals (4140 bar)",
+     "url": "https://speedymetals.com/p-68-42r75.aspx",
+     "note": "Turned and drilled from 4140 steel. It plugs the rod, goes up through the turret and carries the oil to the banjo. The linked 3/4 in bar is an example; this part needs 1-3/4 in.",
+     "icon": "top-adapter",
+     "model": [
+      "rod top adapter"
+     ]
+    },
+    {
+     "part": "Piston stem",
+     "kind": "made",
+     "number": "",
+     "qty": 1,
+     "each": 6,
+     "basis": "bar stock, estimate",
+     "seller": "Speedy Metals (4140 bar)",
+     "url": "https://speedymetals.com/p-68-42r75.aspx",
+     "note": "Plugs the bottom of the rod and holds the piston, shims and nut.",
+     "icon": "piston-stem",
+     "model": [
+      "piston stem",
+      "piston nut",
+      "rebound clamp washer",
+      "compression clamp washer"
+     ]
+    },
+    {
+     "part": "Top-out spacer",
+     "kind": "made",
+     "number": "",
+     "qty": 1,
+     "each": 4,
+     "basis": "bar stock, estimate",
+     "seller": "Speedy Metals (6061 bar)",
+     "url": "https://speedymetals.com/p-2466-2-14-rd-6061-t6511-aluminum-extruded.aspx",
+     "note": "A plain ring under the seal head that sets the open length.",
+     "icon": "top-out",
+     "model": [
+      "top-out spacer"
+     ]
+    },
+    {
+     "part": "Bump rubber for a 1.250 in shaft",
+     "kind": "modified",
+     "number": "King SB202",
+     "qty": 1,
+     "each": 17.45,
+     "basis": "listed",
+     "seller": "Auto Barn",
+     "url": "https://www.autobarn.net/products/king-shocks-king-shocks-rubber-bump-ext-1-250-shaft-t14-320863",
+     "note": "Its size is not listed; the model has room for 10 mm, so expect to trim it.",
+     "icon": "cushion",
+     "model": [
+      "bottom-out cushion"
+     ]
+    },
+    {
+     "part": "Shock bushes, four per corner",
+     "kind": "modified",
+     "number": "Land Rover RNF100090L",
+     "qty": 4,
+     "each": 0.5,
+     "basis": "listed (£0.40 each, pack of 10)",
+     "seller": "LR Direct",
+     "url": "https://www.lrdirect.com/rnf100090l-bush-shock-absorber-rear-ds-rr",
+     "note": "Standard Defender bushes, opened out to 16 mm for the thicker pins. Polyurethane ones are sold too.",
+     "icon": "bushes",
+     "model": [
+      "upper bush 1",
+      "upper bush 2",
+      "upper isolation washer"
+     ]
+    },
+    {
+     "part": "Cup washers and M16 nuts, both ends",
+     "kind": "modified",
+     "number": "",
+     "qty": 1,
+     "each": 6,
+     "basis": "estimate",
+     "seller": "",
+     "url": "",
+     "note": "The washers from the shocks coming off, drilled to 16 mm, or cut from plate. No seller found for washers on their own.",
+     "icon": "washers",
+     "model": [
+      "upper cup washer 1",
+      "upper cup washer 2",
+      "upper nut"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gas side",
+   "per": "corner",
+   "items": [
+    {
+     "part": "Diaphragm accumulator, 0.32 l, 210 bar, with a tyre-type gas valve",
+     "kind": "bought",
+     "number": "HYDAC SBO210-0.32E4/112S-210CK",
+     "qty": 1,
+     "each": 216.39,
+     "basis": "listed",
+     "seller": "Motion",
+     "url": "https://www.motion.com/products/sku/02651683",
+     "note": "Gas valve version 4 (8V1, the shock and aircraft-strut valve), SAE-8 (3/4-16) oil port, 93 mm shell. Made to order. Rated 5 to 180 °F (-15 to +82 °C). The version with a sealing screw is $67 less but needs a $770 charging unit.",
+     "icon": "accumulator",
+     "model": [
+      "accumulator",
+      "gas valve",
+      "gas valve cap"
+     ]
+    },
+    {
+     "part": "Option: the 0.5 l size in cold-rated rubber",
+     "kind": "bought",
+     "number": "HYDAC SBO210-0.5E4/113U-210CK",
+     "qty": 0,
+     "each": 234.04,
+     "basis": "listed",
+     "seller": "Motion",
+     "url": "https://www.motion.com/products/search;q=SBO210-0.5E4;origin=search",
+     "note": "In place of the 0.32 l. More gas for a softer rise, and an ECO diaphragm rated -20 to 250 °F (-29 to +121 °C). 105 mm shell, so it needs the next clamp size. Made to order.",
+     "pict": "valve"
+    },
+    {
+     "part": "Accumulator clamp, 92 to 95 mm",
+     "kind": "bought",
+     "number": "HYDAC HRGKSM 0 R 92-95/96 ST",
+     "qty": 1,
+     "each": 29.4,
+     "basis": "listed",
+     "seller": "Motion",
+     "url": "https://www.motion.com/products/sku/08592715",
+     "note": "",
+     "icon": "clamp",
+     "model": [
+      "accumulator clamp",
+      "clamp bolt",
+      "clamp nut"
+     ]
+    },
+    {
+     "part": "Bracket plate and two bolts",
+     "kind": "made",
+     "number": "",
+     "qty": 1,
+     "each": 8,
+     "basis": "estimate",
+     "seller": "",
+     "url": "",
+     "note": "Cut and drilled from 5 mm steel plate to suit where the accumulator goes on the car.",
+     "icon": "bracket",
+     "model": [
+      "accumulator bracket",
+      "bracket bolt 1",
+      "bracket bolt 2"
+     ]
+    },
+    {
+     "part": "Hose, -6 PTFE in stainless braid, 12 in, 2,500 psi",
+     "kind": "bought",
+     "number": "Aeroquip 1PCH1",
+     "qty": 1,
+     "each": 50.29,
+     "basis": "listed",
+     "seller": "Zoro",
+     "url": "https://www.zoro.com/aeroquip-ptfe-hose-516-idx12-in-l-ss-2500-psi-1pch1/i/G2785763/",
+     "note": "Female swivel both ends. The same hose with brass ends is $28.",
+     "icon": "hose",
+     "model": [
+      "hose",
+      "hose end",
+      "hose collar"
+     ]
+    },
+    {
+     "part": "Banjo, M16 x 1.5 to -6, with two washers",
+     "kind": "bought",
+     "number": "Vibrant 11525",
+     "qty": 1,
+     "each": 66.45,
+     "basis": "listed",
+     "seller": "Zoro",
+     "url": "https://www.zoro.com/vibrant-performance-11525-16-mm-x-15-metric-to-6an-male-banjo-fitting-aluminum-plus-2-washers-11525/i/G304012614/",
+     "note": "Aluminium. A steel one exists (Kimball Midwest 3069X6X16) but its price needs a login.",
+     "icon": "banjo",
+     "model": [
+      "banjo eye",
+      "banjo washer 1",
+      "banjo washer 2"
+     ]
+    },
+    {
+     "part": "Domed cap nut, M16 x 1.5, stainless",
+     "kind": "bought",
+     "number": "BelMetric NA16X1.5SS",
+     "qty": 1,
+     "each": 4,
+     "basis": "estimate (price would not load)",
+     "seller": "BelMetric",
+     "url": "https://belmetric.com/acorn-nut-stainless-fine-thread-din-1587/",
+     "note": "",
+     "icon": "cap-nut",
+     "model": [
+      "banjo cap nut"
+     ]
+    },
+    {
+     "part": "Adapter, SAE-8 O-ring boss to -6 JIC, steel",
+     "kind": "bought",
+     "number": "Brennan 6400-06-08-O",
+     "qty": 1,
+     "each": 1.68,
+     "basis": "listed",
+     "seller": "Hydraulic Supply",
+     "url": "https://www.hydraulic-supply.com/6400-06-08-o.html",
+     "note": "3/4-16 male with its O-ring into the accumulator, 9/16-18 male cone to the hose. 6,000 psi.",
+     "icon": "adapter",
+     "model": [
+      "accumulator adapter"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Oil and nitrogen tools",
+   "per": "car",
+   "items": [
+    {
+     "part": "Shock oil, Fox 5 wt, 1 quart",
+     "kind": "bought",
+     "number": "Kartek FOXOIL1Q",
+     "qty": 3,
+     "each": 17.99,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/fox-5w-blue-shock-absorber-oil-for-factory-series-or-performance-series-shocks-1-quart-bottle.html",
+     "note": "About half a litre a corner.",
+     "pict": "oil"
+    },
+    {
+     "part": "Nitrogen cylinder, 20 cu ft, new",
+     "kind": "bought",
+     "number": "ASG-20CF-STEEL",
+     "qty": 1,
+     "each": 129.95,
+     "basis": "listed",
+     "seller": "Keg Outlet",
+     "url": "https://kegoutlet.com/20cf-steel-nitrogen-cylinder-steel-20-cubic-foot.html",
+     "note": "CGA 580 valve. Ships empty; a welding supplier fills or swaps it for $17 to $40, which is not in the total. About 59 corner fills.",
+     "pict": "bottle"
+    },
+    {
+     "part": "Nitrogen regulator with hose, to 600 psi",
+     "kind": "bought",
+     "number": "Kartek KTKFILLKIT",
+     "qty": 1,
+     "each": 189.99,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://www.kartek.com/parts/nitrogen-bottle-regulator-with-hose-for-refilling-bilstein-fox-king-or-sway-a-way-shocks.html",
+     "note": "CGA 580, two gauges, and a hose ending in a plain chuck that feeds the gauge tool below.",
+     "pict": "regulator"
+    },
+    {
+     "part": "No-loss chuck with a 400 psi gauge",
+     "kind": "bought",
+     "number": "Kartek KTKSPGBLF",
+     "qty": 1,
+     "each": 113.99,
+     "basis": "listed",
+     "seller": "Kartek",
+     "url": "https://kartek.com/parts/kartek-billet-pressure-gauge-for-fox-king-bilstein-or-sway-a-way-nitrogen-shocks-0-to-400psi.html",
+     "note": "Screws onto the gas valve without losing gas, with a bleed button for letting pressure down. Read the pressure cold: a hot strut at ride height can pass 400 psi.",
+     "pict": "chuck"
+    },
+    {
+     "part": "Option: no-loss chuck with an 800 psi gauge",
+     "kind": "bought",
+     "number": "Power Tank SIG-5800",
+     "qty": 0,
+     "each": 199.95,
+     "basis": "listed",
+     "seller": "Power Tank",
+     "url": "https://powertank.com/products/shock-inflator-gauge-tool",
+     "note": "In place of the 400 psi one, to read the pressure at ride height when hot. 3 ft line, bleed valve, case.",
+     "pict": "chuck"
+    },
+    {
+     "part": "Aircraft strut charging valve",
+     "kind": "bought",
+     "number": "MS28889-2",
+     "qty": 0,
+     "each": 22.5,
+     "basis": "listed",
+     "seller": "Aircraft Spruce",
+     "url": "https://aircraftspruce.com/catalog/pnpages/06-04161.php",
+     "note": "For the gas-in-strut version: one per corner in place of the accumulator, clamp, hose and banjo.",
+     "pict": "valve"
+    }
+   ]
+  }
+ ]
+}

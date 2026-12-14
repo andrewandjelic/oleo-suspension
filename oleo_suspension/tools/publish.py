@@ -56,7 +56,7 @@ def mirror(src, dst, wanted):
 
 
 def code(rel):
-    if any(p in SKIP_DIRS for p in rel.parts[:-1]):
+    if any(p in SKIP_DIRS or p.startswith("renders") for p in rel.parts[:-1]):
         return rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png"
     return any(fnmatch.fnmatch(rel.name, k) for k in KEEP) or (rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png")
 

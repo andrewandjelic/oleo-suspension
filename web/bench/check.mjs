@@ -1,7 +1,7 @@
 // Physics and display sanity checks for the shock bench. Run: node check.mjs
 import { readFileSync } from 'node:fs';
 import {
-  simulate, gasSpringForce, gasSpringRate, damperForce, ROADS, G, CONSTANTS,
+  simulate, gasSpringForce, gasSpringRate, damperForce, ROADS, G, CONSTANTS, G_GUIDE,
   tyreModel, tyreVerticalStiffness, TYRE_SIZES, DEFAULT_TYRE, PSI_TO_KPA,
 } from './physics.js';
 // pure display helpers only: importing bench.js touches no DOM until mount() is called
@@ -388,6 +388,131 @@ const cornerLoad = (v) => (v.sprungKg + v.unsprungKg) * G;
   for (const s of five) simulate({ shock: s, vehicle: thisCar, road: 'heat-run', tyre: withPsi(26) });
   const ms = performance.now() - t0;
   report(ms < 2500, 'five shocks on the 120 s heat run with the tyre model finish in under 2.5 s', `${(ms / 1000).toFixed(2)} s`);
+}
+
+// 17. springy oil: gas mixed into the oil above the piston of the gas-in-strut version
+{
+  const em = shocks.find((x) => x.id === 'diy-oleo-emulsion');
+  const { oilGasCc: _drop, ...solid } = em;            // the same strut with no such entry at all
+  const TWO_PI = 2 * Math.PI;
+  const ripple = (amp, pitch, len) => ({ id: `ripple-${amp}-${pitch}`, name: 'ripple', defaultSpeedKmh: 50, endHeightM: 0,
+    length: () => len,
+    profile: (d) => (d <= 0 || d >= len) ? 0 : amp / 2 * (1 - Math.cos(TWO_PI * d / pitch)) * Math.min(1, d, len - d) });
+  const chatter = ripple(0.006, 0.3, 40);
+  const same = (a, b) => a.exact.zs.every((z, i) => z === b.exact.zs[i]) && a.metrics.peakDamperForceN === b.metrics.peakDamperForceN;
+
+  // a. none set = the plain model, to the last digit
+  const none = simulate({ shock: em, vehicle: thisCar, road: 'rock-step', tyre: stdTyre, oilGasCc: 0 });
+  const plain = simulate({ shock: solid, vehicle: thisCar, road: 'rock-step', tyre: stdTyre });
+  report(none.meta.oilGasCc === 0 && same(none, plain), 'with no gas in the oil the strut runs exactly as the solid-oil model');
+  report(em.oilGasCc > 0 && simulate({ shock: em, vehicle: thisCar, road: 'flat', durationS: 0.01 }).meta.oilGasCc === em.oilGasCc
+    && shocks.filter((x) => x.oilGasCc != null).length === 1,
+    'only the gas-in-strut version has gas in its oil, and its own figure is used when none is given', `${em.oilGasCc} cc`);
+
+  // b. the static corner is untouched: same height, same spring rate, same frequency
+  const st0 = none.static, st1 = simulate({ shock: em, vehicle: thisCar, road: 'flat', durationS: 0.01, tyre: stdTyre, oilGasCc: 40 }).static;
+  report(st0.sagMm === st1.sagMm && st0.springRateNmm === st1.springRateNmm && st0.bodyFrequencyHz === st1.bodyFrequencyHz,
+    'gas in the oil does not change ride height, spring rate or ride frequency');
+
+  // c. slow strokes are unchanged: a 60 mm body release swings the same way
+  const rel = (cc) => simulate({ shock: em, vehicle, road: 'flat', durationS: 6, oilGasCc: cc, options: { initialBodyOffsetM: 0.06 } });
+  const r0 = rel(0), r10 = rel(10);
+  let worstMm = 0;
+  for (let i = 0; i < r0.exact.zs.length; i++) worstMm = Math.max(worstMm, Math.abs(r0.exact.zs[i] - r10.exact.zs[i]) * 1e3);
+  report(worstMm < 3, 'a slow 60 mm body release swings the same with 10 cc of gas in the oil (within 3 mm)', `largest difference ${worstMm.toFixed(2)} mm`);
+
+  // d. quick small strokes: the more gas, the less force reaches the body
+  const sizes = [0, 5, 10, 20, 40];
+  const force = sizes.map((cc) => simulate({ shock: em, vehicle: thisCar, road: chatter, speedKmh: 50, tyre: stdTyre, oilGasCc: cc }).metrics.peakDamperForceN);
+  const falling = force.every((f, i) => i === 0 || f < force[i - 1]);
+  report(falling && force[2] < 0.9 * force[0], 'on fine chatter the peak damper force falls as gas is added (at least 10 % less at 10 cc)',
+    sizes.map((cc, i) => `${cc} cc ${force[i].toFixed(0)} N`).join(', '));
+
+  // e. solid oil: compression damping is capped at gas pressure times the ring of piston around the rod
+  {
+    const ring = Math.PI / 4 * (em.pistonDiameterMm ** 2 - em.rodDiameterMm ** 2) * 1e-6;
+    const cap = em.gasPressureBar * 1e5 * ring;
+    const b6 = shocks.find((x) => x.id === 'bilstein-b6-4600');
+    const ringB6 = Math.PI / 4 * (b6.pistonDiameterMm ** 2 - b6.rodDiameterMm ** 2) * 1e-6;
+    const atSpeed = (shock) => damperForce(shock, 30) - shock.frictionN;      // far beyond any real shaft speed
+    report(Math.abs(atSpeed(em) - cap) < 1 && Math.abs(atSpeed(b6) - b6.gasPressureBar * 1e5 * ringB6) < 1,
+      'with solid oil, compression damping is capped at gas pressure times the ring area around the rod',
+      `strut ${cap.toFixed(0)} N, Bilstein B6 ${(b6.gasPressureBar * 1e5 * ringB6).toFixed(0)} N`);
+  }
+
+  // f. small pockets and bad conditions stay stable, and the energy books still balance
+  {
+    let worst = 0, where = '', finite = true;
+    for (const cc of [1, 2, 10, 40]) for (const cnd of conditions) for (const roadId of ['rock-step', 'drop-off', 'washboard']) {
+      const r = simulate({ shock: em, vehicle: thisCar, road: roadId, condition: cnd, tyre: stdTyre, oilGasCc: cc });
+      const e = r.energy, m = r.metrics;
+      if (!Number.isFinite(m.peakAccG) || !Number.isFinite(m.peakDamperForceN) || m.peakDamperForceN > 30000 || m.peakAccG > 20) finite = false;
+      const err = Math.abs(e.mechLossJ - e.damperJ) / e.damperJ;
+      if (err > worst) { worst = err; where = `${cc} cc, ${cnd}, ${roadId}`; }
+    }
+    report(finite, 'runs with 1 to 40 cc of gas in the oil stay finite in every condition');
+    report(worst < 0.02, 'energy books balance with gas in the oil (within 2 %)', `worst ${pct(worst)}: ${where}`);
+  }
+}
+
+// 18. the tuned strut: the valve at the accumulator and the bypass zone
+{
+  const tuned = shocks.find((x) => x.id === 'diy-oleo-tuned');
+  const rodA = Math.PI / 4 * (tuned.rodDiameterMm * 1e-3) ** 2;
+  const holeK = (mm) => CONSTANTS.oilDensityKgM3 * rodA ** 3 / (2 * CONSTANTS.holeCd ** 2 * (Math.PI / 4 * (mm * 1e-3) ** 2) ** 2);
+  const tab = (t, v) => { for (let i = 1; i < t.length; i++) if (v <= t[i][0]) return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (v - t[i - 1][0]) / (t[i][0] - t[i - 1][0]); return NaN; };
+
+  // a. the force law: the shims' own curve plus k v^2, each way through its own hole
+  const cmp1 = damperForce(tuned, 1.0) - tuned.frictionN, reb1 = -damperForce(tuned, -1.0) - tuned.frictionN;
+  const wantC = tab(tuned.compression, 1.0) + holeK(tuned.accPath.compressionHoleMm), wantR = tab(tuned.rebound, 1.0) + holeK(tuned.accPath.returnHoleMm);
+  report(Math.abs(cmp1 - wantC) < 1 && Math.abs(reb1 - wantR) < 1 && holeK(4) > holeK(8) * 15.9,
+    'the path to the accumulator adds force as the square of speed, by the hole size each way',
+    `at 1 m/s: in ${cmp1.toFixed(0)} N (shims ${tab(tuned.compression, 1.0)} + hole ${holeK(tuned.accPath.compressionHoleMm).toFixed(0)}), back ${reb1.toFixed(0)} N`);
+
+  // b. switches: bypass off is the same strut without its bypass entry; the slider value is what is used
+  const { positionSensitive: _ps, ...plain } = tuned;
+  const off = simulate({ shock: tuned, vehicle: thisCar, road: 'washboard', speedKmh: 50, tyre: withPsi(26), bypass: false });
+  const none = simulate({ shock: plain, vehicle: thisCar, road: 'washboard', speedKmh: 50, tyre: withPsi(26) });
+  const on = simulate({ shock: tuned, vehicle: thisCar, road: 'washboard', speedKmh: 50, tyre: withPsi(26) });
+  report(off.exact.zs.every((z, i) => z === none.exact.zs[i]), 'switching the bypass zone off runs the strut exactly as one without it');
+  report(on.metrics.rmsAccG < 0.8 * off.metrics.rmsAccG, 'the bypass zone smooths washboard at 50 km/h by at least a fifth',
+    `${on.metrics.rmsAccG.toFixed(3)} g with, ${off.metrics.rmsAccG.toFixed(3)} g without`);
+
+  // c. the valve: closing it barely touches washboard, softens the drop, and raises the oil pressure
+  const sizes = [8, 6, 5, 4];
+  const wash = sizes.map((mm) => simulate({ shock: tuned, vehicle: thisCar, road: 'washboard', speedKmh: 50, tyre: withPsi(26), accHoleMm: mm }).metrics.rmsAccG);
+  const drop = sizes.map((mm) => simulate({ shock: tuned, vehicle: thisCar, road: 'drop-off', tyre: stdTyre, accHoleMm: mm }).metrics);
+  report(Math.max(...wash) < 1.1 * Math.min(...wash), 'closing the accumulator valve from 8 to 4 mm changes washboard shake by under 10 %',
+    sizes.map((mm, i) => `${mm} mm ${wash[i].toFixed(3)} g`).join(', '));
+  report(drop.every((m, i) => i === 0 || (m.peakAccG < drop[i - 1].peakAccG && m.peakPressureBar > drop[i - 1].peakPressureBar)),
+    'closing the valve step by step softens the drop-off and raises the peak oil pressure',
+    sizes.map((mm, i) => `${mm} mm ${drop[i].peakAccG.toFixed(2)} g ${drop[i].peakPressureBar.toFixed(0)} bar`).join(', '));
+  const stock = shocks.find((x) => x.id === 'stock-lr');
+  report(simulate({ shock: stock, vehicle: thisCar, road: 'drop-off', tyre: stdTyre }).metrics.peakPressureBar === null
+    && drop.every((m) => m.peakPressureBar >= tuned.gasSpring.pressureRideBar),
+    'peak oil pressure is given for gas-spring struts only and is never below the ride pressure');
+
+  // d. energy books and bad conditions with the path in
+  {
+    let worst = 0, where = '', finite = true;
+    for (const mm of [3, 4.6, 8]) for (const cnd of conditions) for (const roadId of ['rock-step', 'drop-off', 'speed-bump']) {
+      const r = simulate({ shock: tuned, vehicle: thisCar, road: roadId, condition: cnd, tyre: stdTyre, accHoleMm: mm });
+      const e = r.energy, m = r.metrics;
+      if (!Number.isFinite(m.peakAccG) || !Number.isFinite(m.peakDamperForceN) || m.peakDamperForceN > 60000) finite = false;
+      const err = Math.abs(e.mechLossJ - e.damperJ) / e.damperJ;
+      if (err > worst) { worst = err; where = `${mm} mm, ${cnd}, ${roadId}`; }
+    }
+    report(finite, 'runs with the valve at 3 to 8 mm stay finite in every condition');
+    report(worst < 0.02, 'energy books balance with the accumulator path in (within 2 %)', `worst ${pct(worst)}: ${where}`);
+  }
+
+  // e. the street hump and the guide to the g figures
+  const hump = ROADS.find((r) => r.id === 'road-hump');
+  const hm = simulate({ shock: stock, vehicle: thisCar, road: 'road-hump', tyre: stdTyre }).metrics;
+  report(!!hump && Math.abs(hump.profile(1.85) - 0.075) < 1e-9 && hump.length() === 3.7 && hm.peakAccG > 0.2 && hm.peakAccG < 1.2,
+    'the road hump is 75 mm high and 3.7 m long, and the stock shock takes it at 30 km/h without a bang', `peak ${hm.peakAccG.toFixed(2)} g`);
+  report(G_GUIDE.rms.length === 6 && G_GUIDE.peak.length >= 4 && ![...G_GUIDE.rms, ...G_GUIDE.peak].flat().some((t) => /\u2014/.test(t)),
+    'the guide to the g figures has its six comfort bands and its jolt examples');
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed');

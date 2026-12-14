@@ -209,7 +209,7 @@ export async function mountCalc(host, base = new URL('.', import.meta.url)) {
   const figure = h('figure', { class: 'c-figure' }, h('figcaption', { text: 'Force against wheel travel, 20 °C, fast movement (n = 1.3)' }),
     h('div', { class: 'c-plot' }, svg, tip), legend);
   host.append(form, h('div', { class: 'c-out' }, tiles, warn, figure,
-    h('h4', { text: 'What the gas volume does' }), table, h('h4', { text: 'Damping to aim for' }), valving));
+    h('h4', { text: 'What the gas volume does' }), h('div', { class: 'c-scroll' }, table), h('h4', { text: 'Damping to aim for' }), valving));
 
   function read() {
     const v = vehicles.find((x) => x.id === vSel.value);

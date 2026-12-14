@@ -131,7 +131,7 @@ export async function mountBom(host, base = new URL('.', import.meta.url)) {
   host.append(h('div', { class: 'bom-total' },
     h('p', {}, h('strong', { text: whole(corner) + ' per corner, ' + whole(four) + ' for four' }),
       '. Oil and the nitrogen tools add ' + whole(car) + ' once, which makes ' + whole(set) + ' for the car. ' + whole(estimated)
-      + ' of that is my estimate; the rest is prices listed on ' + bom.checked + '.'),
+      + ' of that is an estimate or a price I could not confirm on the seller\'s own page; the rest is prices listed on ' + bom.checked + '.'),
     h('p', {}, h('strong', { text: 'Made: ' }), made.join(', ') + '. Everything else is bought, and ' + altered
       + ' of the bought lines need altering before they fit.'),
     h('p', {}, 'Not in the total: machining labour, filling the nitrogen cylinder, shipping and tax. For scale, the ', ref.name, ' is ',

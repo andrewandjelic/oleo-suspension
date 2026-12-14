@@ -6,9 +6,11 @@
 // mount() returns a promise of { destroy, getState }.
 
 import {
-  simulate, ROADS, roadById, CONDITIONS, CONSTANTS, SCORE_FORMULAS, dynoCurve, nmmToLbIn,
+  simulate, ROADS, roadById, CONDITIONS, CONSTANTS, SCORE_FORMULAS, G_GUIDE, dynoCurve, nmmToLbIn,
   TYRE_SIZES, TYRE_PRESSURE_PRESETS, DEFAULT_TYRE, tyreModel, psiToBar, G,
 } from './physics.js';
+
+const OPENING_ROAD = ROADS.find((r) => r.id === 'road-hump') || ROADS[0];
 
 const MAX_SHOCKS = 5;
 
@@ -244,12 +246,27 @@ export async function mount(rootElement, options = {}) {
     ...shocks.filter((s) => !s.ownersCar && s.gasSpring),
   ].slice(0, MAX_SHOCKS).map((s) => s.id);
 
+  // the strut with gas and oil sharing one body: the amount of gas mixed into its oil can be set
+  const oilShock = shocks.find((s) => s.oilGasCc != null) || null;
+
+  // the tuned strut: its valve at the accumulator can be opened and closed, its bypass zone switched off
+  const valveShock = shocks.find((s) => s.accPath && s.accPath.adjustable) || null;
+  const bypassShock = shocks.find((s) => s.projectDesign && s.positionSensitive) || null;
+  const runOptions = (shock) => ({
+    ...(shock.oilGasCc != null ? { oilGasCc: state.oilGasCc } : {}),
+    ...(shock === valveShock ? { accHoleMm: state.accHoleMm } : {}),
+    ...(shock === bypassShock ? { bypass: state.bypass } : {}),
+  });
+
   const state = {
     vehicleId: defaultVehicle.id,
     addedLoadKg: 0,
+    accHoleMm: valveShock ? Number(valveShock.accPath.compressionHoleMm) : 0,
+    bypass: true,
+    oilGasCc: oilShock ? Number(oilShock.oilGasCc) : 0,
     coilRateNmm: defaultVehicle.coilRateNmm,
-    roadId: ROADS[0].id,
-    speedKmh: ROADS[0].defaultSpeedKmh,
+    roadId: OPENING_ROAD.id,                 // open on an everyday road, not on the harshest one
+    speedKmh: OPENING_ROAD.defaultSpeedKmh,
     tyreSizeId: (TYRE_SIZES.find((t) => t.standard) || TYRE_SIZES[0]).id,
     tyre: { ...DEFAULT_TYRE },   // one tyre and one pressure for every road
     condition: 'new',
@@ -291,6 +308,21 @@ export async function mount(rootElement, options = {}) {
   const coilInput = el('input', { id: `${uid}-coil`, type: 'range', min: 15, max: 120, step: 0.5, value: state.coilRateNmm });
   const coilValue = el('span', { class: 'sb-value' });
   const coilReset = el('button', { type: 'button', class: 'sb-link', text: 'back to the preset' });
+  const oilInput = el('input', { id: `${uid}-oilgas`, type: 'range', min: 0, max: 40, step: 1, value: state.oilGasCc });
+  const oilValue = el('span', { class: 'sb-value' });
+  const oilNote = el('p', { class: 'sb-small' });
+  const oilField = oilShock ? el('div', { class: 'sb-field' },
+    el('label', { for: `${uid}-oilgas`, text: 'Gas mixed into the oil, cc' }), oilValue, oilInput, oilNote) : null;
+  const vp = valveShock ? valveShock.accPath : null;
+  const valveInput = el('input', { id: `${uid}-valve`, type: 'range', min: vp ? vp.minHoleMm : 3, max: vp ? vp.maxHoleMm : 8, step: 0.1, value: state.accHoleMm });
+  const valveValue = el('span', { class: 'sb-value' });
+  const valveNote = el('p', { class: 'sb-small' });
+  const valveField = valveShock ? el('div', { class: 'sb-field' },
+    el('label', { for: `${uid}-valve`, text: 'Accumulator valve opening, mm' }), valveValue, valveInput, valveNote) : null;
+  const bypassInput = el('input', { id: `${uid}-bypass`, type: 'checkbox', checked: true });
+  const bypassNote = el('p', { class: 'sb-small' });
+  const bypassField = bypassShock ? el('div', { class: 'sb-field' },
+    el('label', { class: 'sb-check', for: `${uid}-bypass` }, bypassInput, ' Bypass zone round ride height'), bypassNote) : null;
 
   const roadSelect = el('select', { id: `${uid}-road` },
     ROADS.map((r) => el('option', { value: r.id, text: r.name })));
@@ -368,6 +400,7 @@ export async function mount(rootElement, options = {}) {
         el('label', { for: `${uid}-coil`, text: 'Coil rate' }),
         el('div', { class: 'sb-row' }, coilValue, coilReset), coilInput,
         el('p', { class: 'sb-small', text: 'A different coil is fitted to give the same ride height.' })),
+      oilField, valveField, bypassField,
       el('div', { class: 'sb-field' },
         el('label', { for: `${uid}-road`, text: 'Road' }), roadSelect, roadInfo, roadTyreHint),
       el('div', { class: 'sb-field' },
@@ -496,7 +529,7 @@ export async function mount(rootElement, options = {}) {
     ['Peak body', 'g'], ['RMS body', 'g'], ['Peak bump', 'mm'], ['Peak droop', 'mm'],
     ['Settle time', 's'], ['Tyre load variation', 'RMS / static'],
     ['Wheel in the air', 's'], ['Wheel in the air', '% of the run'],
-    ['Energy into the shock', 'J'], ['Peak damper force', 'N'], ['Peak shaft speed', 'm/s'],
+    ['Energy into the shock', 'J'], ['Peak damper force', 'N'], ['Peak oil pressure', 'bar'], ['Peak shaft speed', 'm/s'],
     ['End temperature', '°C'], ['Least damping left', '% of cold'], ['Body bounce', 'Hz'],
   ];
   const scoreSection = el('section', { class: 'sb-section', 'aria-label': 'Scorecard' },
@@ -513,6 +546,19 @@ export async function mount(rootElement, options = {}) {
     el('p', { class: 'sb-define' }, el('strong', { text: 'Wheel in the air. ' }),
       AIR_DEFINITION.replace(/^Wheel in the air is/, 'This is'),
       ' The seconds column gives the same thing as a time. A wheel hops when corrugations arrive close to its own bounce rate. A softer tyre and more damping both calm it.'),
+    el('div', { class: 'sb-define' },
+      el('p', null, el('strong', { text: 'What the g figures feel like. ' }),
+        'RMS body is the average shake over the run; it is the figure to read on chatter and washboard. Peak body is the single hardest jolt; it is the figure to read on a bump, a pothole or a drop.'),
+      el('div', { class: 'sb-gguide' },
+        el('table', { class: 'sb-gtable' },
+          el('caption', { text: 'Average shake (RMS)' }),
+          el('tbody', null, G_GUIDE.rms.map(([a, b]) => el('tr', null, el('th', { scope: 'row', text: a }), el('td', { text: b }))))),
+        el('table', { class: 'sb-gtable' },
+          el('caption', { text: 'Hardest jolt (peak)' }),
+          el('tbody', null, G_GUIDE.peak.map(([a, b]) => el('tr', null, el('th', { scope: 'row', text: a }), el('td', { text: b })))))),
+      el('p', null, 'The shake bands are the comfort ranges of ISO 2631-1, turned into g. They were written for vibration measured at the seat and weighted for what people feel most, a slow 4 to 8 Hz heave. The bench reports the raw movement of the body corner, and washboard buzz at 20 Hz and up counts for less at the seat, so read them one band kinder on washboard. Peaks above about 2 g here are bump-stop strikes, and their size rests on an estimated bump-stop stiffness. Use both to compare shocks, not as what a passenger would measure. '),
+      el('p', null, el('strong', { text: 'Peak oil pressure. ' }),
+        'The highest pressure anywhere in a gas-spring strut during the run. It matters for the valve at the accumulator: the more it is closed, the more pressure a hard hit puts on the body tube, the seal head and the hose.')),
     el('details', null,
       el('summary', { text: 'How the scores work' }),
       el('p', { text: 'Each score runs from 0 to 10, higher is better. Each is 10 divided by one plus two penalties, so a score of 5 means the two ingredients sit at their reference values. They compare shocks on the same run; they are not absolute ratings.' }),
@@ -571,6 +617,10 @@ export async function mount(rootElement, options = {}) {
     el('p', { text: 'This is a simplified quarter-car model: one corner of the body, one wheel, a linear coil, a tyre treated as a spring that can lift off, a bump stop, and a damper described by a force against speed table. It leaves out the other three wheels, body pitch and roll, bush compliance and the leverage of the real shock mounts. A real tyre wraps over sharp edges; here that is only roughly covered by averaging the road over the contact length. A whole corner falling 250 mm or hitting a step is harsher here than in the car, where the other wheels hold the body up. Use it to compare shocks with each other, not to predict a measured number.' }),
     el('p', { text: 'The tyre, the pressures and the corrugated road. Each line says what is assumed and on what basis:' }),
     tyreNotes,
+    oilShock ? el('p', null, el('strong', { text: 'Springy oil. ' }),
+      `In "${oilShock.name}" the gas and the oil share one body, so some gas ends up in the oil above the piston. The model puts a pocket of gas there, taken out of the gas spring's own volume, at the gas spring's pressure. The piston squeezes and stretches that pocket, and the pocket's pressure is what pushes oil through the shims: a gas spring in series with the damper. Slow strokes are unchanged. Quick small strokes mostly work the pocket, so less force reaches the body, but the damper also answers later, and a hard hit that stretches the pocket leaves a gap to close before rebound damping returns. How much gas sits there in a real strut is not published and will change as it is driven; the slider sets it. `,
+      basis('estimate'),
+      ' The other shocks, the accumulator version of the strut included, are run with solid oil: their compression damping is simply capped at gas pressure times the ring of piston around the rod, with no gap to close afterwards, so on the hardest hits the two strut versions are not treated quite alike.') : null,
     el('p', { text: 'Most damping curves here are not dyno data. Where each one comes from:' }),
     curveList,
     el('p', { text: 'Real shocks differ by part number and valving: two shocks with the same name on the box can be valved very differently for different vehicles. The heating, fade, aeration and cavitation models are simple rules of thumb with estimated constants, and the bump-stop stiffness is an estimate, so peak g figures on the stops are indicative only. The coil is modelled as able to push only: if it runs out of preload in droop the run is flagged, because a real coil would lift off its seat there unless it is retained. The two DIY oleo struts are a design on paper, not a tested part.' }));
@@ -615,6 +665,27 @@ export async function mount(rootElement, options = {}) {
     const hopKmh = hopHz * 0.6 * 3.6;
     hopNote.textContent = `With the tyre set now the wheel bounces at about ${fmt(hopHz, 1)} Hz, so it is shaken hardest near ${fmt(hopKmh)} km/h on this pitch.`;
     loadValue.textContent = `${fmt(state.addedLoadKg)} kg added (sprung mass ${fmt(v.sprungKg + state.addedLoadKg)} kg)`;
+    if (oilShock) {
+      oilInput.value = state.oilGasCc;
+      oilValue.textContent = state.oilGasCc >= CONSTANTS.oilGasMinCc ? `${fmt(state.oilGasCc)} cc above the piston` : 'none: solid oil';
+      const picked = state.slots.includes(oilShock.id);
+      oilNote.textContent = `Only "${oilShock.name}" uses this. Gas bubbles make its oil springy, so quick small strokes work the bubbles instead of the shims. `
+        + `${fmt(Number(oilShock.oilGasCc))} cc is an assumption: nobody publishes a figure.`
+        + (picked ? '' : ' Tick that strut below to see the effect.');
+    }
+    if (valveShock) {
+      valveInput.value = state.accHoleMm;
+      const kN = CONSTANTS.oilDensityKgM3 * (Math.PI / 4 * (valveShock.rodDiameterMm * 1e-3) ** 2) ** 3
+        / (2 * CONSTANTS.holeCd ** 2 * (Math.PI / 4 * (state.accHoleMm * 1e-3) ** 2) ** 2);
+      valveValue.textContent = `like a ${fmt(state.accHoleMm, 1)} mm hole: ${fmt(Math.round(kN / 10) * 10)} N at 1 m/s, ${fmt(Math.round(4 * kN / 10) * 10)} N at 2 m/s`;
+      valveNote.textContent = `Only "${valveShock.name}" uses this. Every bit of oil the rod pushes out goes through this valve on its way to the accumulator, so closing it adds compression damping that grows with the square of speed: little on washboard, a lot on a hard hit. Oil comes back past a check valve. `
+        + (state.slots.includes(valveShock.id) ? 'Watch the peak oil pressure in the scorecard as you close it.' : 'Tick that strut below to see the effect.');
+    }
+    if (bypassShock) {
+      bypassInput.checked = state.bypass;
+      const ps = bypassShock.positionSensitive;
+      bypassNote.textContent = `Only "${bypassShock.name}" uses this. Oil can slip past the piston for the first ${fmt(ps.midFraction * 100)} % of travel either way, so damping there is ${fmt(ps.midFactor * 100)} % of the curve drawn; in the last ${fmt(ps.endFraction * 100)} % it is ${fmt(ps.endFactor * 100)} %. Untick it to run the same strut without.`;
+    }
     coilInput.value = state.coilRateNmm;
     const preset = Math.abs(state.coilRateNmm - v.coilRateNmm) < 0.26;
     coilValue.textContent = `${fmt(state.coilRateNmm, 1)} N/mm = ${fmt(nmmToLbIn(state.coilRateNmm))} lb/in${preset ? ' (preset)' : ''}`;
@@ -662,6 +733,9 @@ export async function mount(rootElement, options = {}) {
     changed(true);
   });
   loadInput.addEventListener('input', () => { state.addedLoadKg = Number(loadInput.value); changed(false); });
+  oilInput.addEventListener('input', () => { state.oilGasCc = Number(oilInput.value); changed(false); });
+  valveInput.addEventListener('input', () => { state.accHoleMm = Number(valveInput.value); changed(false); });
+  bypassInput.addEventListener('change', () => { state.bypass = bypassInput.checked; changed(true); });
   coilInput.addEventListener('input', () => { state.coilRateNmm = Number(coilInput.value); changed(false); });
   coilReset.addEventListener('click', () => { state.coilRateNmm = vehicle().coilRateNmm; changed(true); coilInput.focus(); });
   roadSelect.addEventListener('change', () => {
@@ -729,8 +803,9 @@ export async function mount(rootElement, options = {}) {
     for (let i = 0; i < sel.length; i++) {
       const s = sel[i];
       const ty = state.tyre;
+      const extra = runOptions(s.shock);
       const key = [s.shock.id, v.id, state.addedLoadKg, state.coilRateNmm, r.id, speedKmh, state.condition,
-        ty.widthMm, ty.aspect, ty.rimIn, ty.pressurePsi].join('|');
+        ty.widthMm, ty.aspect, ty.rimIn, ty.pressurePsi, JSON.stringify(extra)].join('|');
       let result = cache.get(key);
       if (!result) {
         if (long) {
@@ -741,6 +816,7 @@ export async function mount(rootElement, options = {}) {
         result = simulate({
           shock: s.shock, vehicle: v, road: r.id, speedKmh, condition: state.condition,
           addedLoadKg: state.addedLoadKg, coilRateNmm: state.coilRateNmm, tyre: { ...ty },
+          ...extra,
         });
         computed++;
         cache.set(key, result);
@@ -803,7 +879,7 @@ export async function mount(rootElement, options = {}) {
   let dynoCurves = [];
   function renderDyno() {
     const sel = selected();
-    dynoCurves = sel.map((s) => ({ ...s, curve: dynoCurve(s.shock, { condition: state.condition }) }));
+    dynoCurves = sel.map((s) => ({ ...s, curve: dynoCurve(s.shock, { condition: state.condition, options: s.shock === valveShock ? runOptions(s.shock) : null }) }));
     // legend
     dynoLegend.textContent = '';
     const seen = new Map();
@@ -813,7 +889,11 @@ export async function mount(rootElement, options = {}) {
       if (!twin) seen.set(sig, d.shock.name);
       const notes = [];
       if (twin) notes.push(`Same curve as ${twin}: the two lines lie on top of each other.`);
-      if (d.shock.positionSensitive) notes.push('Bypass shock: the base curve is drawn; mid-travel is 0.6 of it, the last fifth of travel 1.5 times.');
+      if (d.shock.positionSensitive) {
+        const ps = d.shock.positionSensitive;
+        notes.push(`Bypass shock: the base curve is drawn; mid-travel is ${fmt(ps.midFactor ?? 0.6, 2)} of it, the last ${fmt((ps.endFraction ?? 0.2) * 100)} % of travel ${fmt(ps.endFactor ?? 1.5, 1)} times.`);
+      }
+      if (d.shock.accPath) notes.push('The compression line includes the oil forced through the path to the accumulator.');
       if (d.curve.cavitatesFromMs != null) notes.push(`Compression is capped from ${fmt(d.curve.cavitatesFromMs, 2)} m/s: it cavitates.`);
       dynoLegend.append(el('li', null,
         swatch(d.style), el('span', { text: d.shock.name }), qualityBadge(d.shock.dataQuality),
@@ -932,7 +1012,7 @@ export async function mount(rootElement, options = {}) {
         [fmt(m.peakAccG, 2)], [fmt(m.rmsAccG, 2)], [fmt(m.peakBumpMm)], [fmt(m.peakDroopMm)],
         [m.settled ? fmt(m.settleS, 2) : `over ${fmt(m.settleS, 1)}`],
         [fmt(m.tyreLoadVariation, 2)], [fmt(m.airtimeS, 2)], [fmt(m.airShare * 100, 1)],
-        [fmt(m.energyJ)], [fmt(m.peakDamperForceN)], [fmt(m.peakShaftSpeedMs, 2)],
+        [fmt(m.energyJ)], [fmt(m.peakDamperForceN)], [m.peakPressureBar != null ? fmt(m.peakPressureBar) : '\u2013'], [fmt(m.peakShaftSpeedMs, 2)],
         [fmt(m.endTempC, 1)], [fmt(m.minFade * 100)], [fmt(st.bodyFrequencyHz, 2)],
       ];
       scoreBody.append(el('tr', null,

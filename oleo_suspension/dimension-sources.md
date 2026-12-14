@@ -101,6 +101,29 @@ data and is not a copy of a real label; the strut's is the project's own.
 | Stem bored through under the cap nut | - | our design | for filling and bleeding at the top |
 | Charge with the wheel hanging | 15.2 bar (220 psi) for 25 bar at ride height | calculated | constant temperature, 305 cc at full droop, 190 cc at ride |
 
+## Version 4: valve, bigger line, low-friction seal, bypass grooves
+
+| What | Size | Grade | From |
+|---|---|---|---|
+| Valve | HYDAC DRV-12-01.X/12 (705546): body 73 long, 35 across flats; spindle 44 from the inlet end; boss 20, knob top 82.3 (closed) from the port centreline; knob 38 diameter | published | HYDAC DV/DRV catalogue sheet, SAE size 12 row |
+| Valve ports | 3/4-16 UNF female (SAE-8), 350 bar, 90 l/min, check opens at 0.5 bar | published | same sheet |
+| Knob height, boss diameter, spindle housing diameter | 31 / 28 / 22.5 mm | scaled | the sheet's photograph and its Pg16 thread |
+| Valve's stamped marks | maker, 5000 psi, A and B, type code | redrawn | after the sheet's photograph (which shows the older FluTec name) |
+| Union | SAE-8 O-ring boss both ends, 7/8 in hexagon | catalogue part, sizes assumed | Brennan 6464-08-08-O; its page would not load |
+| Elbow | SAE-8 O-ring boss to -8 JIC, 90 degrees | catalogue part, sizes assumed | Brennan 6801-08-08-NWO; its page would not load |
+| Fitting bore | 9.9 mm (0.391 in) | published | Brennan 6400-08-08-O listing |
+| Hose | 1/2 in bore, 20.6 mm outside, 4,000 psi, -8 JIC female swivels | published rating, typical outside size | Magister HHA-D08-08-FJS-12 |
+| Hose ferrule | 26 mm | assumed | typical for the size |
+| Banjo | M16 x 1.5 to -8 AN, aluminium | catalogue part, bore not stated | Vibrant 11535 |
+| Stem cross drillings | two at right angles, 5.5 mm | our design | v3 had one of 5 mm |
+| Accumulator position | 270 mm out, valve inlet 25 mm below the banjo | our design | so the hose runs nearly straight; not placed on the car |
+| Rod seal | CRC KR-12502: housing 1.671 in, groove 0.166 in, for a 1.247 to 1.250 in rod | published | CRC listing |
+| PTFE ring thickness | 2.4 mm | assumed | the listing gives only the housing |
+| Rod against seal | Fox shaft listed 1.240 in | open question | 0.18 to 0.25 mm under the seal's rod size |
+| Bypass grooves | 4, each 4 mm wide, 0.8 mm deep, 71 mm long: 18 mm of bump and 37 mm of droop past the wear band, plus 5 mm each end | our design | nobody publishes theirs |
+| Line as a flow restriction | like a 6 mm hole each way with the valve open | estimated | listed bores, and HYDAC's free-flow figure of about 1 bar at 40 l/min |
+| v3's line, for comparison | like a 5.6 mm hole | estimated | 8 mm stem bore, one 5 mm cross drilling, 7.3 mm hose nipple, 7.5 mm adapter |
+
 ## What the numbers found
 
 - Fox's 500 psi is a fill range, not a rating: its own air shocks reach about three times their fill pressure

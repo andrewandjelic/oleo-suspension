@@ -622,3 +622,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* what the g figures feel like: two small tables side by side */
+.shock-bench .sb-gguide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 6px 28px; margin: 6px 0 8px; }
+.shock-bench .sb-gtable { border-collapse: collapse; font-size: 0.95em; width: 100%; }
+.shock-bench .sb-gtable caption { text-align: left; font-weight: 600; padding-bottom: 2px; }
+.shock-bench .sb-gtable th { text-align: left; font-weight: 400; white-space: nowrap; padding: 1px 14px 1px 0; font-variant-numeric: tabular-nums; }
+.shock-bench .sb-gtable td { padding: 1px 0; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.shock-bench .sb-gguide > * { min-width: 0; }
+.shock-bench div.sb-define p { margin: 0 0 6px; }
+.shock-bench label.sb-check { display: flex; align-items: center; gap: 8px; }
