@@ -367,7 +367,7 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
   let gsA = 0, gsV0 = 1, gsF0 = 0, rodForce = 0, designRideForce = 0;
   if (gs) {
     gsA = areaFromDiameterMm(gs.rodDiameterMm);
-    gsV0 = gs.gasVolumeRideCc * 1e-6;
+    gsV0 = Number(options.gasVolumeRideCc ?? gs.gasVolumeRideCc) * 1e-6;   // more accumulator = more gas = softer
     designRideForce = gs.pressureRideBar * 1e5 * gsA;
     gsF0 = lostGas ? 0 : designRideForce;
   } else {
@@ -408,7 +408,7 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
   // force that grows with the square of speed: F = k v^2, k = rho A_rod^3 / (2 Cd^2 A_hole^2).
   // compressionHoleMm is the way in (the valve), returnHoleMm the way back (past the check valve),
   // blowOffN an optional force at which a relief opens. options.accHoleMm overrides the way in.
-  let accKc = 0, accKr = 0, accBlowN = 0, accHoleMm = 0;
+  let accKc = 0, accKr = 0, accBlowN = 0, accHoleMm = 0, accBlowRise = CONSTANTS.blowOffRiseNsPerM, accRetCrackN = -1;
   const ap = shock.accPath || null;
   if (ap && !noDamping) {
     const holeK = (dMm) => {
@@ -419,6 +419,55 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
     accKc = holeK(accHoleMm);
     accKr = holeK(Number(ap.returnHoleMm) || 0);
     accBlowN = Number(options.accBlowOffN ?? ap.blowOffN) || 0;
+    // a real relief valve's pressure keeps climbing with flow once it is open; N per m/s of shaft speed
+    if (ap.blowOffRiseNsPerM != null) accBlowRise = Number(ap.blowOffRiseNsPerM);
+    // returnCrackBar: the way back is a spring-loaded check valve beside the needle, not a plain hole.
+    // Oil returns through the needle alone until the check's spring gives (options.returnCrackBar overrides).
+    const crack = options.returnCrackBar ?? ap.returnCrackBar;
+    if (crack != null) accRetCrackN = Number(crack) * 1e5 * rodArea;
+  }
+
+  // Metering pin: a tapered pin on the body's end cap that enters the bore of the hollow piston stem
+  // as the strut closes. All the oil for the accumulator leaves through that bore, so the ring left
+  // round the pin is one more hole in series, and it shrinks with travel: a hydraulic bump stop.
+  // It works both ways (the oil has to come back past it too). options.pin === false takes it out,
+  // options.pinRootMm overrides the diameter at the pin's thick end.
+  let pinCoef = 0, pinEnterM = 0, pinTaperM = 1, pinBore2 = 0, pinTipMm = 0, pinRootMm = 0;
+  const pin = ap && !noDamping && options.pin !== false ? (ap.pin || null) : null;
+  if (pin && travel) {
+    pinCoef = CONSTANTS.oilDensityKgM3 * rodArea ** 3 / (2 * CONSTANTS.holeCd ** 2);
+    pinEnterM = travel.bumpM - Number(pin.engagedAtFullBumpMm) * 1e-3;
+    pinTaperM = Number(pin.taperMm) * 1e-3;
+    pinBore2 = Number(pin.boreMm) ** 2;
+    pinTipMm = Number(pin.tipMm);
+    pinRootMm = Math.min(Number(options.pinRootMm ?? pin.rootMm), Number(pin.boreMm) - 0.1);
+  }
+
+  // Second, small accumulator teed in on the strut's side of the valve, behind its own hole. Quick
+  // small strokes go in and out of it without passing the valve; slow and large ones still have to
+  // go through the valve to the main accumulator. Its gas is part of gasVolumeRideCc.
+  // options.second === false takes it out.
+  let acc2V = 0, acc2OilV = 0, acc2C = 0;
+  const second = ap && gs && !lostGas && !noDamping && options.second !== false ? (ap.second || null) : null;
+  if (second) {
+    acc2V = Math.min(Number(options.secondGasCc ?? second.gasCcAtRide) * 1e-6, 0.8 * gsV0);
+    acc2OilV = Number(second.oilCcAtRide) * 1e-6;
+    const A2 = areaFromDiameterMm(Number(second.holeMm));
+    acc2C = CONSTANTS.oilDensityKgM3 / (2 * CONSTANTS.holeCd ** 2 * A2 * A2);
+  }
+
+  // Floating piston across the valve (Citroen's floating damper done with a shuttle): a small
+  // free piston in a bore that joins the two sides of the valve. It lets ccEachWay of oil cross
+  // without passing the valve, then sits on its stop and everything goes through the valve.
+  // A light spring each side centres it (centreBar at the stop). options.float === false takes it out.
+  let floatV = 0, floatC = 0, floatK = 0;
+  const flt = ap && gs && !lostGas && !noDamping && !second && options.float !== false ? (ap.float || null) : null;
+  if (flt) {
+    floatV = Number(options.floatCc ?? flt.ccEachWay) * 1e-6;
+    const Af = areaFromDiameterMm(Number(flt.holeMm));
+    floatC = CONSTANTS.oilDensityKgM3 / (2 * CONSTANTS.holeCd ** 2 * Af * Af);
+    floatK = floatV > 0 ? Number(flt.centreBar ?? 1) * 1e5 / floatV : 0;
+    if (!(floatV > 0)) floatC = 0;
   }
 
   return {
@@ -437,7 +486,9 @@ export function compileShock(shock, condition = 'new', travel = null, options = 
     aerationOnset,
     cavitates, cavitationCap,
     ringArea, oilGasV0,
-    accKc, accKr, accBlowN, accHoleMm,
+    accKc, accKr, accBlowN, accBlowRise, accHoleMm, accRetCrackN,
+    pinCoef, pinEnterM, pinTaperM, pinBore2, pinTipMm, pinRootMm,
+    acc2V, acc2OilV, acc2C, floatV, floatC, floatK,
     oilGasPressure: Math.max(gasBar, CONSTANTS.atmosphereBar) * 1e5,
     thermalMass: Number(shock.thermalMassJperK) || 1500,
     cooling: Number(shock.coolingWperK) || 0,
@@ -471,14 +522,49 @@ function positionFactor(c, x) {
 // Force from the path to the accumulator at shaft speed v (size only, it always opposes the motion).
 // On the way in a blow-off can limit it. The way back is limited by the caller: it cannot take
 // more than the gas pressure there is.
-function accPathForce(c, v, speed) {
+function accPathForce(c, v, speed, x) {
+  const pin = c.pinCoef ? pinK(c, x) * speed * speed : 0;
   if (v > 0) {
-    if (!c.accKc) return 0;
+    if (!c.accKc) return pin;
     let f = c.accKc * speed * speed;
-    if (c.accBlowN > 0) { const top = c.accBlowN + CONSTANTS.blowOffRiseNsPerM * speed; if (f > top) f = top; }
-    return f;
+    // the blow-off sits across the valve only: it cannot relieve what the pin holds back
+    if (c.accBlowN > 0) { const top = c.accBlowN + c.accBlowRise * speed; if (f > top) f = top; }
+    return f + pin;
   }
-  return c.accKr ? c.accKr * speed * speed : 0;
+  if (c.accRetCrackN >= 0) return checkedReturn(speed, c.accKc, c.accKr, c.accRetCrackN) + pin;
+  return (c.accKr ? c.accKr * speed * speed : 0) + pin;
+}
+
+// Loss on the way back when a needle (kNeedle q^2) has a spring-loaded check valve beside it that
+// opens at `crack` and then costs kCheck q^2 more. Below the crack all the oil goes through the
+// needle; above it the two share the flow so that both see the same loss.
+function checkedReturn(q, kNeedle, kCheck, crack) {
+  if (!(kCheck > 0)) return kNeedle * q * q;
+  if (!(kNeedle > 0)) return crack + kCheck * q * q;
+  const dn = kNeedle * q * q;
+  if (dn <= crack) return dn;
+  const a2 = 1 / kNeedle, b2 = 1 / kCheck;
+  const s = (q * q + b2 * crack) / (Math.sqrt(a2) * q + Math.sqrt(b2 * (q * q - (a2 - b2) * crack)));
+  return s * s;
+}
+
+const PIN_LEAD_M = 0.004;   // the pin's rounded nose: its effect comes in over this much travel
+
+/** Loss factor of the ring round the metering pin at travel x (N per (m/s)^2); 0 before it enters. */
+function pinK(c, x) {
+  const s = x - c.pinEnterM;
+  if (s <= 0) return 0;
+  const t = s >= c.pinTaperM ? 1 : s / c.pinTaperM;
+  const d = c.pinTipMm + (c.pinRootMm - c.pinTipMm) * t;
+  const A = Math.PI / 4 * (c.pinBore2 - d * d) * 1e-6;
+  return c.pinCoef / (A * A) * smoothstep(s / PIN_LEAD_M);
+}
+
+/** Size of the single hole that would lose as much as the ring round the pin at travel x, mm (null = pin not in). */
+export function pinHoleMm(shock, xM, travel, options = {}) {
+  const c = compileShock(shock, 'new', travel, options);
+  const k = c.pinCoef ? pinK(c, xM) : 0;
+  return k > 0 ? Math.sqrt(Math.sqrt(c.pinCoef / k) * 4 / Math.PI) * 1e3 : null;
 }
 
 function damperEval(c, v, tempC, aeration, x) {
@@ -489,7 +575,7 @@ function damperEval(c, v, tempC, aeration, x) {
     * (1 - CONSTANTS.aerationDampingLoss * aeration);
   if (c.positionSensitive) hyd *= positionFactor(c, x);
   let cavitating = false;
-  const path = accPathForce(c, v, speed);
+  const path = accPathForce(c, v, speed, x);
   const cap = c.cavitationCap + (v > 0 ? path / c.rodArea * c.ringArea : 0);
   if (v > 0 && hyd > cap) { hyd = cap; cavitating = true; }
   hyd += path;
@@ -644,6 +730,13 @@ export function simulate(config) {
     ...(config.accHoleMm != null ? { accHoleMm: config.accHoleMm } : {}),
     ...(config.accBlowOffN != null ? { accBlowOffN: config.accBlowOffN } : {}),
     ...(config.bypass != null ? { bypass: config.bypass } : {}),
+    ...(config.pin != null ? { pin: config.pin } : {}),
+    ...(config.second != null ? { second: config.second } : {}),
+    ...(config.float != null ? { float: config.float } : {}),
+    ...(config.floatCc != null ? { floatCc: config.floatCc } : {}),
+    ...(config.secondGasCc != null ? { secondGasCc: config.secondGasCc } : {}),
+    ...(config.pinRootMm != null ? { pinRootMm: config.pinRootMm } : {}),
+    ...(config.gasVolumeRideCc != null ? { gasVolumeRideCc: config.gasVolumeRideCc } : {}),
   });
 
   // The coil is preloaded so that coil + design gas force = preset sprung weight at ride height.
@@ -755,7 +848,7 @@ export function simulate(config) {
   const aerates = c.aerates, aerOnset = c.aerationOnset;
   const cavCap = c.cavitationCap;
   const posSens = c.positionSensitive;
-  const hasPath = c.accKc > 0 || c.accKr > 0;
+  const hasPath = c.accKc > 0 || c.accKr > 0 || c.pinCoef > 0;
   const ringOverRod = c.ringArea / c.rodArea;
   const thermalMass = c.thermalMass, cooling = c.cooling;
   const invFs = 1 / CONSTANTS.frictionSmoothingMs;
@@ -768,6 +861,55 @@ export function simulate(config) {
   // mostly squeeze and stretch the pocket. State e = how far the piston has run ahead of the oil
   // through it, m: the pocket holds oilV0 + ring * e, the main gas loses ring * e.
   const oilSpring = c.oilGasV0 > 0 && dampScale > 0;
+
+  // Second accumulator. State a2q = oil it holds beyond what it holds at ride height, m3. The two
+  // accumulators meet at the strut's end of the valve; a2Solve finds how the rod's flow splits
+  // between them so that both routes agree on the pressure there, and returns that pressure.
+  const a2Float = c.floatV > 0;
+  const a2 = (c.acc2V > 0 || a2Float) && hasGS && !(c.oilGasV0 > 0);
+  const a2V2 = c.acc2V, a2V1 = gsV0 - c.acc2V, a2P0 = hasGS ? gsF0 / gsA : 0, a2C2 = a2Float ? c.floatC : c.acc2C;
+  const a2In = c.accKc / gsA ** 3, a2Out = c.accKr / gsA ** 3;
+  const a2Blow = c.accBlowN / gsA, a2Rise = c.accBlowRise / (gsA * gsA), a2Crack = c.accRetCrackN >= 0 ? c.accRetCrackN / gsA : -1;
+  const a2Cmin = Math.min(a2C2, a2In > 0 ? a2In : Infinity, a2Out > 0 ? a2Out : Infinity);
+  let a2q = 0, a2Q2 = 0, a2P1 = 0, a2Ps = 0;
+  function a2Valve(Q1) {
+    if (Q1 >= 0) {
+      let d = a2In * Q1 * Q1;
+      if (a2Blow > 0) { const top = a2Blow + a2Rise * Q1; if (d > top) d = top; }
+      return d;
+    }
+    if (a2Crack >= 0) return -checkedReturn(-Q1, a2In, a2Out, a2Crack);
+    return -a2Out * Q1 * Q1;
+  }
+  function a2Solve(x, v) {
+    let P1, P2;
+    if (a2Float) {
+      // the oil the floating piston takes in on one side it pushes out on the other, towards the gas
+      let r1 = 1 - gsA * x / gsV0; if (r1 < minRatio) r1 = minRatio;
+      P1 = a2P0 * Math.pow(r1, -gasN);
+      P2 = P1 + c.floatK * a2q;
+    } else {
+      let r2 = 1 - a2q / a2V2; if (r2 < minRatio) r2 = minRatio;
+      P2 = a2P0 * Math.pow(r2, -gasN);
+      let r1 = 1 - (gsA * x - a2q) / a2V1; if (r1 < minRatio) r1 = minRatio;
+      P1 = a2P0 * Math.pow(r1, -gasN);
+    }
+    const Q = gsA * v;
+    const dP = P2 > P1 ? P2 - P1 : P1 - P2;
+    const span = (Q < 0 ? -Q : Q) + Math.sqrt(dP / a2Cmin) + 1e-9;
+    let lo = -span, hi = span;
+    for (let i = 0; i < 44; i++) {
+      const m = 0.5 * (lo + hi);
+      const f = P2 + a2C2 * m * (m < 0 ? -m : m) - P1 - a2Valve(Q - m);
+      if (f < 0) lo = m; else hi = m;
+    }
+    let Q2 = 0.5 * (lo + hi);
+    if (a2Float) { if ((Q2 > 0 && a2q >= c.floatV) || (Q2 < 0 && a2q <= -c.floatV)) Q2 = 0; }   // on its stop
+    else if (Q2 < 0 && a2q <= -c.acc2OilV) Q2 = 0;     // it has no more oil to give
+    a2Q2 = Q2; a2P1 = P1;
+    a2Ps = P1 + a2Valve(Q - Q2);
+    if (a2Ps < 0) a2Ps = 0;
+  }
   const oilA = c.ringArea;
   const oilV0 = hasGS ? Math.min(c.oilGasV0, 0.5 * gsV0) : c.oilGasV0;
   const oilP0 = hasGS ? gsF0 / gsA : c.oilGasPressure;       // pressure at ride height, Pa
@@ -863,7 +1005,11 @@ export function simulate(config) {
     let F = ks * x + coilPreload;
     if (F < 0 && !coilCanPull) F = 0;
     let pRel = 1;                       // gas pressure under the piston / its ride value
-    if (hasGS) {
+    if (a2) {
+      a2Solve(x, v);
+      pRel = a2P1 / a2P0;
+      F += gsF0 * pRel;
+    } else if (hasGS) {
       let r = 1 - (gsA * x + oilAg * e_) / gsVm;
       if (r < minRatio) r = minRatio;
       pRel = Math.pow(r, -gasN);
@@ -908,7 +1054,22 @@ export function simulate(config) {
       if (posSens) hyd *= positionFactor(c, x);
       // the path to the accumulator: on the way in it raises the pressure in the whole strut, which
       // also lets the piston do more; on the way back it can take no more than the gas pressure
-      let path = hasPath ? accPathForce(c, v, speedAbs) : 0;
+      if (a2) {
+        // signed: what the pressure at the strut's end of the valve adds to the main gas force,
+        // plus what the metering pin holds back
+        const gasNow = gsF0 * pRel;
+        let pathS = (a2Ps - a2P1) * gsA;
+        if (c.pinCoef) { const pf = pinK(c, x) * speedAbs * speedAbs; pathS += v < 0 ? -pf : pf; }
+        if (pathS < -gasNow) { pathS = -gasNow; cav = 1; }
+        const capNow = (gasNow + pathS) * ringOverRod;
+        if (v > 0 && hyd > capNow) { hyd = capNow; cav = 1; }
+        Fh = (v < 0 ? -hyd : hyd) + pathS;
+        const pMain = (gasNow + pathS) / gsA;
+        const pRing = pMain + (v > 0 ? -hyd : hyd) / c.ringArea;
+        pTop = pMain > pRing ? pMain : pRing;
+        Pd = (Fh + fr) * v;
+      } else {
+      let path = hasPath ? accPathForce(c, v, speedAbs, x) : 0;
       const gasNow = hasGS ? gsF0 * pRel : 0;
       if (v < 0 && path > gasNow) { path = gasNow; if (hasPath) cav = 1; }
       // the limit follows the gas pressure, which climbs as a gas-spring strut closes up
@@ -921,6 +1082,7 @@ export function simulate(config) {
         pTop = pMain > pRing ? pMain : pRing;
       }
       Pd = (Fh + fr) * v;
+      }
     }
     const Fd = Fh + fr;
     const Fs = F + Fd;
@@ -1025,6 +1187,12 @@ export function simulate(config) {
     Et += h6 * (k1Tt + 2 * k2Tt + 2 * k3Tt + pT);
     Wr += h6 * (k1R + 2 * k2R + 2 * k3R + pR);
     if (oilSpring) { const vNow = vu - vs; e = stepOil(e, h * vNow, zu - zs, h, T, a); }
+    if (a2) {
+      a2Solve(zu - zs, vu - vs);
+      a2q += a2Q2 * h;
+      if (a2Float) { if (a2q > c.floatV) a2q = c.floatV; else if (a2q < -c.floatV) a2q = -c.floatV; }
+      else if (a2q < -c.acc2OilV) a2q = -c.acc2OilV;
+    }
   }
 
   const mechEnd = mechEnergy(rz[2 * nSteps]);

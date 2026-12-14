@@ -14,16 +14,19 @@ SHOTS = {"hero front": "hero", "strut front": "strut", "top mount": "top-mount",
          "accumulator": "accumulator", "cutaway": "cutaway", "cutaway piston": "cutaway-piston",
          "cutaway seal head": "cutaway-seal-head", "cutaway accumulator": "cutaway-accumulator", "exploded": "exploded",
          "exploded piston": "exploded-piston", "flat lay": "flat-lay", "gas in rod top": "gas-in-rod"}
-WIDTHS = {"exploded": (800, 1600, 3200)}
+WIDTHS = {"exploded": (800, 1600, 3200), "pro-exploded": (800, 1600, 3200)}
+# the Pro's own shots, from "renders v5" (blender/photo_scene.py -- --version v5)
+PRO_SHOTS = {"hero front": "pro-hero", "strut front": "pro-strut", "valve block": "pro-valve-block", "cutaway block": "pro-cutaway-block",
+             "exploded block": "pro-exploded-block", "cutaway": "pro-cutaway", "exploded": "pro-exploded"}
 
 
 def main():
     out = ROOT / "web" / "img"
     out.mkdir(parents=True, exist_ok=True)
-    for shot, name in SHOTS.items():
-        src = ROOT / "renders" / f"{shot}.png"
+    for folder, shot, name in [("renders", k, v) for k, v in SHOTS.items()] + [("renders v5", k, v) for k, v in PRO_SHOTS.items()]:
+        src = ROOT / folder / f"{shot}.png"
         if not src.exists():
-            print("missing", src.name)
+            print("missing", folder, src.name)
             continue
         im = Image.open(src).convert("RGB")
         for w in WIDTHS.get(name, (800, 1600)):
@@ -31,7 +34,7 @@ def main():
             im.resize((w2, round(im.height * w2 / im.width)), Image.LANCZOS).save(out / f"{name}-{w}.webp", quality=84, method=6)
         print(f"{name}: {im.width} x {im.height}")
     # the parts list's small pictures
-    icons = sorted((ROOT / "renders" / "icons").glob("*.png"))
+    icons = sorted((ROOT / "renders" / "icons").glob("*.png")) + sorted((ROOT / "renders v5" / "icons").glob("*.png"))
     (out / "icons").mkdir(exist_ok=True)
     for src in icons:
         im = Image.open(src).convert("RGB")

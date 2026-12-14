@@ -175,3 +175,25 @@ rod's flow (about 47 l/min at 1 m/s), a low-friction rod seal, a softer piston, 
 | Coated shaft | none sold in 1-1/4 in (no Kashima, no DLC) | | coating a customer's shaft with DLC: about $125 to $200, from forum posts |
 | Digressive piston for a 1.834 in bore | none found | | done with shim preload on the stock piston |
 | Bypass body or sleeve for a 2.0 shock | none sold alone | | Fox describes grooves in the body, a ported inner body, or outside tubes; no sizes published. Grooves are cut here |
+
+## Version 5 parts (searched 14 December 2026)
+
+Sun Hydraulics' own site refused automated reading, so these come from Sun datasheets hosted by distributors.
+
+| Part | Number | Price | Notes |
+|---|---|---|---|
+| Needle valve with reverse-flow check, screw-in cartridge | Sun NCCB-KCN (hand knob); NCCB-LCN is the screw version | $61.00; LCN $47.00 (Hydrotech) | **chosen.** Cavity T-13A, 350 bar, 4.8 mm orifice, 5 turns, rated 28 l/min; return from port 2 to port 1 through a check that opens at 2 bar (the C in the code). [Sun's page](https://www.sunhydraulics.com/model/NCCB) |
+| Relief valve, direct acting, screw-in cartridge | Sun RDDA-LBN (20 to 105 bar); RDDA-LAN is 35 to 210 bar | LBN $51.30, 2 in stock (Hydrotech, 14 December 2026) | **chosen.** Cavity T-10A, 95 l/min, 350 bar, opens in about 2 ms, leaves Sun set at 70 bar. Adjust only with the pressure off, which on this strut means letting the nitrogen out. The D range (RDDA-LDN, 14 to 55 bar) tops out too close to the 50 bar setting, and I found no seller listing it. [Sun's page](https://www.sunhydraulics.com/model/RDDA) |
+| Cavity drawings | T-10A, T-13A | free | Sun's own: [T-10A](https://www.sunhydraulics.com/cavity/T-10A), [T-13A](https://www.sunhydraulics.com/cavity/T-13A) (PDF, DXF and STEP). A copy is in [Weber-Hydraulik, pages 14 and 15](https://www.weber-hydraulik.com/uploads/tx_aimeos/V001/110420_Kavitaeten2_en.pdf) |
+| Cavity finishing tools | SCT T-10A-FINISH-X8, T-13A-FINISH-X6 | T-10A $587.63 | Sun sells its own form drill and form reamer for each cavity (994-013 and 995-013 for T-13A) and gives every size on the drawing; a hydraulics shop will have them |
+| Ready-made body for both cartridges | none found | | closest: Sun XWP (two T-13A cavities, $69.50) and single bodies GCJ (T-13A) and FEJ (T-10A) teed together |
+| Floating ball | 16 mm chrome steel bearing ball | estimate $3 | no seller checked; replaces the 16 x 20 mm dowel pin of the first drawing (an m6 pin is a press fit in an H7 bore) |
+| Centring springs, two | SPEC C04800351000M | UK: GBP 32.29 per 10 inc VAT (Raptor Supplies, search result); no US price found | 0.480 in OD, 0.035 in wire, 1.000 in free, 7.2 lb/in, solid 0.35 in. [Page](https://www.raptorsupplies.co.uk/pd/spec/c04800351000m) |
+| Retaining ring | spiral internal ring for a 16 mm bore, no lugs | estimate $2 | part number not confirmed (Smalley VHM-16 class). An ordinary 16 mm internal circlip is $4.39 per 50 at Zoro (search result) but its lugs block the spring |
+| Plugs, three | 6408-H04-O hollow hex plug, 7/16-20 O-ring boss, steel | $1.08 each (Teco Technology) | rating not on the page; Dixon 6408HHP-4 is listed at 5,000 psi. [Page](https://tecotechnology.com/products/hydraulic-04morb-hollow-hex-plug-6408-h04-o) |
+| Block material | 6061-T6511 bar, 2 x 4 in | $8.71 an inch, $156.84 a foot (Speedy Metals) | a 4.5 in piece is about $39. [Page](https://speedymetals.com/p-2366-2-x-4-6061-t6511-aluminum-extruded.aspx) |
+| Machining the block | one-off | no published price found | a general guide gives $50 to $120 for one piece, $15 to $30 each for ten. [Article](https://rjcmold.com/how-much-does-cnc-machining-cost/) |
+| Needle valve knob | Sun K control | | 63.5 mm above the block; black plastic knurled knob with a knurled lock knob (kit 991-211); the aluminium kit 991-011 is 29.7 and 31.8 mm across. [Sheet](https://www.cmafh.com/WebsiteCatalog/Data%20Sheets/SUN%20NCCB/NCCB%20-%20Fully%20adjustable%20needle%20valve%20with%20reverse%20flow%20check%20.pdf) |
+| Dowel pins looked at | KBC 1-952M-148 (16 x 20, $12.41), Huyett DOWM-160-020 ($1.75) | | not used |
+
+Pro per corner: $1,040 in parts against $993 for the Basic, plus machining the block.

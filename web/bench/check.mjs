@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import {
   simulate, gasSpringForce, gasSpringRate, damperForce, ROADS, G, CONSTANTS, G_GUIDE,
-  tyreModel, tyreVerticalStiffness, TYRE_SIZES, DEFAULT_TYRE, PSI_TO_KPA,
+  tyreModel, tyreVerticalStiffness, TYRE_SIZES, DEFAULT_TYRE, PSI_TO_KPA, pinHoleMm,
 } from './physics.js';
 // pure display helpers only: importing bench.js touches no DOM until mount() is called
 import { niceRange, heldFlags, FLAG_HOLD_S, LIVE_FLAGS, AIR_DEFINITION } from './bench.js';
@@ -513,6 +513,112 @@ const cornerLoad = (v) => (v.sprungKg + v.unsprungKg) * G;
     'the road hump is 75 mm high and 3.7 m long, and the stock shock takes it at 30 km/h without a bang', `peak ${hm.peakAccG.toFixed(2)} g`);
   report(G_GUIDE.rms.length === 6 && G_GUIDE.peak.length >= 4 && ![...G_GUIDE.rms, ...G_GUIDE.peak].flat().some((t) => /\u2014/.test(t)),
     'the guide to the g figures has its six comfort bands and its jolt examples');
+}
+
+// ---- v5 ideas from the patents: floating piston across the valve, second accumulator, metering pin, rising blow-off ----
+{
+  const shocks5 = JSON.parse(readFileSync(new URL('./shocks.json', import.meta.url), 'utf8'));
+  const vs5 = JSON.parse(readFileSync(new URL('./vehicles.json', import.meta.url), 'utf8'));
+  const car = vs5.find((v) => v.default) || vs5[0];
+  const v4 = shocks5.find((x) => x.id === 'diy-oleo-tuned');
+  const mk = (acc) => ({ ...v4, accPath: { ...v4.accPath, ...acc } });
+  const tyre = (psi) => ({ ...DEFAULT_TYRE, pressurePsi: psi });
+  const run = (shock, road, extra = {}, psi = 35) => simulate({ shock, vehicle: car, road, tyre: tyre(psi), ...extra }).metrics;
+  const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.abs(b);
+  const FL = { ccEachWay: 3, holeMm: 8, centreBar: 1 };
+
+  // a. floating piston
+  const tight = { accHoleMm: 3.5 };
+  const w0 = run(v4, 'washboard', { ...tight, speedKmh: 50 }, 26), w1 = run(mk({ float: FL }), 'washboard', { ...tight, speedKmh: 50 }, 26);
+  const d0 = run(v4, 'drop-off', tight), d1 = run(mk({ float: FL }), 'drop-off', tight);
+  const tiny = run(mk({ float: { ...FL, ccEachWay: 0.0005 } }), 'drop-off', tight);
+  report(w1.rmsAccG < 0.95 * w0.rmsAccG && near(d1.peakAccG, d0.peakAccG, 0.08),
+    'a floating piston across a tight valve smooths washboard and leaves a big drop almost as it was',
+    `washboard ${w0.rmsAccG.toFixed(3)} -> ${w1.rmsAccG.toFixed(3)} g, drop ${d0.peakAccG.toFixed(2)} -> ${d1.peakAccG.toFixed(2)} g`);
+  report(near(tiny.peakAccG, d0.peakAccG, 0.02) && near(tiny.peakPressureBar, d0.peakPressureBar, 0.03),
+    'a floating piston with next to no travel gives the same run as no floating piston',
+    `${tiny.peakAccG.toFixed(3)} vs ${d0.peakAccG.toFixed(3)} g`);
+  report(run(mk({ float: FL }), 'washboard', { float: false, ...tight, speedKmh: 50 }, 26).rmsAccG === w0.rmsAccG,
+    'float: false switches the floating piston off');
+
+  // b. second accumulator: with the valve wide open the two volumes act as the one they add up to
+  const S = { gasCcAtRide: 57, oilCcAtRide: 18, holeMm: 8 };
+  const open = { accHoleMm: 12 };
+  const h0 = run(v4, 'road-hump', open), h1 = run(mk({ second: S }), 'road-hump', open);
+  const ws0 = run(v4, 'washboard', { ...open, speedKmh: 50 }, 26), ws1 = run(mk({ second: S }), 'washboard', { ...open, speedKmh: 50 }, 26);
+  report(near(h1.peakAccG, h0.peakAccG, 0.06) && near(ws1.rmsAccG, ws0.rmsAccG, 0.06),
+    'a second accumulator behind a wide-open valve rides like one accumulator of the same total gas',
+    `hump ${h0.peakAccG.toFixed(2)} vs ${h1.peakAccG.toFixed(2)} g, washboard ${ws0.rmsAccG.toFixed(3)} vs ${ws1.rmsAccG.toFixed(3)} g`);
+  const b0 = run(v4, 'speed-bump', tight), b1 = run(mk({ second: S }), 'speed-bump', tight);
+  report(b1.peakAccG > 1.5 * b0.peakAccG,
+    'a 75 cc second accumulator lets a big hit round a tight valve (why v5 uses a 3 cc floating piston instead)',
+    `sharp bump ${b0.peakAccG.toFixed(2)} -> ${b1.peakAccG.toFixed(2)} g`);
+
+  // c. metering pin: nothing until it enters, more pressure once it has
+  const PIN = { engagedAtFullBumpMm: 40, taperMm: 40, boreMm: 8, tipMm: 5.5, rootMm: 7.2 };
+  const pw = run(mk({ pin: PIN }), 'washboard', { speedKmh: 50 }, 26), pw0 = run(v4, 'washboard', { speedKmh: 50 }, 26);
+  const pb = run(mk({ pin: PIN }), 'speed-bump'), pb0 = run(v4, 'speed-bump');
+  const travel = { bumpM: 0.072, droopM: 0.148 };
+  report(pw.rmsAccG === pw0.rmsAccG && pb.peakPressureBar > pb0.peakPressureBar + 5
+    && pinHoleMm(mk({ pin: PIN }), 0.02, travel) === null
+    && pinHoleMm(mk({ pin: PIN }), 0.071, travel) < pinHoleMm(mk({ pin: PIN }), 0.045, travel),
+    'the metering pin does nothing on washboard, narrows the way out as the strut closes and raises the pressure on a big hit',
+    `sharp bump ${pb0.peakPressureBar.toFixed(0)} -> ${pb.peakPressureBar.toFixed(0)} bar; like a ${pinHoleMm(mk({ pin: PIN }), 0.045, travel).toFixed(1)} mm hole at 45 mm, ${pinHoleMm(mk({ pin: PIN }), 0.071, travel).toFixed(1)} mm at 71 mm`);
+
+  // d. blow-off with a rise, and everything together stays finite with balanced energy
+  const all = mk({ float: FL, blowOffN: 2338, blowOffRiseNsPerM: 2400 });
+  const p0 = run(mk({ float: FL }), 'pothole', tight), p1 = run(all, 'pothole', tight);
+  report(p1.peakPressureBar < p0.peakPressureBar && p1.peakAccG < p0.peakAccG,
+    'a blow-off across the valve lowers both the pressure and the jolt on a pothole',
+    `${p0.peakPressureBar.toFixed(0)} -> ${p1.peakPressureBar.toFixed(0)} bar, ${p0.peakAccG.toFixed(2)} -> ${p1.peakAccG.toFixed(2)} g`);
+  let worst = 0, finite = true;
+  for (const shock of [all, mk({ second: S }), mk({ float: FL, pin: PIN })]) for (const road of ['rock-step', 'drop-off', 'speed-bump', 'whoops']) {
+    const r = simulate({ shock, vehicle: car, road, tyre: tyre(35), accHoleMm: 3.5 });
+    if (!Number.isFinite(r.metrics.peakAccG) || r.metrics.peakDamperForceN > 60000) finite = false;
+    const err = Math.abs(r.energy.mechLossJ - r.energy.damperJ) / r.energy.damperJ;
+    if (err > worst) worst = err;
+  }
+  report(finite, 'runs with the floating piston, second accumulator and pin stay finite');
+  console.log(`      (energy books with these parts in: worst mismatch ${(worst * 100).toFixed(1)} %; the floating piston and second accumulator store a little energy the book does not track)`);
+}
+
+// ---- the Pro strut as it is listed (shocks.json, diy-oleo-pro) against the Basic ----
+{
+  const list = JSON.parse(readFileSync(new URL('./shocks.json', import.meta.url), 'utf8'));
+  const cars = JSON.parse(readFileSync(new URL('./vehicles.json', import.meta.url), 'utf8'));
+  const car = cars.find((v) => v.default) || cars[0];
+  const std = list.find((x) => x.id === 'diy-oleo-tuned'), pro = list.find((x) => x.id === 'diy-oleo-pro');
+  const run = (shock, road, extra = {}) => simulate({ shock, vehicle: car, road, tyre: { ...DEFAULT_TYRE, pressurePsi: 35 }, ...extra }).metrics;
+  report(!!pro && pro.accPath.float && pro.accPath.blowOffN > 0 && std.product === 'basic' && pro.product === 'pro',
+    'the list has a Basic and a Pro strut, the Pro with a float and a relief valve');
+  const ws = run(std, 'washboard', { speedKmh: 50 }), wp = run(pro, 'washboard', { speedKmh: 50 });
+  const wn = run(pro, 'washboard', { speedKmh: 50, float: false });
+  report(Math.abs(wp.rmsAccG - ws.rmsAccG) < 0.05 * ws.rmsAccG && wn.rmsAccG > 1.15 * wp.rmsAccG,
+    `Pro rides washboard like the Basic (${wp.rmsAccG.toFixed(3)} against ${ws.rmsAccG.toFixed(3)} g) and worse without its float (${wn.rmsAccG.toFixed(3)} g)`);
+  const ds = run(std, 'drop-off'), dp = run(pro, 'drop-off');
+  report(dp.peakAccG < 0.9 * ds.peakAccG && dp.peakPressureBar < 1.15 * ds.peakPressureBar,
+    `Pro lands the drop softer (${dp.peakAccG.toFixed(2)} against ${ds.peakAccG.toFixed(2)} g) at about the same pressure (${dp.peakPressureBar.toFixed(0)} against ${ds.peakPressureBar.toFixed(0)} bar)`);
+  const ps = run(std, 'pothole'), pp = run(pro, 'pothole'), p30 = run(pro, 'pothole', { accBlowOffN: 30e5 * Math.PI / 4 * (pro.rodDiameterMm * 1e-3) ** 2 });
+  report(pp.peakAccG > ps.peakAccG && p30.peakAccG < pp.peakAccG,
+    `Pro's pothole is harder than the Basic's (${pp.peakAccG.toFixed(2)} against ${ps.peakAccG.toFixed(2)} g); a lower relief setting eases it (${p30.peakAccG.toFixed(2)} g)`);
+}
+
+// ---- Sun's own valve figures in the Pro's entry: the needle's 2 bar return check and the relief valve's curve ----
+{
+  const list = JSON.parse(readFileSync(new URL('./shocks.json', import.meta.url), 'utf8'));
+  const cars = JSON.parse(readFileSync(new URL('./vehicles.json', import.meta.url), 'utf8'));
+  const car = cars.find((v) => v.default) || cars[0];
+  const pro = list.find((x) => x.id === 'diy-oleo-pro');
+  const rodA = Math.PI / 4 * (pro.rodDiameterMm * 1e-3) ** 2;
+  const run = (road, extra = {}) => simulate({ shock: pro, vehicle: car, road, tyre: { ...DEFAULT_TYRE, pressurePsi: 35 }, ...extra }).metrics;
+  report(pro.accPath.returnCrackBar === 2 && pro.accPath.blowOffBar === 50 && Math.abs(pro.accPath.blowOffN - 50e5 * rodA) < 5,
+    'the Pro is listed with the needle valve\'s 2 bar return check and the relief valve at 50 bar');
+  const d2 = run('drop-off'), d03 = run('drop-off', { returnCrackBar: 0.3 }), h2 = run('road-hump', { speedKmh: 30 }), h03 = run('road-hump', { speedKmh: 30, returnCrackBar: 0.3 });
+  report(Math.abs(d2.peakAccG - d03.peakAccG) < 0.05 * d2.peakAccG && Math.abs(h2.peakAccG - h03.peakAccG) < 0.05 * h2.peakAccG,
+    `the check valve's spring hardly matters: 2 bar or 0.3 bar gives ${d2.peakAccG.toFixed(2)} or ${d03.peakAccG.toFixed(2)} g off the drop, ${h2.peakAccG.toFixed(2)} or ${h03.peakAccG.toFixed(2)} g over the hump`);
+  const d40 = run('drop-off', { accBlowOffN: 40e5 * rodA }), d70 = run('speed-bump', { accBlowOffN: 70e5 * rodA }), d50 = run('speed-bump');
+  report(d40.peakAccG > d2.peakAccG && d40.peakPressureBar < d2.peakPressureBar && d70.peakPressureBar > d50.peakPressureBar,
+    `the relief setting trades jolt for pressure: the drop is ${d40.peakAccG.toFixed(2)} g at ${d40.peakPressureBar.toFixed(0)} bar set to 40, ${d2.peakAccG.toFixed(2)} g at ${d2.peakPressureBar.toFixed(0)} bar set to 50`);
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed');

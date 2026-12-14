@@ -20,6 +20,46 @@ column of nitrogen. Ride height and spring rate are then set with a gas bottle i
 and the spring stiffens as it compresses. A set for a Defender costs about $5,880. This project works out
 how much of that can be done with off-the-shelf parts and some lathe work.
 
+## Two versions
+
+The strut is the same in both. They differ in what sits between the strut and the accumulator.
+"Basic" is this project's simpler strut, not the factory shock (that is "stock" throughout).
+
+**Basic**: one catalogue needle valve on the accumulator.
+
+- The simplest to build: nothing is milled.
+- The cheapest: about $990 in parts a corner, $4,458 for the car with the oil and nitrogen tools.
+- One adjustment, a knob, on the car.
+- The kinder of the two over a pothole (0.90 g against 1.28 g).
+- The fewest unknowns: no valve cavities to bore, no floating ball.
+
+**Pro**: a valve block you make, holding a needle valve, a relief valve and a floating ball.
+
+- Softer big hits: about a quarter less jolt than the Basic off a drop, a sharp bump and a rock step.
+- Tighter body control: it settles after a hump in 1.04 s against 1.37 s.
+- The same washboard comfort, because the floating ball lets small quick movements miss the needle.
+- A relief valve caps the oil pressure at about 100 bar however tight the needle is set.
+- It costs a milled block per corner with two bored valve cavities, about $47 more in parts, a harder
+  pothole, and a relief valve that can only be changed with the nitrogen let out.
+
+From the bench model, for a Defender 110 front corner at 35 psi (lower is better):
+
+| | Stock shock | Basic | Pro |
+|---|---|---|---|
+| Washboard, 50 km/h (g) | 0.067 | 0.055 | 0.054 |
+| Fine chatter, 50 km/h (g) | 0.013 | 0.015 | 0.015 |
+| Pothole (g) | 0.91 | 0.90 | 1.28 |
+| Road hump (g) | 0.67 | 0.82 | 0.85 |
+| 250 mm drop (g) | 3.5 | 2.0 | 1.5 |
+| Sharp speed bump (g) | 8.4 | 4.7 | 3.5 |
+| Time to settle after a hump (s) | 1.18 | 1.37 | 1.04 |
+
+Start with the Basic. The Pro is worth its block only if big hits and body control matter enough to
+machine it. These are model results; neither version is built. The rest of this page describes the
+Basic unless it says Pro.
+
+![The Pro's valve block cut in half](media/pro-cutaway-block.webp)
+
 ## What it does well
 
 - **Adjustable at home.** Ride height and rate are set by nitrogen pressure and the amount of oil.
@@ -27,7 +67,8 @@ how much of that can be done with off-the-shelf parts and some lathe work.
 - **A knob for big hits.** A catalogue needle valve between the strut and the accumulator sets the
   firmness on hard hits without opening the strut.
 - **Aimed at small bumps.** A PTFE rod seal, a softer shim stack and bypass grooves round ride height.
-  The bench model puts it about level with a stock twin-tube on washboard; that is a model, not a test.
+  The bench model puts it 10 to 20 % smoother than a stock twin-tube on washboard and about level with
+  it on fine chatter; that is a model, not a test.
 - **Catalogue wearing parts.** Shaft, seal head, wipers, piston and shims are Fox 2.0 air-shock parts.
 - **Gas kept out of the oil.** The nitrogen sits behind a rubber diaphragm in a 210 bar industrial
   accumulator, so it cannot foam into the oil.
@@ -51,7 +92,8 @@ how much of that can be done with off-the-shelf parts and some lathe work.
 - **Small-bump comfort is unproven.** It rests on a PTFE seal made for a rod 0.2 mm thicker than Fox
   lists its shaft, and on bypass grooves whose size is a guess.
 - **The valve raises peak pressure.** On a hard hit the model shows about 95 bar in the strut, against
-  39 bar from the gas spring alone. Closing the knob further raises it.
+  39 bar from the gas spring alone. Closing the knob further raises it; the Pro's relief valve caps it
+  at about 100 bar.
 - **A small accumulator runs out.** With 148 mm of droop, the 0.32 l size can hold only about 190 cc
   of gas at ride height before it empties at full droop.
 - **Assumed sizes.** The piston's ports, the bypass grooves and the inside of the accumulator are assumptions,
@@ -62,18 +104,18 @@ how much of that can be done with off-the-shelf parts and some lathe work.
 
 ## What is in the page
 
-- **3D model**: 76 parts, with explode, X-ray, section and wheel-travel controls; click a part to see
-  what it is and where it comes from.
+- **3D model**: 76 parts (85 for the Pro), with explode, X-ray, section and wheel-travel controls; click
+  a part to see what it is and where it comes from. A switch shows either version.
 - **Tuning calculator**: pick the corner, the load, the rod and the gas volume; it gives pressures,
   spring rate, ride frequency, accumulator pre-charge, how far the car rises when hot, and a first
   damping target.
 - **Shock bench**: a quarter-car simulator that runs the strut against stock, Bilstein, Fox and Old Man
   Emu dampers over a bump, a pothole, washboard and a rock step. None of its curves is a measured
   Defender damper; each entry says whether it is scaled from a published test or estimated. Sliders set the
-  accumulator valve and how much gas is mixed into the oil of the gas-in-strut version, and a guide says
-  what the g figures feel like.
-- **Parts list**: every part with its number, seller, price and a picture you can enlarge, marked as bought,
-  bought then altered, or made.
+  accumulator valve, the Pro's needle, relief valve and floating ball, and how much gas is mixed into the
+  oil of the gas-in-strut version, and a guide says what the g figures feel like.
+- **Parts list**: every part of either version with its number, seller, price and a picture you can
+  enlarge, marked as bought, bought then altered, or made.
 - **Plain-English comparison** with ordinary shocks, and notes on pressure, temperature and where the
   accumulator can go on a Defender.
 
@@ -104,10 +146,13 @@ oleo_suspension/
   v1/                      first model: front and rear corner, remote-reservoir and gas-in-strut versions
   v2/                      the detailed front strut, with the first accumulator (gas valve that needs HYDAC's own charging unit)
   v3/                      the strut as first published: accumulator with a tyre-type gas valve
-  v4/oleo_strut_detailed.py   the current strut: valve at the accumulator, PTFE seal, bypass grooves
+  v4/oleo_strut_detailed.py   the Basic strut: valve at the accumulator, PTFE seal, bypass grooves
   v4/layout.json           key heights, thread zones, which parts move with the rod or the body
+  v5/oleo_strut_v5.py      the Pro: the v4 strut with the valve block (two Sun cartridges and a floating ball)
+  v5/bench_study.mjs       the bench runs that chose what went into the block
   blender/                 photo_scene.py (the renders: materials, cut threads, labels) and make_textures.py
-  tools/web_export.py      writes web/model/strut.glb and parts.json
+  tools/web_export.py      writes web/model/strut.glb and parts.json (add "v5" for the Pro's)
+  tools/bom_pro.py         writes the Pro's parts list from the Basic's
   tools/web_images.py      copies the renders into the page
   dimension-sources.md     where every size comes from
   parts-survey.md          the off-the-shelf parts found, with prices and links
@@ -119,13 +164,14 @@ partlib/                   shared helpers: fasteners, fittings, export and clash
 
 Run a generator with `python oleo_suspension/v4/oleo_strut_detailed.py`; it writes the parts and reports
 clashes. The renders need Blender 5:
-`blender -b -P oleo_suspension/blender/photo_scene.py -- --preview`.
+`blender -b -P oleo_suspension/blender/photo_scene.py -- --preview` (add `--version v5` for the Pro).
 
 ## Sources
 
 Prices and sizes are from the sellers' and makers' own pages, listed in `parts-survey.md` and at the foot
-of the web page. HYDAC, Fox, Bilstein, Old Man Emu, Terrafirma, Nimbus and Land Rover are trademarks of
+of the web page. HYDAC, Sun Hydraulics, Fox, Bilstein, Old Man Emu, Terrafirma, Nimbus and Land Rover are trademarks of
 their owners; this project is not connected with any of them. The accumulator label and the valve's marks in the renders
-are redrawn from HYDAC's catalogue and are not copies of real ones.
+are redrawn from HYDAC's catalogue and are not copies of real ones; the marks on the Pro's Sun cartridges are drawn
+the way such valves are usually marked. The Pro's valve cavities are drawn to Sun's own cavity drawings.
 
 MIT licence, see `LICENSE`.

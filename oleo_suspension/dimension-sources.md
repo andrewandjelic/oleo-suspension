@@ -124,6 +124,48 @@ data and is not a copy of a real label; the strut's is the project's own.
 | Line as a flow restriction | like a 6 mm hole each way with the valve open | estimated | listed bores, and HYDAC's free-flow figure of about 1 bar at 40 l/min |
 | v3's line, for comparison | like a 5.6 mm hole | estimated | 8 mm stem bore, one 5 mm cross drilling, 7.3 mm hose nipple, 7.5 mm adapter |
 
+## Version 5, the "Pro" (begun 14 December 2026, not published)
+
+The v4 strut (the "Basic") with a valve block on the accumulator in place of the single valve.
+Generator: `v5/oleo_strut_v5.py` (85 parts, 0 clashes).
+
+| Size | Value | Grade |
+|---|---|---|
+| Sun cavities T-10A and T-13A: thread M20 x 1.5-6H (pitch diameter 19.026 / 19.216, at least 12.70 of full thread); mouth 21.82 / 21.87; seal bore 20.63 / 20.68; bores 18.54 / 18.64 and 17.45 / 17.50 | depths from the locating shoulder: seal bore to 3.96; nose bore from 32.16 to 39.80 / 39.93 (T-10A) and from 27.38 to 35.05 / 35.18 (T-13A); side port centre 20.63 / 18.26 | **Sun's own cavity drawings**, metric sheets, read on sunhydraulics.com on 14 December 2026 (opened in the owner's browser). The first v5 drawing used Weber-Hydraulik's copies, which give the low limits and put the T-10A side port at 20.2 |
+| Port 1 (at the nose) of both cavities | 13.49 mm, open to at least 45.2 mm (T-10A) and 40.4 mm (T-13A) from the shoulder for the valve's working parts | Sun's cavity drawings. The first v5 drawing had 10 mm; the block now has one 13.49 mm drilling from cavity to cavity |
+| Cavity tolerances | 0.13 mm unless stated; all diameters true to the thread within 0.05 mm; finish 1.6 on the seal bores; socket clearance 31.75 mm round each valve; at least 14.28 mm from a cavity's centre to an edge | Sun's cavity drawings |
+| Cavity tools | form drill 994-013 and form reamer 995-013 (T-13A), M20 x 1.5-6H tap 998998 | Sun's cavity page. Sun's note on making cavities is a PDF I could not open |
+| Cartridge hexagon | 22.2 mm (7/8 in) | Sun datasheets |
+| Relief valve RDDA-L: height above the block; lock nut; screw socket; turns | 59.2 mm (2.33 in); 9/16 in; 5/32 in; 6 turns from the lowest to the highest setting | Sun's own page |
+| Relief valve RDDA, B range | 20 to 105 bar, set at 70 bar at 15 l/min when it leaves Sun; adjust only with the pressure off; pressure at the outlet adds to the setting one for one | Sun's own page |
+| Needle valve NCCB: turns; check spring (the C in KCN) | 5 turns from shut to fully open; the return check opens at 2 bar (other springs: 0.3, 1, 3.5, 5 bar) | Sun's own page |
+| Needle valve NCCB-K hand knob: height above the block | 63.5 mm (2.50 in) | Sun datasheet |
+| Hand knob and lock knob diameters | 29.7 and 31.8 mm | Sun knob kit 991-011 (the aluminium kit; the standard K knob is black plastic, kit 991-211, whose sheet gives no diameters) |
+| Cartridge outsides (hexagon height 12 mm, stems) | simplified | assumed |
+| Valve block | 46 x 95 x 104 mm aluminium, about 1.05 kg | my design |
+| Floating ball | 16 mm chrome steel ball, 15 mm free travel each way (3.0 cc) | my design; the travel comes from the bench |
+| Ball bore | 16 mm reamed from the bottom for a sliding fit; a 13 mm pocket above it, 11 mm deep, whose edge is the top stop | my design |
+| Centring springs | SPEC C04800351000M: 12.2 mm outside, 0.89 mm wire, 25.4 mm free, 1.26 N/mm, solid at 8.9 mm | catalogue figures as a search found them; 25.0 mm long with the ball centred, 10.0 mm at a stop |
+| Retaining ring (bottom stop) | spiral ring, 1.0 thick, 13.6 mm inside, 16.9 mm groove | assumed (Smalley VHM-16 class); the lower spring passes through it |
+| Union's and elbow's reach into a port | 11 mm | as v4 drew the fittings; the lower spring sits on the union's end |
+| Upper zone and the cartridges' nose ports | 10 mm drillings | my design (the cavity allows up to 13.5 mm) |
+| Drillings and plugs | three 8 mm drillings, three 7/16-20 hollow hex plugs (6408-H04-O) | my design; the cross drilling starts 0.1 mm above the bottom port |
+| Block ports | 3/4-16 UNF (SAE-8), 12.5 mm deep, as on the accumulator | same fittings as v4 |
+
+The first v5 drawing had a 16 x 20 mm dowel pin as the float, with springs drawn in the travel gaps. Neither was
+real: a 25 mm spring cannot close to nothing, and an m6 dowel pin is a press fit in an H7 bore. The ball and the
+spring pocket replace them.
+
+Bench figures used for v5, from Sun's own curves: needle like a 3.5 mm hole, about 4 of its 5 turns (fully open
+it passes about 20 l/min at 7 bar, which is like a 3.9 mm hole). On the way back the oil uses the needle until
+the check's 2 bar spring gives; past that the check is like a 5.4 mm hole (Sun: 19 bar at 60 l/min with the
+needle shut). Relief set at 50 bar across the valve, rising about 0.19 bar per l/min (Sun's B-range curve).
+The first v5 runs assumed 0.3 bar per l/min and a 40 bar setting; with Sun's flatter curve 40 bar lets too much
+past (the drop goes from 1.5 to 1.9 g), and 50 bar gives what the earlier runs showed. The check's spring
+hardly matters: 2 bar or 0.3 bar give the same results within 2 %. Float 3 cc each way behind an 8 mm passage,
+centred with 1 bar at its stop (the catalogue spring gives 19.4 N on 201 mm2 = 0.97 bar). The ball is treated
+as a perfect seal; leakage past it is not modelled.
+
 ## What the numbers found
 
 - Fox's 500 psi is a fill range, not a rating: its own air shocks reach about three times their fill pressure

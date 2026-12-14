@@ -10,6 +10,7 @@ Writes  web/model/strut.glb         every part its own named node, crease-angle 
         web/model/parts.json        for the page: each part's group, finish, exploded position and what it is
 """
 import json
+import sys
 import math
 import os
 import pathlib
@@ -20,7 +21,9 @@ import numpy as np
 import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V2 = ROOT / "v4"             # the current model version
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro
+V2 = ROOT / VERSION
+SUFFIX = "" if VERSION == "v4" else "-pro"                # web/model/strut-pro.glb, parts-pro.json
 OUT = ROOT / "web" / "model"
 FOLDER = "remote reservoir"
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
@@ -31,6 +34,7 @@ CREASE = 32.0          # degrees: an edge sharper than this stays hard in the sh
 PBR = {
     "chrome": ((0.93, 0.93, 0.95), 1.0, 0.07, "Hard chrome, ground"),
     "machined alu": ((0.82, 0.83, 0.84), 1.0, 0.32, "Machined aluminium"),
+    "milled alu": ((0.80, 0.81, 0.82), 1.0, 0.36, "Milled aluminium"),
     "machined steel": ((0.58, 0.59, 0.60), 1.0, 0.36, "Machined steel"),
     "ground steel": ((0.64, 0.65, 0.67), 1.0, 0.25, "Ground steel"),
     "anodised black": ((0.03, 0.03, 0.035), 1.0, 0.45, "Black hard anodise"),
@@ -98,6 +102,15 @@ INFO = [
     ("damping valve knob", "Valve knob", "Turn it to set how hard the strut resists a big hit. A set screw locks it, and the scale on its edge lets a setting be repeated.", "Part of the valve"),
     ("damping valve spindle", "Valve spindle", "Carries the needle that throttles the oil.", "Part of the valve"),
     ("damping valve", "Accumulator valve", "A needle valve with a one-way bypass, between the strut and the accumulator. Oil pushed towards the accumulator has to pass the needle; oil coming back lifts the check valve and returns freely. Rated 350 bar, 90 l/min.", "Buy: HYDAC DRV-12-01.X/12, part 705546"),
+    ("damping block", "Valve block", "The Pro's one new made part: an aluminium block on the accumulator's port, 46 x 95 x 104 mm. The two ports are in line; between them is the floating ball's bore, and a valve screws into each long side. Three drillings join the valves' side ports to the accumulator's side.", "Made: milled, bored and tapped from 6061 bar"),
+    ("relief adjuster", "Relief valve adjuster", "Screw and lock nut that set the pressure at which the relief valve opens. Sun says to turn it only with the pressure off, so the nitrogen comes out first. It arrives set at 70 bar; this design uses 50.", "Part of the relief valve"),
+    ("relief cartridge", "Relief valve", "Opens a way round the needle when the pressure across it reaches the setting (20 to 105 bar), in about two thousandths of a second. It caps the jolt and the oil pressure on a sharp hit.", "Buy: Sun RDDA-LBN"),
+    ("needle knob", "Needle valve knob", "Turn it to set how hard the strut resists a big hit.", "Part of the needle valve"),
+    ("needle cartridge", "Needle valve", "A needle valve with a one-way return, screwed into the block. The knob sets it and the knurled ring behind the knob locks it. Oil going to the accumulator passes the needle; oil coming back lifts the check once the pressure across it passes 2 bar. Five turns from shut to fully open.", "Buy: Sun NCCB-KCN"),
+    ("float ball", "Floating ball", "A 16 mm bearing ball, free to slide 15 mm each way in the block's bore between two light springs. It lets 3 cc of oil cross each way without passing the needle, so washboard and chatter miss the valve; on anything bigger it sits on a stop: the retaining ring below, the edge of the spring pocket above.", "Buy: 16 mm chrome steel ball"),
+    ("float retaining ring", "Retaining ring", "The ball's bottom stop. A spiral ring with no lugs, so the lower spring passes through it.", "Buy: spiral internal ring for a 16 mm bore"),
+    ("float spring", "Centring spring", "One each side of the ball, to bring it back to the middle: 12.2 mm outside, 25.4 mm long, 1.26 N/mm.", "Buy: SPEC C04800351000M"),
+    ("block plug", "Drilling plug", "Closes the end of one of the block's three drillings.", "Buy: 7/16-20 hollow hex plug"),
     ("valve union", "Union", "Short male-to-male fitting that stands the valve on the accumulator's oil port (SAE-8 O-ring boss both ends).", "Buy: Brennan 6464-08-08-O"),
     ("accumulator clamp ring", "Diaphragm clamp ring", "Holds the edge of the diaphragm inside the shell (drawn from HYDAC's cutaway picture).", "Part of the accumulator"),
     ("accumulator diaphragm", "Diaphragm", "Rubber wall between the oil and the nitrogen. The gas can never mix into the oil.", "Part of the accumulator"),
@@ -119,7 +132,8 @@ INFO = [
     ("axle spring seat", "Axle spring seat", "Stand-in for the seat on the axle.", "On the car"),
 ]
 CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
-GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt", "damping valve", "valve union", "valve elbow")
+GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt", "damping valve", "valve union", "valve elbow",
+       "damping block", "relief", "needle", "float", "block plug")
 LOWER = ("lower cup", "lower bush", "lower isolation", "lower nut", "axle")
 SHIMS_C = [f"compression shim {i}" for i in range(6, 0, -1)]
 SHIMS_R = [f"rebound shim {i}" for i in range(1, 6)]
@@ -137,6 +151,17 @@ ACC_OUT = {"valve elbow": (60, -30), "damping valve": (60, -75), "damping valve 
            "clamp bolt": (60, -165), "clamp nut": (60, -165), "accumulator valve plate": (60, -210), "accumulator diaphragm": (60, -240),
            "accumulator clamp ring": (60, -270), "gas valve": (60, -315), "gas valve cap": (60, -350),
            "accumulator bracket": (140, -165), "bracket bolt 1": (165, -165), "bracket bolt 2": (165, -165)}
+# the Pro's gas side: the cartridges drawn out of the block's sides, the float and its springs out of its bottom
+# (they go in from below and the union holds them), then the union and the accumulator
+ACC_OUT_PRO = {"valve elbow": (60, 0, -20), "damping block": (60, 0, -70),
+               "relief cartridge": (60, 75, -70), "relief adjuster": (60, 75, -70), "needle cartridge": (60, -75, -70),
+               "needle knob": (60, -75, -70), "block plug 1": (60, 0, -94), "block plug 2": (60, 0, -94), "block plug 3": (60, -28, -70),
+               "float spring upper": (60, 0, -152), "float ball": (60, 0, -162), "float retaining ring": (60, 0, -159),
+               "float spring lower": (60, 0, -180), "valve union": (60, 0, -191), "accumulator": (60, 0, -236),
+               "accumulator clamp": (60, 0, -236), "clamp bolt": (60, 0, -236), "clamp nut": (60, 0, -236),
+               "accumulator valve plate": (60, 0, -281), "accumulator diaphragm": (60, 0, -311), "accumulator clamp ring": (60, 0, -341),
+               "gas valve": (60, 0, -386), "gas valve cap": (60, 0, -421), "accumulator bracket": (140, 0, -236),
+               "bracket bolt 1": (165, 0, -236), "bracket bolt 2": (165, 0, -236)}
 GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
 
 
@@ -182,10 +207,14 @@ def main():
     by_name = {p["name"]: p for p in parts}
     for n, dz in shift.items():
         by_name[n]["explode"] = [0, 0, round(dz, 1)]
-    for n, (dx, dz) in ACC_OUT.items():
-        by_name[n]["explode"] = [dx, 0, round(shift["banjo eye"] + dz, 1)]
+    if VERSION == "v4":
+        for n, (dx, dz) in ACC_OUT.items():
+            by_name[n]["explode"] = [dx, 0, round(shift["banjo eye"] + dz, 1)]
+    else:
+        for n, (dx, dy, dz) in ACC_OUT_PRO.items():
+            by_name[n]["explode"] = [dx, dy, round(shift["banjo eye"] + dz, 1)]
     OUT.mkdir(parents=True, exist_ok=True)
-    glb = OUT / "strut.glb"
+    glb = OUT / f"strut{SUFFIX}.glb"
     with tempfile.TemporaryDirectory() as tmp:
         raw = pathlib.Path(tmp) / "raw.glb"
         raw.write_bytes(scene.export(file_type="glb"))
@@ -208,7 +237,7 @@ def main():
             "gas": {**layout["remote reservoir"]["marks"]["accumulator gas"],
                     "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)},
             "exploded_height": round(cursor, 1), "parts": parts}
-    (OUT / "parts.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    (OUT / f"parts{SUFFIX}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     tris = sum(len(g.faces) for g in scene.geometry.values())
     print(f"{len(parts)} parts, {tris} triangles, {glb.stat().st_size / 1e6:.2f} MB -> {glb}")
     missing = [p["name"] for p in parts if not p["what"]]

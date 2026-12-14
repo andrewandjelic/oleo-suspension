@@ -168,9 +168,47 @@ def valve_mark(w_mm=18.0, h_mm=64.0):
     im.save(OUT / "valve mark.png")
 
 
+def sun_mark(code, sub, name, w_mm=10.3, h_mm=11.0, date="2611"):
+    """Marks for one flat of a Sun cartridge's hexagon: the maker's name, the model code and a date stamp.
+    Sun's sheets say the cartridges are date stamped; where the model code sits was not found, so the layout
+    here is drawn the way these valves are usually marked."""
+    W, H = int(w_mm * PX), int(h_mm * PX)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white = (255, 255, 255, 255)
+    d.text((W // 2, int(2.0 * PX)), "sun", font=font("arialbi.ttf", 3.4), fill=white, anchor="mm")
+    d.text((W // 2, int(5.3 * PX)), code, font=font("arialbd.ttf", 2.5), fill=white, anchor="mm")
+    d.text((W // 2, int(7.9 * PX)), sub, font=font("arialbd.ttf", 2.5), fill=white, anchor="mm")
+    d.text((W // 2, int(10.0 * PX)), date, font=font("arial.ttf", 1.5), fill=white, anchor="mm")
+    im.filter(ImageFilter.GaussianBlur(1.0)).save(OUT / f"{name}.png")
+
+
+def block_mark(w_mm=86.85, h_mm=94.0, axis_from_top=18.5):
+    """Engraving for the big face of the Pro's valve block, seen square on: needle valve on the left, relief valve
+    on the right, strut port up, accumulator port down."""
+    px = 24
+    W, H = int(w_mm * px), int(h_mm * px)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white = (255, 255, 255, 255)
+    f = lambda mm, name="bahnschrift.ttf": ImageFont.truetype(str(FONTS / name), int(round(mm * px)))   # noqa: E731
+    d.text((W // 2, int(3.5 * px)), "STRUT", font=f(4.0), fill=white, anchor="mm")
+    d.text((W // 2, H - int(3.5 * px)), "ACCUMULATOR", font=f(4.0), fill=white, anchor="mm")
+    y = int((axis_from_top + 15.5) * px)
+    d.text((int(3 * px), y), "NEEDLE", font=f(3.6), fill=white, anchor="lm")
+    d.text((int(3 * px), y + int(4.6 * px)), "T-13A", font=f(2.6), fill=white, anchor="lm")
+    d.text((W - int(3 * px), y), "RELIEF", font=f(3.6), fill=white, anchor="rm")
+    d.text((W - int(3 * px), y + int(4.6 * px)), "T-10A  20-105 BAR", font=f(2.6), fill=white, anchor="rm")
+    d.text((W // 2, int(H * 0.60)), "6061-T6   210 BAR MAX   N2 ONLY", font=f(2.6), fill=white, anchor="mm")
+    im.filter(ImageFilter.GaussianBlur(0.8)).save(OUT / "block mark.png")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     valve_mark()
+    sun_mark("NCCB", "KCN", "sun needle mark")
+    sun_mark("RDDA", "LBN", "sun relief mark")
+    block_mark()
     hydac_label()
     strut_label()
     aspect = seal_head_etch()

@@ -66,5 +66,10 @@ be opened and are left out. No patent in Nimbus's name was found.
 ## What this project takes from them
 
 - The valve in the accumulator line (v4) is Deere's idea done by hand, and the bypass grooves are Monroe's.
-- Citroën's floating damper points at the next step: let the first few cc of oil reach the gas with no
-  valve in the way. A small second accumulator before the needle valve (PSA's idea) would do the same.
+- The Pro (v5) takes two more. Citroën's floating damper (EP0346186) becomes a 16 mm ball that floats beside the
+  needle valve and lets the first 3 cc of oil reach the gas with no valve in the way. Citroën's blow-off
+  (EP0264324) becomes a relief valve round the needle.
+- Tried on the bench and dropped: a small second accumulator before the needle valve (PSA's EP1437242), because
+  big hits went round the valve (sharp bump 3.2 to 5.2 g); and a metering pin in the hollow stem, as aircraft
+  landing gear uses, because it raised the peak oil pressure from about 109 to 152 bar for a small gain.
+- Not modelled: amplitude-selective and frequency-selective pistons, and the seal-friction patents.

@@ -124,7 +124,15 @@ function toggle(label, on = false) {
   return { wrap: el('label', { class: 'v-toggle' }, input, el('span', { text: label })), input };
 }
 
-export async function mountViewer(host, base = new URL('.', import.meta.url)) {
+// variant '' = the Basic strut (model/strut.glb), '-pro' = the Pro (model/strut-pro.glb). Calling it again on the
+// same host swaps the model: the old renderer is stopped and its canvas removed first.
+export async function mountViewer(host, base = new URL('.', import.meta.url), variant = '') {
+  if (host.viewer) {
+    host.viewer.renderer.setAnimationLoop(null);
+    host.viewer.renderer.dispose();
+    host.viewer = null;
+  }
+  host.replaceChildren();
   host.classList.add('viewer');
   const stage = el('div', { class: 'v-stage' });
   const status = el('p', { class: 'v-status', text: 'Loading the model…' });
@@ -133,7 +141,7 @@ export async function mountViewer(host, base = new URL('.', import.meta.url)) {
   host.append(stage, bar, info);
   stage.append(status);
 
-  const meta = await fetch(new URL('model/parts.json', base)).then((r) => r.json());
+  const meta = await fetch(new URL(`model/parts${variant}.json`, base)).then((r) => r.json());
   const byName = new Map(meta.parts.map((p) => [p.name, p]));
   const travel = meta.travel;
 
@@ -162,7 +170,7 @@ export async function mountViewer(host, base = new URL('.', import.meta.url)) {
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync(new URL('model/strut.glb', base).href);
+  const gltf = await loader.loadAsync(new URL(`model/strut${variant}.glb`, base).href);
   gltf.scene.updateMatrixWorld(true);
   const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);     // keeps the half behind the strut's axis
   const parts = [];

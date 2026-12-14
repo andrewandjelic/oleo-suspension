@@ -1,4 +1,4 @@
-// Parts list with links and costs, from data/bom.json.
+// Parts list with links and costs, from data/bom.json (the Basic strut) or data/bom-pro.json (the Pro).
 const money = (v) => (v == null ? 'not priced'
   : '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }));
 const whole = (v) => '$' + Math.round(v).toLocaleString('en-US');
@@ -49,7 +49,7 @@ function picture(it, base, big = false) {
 }
 
 // One enlarged view for the whole list: click a picture, step with the arrows, Esc or a click outside closes it.
-function zoomer(base) {
+function zoomer(base, host) {
   const items = [];
   let at = 0;
   const stage = h('div', { class: 'z-stage' });
@@ -79,6 +79,7 @@ function zoomer(base) {
     if (e.key === 'ArrowRight') show(at + 1);
   });
   document.body.append(box);
+  host.zoomBox = box;
   return (it) => {
     const small = picture(it, base);
     if (!small) return null;
@@ -90,9 +91,12 @@ function zoomer(base) {
   };
 }
 
-export async function mountBom(host, base = new URL('.', import.meta.url)) {
-  const bom = await fetch(new URL('data/bom.json', base)).then((r) => r.json());
-  const zoom = zoomer(base);
+// variant '' = the Basic, '-pro' = the Pro. Calling it again on the same host swaps the list.
+export async function mountBom(host, base = new URL('.', import.meta.url), variant = '') {
+  const bom = await fetch(new URL(`data/bom${variant}.json`, base)).then((r) => r.json());
+  if (host.zoomBox) host.zoomBox.remove();
+  host.replaceChildren();
+  const zoom = zoomer(base, host);
   let corner = 0, car = 0, estimated = 0, altered = 0;
   const made = [];
   for (const group of bom.groups) {
@@ -102,7 +106,7 @@ export async function mountBom(host, base = new URL('.', import.meta.url)) {
       const line = it.qty * (it.each || 0);
       sum += line;
       if (!it.basis.startsWith('listed')) estimated += line * (group.per === 'corner' ? 4 : 1);
-      if (it.kind === 'made') made.push(it.part.split(':')[0].split(' with ')[0].toLowerCase());
+      if (it.kind === 'made' && it.qty) made.push(it.part.split(':')[0].split(' with ')[0].toLowerCase());
       if (it.kind === 'modified') altered += 1;
       const name = h('td', {}, h('strong', { text: it.part }), it.number ? h('span', { class: 'b-num', text: it.number }) : null,
         it.note ? h('span', { class: 'b-note', text: it.note }) : null);
@@ -125,6 +129,7 @@ export async function mountBom(host, base = new URL('.', import.meta.url)) {
         h('td', { class: 'b-n', text: money(cents(sum)) }), h('td'))));
     host.append(h('div', { class: 'bom-wrap' }, table));
   }
+  host.totals = { corner, four: corner * 4, car: corner * 4 + car };
   const four = corner * 4, set = four + car;
   const ref = bom.reference;
   const both = ref.price + ref.kit_price;

@@ -66,7 +66,7 @@
     "fadePerK": 0.002,
     "aerationOnsetMs": 0.45,
     "priceUsdEach": null,
-    "priceNote": "GBP 24.94 (Britpart) to GBP 184.08 (Genuine) each inc VAT at LR Direct",
+    "priceNote": "about $32 (Britpart) to $238 (Genuine) each: GBP 24.94 to 184.08 inc VAT at LR Direct, at $1.29 to the pound on 14 December 2026",
     "adjustable": null,
     "dataQuality": "estimated from class",
     "sources": [
@@ -655,7 +655,7 @@
     "fadePerK": 0.0015,
     "aerationOnsetMs": 1.2,
     "priceUsdEach": 127,
-    "priceNote": "rear 60038 at ARB USA; front 63037 GBP 130.19 inc VAT at LR Parts",
+    "priceNote": "rear 60038 at ARB USA; front 63037 about $168 (GBP 130.19 inc VAT at LR Parts, at $1.29 to the pound on 14 December 2026)",
     "adjustable": null,
     "dataQuality": "scaled from published",
     "sources": [
@@ -936,7 +936,7 @@
   },
   {
     "id": "diy-oleo-tuned",
-    "name": "DIY oleo strut v4: low-friction seal, bypass zone, accumulator valve",
+    "name": "DIY oleo strut, Basic (v4): one needle valve at the accumulator",
     "maker": "This project",
     "line": "v4: PTFE rod seal, softer shim stack, bypass grooves round ride height, HYDAC needle valve at the accumulator, -8 hose",
     "construction": "oleo-pneumatic strut",
@@ -1020,7 +1020,7 @@
         "url": "https://crconline.com/itemdetail/KR-12502"
       }
     ],
-    "notes": "The project's current design, not built. It is the v3 strut with four changes aimed at small bumps. 1. Rod seal friction 60 N instead of 120 N, for a bronze-filled PTFE seal (CRC KR-12502) in place of Fox's urethane U-cup: the 60 N is my assumption, nobody lists a drag figure. 2. A softer, more digressive shim stack: compression about 40 % and rebound about 70 % of the v3 forces at 1 m/s. 3. A bypass zone: grooves in the bore let oil past the piston for the first quarter of travel either side of ride height, modelled as 55 % of the shim force there, rising to 160 % over the last quarter. 4. A needle valve with a free-return check (HYDAC DRV-12) between the strut and the accumulator. The line and valve are modelled as one sharp-edged hole each way: force = k x speed squared, so it does little on washboard and a lot on a hard hit. The slider is that hole's size going in, 3 to 6 mm; 6 mm is the valve wide open, where the -8 line, the stem's drillings and the valve body are what is left (my estimate from listed bores and HYDAC's free-flow figure of about 1 bar at 40 l/min). Which knob position gives which hole has to be found on the car: HYDAC's curves are in turns, and I have not converted them. The peak oil pressure column is the price of this valve: closing it raises the pressure in the whole strut on a hard hit. Damping, friction, groove effect and thermal figures are all estimates.",
+    "notes": "The project's simpler design, the Basic, not built. It is the v3 strut with four changes aimed at small bumps. 1. Rod seal friction 60 N instead of 120 N, for a bronze-filled PTFE seal (CRC KR-12502) in place of Fox's urethane U-cup: the 60 N is my assumption, nobody lists a drag figure. 2. A softer, more digressive shim stack: compression about 40 % and rebound about 70 % of the v3 forces at 1 m/s. 3. A bypass zone: grooves in the bore let oil past the piston for the first quarter of travel either side of ride height, modelled as 55 % of the shim force there, rising to 160 % over the last quarter. 4. A needle valve with a free-return check (HYDAC DRV-12) between the strut and the accumulator. The line and valve are modelled as one sharp-edged hole each way: force = k x speed squared, so it does little on washboard and a lot on a hard hit. The slider is that hole's size going in, 3 to 6 mm; 6 mm is the valve wide open, where the -8 line, the stem's drillings and the valve body are what is left (my estimate from listed bores and HYDAC's free-flow figure of about 1 bar at 40 l/min). Which knob position gives which hole has to be found on the car: HYDAC's curves are in turns, and I have not converted them. The peak oil pressure column is the price of this valve: closing it raises the pressure in the whole strut on a hard hit. Damping, friction, groove effect and thermal figures are all estimates.",
     "positionSensitive": {
       "midFraction": 0.25,
       "midFactor": 0.55,
@@ -1033,6 +1033,128 @@
       "minHoleMm": 3.0,
       "maxHoleMm": 6.0,
       "adjustable": true
-    }
+    },
+    "product": "basic"
+  },
+  {
+    "id": "diy-oleo-pro",
+    "name": "DIY oleo strut, Pro (v5): valve block with needle, relief valve and floating ball",
+    "maker": "This project",
+    "line": "v5: the Basic strut with a made valve block on the accumulator holding a Sun needle valve, a Sun relief valve and a floating ball",
+    "construction": "oleo-pneumatic strut",
+    "projectDesign": true,
+    "pistonDiameterMm": 46.6,
+    "rodDiameterMm": 31.5,
+    "gasPressureBar": 25,
+    "gasSpring": {
+      "rodDiameterMm": 31.5,
+      "pressureRideBar": 25,
+      "gasVolumeRideCc": 190
+    },
+    "rebound": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        480
+      ],
+      [
+        0.26,
+        880
+      ],
+      [
+        0.52,
+        1450
+      ],
+      [
+        1.0,
+        2200
+      ],
+      [
+        1.5,
+        2900
+      ]
+    ],
+    "compression": [
+      [
+        0,
+        0
+      ],
+      [
+        0.13,
+        180
+      ],
+      [
+        0.26,
+        300
+      ],
+      [
+        0.52,
+        430
+      ],
+      [
+        1.0,
+        600
+      ],
+      [
+        1.5,
+        760
+      ]
+    ],
+    "frictionN": 60,
+    "thermalMassJperK": 3200,
+    "coolingWperK": 15,
+    "fadePerK": 0.0006,
+    "aerationOnsetMs": null,
+    "priceUsdEach": null,
+    "priceNote": "about $1,040 in parts per corner plus machining one valve block; see the parts list",
+    "adjustable": "needle valve (a knob), relief valve setting (a screw), gas pressure for ride height; shim stack can be re-valved",
+    "dataQuality": "estimated from class",
+    "sources": [
+      {
+        "label": "Sun NCCB needle valve with reverse check (Sun's own page: 5 turns, flow curves, 2 bar check)",
+        "url": "https://www.sunhydraulics.com/model/NCCB"
+      },
+      {
+        "label": "Sun RDDA direct-acting relief valve (Sun's own page: B range 20 to 105 bar, pressure rise curves)",
+        "url": "https://www.sunhydraulics.com/model/RDDA"
+      },
+      {
+        "label": "Citroen EP0346186, floating damper",
+        "url": "https://patents.google.com/?oq=EP0346186"
+      },
+      {
+        "label": "Citroen EP0264324, dampers in series with a blow-off",
+        "url": "https://patents.google.com/?oq=EP0264324"
+      }
+    ],
+    "notes": "The project's second design, not built. It is the Basic strut with its single HYDAC valve replaced by a made valve block holding three things in parallel. 1. A Sun NCCB-KCN needle valve with a return check. Sun's curve gives about 20 l/min at 7 bar fully open (5 turns), which is like a 3.9 mm hole. On the way back oil uses the needle until the check's 2 bar spring gives; past that Sun's curve (19 bar at 60 l/min with the needle shut) is like a 5.4 mm hole. 2. A Sun RDDA-LBN relief valve across the needle (range 20 to 105 bar, drawn at 50 bar): it opens in about 2 ms and Sun's B-range curve rises about 0.19 bar per l/min. An earlier draft assumed a steeper rise and a 40 bar setting; with Sun's own curve 50 bar gives about the same results. 3. A floating ball across the needle, 16 mm, between two catalogue springs: 3 cc of oil can cross each way before the needle sees any flow, so quick small strokes miss the valve. The 3 cc and the 8 mm passage are this project's picks; the springs (1.26 N/mm) give about 1 bar at the stop. The ball is treated as a perfect seal. The needle is rated 28 l/min and a hard hit pushes about 47 l/min; the relief valve (95 l/min) takes the excess. Piston, shims, seal, bypass grooves and gas are the Basic strut's.",
+    "positionSensitive": {
+      "midFraction": 0.25,
+      "midFactor": 0.55,
+      "endFraction": 0.25,
+      "endFactor": 1.6
+    },
+    "accPath": {
+      "compressionHoleMm": 3.5,
+      "returnHoleMm": 5.4,
+      "minHoleMm": 2.5,
+      "maxHoleMm": 3.9,
+      "adjustable": true,
+      "blowOffBar": 50,
+      "blowOffMinBar": 20,
+      "blowOffMaxBar": 105,
+      "blowOffN": 3896,
+      "blowOffRiseNsPerM": 690,
+      "float": {
+        "ccEachWay": 3,
+        "holeMm": 8,
+        "centreBar": 1
+      },
+      "returnCrackBar": 2
+    },
+    "product": "pro"
   }
 ]

@@ -118,6 +118,18 @@ function fmtTick(v, step) {
  * A fixed axis range for a whole run: lo and hi pushed out to round numbers, with the tick step.
  * The traces use it once per set of runs, before the replay starts, so an axis never rescales.
  */
+// Sun's curve for the NCCB needle valve: flow at 7 bar against turns open. The bench's "hole" is the
+// hole that passes the same flow (20 l/min at 7 bar is a 3.9 mm hole), so this gives the turns for a hole.
+const NEEDLE_TURNS = [[0.5, 0], [1, 1], [2, 5.5], [3, 11], [4, 16], [4.7, 20], [5, 20.5]];
+function needleTurns(holeMm) {
+  const q = 20 * (holeMm / 3.9) ** 2;
+  for (let i = 1; i < NEEDLE_TURNS.length; i++) {
+    const [t0, q0] = NEEDLE_TURNS[i - 1], [t1, q1] = NEEDLE_TURNS[i];
+    if (q <= q1) return t0 + (t1 - t0) * Math.max(0, q - q0) / (q1 - q0);
+  }
+  return 5;
+}
+
 export function niceRange(lo, hi, target = 4) {
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
   if (hi - lo < 1e-9) hi = lo + 1;
@@ -243,19 +255,24 @@ export async function mount(rootElement, options = {}) {
   const defaultIds = [
     ...shocks.filter((s) => s.ownersCar),
     ...shocks.filter((s) => !s.ownersCar && s.construction === 'twin-tube hydraulic'),
-    ...shocks.filter((s) => !s.ownersCar && s.gasSpring),
+    ...shocks.filter((s) => !s.ownersCar && s.gasSpring && s.product),     // the two products first
+    ...shocks.filter((s) => !s.ownersCar && s.gasSpring && !s.product),
   ].slice(0, MAX_SHOCKS).map((s) => s.id);
 
   // the strut with gas and oil sharing one body: the amount of gas mixed into its oil can be set
   const oilShock = shocks.find((s) => s.oilGasCc != null) || null;
 
   // the tuned strut: its valve at the accumulator can be opened and closed, its bypass zone switched off
-  const valveShock = shocks.find((s) => s.accPath && s.accPath.adjustable) || null;
+  const valveShock = shocks.find((s) => s.accPath && s.accPath.adjustable && !s.accPath.float) || null;
   const bypassShock = shocks.find((s) => s.projectDesign && s.positionSensitive) || null;
+  // the Pro strut: its needle, its relief valve's setting and its floating ball
+  const proShock = shocks.find((s) => s.accPath && s.accPath.float) || null;
+  const proRodArea = proShock ? Math.PI / 4 * (proShock.rodDiameterMm * 1e-3) ** 2 : 0;
   const runOptions = (shock) => ({
     ...(shock.oilGasCc != null ? { oilGasCc: state.oilGasCc } : {}),
     ...(shock === valveShock ? { accHoleMm: state.accHoleMm } : {}),
-    ...(shock === bypassShock ? { bypass: state.bypass } : {}),
+    ...(shock === proShock ? { accHoleMm: state.proHoleMm, accBlowOffN: state.proBlowBar * 1e5 * proRodArea, float: state.proFloat } : {}),
+    ...(shock.projectDesign && shock.positionSensitive ? { bypass: state.bypass } : {}),
   });
 
   const state = {
@@ -263,6 +280,9 @@ export async function mount(rootElement, options = {}) {
     addedLoadKg: 0,
     accHoleMm: valveShock ? Number(valveShock.accPath.compressionHoleMm) : 0,
     bypass: true,
+    proHoleMm: proShock ? Number(proShock.accPath.compressionHoleMm) : 0,
+    proBlowBar: proShock ? Number(proShock.accPath.blowOffBar) : 0,
+    proFloat: true,
     oilGasCc: oilShock ? Number(oilShock.oilGasCc) : 0,
     coilRateNmm: defaultVehicle.coilRateNmm,
     roadId: OPENING_ROAD.id,                 // open on an everyday road, not on the harshest one
@@ -319,6 +339,17 @@ export async function mount(rootElement, options = {}) {
   const valveNote = el('p', { class: 'sb-small' });
   const valveField = valveShock ? el('div', { class: 'sb-field' },
     el('label', { for: `${uid}-valve`, text: 'Accumulator valve opening, mm' }), valveValue, valveInput, valveNote) : null;
+  const pp = proShock ? proShock.accPath : null;
+  const proValveInput = el('input', { id: `${uid}-pro-valve`, type: 'range', min: pp ? pp.minHoleMm : 2.5, max: pp ? pp.maxHoleMm : 3.8, step: 0.1, value: state.proHoleMm });
+  const proValveValue = el('span', { class: 'sb-value' });
+  const proBlowInput = el('input', { id: `${uid}-pro-blow`, type: 'range', min: pp ? pp.blowOffMinBar : 20, max: pp ? pp.blowOffMaxBar : 105, step: 1, value: state.proBlowBar });
+  const proBlowValue = el('span', { class: 'sb-value' });
+  const proFloatInput = el('input', { id: `${uid}-pro-float`, type: 'checkbox', checked: true });
+  const proNote = el('p', { class: 'sb-small' });
+  const proField = proShock ? el('div', { class: 'sb-field' },
+    el('label', { for: `${uid}-pro-valve`, text: 'Pro: needle valve opening, mm' }), proValveValue, proValveInput,
+    el('label', { for: `${uid}-pro-blow`, text: 'Pro: relief valve setting, bar' }), proBlowValue, proBlowInput,
+    el('label', { class: 'sb-check', for: `${uid}-pro-float` }, proFloatInput, ' Pro: floating ball'), proNote) : null;
   const bypassInput = el('input', { id: `${uid}-bypass`, type: 'checkbox', checked: true });
   const bypassNote = el('p', { class: 'sb-small' });
   const bypassField = bypassShock ? el('div', { class: 'sb-field' },
@@ -400,7 +431,7 @@ export async function mount(rootElement, options = {}) {
         el('label', { for: `${uid}-coil`, text: 'Coil rate' }),
         el('div', { class: 'sb-row' }, coilValue, coilReset), coilInput,
         el('p', { class: 'sb-small', text: 'A different coil is fitted to give the same ride height.' })),
-      oilField, valveField, bypassField,
+      oilField, valveField, proField, bypassField,
       el('div', { class: 'sb-field' },
         el('label', { for: `${uid}-road`, text: 'Road' }), roadSelect, roadInfo, roadTyreHint),
       el('div', { class: 'sb-field' },
@@ -681,10 +712,21 @@ export async function mount(rootElement, options = {}) {
       valveNote.textContent = `Only "${valveShock.name}" uses this. Every bit of oil the rod pushes out goes through this valve on its way to the accumulator, so closing it adds compression damping that grows with the square of speed: little on washboard, a lot on a hard hit. Oil comes back past a check valve. `
         + (state.slots.includes(valveShock.id) ? 'Watch the peak oil pressure in the scorecard as you close it.' : 'Tick that strut below to see the effect.');
     }
+    if (proShock) {
+      proValveInput.value = state.proHoleMm;
+      proBlowInput.value = state.proBlowBar;
+      proFloatInput.checked = state.proFloat;
+      const kP = CONSTANTS.oilDensityKgM3 * proRodArea ** 3 / (2 * CONSTANTS.holeCd ** 2 * (Math.PI / 4 * (state.proHoleMm * 1e-3) ** 2) ** 2);
+      proValveValue.textContent = `about ${fmt(needleTurns(state.proHoleMm), 1)} of its 5 turns open, like a ${fmt(state.proHoleMm, 1)} mm hole: ${fmt(Math.round(kP / 10) * 10)} N at 1 m/s`;
+      proBlowValue.textContent = `opens at ${fmt(state.proBlowBar)} bar across the needle, about ${fmt(Math.round(state.proBlowBar * 1e5 * proRodArea / 10) * 10)} N`;
+      proNote.textContent = `Only "${proShock.name}" uses these three. The needle is the knob (5 turns from shut to fully open); the relief valve opens round it when the pressure across it reaches the setting, which caps the jolt and the oil pressure on a sharp hit; `
+        + `the floating ball lets ${fmt(pp.float.ccEachWay)} cc cross each way before the needle sees any flow, so washboard misses the valve. `
+        + (state.slots.includes(proShock.id) ? 'Untick the floating ball on washboard to see what it is worth.' : 'Tick that strut below to see the effect.');
+    }
     if (bypassShock) {
       bypassInput.checked = state.bypass;
       const ps = bypassShock.positionSensitive;
-      bypassNote.textContent = `Only "${bypassShock.name}" uses this. Oil can slip past the piston for the first ${fmt(ps.midFraction * 100)} % of travel either way, so damping there is ${fmt(ps.midFactor * 100)} % of the curve drawn; in the last ${fmt(ps.endFraction * 100)} % it is ${fmt(ps.endFactor * 100)} %. Untick it to run the same strut without.`;
+      bypassNote.textContent = `The Basic and Pro struts use this. Oil can slip past the piston for the first ${fmt(ps.midFraction * 100)} % of travel either way, so damping there is ${fmt(ps.midFactor * 100)} % of the curve drawn; in the last ${fmt(ps.endFraction * 100)} % it is ${fmt(ps.endFactor * 100)} %. Untick it to run the same strut without.`;
     }
     coilInput.value = state.coilRateNmm;
     const preset = Math.abs(state.coilRateNmm - v.coilRateNmm) < 0.26;
@@ -736,6 +778,9 @@ export async function mount(rootElement, options = {}) {
   oilInput.addEventListener('input', () => { state.oilGasCc = Number(oilInput.value); changed(false); });
   valveInput.addEventListener('input', () => { state.accHoleMm = Number(valveInput.value); changed(false); });
   bypassInput.addEventListener('change', () => { state.bypass = bypassInput.checked; changed(true); });
+  proValveInput.addEventListener('input', () => { state.proHoleMm = Number(proValveInput.value); changed(false); });
+  proBlowInput.addEventListener('input', () => { state.proBlowBar = Number(proBlowInput.value); changed(false); });
+  proFloatInput.addEventListener('change', () => { state.proFloat = proFloatInput.checked; changed(true); });
   coilInput.addEventListener('input', () => { state.coilRateNmm = Number(coilInput.value); changed(false); });
   coilReset.addEventListener('click', () => { state.coilRateNmm = vehicle().coilRateNmm; changed(true); coilInput.focus(); });
   roadSelect.addEventListener('change', () => {
