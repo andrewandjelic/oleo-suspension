@@ -345,7 +345,7 @@ def build_materials():
     metal("raw steel", (0.33, 0.33, 0.335), 0.46, aniso=0.4, lathe=0.4, pitch=0.5, smudge=0.12)
     braid_mat()
     hose_mat("hose layline 6", "hose layline 6.png", 17.4 / 2)
-    hose_mat("hose layline 8", "hose layline 8.png", 20.6 / 2)
+    hose_mat("hose layline 8", "hose layline 8.png", 20.6 / 2, start_mm=16.0 if V6 else 35.0)   # v4, v5: the hose runs 25 mm into its shell
     plastic("rubber", (0.014, 0.014, 0.015), 0.5, grain=0.5, grain_mm=0.15, speck=0.25, sheen=0.15, bevel=0.2)
     plastic("rubber hose", (0.017, 0.017, 0.018), 0.58, grain=0.9, grain_mm=0.55, speck=0.3, sheen=0.25, bevel=0)
     plastic("urethane amber", (0.78, 0.42, 0.04), 0.24, sss=0.7, sss_mm=6.0, grain=0.15, grain_mm=0.4, colvar=0.15, bevel=0.5)
