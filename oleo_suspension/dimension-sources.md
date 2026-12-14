@@ -106,6 +106,7 @@ data and is not a copy of a real label; the strut's is the project's own.
 | What | Size | Grade | From |
 |---|---|---|---|
 | Valve | HYDAC DRV-12-01.X/12 (705546): body 73 long, 35 across flats; spindle 44 from the inlet end; boss 20, knob top 82.3 (closed) from the port centreline; knob 38 diameter | published | HYDAC DV/DRV catalogue sheet, SAE size 12 row |
+| Valve body end chamfers | 2.1 mm at 45 degrees, both ends | assumed | the body is hexagon bar turned at each end, as in the catalogue photograph; the chamfer size is our pick |
 | Valve ports | 3/4-16 UNF female (SAE-8), 350 bar, 90 l/min, check opens at 0.5 bar | published | same sheet |
 | Knob height, boss diameter, spindle housing diameter | 31 / 28 / 22.5 mm | scaled | the sheet's photograph and its Pg16 thread |
 | Valve's stamped marks | maker, 5000 psi, A and B, type code | redrawn | after the sheet's photograph (which shows the older FluTec name) |

@@ -482,7 +482,7 @@ def damping_valve():
     z0 = V.Z_ACC_PORT + UNION_HEX_T
     z1 = z0 + VALVE_L
     zs = z1 - VALVE_SPINDLE_E                        # the spindle is 44 mm from the inlet end
-    body = Pos(0, 0, z0) * fittings.hex_prism(VALVE_AF, VALVE_L)
+    body = Pos(0, 0, z0) * fittings.hex_prism(VALVE_AF, VALVE_L, both=True)      # hexagon bar, turned at both ends
     # the hexagon's flats face +Y and -Y as drawn: the boss and knob are on the -Y flat, the marks on the next one round
     body += Rot(90, 0, 0) * Pos(0, zs, 0) * Cylinder(VALVE_BOSS_D / 2, VALVE_BOSS_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
     body -= features.cyl_z(JIC8, z0 - 1, z0 + 12.5) + features.cyl_z(JIC8, z1 - 12.5, z1 + 1)      # the two ports

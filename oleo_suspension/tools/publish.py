@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent
 REPO = pathlib.Path(os.environ.get("OLEO_REPO", "D:/Coding Projects/oleo-suspension"))
 KEEP = ["*.py", "*.md", "*.json", "*.txt", "*.csv", "*.mjs"]
-SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox"}
+SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox", "sim"}   # sim: the deeper model, not published yet
 TEXTURES = ROOT / "blender" / "textures"
 # Words that must never reach a public repo (personal details, local paths): the 300Tdi project's list.
 PRIVATE_FILE = PROJECT / "engine_300tdi" / "tools" / ".private_words"

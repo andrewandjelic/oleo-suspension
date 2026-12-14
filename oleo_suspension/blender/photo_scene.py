@@ -335,7 +335,11 @@ def link_only(ob, coll):
     coll.objects.link(ob)
 
 
-def smooth(me, angle=32):
+def smooth(me, angle=22):
+    """Smooth shading with every edge sharper than `angle` kept crisp. The angle has to stay under 30 degrees:
+    partlib's hexagons carry a hair-thin turned land on each corner whose normal is 30 degrees from both flats,
+    and at 32 the flats were blended across it, which put wedge-shaped reflections on every hexagon. STL facets on
+    round faces are at most 0.1 rad (5.7 degrees) apart, so they still blend."""
     me.shade_smooth()
     try:
         me.set_sharp_from_angle(angle=math.radians(angle))

@@ -59,11 +59,13 @@ def banjo(size):
         raise KeyError(f"{size!r} is not in partlib.fittings; known: {', '.join(_TABLE)}. Add the row from the standard.") from None
 
 
-def hex_prism(af, length):
-    """Hexagonal bar standing on Z = 0, axis on Z, af across the flats, its top edge chamfered."""
+def hex_prism(af, length, both=False):
+    """Hexagonal bar standing on Z = 0, axis on Z, af across the flats, its top edge chamfered.
+    both=True chamfers the bottom edge as well, as on a body cut from hexagon bar and turned at each end."""
     body = extrude(RegularPolygon(af / 2, 6, major_radius=False), amount=length)
     cone = Cylinder(af / 2 / 0.866 - 0.02, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    cone = chamfer(cone.edges().group_by(Axis.Z)[-1], min(af * 0.06, length / 3))
+    ends = cone.edges().group_by(Axis.Z)
+    cone = chamfer(ends[-1] + ends[0] if both else ends[-1], min(af * 0.06, length / 3))
     return body & cone
 
 
