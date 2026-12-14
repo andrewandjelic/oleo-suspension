@@ -36,7 +36,7 @@ def warning_triangle(d, x, y, h):
     return w
 
 
-def hydac_label():
+def hydac_label(code="SBO210-0,32E4/112S-210CK", vol="0,32 l", ts="-15 / +82 °C", name="hydac label"):
     W, H = 70 * PX, 17 * PX
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -52,9 +52,9 @@ def hydac_label():
     black = (18, 18, 18)
     d.text((x, int(1.3 * PX)), "Membranspeicher / Diaphragm accumulator", font=font("arial.ttf", 1.7), fill=black)
     d.text((x, int(3.55 * PX)), "Typ / Type", font=font("arial.ttf", 1.5), fill=black)
-    d.text((x + int(8.3 * PX), int(3.25 * PX)), "SBO210-0,32E4/112S-210CK", font=font("arialbd.ttf", 2.2), fill=black)
+    d.text((x + int(8.3 * PX), int(3.25 * PX)), code, font=font("arialbd.ttf", 2.2), fill=black)
     d.line((x, int(6.2 * PX), W - int(1.4 * PX), int(6.2 * PX)), fill=black, width=int(0.1 * PX))
-    cells = [("V", "0,32 l"), ("PS", "210 bar"), ("TS", "-15 / +82 °C"), ("Gas", "N2")]
+    cells = [("V", vol), ("PS", "210 bar"), ("TS", ts), ("Gas", "N2")]
     cx = x
     for k, v in cells:
         d.text((cx, int(6.7 * PX)), k, font=font("arial.ttf", 1.45), fill=black)
@@ -66,20 +66,20 @@ def hydac_label():
            font=font("arial.ttf", 1.22), fill=black)
     d.text((x + int(w) + int(1.0 * PX), int(13.6 * PX)), "Warning! Charge with nitrogen only. Release pressure before removal.",
            font=font("arial.ttf", 1.22), fill=black)
-    im.save(OUT / "hydac label.png")
+    im.save(OUT / f"{name}.png")
 
 
-def strut_label():
+def strut_label(rows=None, name="strut label", title="OLEO-PNEUMATIC STRUT"):
     W, H = 62 * PX, 30 * PX
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     silver, black = (205, 208, 212), (14, 14, 15)
     d.rounded_rectangle((0, 0, W - 1, H - 1), int(1.5 * PX), fill=black + (255,), outline=silver + (255,), width=int(0.25 * PX))
-    d.text((int(3 * PX), int(2.2 * PX)), "OLEO-PNEUMATIC STRUT", font=font("bahnschrift.ttf", 4.0), fill=silver)
+    d.text((int(3 * PX), int(2.2 * PX)), title, font=font("bahnschrift.ttf", 4.0), fill=silver)
     d.text((W - int(3 * PX), int(2.9 * PX)), "FRONT", font=font("bahnschrift.ttf", 2.6), fill=silver, anchor="ra")
     d.line((int(3 * PX), int(7.6 * PX), W - int(3 * PX), int(7.6 * PX)), fill=silver, width=int(0.15 * PX))
-    rows = [("ROD", "31.5 mm"), ("STROKE", "220 mm"), ("CLOSED / OPEN", "330 / 550 mm"), ("GAS", "dry nitrogen only"),
-            ("RIDE PRESSURE", "25 bar  (360 psi)")]
+    rows = rows or [("ROD", "31.5 mm"), ("STROKE", "220 mm"), ("CLOSED / OPEN", "330 / 550 mm"), ("GAS", "dry nitrogen only"),
+                    ("RIDE PRESSURE", "25 bar  (360 psi)")]
     y = 8.6
     for k, v in rows:
         d.text((int(3 * PX), int(y * PX)), k, font=font("bahnschrift.ttf", 1.7), fill=(150, 153, 158))
@@ -89,10 +89,10 @@ def strut_label():
     w = warning_triangle(d, int(3.8 * PX), int(23.6 * PX), int(3.9 * PX))
     d.text((int(3.8 * PX) + int(w) + int(1.2 * PX), int(25.55 * PX)), "STORED ENERGY.  VENT GAS BEFORE OPENING.",
            font=font("bahnschrift.ttf", 2.05), fill=black, anchor="lm")
-    im.save(OUT / "strut label.png")
+    im.save(OUT / f"{name}.png")
 
 
-def seal_head_etch(r_in=20.9, r_out=25.1):
+def seal_head_etch(r_in=20.9, r_out=25.1, texts=None, name="seal head etch"):
     """A strip that wraps once round the ring: x = angle, y = radius (top = outside)."""
     r_mid = (r_in + r_out) / 2
     W, H = int(2 * math.pi * r_mid * PX), int((r_out - r_in) * PX)
@@ -100,10 +100,10 @@ def seal_head_etch(r_in=20.9, r_out=25.1):
     d = ImageDraw.Draw(im)
     f = font("bahnschrift.ttf", 2.55)
     half = W // 2
-    for i, text in enumerate(("N2 ONLY  \u2022  RIDE 25 BAR  \u2022  \u00d831.5 ROD",
-                              "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V4")):
+    for i, text in enumerate(texts or ("N2 ONLY  \u2022  RIDE 25 BAR  \u2022  \u00d831.5 ROD",
+                                       "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V4")):
         d.text((i * half + half // 2, H // 2), text, font=f, fill=(255, 255, 255, 255), anchor="mm")
-    im.save(OUT / "seal head etch.png")
+    im.save(OUT / f"{name}.png")
     return W / H
 
 
@@ -203,8 +203,70 @@ def block_mark(w_mm=86.85, h_mm=94.0, axis_from_top=18.5):
     im.filter(ImageFilter.GaussianBlur(0.8)).save(OUT / "block mark.png")
 
 
+def block_mark_v6(w_mm=66.0, h_mm=122.0):
+    """Engraving for the v6 flat block's plugged face (the one that looks away from the panel), seen square on:
+    the valves come out of its left edge (needle, relief, orifice from the top down), the strut port is in the
+    top end and the accumulator port in the bottom end. Three plugs (17 to 21 from the left; 24, 58 and 92 from
+    the top) and two screw heads (39.5 from the left; 41 and 75 from the top) are in this face: the text keeps off them."""
+    px = 24
+    W, H = int(w_mm * px), int(h_mm * px)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white = (255, 255, 255, 255)
+    f = lambda mm, name="bahnschrift.ttf": ImageFont.truetype(str(FONTS / name), int(round(mm * px)))   # noqa: E731
+    d.text((int(48 * px), int(6.0 * px)), "STRUT", font=f(4.0), fill=white, anchor="mm")
+    for z, name, sub in ((24.0, "NEEDLE", "T-13A"), (58.0, "RELIEF", "T-10A  80 BAR"), (92.0, "ORIFICE 3.0", "+ CHECK  T-13A")):
+        d.text((int(31.5 * px), int((z - 2.0) * px)), name, font=f(3.4), fill=white, anchor="lm")
+        d.text((int(31.5 * px), int((z + 2.6) * px)), sub, font=f(2.4), fill=white, anchor="lm")
+    d.text((W - int(3 * px), int(105.5 * px)), "150 BAR MAX", font=f(3.0), fill=white, anchor="rm")
+    d.text((W - int(3 * px), int(109.6 * px)), "6061-T6   OIL ONLY", font=f(2.4), fill=white, anchor="rm")
+    d.text((int(33 * px), H - int(5.0 * px)), "ACCUMULATOR", font=f(4.0), fill=white, anchor="mm")
+    im.filter(ImageFilter.GaussianBlur(0.8)).save(OUT / "block mark v6.png")
+
+
+def hose_layline(text, name, cap_mm=3.3, gap_mm=42.0):
+    """The white line of print along a hydraulic hose: size, working pressure, the standards it meets and a
+    date code, then a gap before it repeats. No maker's name, because no hose maker is chosen: the wording is
+    the kind every two-wire hose carries, and the figures are the standards' own for that size."""
+    import random
+    f = font("bahnschrift.ttf", cap_mm * 1.38)
+    w = int(f.getlength(text))
+    W, H = w + int(gap_mm * PX), int(cap_mm * 1.9 * PX)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((int(2 * PX), H // 2), text, font=f, fill=(255, 255, 255, 235), anchor="lm")
+    rnd, wear = random.Random(7), Image.new("L", (W // 6, H // 6), 255)
+    px = wear.load()
+    for _ in range(W * H // 900):                       # print that has rubbed thin in spots
+        px[rnd.randrange(W // 6), rnd.randrange(H // 6)] = rnd.randrange(60, 200)
+    wear = wear.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.0))
+    r, g, b, al = im.filter(ImageFilter.GaussianBlur(0.9)).split()
+    from PIL import ImageChops
+    Image.merge("RGBA", (r, g, b, ImageChops.multiply(al, wear))).save(OUT / f"{name}.png")
+    return W / PX
+
+
+def v6_textures():
+    """Version 6: the 0.5 litre accumulator with the high-temperature diaphragm, the strut's own label, three Sun
+    cartridges (the orifice size is stamped on a flat, as Sun's sheet says) and the block's engraving."""
+    hydac_label("SBO210-0,5E4/113S-210CK", "0,5 l", "-29 / +121 °C", "hydac label v6")
+    strut_label([("STROKE", "215 mm"), ("CLOSED / OPEN", "330 / 545 mm"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "15 bar  (218 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "strut label v6")
+    strut_label([("BORE", "50.8 mm"), ("GAS AT RIDE HEIGHT", "230 cc"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "15 bar  (218 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "accumulator tube label v6",
+                title="PISTON ACCUMULATOR")
+    seal_head_etch(texts=("N2 ONLY  \u2022  RIDE 15 BAR  \u2022  \u00d831.5 ROD", "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V6"),
+                   name="seal head etch v6")
+    sun_mark("NCCB", "LCN", "sun needle mark v6")
+    sun_mark("RDDA", "LAN", "sun relief mark v6")
+    sun_mark("CNCC", "XFN", "sun orifice mark v6", date=".118")
+    block_mark_v6()
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    hose_layline('3/8" (10 mm)   33.0 MPa (4800 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 6")
+    hose_layline('1/2" (12 mm)   27.5 MPa (4000 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 8")
+    v6_textures()
     valve_mark()
     sun_mark("NCCB", "KCN", "sun needle mark")
     sun_mark("RDDA", "LBN", "sun relief mark")

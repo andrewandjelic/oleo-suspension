@@ -5,8 +5,11 @@
     m8.clearance("medium")   # 9.0
     m8.minor_d               # 6.647  (external thread root)
 
+    half = hardware.unified("1/2-20")   # inch size: 19.05 across flats, 14.29 normal clearance hole
+
 Sources: ISO 4017 (hex bolt), ISO 4032 (hex nut), ISO 273 (clearance holes),
-ISO 261/724 (coarse pitch, basic profile).
+ISO 261/724 (coarse pitch, basic profile). Inch sizes: ASME B18.2.1 (hex cap screw),
+B18.2.2 (nuts), B18.2.8 (clearance holes), SAE flat washers.
 """
 from dataclasses import dataclass
 
@@ -63,6 +66,102 @@ def metric(name):
         raise KeyError(f"{name!r} is not in partlib.hardware; known sizes: {', '.join(_TABLE)}. "
                        "Add the row from the ISO tables rather than guessing.")
     return Metric(key, *_TABLE[key])
+
+
+@dataclass(frozen=True)
+class Unified:
+    """Inch (Unified) hex hardware, in mm."""
+    name: str
+    d: float            # nominal (major) diameter
+    tpi: float          # threads per inch
+    hex_af: float       # hex across flats, cap screw head and nut (ASME B18.2.1 / B18.2.2)
+    head_k: float       # hex cap screw head height
+    nut_m: float        # finished hex nut height
+    jam_m: float        # hex jam nut height
+    lock_m: float       # nylon insert lock nut height (typical; makers differ a little)
+    clr_close: float    # clearance hole, close fit (ASME B18.2.8)
+    clr_normal: float   # clearance hole, normal fit
+    washer_id: float    # SAE flat washer
+    washer_od: float
+    washer_t: float
+    stress_mm2: float   # tensile stress area
+
+    @property
+    def pitch(self):
+        return round(25.4 / self.tpi, 4)
+
+    @property
+    def hex_ac(self):
+        return round(self.hex_af / 0.8660254, 3)
+
+
+_UNIFIED = {
+    #           d      tpi  AF      k      m       jam    lock   close  normal  washer id / od / t      As
+    "1/2-20": (12.7,  20,  19.05,  7.94,  11.11,  7.94,  15.1,  13.49, 14.29,  13.49, 26.99, 2.41,  103.2),
+}
+
+
+def unified(name):
+    """unified("1/2-20") -> Unified (inch hex cap screw, nuts and SAE washer, in mm)."""
+    key = name.replace(" ", "").upper().replace("UNF", "").replace("UNC", "").strip("-")
+    if key not in _UNIFIED:
+        raise KeyError(f"{name!r} is not in partlib.hardware; known inch sizes: {', '.join(_UNIFIED)}. "
+                       "Add the row from the ASME tables rather than guessing.")
+    return Unified(key, *_UNIFIED[key])
+
+
+@dataclass(frozen=True)
+class ORing:
+    """AS568 O-ring and the glands it goes in, in mm."""
+    dash: str
+    id: float           # inside diameter, free
+    cs: float           # cross-section
+    depth_dynamic: float    # radial gland depth for a sliding seal (Parker O-Ring Handbook; from memory, check before cutting)
+    depth_static: float     # radial gland depth for a static radial seal (same source, same caution)
+    groove_w: float     # groove width without back-up rings
+
+
+_AS568 = {
+    #        ID      CS    dynamic static width
+    "224": (44.04, 3.53, 3.10,  2.84,  4.80),
+}
+
+
+def o_ring(dash):
+    """o_ring("224") -> ORing (AS568 size and gland figures, in mm)."""
+    key = str(dash).replace("AS568", "").strip("- ")
+    if key not in _AS568:
+        raise KeyError(f"AS568-{key} is not in partlib.hardware; known: {', '.join(_AS568)}. Add the row from the standard.")
+    return ORing(key, *_AS568[key])
+
+
+@dataclass(frozen=True)
+class InternalRing:
+    """Internal (housing) retaining ring, basic tapered-section type with two lugs, in mm."""
+    name: str
+    housing_d: float    # the bore it goes in
+    groove_d: float
+    groove_w: float
+    thickness: float
+    free_d: float       # outside diameter before fitting
+    lug_clear_d: float  # clear diameter inside the lugs when seated in the groove
+    ring_load_n: float      # maker's allowable thrust on the ring itself (their safety factor included)
+    groove_load_n: float    # maker's allowable thrust on a cold-rolled steel groove (their safety factor included)
+
+
+_INTERNAL_RINGS = {
+    # Rotor Clip HO series, from the G.L. Huyett specification sheet's row (inch figures x 25.4, lb x 4.448)
+    #           bore   groove d  groove w  t      free d  lug clear  ring N   groove N
+    "HO-200": (50.8,  53.90,    1.73,     1.575, 56.13,  41.66,     79010,   45815),
+}
+
+
+def internal_ring(name):
+    """internal_ring("HO-200") -> InternalRing."""
+    key = name.upper().strip()
+    if key not in _INTERNAL_RINGS:
+        raise KeyError(f"{name!r} is not in partlib.hardware; known: {', '.join(_INTERNAL_RINGS)}. Add the row from the maker's sheet.")
+    return InternalRing(key, *_INTERNAL_RINGS[key])
 
 
 # What this user's printer (Bambu P1S, 0.28 mm draft) does to drawn sizes. See LESSONS.md.

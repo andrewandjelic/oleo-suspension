@@ -12,6 +12,9 @@
     cap = fasteners.socket_head_screw("M5", 16)         # ISO 4762 socket head cap screw
     slotted = fasteners.cheese_head_screw("M5", 12)     # ISO 1207 slotted cheese head
     grub = fasteners.set_screw("M8", 10)                # ISO 4026 socket set screw
+    inch = fasteners.inch_hex_bolt("1/2-20", 50.8)      # inch hex cap screw, plain shank
+    lock = fasteners.inch_hex_nut("1/2-20", "lock")     # inch nut: "full", "jam" or "lock"
+    flat = fasteners.inch_washer("1/2-20")              # SAE flat washer
 
 Orientation of what comes back (mm, Z up):
   hex_bolt, hex_flange_bolt, socket_head_screw, cheese_head_screw: underside of the head at Z = 0,
@@ -23,7 +26,7 @@ Orientation of what comes back (mm, Z up):
 
 Do not hand-write threads or hex heads in a part generator; call these.
 """
-from build123d import MM, Cylinder
+from build123d import MM, Align, Cylinder
 from bd_warehouse.fastener import (CheeseHeadScrew, CounterSunkScrew, HexHeadScrew, HexHeadWithFlangeScrew, HexNut, PlainWasher, SetScrew,
                                    SocketHeadCapScrew)
 from bd_warehouse.gear import SpurGear
@@ -98,6 +101,29 @@ def plain_washer(size, standard="iso7089"):
     """Plain washer for a metric size like "M4" (iso7089 normal, iso7093 large, iso7094 extra
     large series). Bottom face at Z = 0, axis on Z."""
     return _one_solid(PlainWasher(size=hardware.metric(size).name, fastener_type=standard))
+
+
+def inch_hex_bolt(size, length):
+    """Inch hex cap screw, size like "1/2-20", length under the head in mm. Plain shank (no modelled thread).
+    Same orientation as hex_bolt: underside of the head at Z = 0, shank down to Z = -length."""
+    from .fittings import hex_prism
+    u = hardware.unified(size)
+    return _one_solid(hex_prism(u.hex_af, u.head_k) + Cylinder(u.d / 2, length, align=(Align.CENTER, Align.CENTER, Align.MAX)))
+
+
+def inch_hex_nut(size, kind="full"):
+    """Inch hex nut with a plain hole: kind "full", "jam" (thin) or "lock" (nylon insert). Bottom face at Z = 0."""
+    from .fittings import hex_prism
+    u = hardware.unified(size)
+    h = {"full": u.nut_m, "jam": u.jam_m, "lock": u.lock_m}[kind]
+    return _one_solid(hex_prism(u.hex_af, h, both=True) - Cylinder(u.d / 2, h * 3))
+
+
+def inch_washer(size):
+    """SAE flat washer for an inch size like "1/2-20". Bottom face at Z = 0, axis on Z."""
+    u = hardware.unified(size)
+    ring = Cylinder(u.washer_od / 2, u.washer_t, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return _one_solid(ring - Cylinder(u.washer_id / 2, u.washer_t * 3))
 
 
 def spur_gear(module, teeth, thickness, bore=0.0, pressure_angle=20.0):

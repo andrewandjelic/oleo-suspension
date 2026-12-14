@@ -15,10 +15,16 @@ computer renders of the CAD model.
 
 ## What it is for
 
-Oleo-pneumatic struts such as the ones Nimbus and Fournales sell replace or help the coil spring with a
-column of nitrogen. Ride height and spring rate are then set with a gas bottle instead of a spring change,
-and the spring stiffens as it compresses. A set for a Defender costs about $5,880. This project works out
-how much of that can be done with off-the-shelf parts and some lathe work.
+An oleo-pneumatic strut replaces or helps the coil spring with a column of nitrogen. Ride height and spring
+rate are then set with a gas bottle instead of a spring change, and the spring stiffens as it compresses.
+
+For the Defender the benchmark is [Nimbus](https://nimbus-suspensions.com/land-rover-defender): a finished
+product, refined over several generations, with every unit pressure tested before it ships. If you want this
+kind of suspension on a car you drive, that is where to get it.
+
+This repository is something much smaller: one owner's design study, done at home, of how such a strut works
+and how far off-the-shelf parts and some lathe work would get towards one. Nothing has been built or tested,
+and a review in December 2026 found faults in both versions as drawn (see the page), so do not build from it.
 
 ## Two versions
 

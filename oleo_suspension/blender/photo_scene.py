@@ -25,15 +25,28 @@ HERE = pathlib.Path(__file__).resolve().parent
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VERSION = ARGS[ARGS.index("--version") + 1] if "--version" in ARGS else "v4"     # v4 = the Basic strut, v5 = the Pro
 PRO = VERSION != "v4"
+V6 = VERSION == "v6"                              # v6: one made block with three Sun cartridges, steel fittings, 0.5 l accumulator
+FOLDER = "front strut" if V6 else "remote reservoir"
+BLOCK = "valve block" if V6 else "damping block"
+HOST = "stem hose end" if V6 else "banjo eye"     # the hose's end on the strut: the gas side hangs from it in the exploded view
+SFX = " v6" if V6 else ""
+# v6's accumulator is the buyer's choice: "--accumulator piston" loads the assembly with our own piston accumulator
+PISTON_ACC = V6 and "--accumulator" in ARGS and ARGS[ARGS.index("--accumulator") + 1] == "piston"
+if PISTON_ACC:
+    FOLDER = "front strut piston accumulator"
 V2 = HERE.parent / VERSION
 TEX = HERE / "textures"
-OUT = HERE.parent / ("renders" if not PRO else f"renders {VERSION}")
+OUT = HERE.parent / ("renders" if not PRO else f"renders {VERSION}" + (" piston accumulator" if PISTON_ACC else ""))
 PREVIEW = "--preview" in ARGS
 SAVE = "--save" in ARGS
 ONLY = [s.strip() for s in ARGS[ARGS.index("--shots") + 1].split(",")] if "--shots" in ARGS else None
 S = 0.001
 LAY = json.loads((V2 / "layout.json").read_text())
 FR = LAY["front"]
+ACC_AXIS = FR.get("ACC_X", 0.0)                    # the accumulator's own axis, mm out from the strut's
+if PISTON_ACC:
+    FR["hose2_points"] = LAY[FOLDER]["hose2_points"]
+    ACC_AXIS = LAY[FOLDER]["ACC_X"]
 HDRI = pathlib.Path(bpy.utils.resource_path("LOCAL")) / "datafiles" / "studiolights" / "world" / "studio.exr"
 
 
@@ -189,7 +202,7 @@ def metal(name, color, rough, aniso=0.0, lathe=0.0, pitch=0.3, mottle=None, smud
 
 
 def plastic(name, color, rough, peel=0.0, peel_mm=1.6, grain=0.0, grain_mm=0.12, sss=0.0, sss_mm=3.0, coat=0.0,
-            speck=0.0, bevel=0.3, spec=0.5, colvar=0.0, sheen=0.0, transmission=0.0):
+            speck=0.0, bevel=0.3, spec=0.5, colvar=0.0, sheen=0.0, transmission=0.0, weave=0.0, weave_mm=1.6):
     """Paint, powder coat, rubber, urethane, plastic. peel = orange-peel strength, grain = fine moulded texture,
     speck = dust, colvar = patchy colour."""
     m, g, b = new_mat(name)
@@ -210,6 +223,11 @@ def plastic(name, color, rough, peel=0.0, peel_mm=1.6, grain=0.0, grain_mm=0.12,
         normal = g.bump(g.noise(P, 1 / peel_mm, 2.0, 0.45), peel, 2.5e-5, normal)
     if grain:
         normal = g.bump(g.noise(P, 1 / grain_mm, 2.0, 0.6), grain, 6e-6, normal)
+    if weave:                                             # woven webbing: a fine grid of raised threads
+        ck = g.n("ShaderNodeTexChecker")
+        g.put(ck.inputs["Vector"], P)
+        ck.inputs["Scale"].default_value = 1 / weave_mm
+        normal = g.bump(ck.outputs["Fac"], weave, 1.6e-4, normal)
     if normal is not None:
         g.put(b.inputs["Normal"], normal)
     if coat:
@@ -253,6 +271,41 @@ def decal_mat(name, file, kind):
     return m
 
 
+def hose_mat(name, file, r_mm, start_mm=16.0):
+    """Two-wire hydraulic hose: black rubber with the cloth-wrap impression and wrap lines of a wrapped cover,
+    and its printed layline. Uses the UVs tube() makes. The texture is 40 px per mm."""
+    m = plastic(name, (0.017, 0.017, 0.018), 0.55, grain=0.7, grain_mm=0.55, speck=0.3, sheen=0.25, bevel=0)
+    nt = m.node_tree
+    g = G(nt)
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    img = image(TEX / file)
+    circ, period, band = 2 * math.pi * r_mm, img.size[0] / 40.0, img.size[1] / 40.0
+    sep = g.n("ShaderNodeSeparateXYZ")
+    nt.links.new(g.n("ShaderNodeTexCoord").outputs["UV"], sep.inputs[0])
+    along = g.math("MULTIPLY", sep.outputs[0], circ)                         # mm along the hose
+    round_mm = g.math("MULTIPLY", sep.outputs[1], circ)                      # mm round it
+    uv = g.n("ShaderNodeCombineXYZ")
+    g.put(uv.inputs[0], g.math("FRACT", g.math("DIVIDE", g.math("SUBTRACT", along, start_mm), period)))
+    g.put(uv.inputs[1], g.math("ADD", g.math("DIVIDE", g.math("SUBTRACT", g.math("FRACT", sep.outputs[1]), 0.5), band / circ), 0.5))
+    tex = g.n("ShaderNodeTexImage", image=img, extension="CLIP")
+    nt.links.new(uv.outputs[0], tex.inputs["Vector"])
+    base = b.inputs["Base Color"]
+    under = base.links[0].from_socket if base.links else tuple(base.default_value)[:3]
+    g.put(base, g.mix(g.math("MULTIPLY", tex.outputs["Alpha"], 0.92), under, (0.78, 0.78, 0.74)))
+    cloth = g.n("ShaderNodeCombineXYZ")
+    g.put(cloth.inputs[0], along)
+    g.put(cloth.inputs[1], round_mm)
+    ck = g.n("ShaderNodeTexChecker")
+    nt.links.new(cloth.outputs[0], ck.inputs["Vector"])
+    ck.inputs["Scale"].default_value = 1 / 0.55
+    lap = g.math("FRACT", g.math("ADD", g.math("DIVIDE", along, 13.0), sep.outputs[1]))     # the wrap tape's overlaps
+    nrm = b.inputs["Normal"]
+    normal = nrm.links[0].from_socket if nrm.links else None
+    normal = g.bump(ck.outputs["Fac"], 0.45, 3.5e-5, normal)
+    g.put(nrm, g.bump(g.remap(lap, 0.0, 0.07, 1.0, 0.0), 0.55, 7e-5, normal))
+    return m
+
+
 def braid_mat():
     m, g, b = new_mat("braid")
     tc = g.n("ShaderNodeTexCoord")
@@ -279,6 +332,7 @@ def build_materials():
     metal("anodised black", (0.022, 0.023, 0.026), 0.36, aniso=0.45, lathe=0.3, pitch=0.3, smudge=0.09)
     metal("anodised gold", (0.86, 0.58, 0.16), 0.27, aniso=0.6, lathe=0.45, pitch=0.25)
     metal("zinc", (0.74, 0.77, 0.81), 0.3, mottle=((0.80, 0.81, 0.82), (0.60, 0.67, 0.80), 7.0), smudge=0.1, film=(180, 320))
+    metal("zinc plate", (0.76, 0.78, 0.80), 0.27, aniso=0.3, mottle=((0.79, 0.80, 0.81), (0.71, 0.74, 0.79), 26.0), smudge=0.08, hairline=0.05)
     metal("zinc yellow", (0.80, 0.62, 0.22), 0.3, mottle=((0.70, 0.68, 0.27), (0.80, 0.54, 0.34), 22.0), smudge=0.1, film=(300, 380))
     metal("zinc yellow weld", (0.74, 0.58, 0.24), 0.42, mottle=((0.60, 0.62, 0.30), (0.70, 0.46, 0.38), 5.0), ripple=22.0, bevel=0)
     metal("black oxide", (0.02, 0.02, 0.022), 0.42, smudge=0.1)
@@ -290,14 +344,19 @@ def build_materials():
     metal("cut steel", (0.58, 0.585, 0.59), 0.36, smudge=0.05, hairline=0.06, bevel=0)
     metal("raw steel", (0.33, 0.33, 0.335), 0.46, aniso=0.4, lathe=0.4, pitch=0.5, smudge=0.12)
     braid_mat()
+    hose_mat("hose layline 6", "hose layline 6.png", 17.4 / 2)
+    hose_mat("hose layline 8", "hose layline 8.png", 20.6 / 2)
     plastic("rubber", (0.014, 0.014, 0.015), 0.5, grain=0.5, grain_mm=0.15, speck=0.25, sheen=0.15, bevel=0.2)
     plastic("rubber hose", (0.017, 0.017, 0.018), 0.58, grain=0.9, grain_mm=0.55, speck=0.3, sheen=0.25, bevel=0)
     plastic("urethane amber", (0.78, 0.42, 0.04), 0.24, sss=0.7, sss_mm=6.0, grain=0.15, grain_mm=0.4, colvar=0.15, bevel=0.5)
     plastic("urethane blue", (0.03, 0.16, 0.55), 0.3, sss=0.4, sss_mm=2.0, grain=0.2, bevel=0.2)
+    plastic("urethane red", (0.55, 0.03, 0.02), 0.3, sss=0.5, sss_mm=3.0, grain=0.2, grain_mm=0.3, colvar=0.15, bevel=0.5)
+    metal("gold foil", (0.98, 0.72, 0.26), 0.16, mottle=((0.92, 0.62, 0.18), (1.0, 0.80, 0.40), 9.0), smudge=0.12, hairline=0.05, bevel=0)
     plastic("cushion orange", (0.72, 0.16, 0.02), 0.8, grain=1.0, grain_mm=0.35, sss=0.12, sss_mm=1.0, colvar=0.2, sheen=0.2)
     plastic("ptfe bronze", (0.27, 0.16, 0.07), 0.42, grain=0.3, grain_mm=0.2, colvar=0.3, bevel=0.15)
     plastic("acetal", (0.86, 0.85, 0.80), 0.36, sss=0.5, sss_mm=2.5, grain=0.15, bevel=0.3)
     plastic("nylon black", (0.02, 0.02, 0.021), 0.48, grain=0.6, grain_mm=0.1, speck=0.2)
+    plastic("webbing black", (0.03, 0.03, 0.033), 0.66, grain=1.0, grain_mm=0.5, speck=0.25, sheen=0.6, bevel=0, weave=0.9)
     plastic("plastic black", (0.018, 0.018, 0.019), 0.42, grain=0.8, grain_mm=0.08, speck=0.25, bevel=0.4)
     plastic("paint black", (0.012, 0.012, 0.013), 0.2, peel=0.5, peel_mm=1.3, coat=0.5, speck=0.18, bevel=0.5)
     plastic("powder black", (0.013, 0.013, 0.014), 0.34, peel=0.75, peel_mm=0.9, coat=0.15, speck=0.3, bevel=0.6)
@@ -305,23 +364,25 @@ def build_materials():
     plastic("sweep", (0.27, 0.272, 0.28), 0.66, grain=0.3, grain_mm=0.5, bevel=0)
     plastic("flag", (0.004, 0.004, 0.004), 0.9, bevel=0)
     plastic("paper", (0.62, 0.615, 0.60), 0.7, grain=0.6, grain_mm=0.25, bevel=0)
-    decal_mat("hydac label", "hydac label.png", "sticker")
-    decal_mat("strut label", "strut label.png", "sticker")
-    decal_mat("seal head etch", "seal head etch.png", "etch")
+    decal_mat("hydac label", f"hydac label{SFX}.png", "sticker")
+    decal_mat("strut label", f"strut label{SFX}.png", "sticker")
+    if (TEX / "accumulator tube label v6.png").exists():
+        decal_mat("acc tube label", "accumulator tube label v6.png", "sticker")
+    decal_mat("seal head etch", f"seal head etch{SFX}.png", "etch")
     decal_mat("bolt mark", "bolt 8.8.png", "etch")
     decal_mat("valve mark", "valve mark.png", "etch")
-    for f in ("sun needle mark", "sun relief mark", "block mark"):
-        if (TEX / f"{f}.png").exists():
-            decal_mat(f, f"{f}.png", "etch")
+    for f in ("sun needle mark", "sun relief mark", "sun orifice mark", "block mark"):
+        if (TEX / f"{f}{SFX}.png").exists():
+            decal_mat(f, f"{f}{SFX}.png", "etch")
 
 
 # which finish each part gets: first match on the start of the part name wins (shared with tools/web_export.py)
 FINISH = [tuple(row) for row in json.loads((V2 / "finishes.json").read_text())]
 
 CUT_FACE = {"anodised black": "cut alu", "machined alu": "cut alu", "milled alu": "cut alu", "paint black": "cut steel",
-            "zinc": "cut steel", "zinc yellow": "cut steel", "black oxide": "cut steel", "chrome": "cut steel",
+            "zinc": "cut steel", "zinc plate": "cut steel", "zinc yellow": "cut steel", "black oxide": "cut steel", "chrome": "cut steel",
             "stainless": "cut steel", "machined steel": "cut steel", "ground steel": "cut steel"}
-BORE = {"rod": "raw steel", "accumulator": "raw steel"}        # parts whose inside is a different finish
+BORE = {"rod": "raw steel", "accumulator": "raw steel", "accumulator tube": "raw steel"}        # parts whose inside is a different finish
 
 
 def finish_for(name):
@@ -487,10 +548,15 @@ def spline(points, per=28):
     return out
 
 
-def tube(name, points_mm, r_mm, coll, material, seg=40):
-    """A hose along a smooth path, with UVs: u along it in circumferences, v round it."""
+LAYLINE_FACE = Vector((0.45, -0.85, 0.30))          # roughly towards the cameras
+
+
+def tube(name, points_mm, r_mm, coll, material, seg=40, face=LAYLINE_FACE):
+    """A hose along a smooth path, with UVs: u along it in circumferences; v round it, 0.5 on the side that
+    faces `face` half way along (where the printed layline goes) and falling as the angle rises, so print
+    reads the right way up from outside."""
     path = spline(points_mm)
-    verts, uvs, faces = [], [], []
+    frames, verts, uvs, faces = [], [], [], []
     normal = None
     length = 0.0
     circ = 2 * math.pi * r_mm
@@ -501,14 +567,17 @@ def tube(name, points_mm, r_mm, coll, material, seg=40):
             if normal.length < 1e-6:
                 normal = t.cross(Vector((1, 0, 0)))
         normal = (normal - t * normal.dot(t)).normalized()
-        binormal = t.cross(normal)
         if i:
             length += (c - path[i - 1]).length
+        frames.append((c, normal, t.cross(normal), length))
+    _, n0, b0, _ = frames[len(frames) // 2]
+    turn = math.atan2(face.dot(b0), face.dot(n0)) / (2 * math.pi)
+    for c, n, b, along in frames:
         for k in range(seg + 1):
             a = 2 * math.pi * k / seg
-            v = c + (normal * math.cos(a) + binormal * math.sin(a)) * r_mm
+            v = c + (n * math.cos(a) + b * math.sin(a)) * r_mm
             verts.append(tuple(v * S))
-            uvs.append((length / circ, k / seg))
+            uvs.append((along / circ, 0.5 - (k / seg - turn)))
     for i in range(len(path) - 1):
         for k in range(seg):
             a = i * (seg + 1) + k
@@ -582,21 +651,26 @@ def face_decal(name, target, material, centre_mm, normal, size_mm, coll, off=0.0
     return ob
 
 
-def hex_flat_decal(name, target, material, coll, towards=(1.0, 0.0, 0.25), fill=0.86):
+def hex_flat_decal(name, target, material, coll, towards=(1.0, 0.0, 0.25), fill=0.86, axis=1):
     """Put a decal on the flat of a cartridge's hexagon that looks most nearly along `towards`. The cartridge's axis
     is along Y; its hexagon is the widest thing on it with flat sides."""
     mw, me = target.matrix_world, target.data
     want = Vector(towards).normalized()
     groups = {}
     bb = [mw @ Vector(c) for c in target.bound_box]
-    ax, az = sum(q.x for q in bb) / 8, sum(q.z for q in bb) / 8               # the cartridge's axis (the hexagon is its widest part)
-    reach = max(q.x for q in bb) - ax                                          # half the hexagon across its corners
+    h = 0 if axis == 1 else 1                                                  # the level direction across the cartridge's axis
+    ax, az = sum(q[h] for q in bb) / 8, sum(q.z for q in bb) / 8               # the cartridge's axis (the hexagon is its widest part)
+    reach = max(q[h] for q in bb) - ax                                         # half the hexagon across its corners
     for poly in me.polygons:
         n = (mw.to_3x3() @ poly.normal).normalized()
         c = mw @ poly.center
-        if abs(n.y) > 0.05 or math.hypot(c.x - ax, c.z - az) < reach * 0.84:   # flats only: the round parts lie further in
+        if abs(n[axis]) > 0.05 or math.hypot(c[h] - ax, c.z - az) < reach * 0.5:
             continue
-        key = (round(n.x, 1), round(n.z, 1))
+        # One group per plane, not per direction: a hexagon's flat is many triangles in ONE plane, while the facets of a
+        # round part that happens to face the same way each lie in their own. Grouping by direction alone pulled those
+        # facets in, and the mark slid off the flat onto the round body beside it.
+        d_mm = ((c[h] - ax) * n[h] + (c.z - az) * n.z) / S
+        key = (round(n[h], 2), round(n.z, 2), round(d_mm * 5))
         g = groups.setdefault(key, {"n": Vector(), "c": Vector(), "a": 0.0, "pts": []})
         g["n"] += n * poly.area
         g["c"] += (mw @ poly.center) * poly.area
@@ -633,7 +707,10 @@ def dress(parts, coll, folder):
     if "hose" in parts:
         old = parts["hose"]
         bpy.data.objects.remove(old)
-        parts["hose"] = tube("hose", FR["hose_points"], FR["HOSE_OD"] / 2, coll, "rubber hose")
+        parts["hose"] = tube("hose", FR["hose_points"], FR["HOSE_OD"] / 2, coll, "hose layline 6" if FR["HOSE_OD"] < 19 else "hose layline 8")
+    if "accumulator hose" in parts and "hose2_points" in FR:
+        bpy.data.objects.remove(parts["accumulator hose"])
+        parts["accumulator hose"] = tube("accumulator hose", FR["hose2_points"], FR["HOSE8_OD"] / 2, coll, "hose layline 8")
     if "damping valve" in parts and "damping valve" in marks:
         m = marks["damping valve"]                 # the flat next to the knob's, turned towards the cameras
         a = math.radians(-30)
@@ -644,25 +721,37 @@ def dress(parts, coll, folder):
         m = marks["damping block"]                 # engraved on the big face that looks at the cameras
         c = (m["x"] + m["width"] / 2, (m["y0"] + m["y1"]) / 2, (m["z0"] + m["z1"]) / 2)
         face_decal("etch block", parts["damping block"], "block mark", c, (1, 0, 0), m["y1"] - m["y0"] - 8, coll, height_mm=m["z1"] - m["z0"] - 8)
+    if V6 and BLOCK in parts and "block mark" in MATS:
+        m = marks[BLOCK]                           # engraved on the plugged face, the one that looks away from the panel
+        c = (m["x1"], (m["y0"] + m["y1"]) / 2, (m["z0"] + m["z1"]) / 2)
+        face_decal("etch block", parts[BLOCK], "block mark", c, (1, 0, 0), m["y1"] - m["y0"], coll, height_mm=m["z1"] - m["z0"])
     for part, mat in (("needle cartridge", "sun needle mark"), ("relief cartridge", "sun relief mark")):
         if part in parts and mat in MATS:
             hex_flat_decal("etch " + part, parts[part], mat, coll)
+    if "orifice check cartridge" in parts and "sun orifice mark" in MATS:
+        hex_flat_decal("etch orifice", parts["orifice check cartridge"], "sun orifice mark", coll)
     if "accumulator" in parts and "accumulator label" in marks:
         m = marks["accumulator label"]
         z_mid = (marks["accumulator stamp"]["z0"] + marks["accumulator stamp"]["z1"]) / 2 + 4
         wrap_decal("label hydac", parts["accumulator"], "hydac label", m["x"], 0, z_mid - 6.5, z_mid + 6.5, -52, 66, m["r"] * 0.93, coll)
+    if "accumulator tube" in parts and "acc tube label" in MATS:
+        m = marks["accumulator tube"]              # our own label, between the two clamps, turned towards the cameras
+        z = (m["z_clamps"][0] + m["z_clamps"][1]) / 2
+        wrap_decal("label acctube", parts["accumulator tube"], "acc tube label", m["x"], 0, z - 14, z + 14, -55, 58, m["r"], coll)
     if "body tube" in parts:
         z = (FR["Z_FLOOR"] + FR["Z_SEAL_HEAD"]) / 2 + 60
         wrap_decal("label strut", parts["body tube"], "strut label", 0, 0, z - 14, z + 14, -75, 58, FR["BODY_OD"] / 2, coll)
     if "seal head" in parts and "seal head top" in marks:
         m = marks["seal head top"]
-        ring_decal("etch seal head", parts["seal head"], "seal head etch", 0, 0, m["z"], 20.9, 25.1, coll)
+        r0 = max(20.9, m["r_in"] + 0.4)
+        ring_decal("etch seal head", parts["seal head"], "seal head etch", 0, 0, m["z"], r0, r0 + 4.2, coll)
     for n, ob in parts.items():
         if n.startswith("bracket bolt"):
             bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-            x = min(v.x for v in bb) / S
             c = sum(bb, Vector()) / 8 / S
-            face_decal("mark " + n, ob, "bolt mark", (x, c.y, c.z), (-1, 0, 0), 9.0, coll)
+            out = 1 if c.x < FR["ACC_X"] else -1         # the head looks at the accumulator, whichever side the bracket is
+            x = (max if out > 0 else min)(v.x for v in bb) / S
+            face_decal("mark " + n, ob, "bolt mark", (x, c.y, c.z), (out, 0, 0), 9.0, coll)
     if "front turret" in parts:
         z = FR["Z_TURRET"] + FR["TURRET_RING_T"] + 0.4
         for i, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
@@ -882,7 +971,8 @@ def new_collection(name):
 
 
 # ------------------------------------------------------------------ scenes
-CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
+CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle",
+       "limit strap", "strap ", "clevis ")                 # the droop strap and its anchors belong to the car, not the strut
 BRACKET = ("accumulator bracket", "bracket bolt")
 SHIMS_C = [f"compression shim {i}" for i in range(6, 0, -1)]
 SHIMS_R = [f"rebound shim {i}" for i in range(1, 6)]
@@ -912,9 +1002,44 @@ BLOCK_APART = {"valve elbow": (0, 0, 38), "needle cartridge": (0, -72, 0), "need
                "float ball": (0, 0, -92), "float retaining ring": (0, 0, -89), "float spring lower": (0, 0, -110),
                "valve union": (0, 0, -121), "block plug 1": (0, 0, -24), "block plug 2": (0, 0, -24), "block plug 3": (0, -26, 0),
                "damping block": (0, 0, 0)}
-NO_CUT = ("rod wiper", "rod bushing", "lower nut", "upper nut", "piston nut", "compression shim", "rebound shim",
+if V6:
+    EXPLODE_ORDER = (
+        ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
+         "end cap", "end cap o-ring", "body tube", "piston nut", "rebound clamp washer"] + SHIMS_R[::-1] +
+        ["piston wear band", "piston"] + SHIMS_C[::-1] + ["compression clamp washer", "piston stem", "rod", "top-out washer",
+         "top-out bumper", "rod wear ring", "seal head o-ring", "seal head", "buffer seal energiser", "buffer seal",
+         "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "top stem",
+         "upper cup washer 1", "upper bush 1", "upper isolation washer", "upper bush 2", "upper cup washer 2", "upper nut",
+         "stem hose end"])
+    RIDES_WITH = {"hose": HOST, "block hose end": HOST}
+    BLOCK_SET = ("valve block", "relief cartridge", "relief adjuster", "needle cartridge", "needle knob", "orifice check cartridge",
+                 "block plug 1", "block plug 2", "block plug 3", "block plug 4", "block screw 1", "block screw 2")
+    # the flat block, then the accumulator's own hose, then the accumulator: each a step further down
+    ACC_DROP = {"block elbow": -30.0, "accumulator port adapter": -112.0, "accumulator hose end 1": -140.0, "accumulator hose": -160.0,
+                "accumulator hose end 2": -180.0, "valve union": -215.0, "accumulator": -265.0, "accumulator clamp": -265.0,
+                "accumulator heat shield": -265.0, "clamp bolt": -265.0, "clamp nut": -265.0, "accumulator valve plate": -265.0,
+                "accumulator diaphragm": -265.0, "accumulator clamp ring": -265.0, "gas valve": -320.0, "gas valve cap": -365.0}
+    ACC_DROP.update({n: -75.0 for n in BLOCK_SET})
+    # the three cartridges out of their one face, the plugs and the two screws out of the opposite of the panel
+    BLOCK_APART = {"block elbow": (0, 0, 42), "needle cartridge": (0, -78, 0), "needle knob": (0, -78, 0),
+                   "relief cartridge": (0, -78, 0), "relief adjuster": (0, -78, 0), "orifice check cartridge": (0, -62, 0),
+                   "block plug 1": (26, 0, 0), "block plug 2": (26, 0, 0), "block plug 3": (26, 0, 0), "block plug 4": (0, 0, 24),
+                   "block screw 1": (62, 0, 0), "block screw 2": (62, 0, 0), "accumulator port adapter": (0, 0, -36),
+                   "valve block": (0, 0, 0)}
+if PISTON_ACC:
+    # the piston accumulator comes apart along its own length: what goes in at the oil end above the tube, the gas end below
+    for n in [k for k in ACC_DROP if k not in BLOCK_SET and not k.startswith(("block elbow", "accumulator port adapter", "accumulator hose"))]:
+        del ACC_DROP[n]
+    ACC_DROP.update({"accumulator oil port adapter": -210.0, "accumulator retaining ring 2": -240.0, "accumulator oil plug": -260.0,
+                     "accumulator oil plug o-ring": -285.0, "accumulator piston": -235.0, "accumulator piston o-ring": -235.0,
+                     "accumulator piston band": -235.0, "accumulator tube": -375.0, "accumulator gas plug o-ring": -415.0,
+                     "accumulator gas plug": -440.0, "accumulator retaining ring 1": -455.0, "accumulator gas valve": -485.0,
+                     "accumulator gas valve cap": -510.0})
+    ACC_DROP.update({f"accumulator clamp {k} {i}": -375.0 for k in ("base", "cap") for i in (1, 2)})
+    ACC_DROP.update({f"accumulator clamp screw {i}.{j}": -375.0 for i in (1, 2) for j in (1, 2)})
+NO_CUT = ("accumulator gas valve", "accumulator clamp screw", "accumulator oil port adapter", "accumulator retaining ring", "orifice", "rod wear ring", "rod wiper", "rod bushing", "lower nut", "upper nut", "piston nut", "compression shim", "rebound shim",
           "clamp bolt", "clamp nut", "gas valve", "accumulator valve plate", "hose", "banjo cap nut",
-          "relief", "needle", "float", "block plug")
+          "relief", "needle", "float", "block plug", "block screw", "accumulator hose", "accumulator port adapter")
 
 
 def gap_after(name):
@@ -927,8 +1052,8 @@ def main():
     build_materials()
     want = lambda n: ONLY is None or n in ONLY
 
-    front, fp = load_folder("remote reservoir", "Front corner")
-    dress(fp, front, "remote reservoir")
+    front, fp = load_folder(FOLDER, "Front corner")
+    dress(fp, front, FOLDER)
     strut_names = [n for n in fp if not n.startswith(CAR) and not n.startswith(BRACKET)]
     alone = new_collection("Strut alone")
     for n in strut_names:
@@ -938,24 +1063,47 @@ def main():
 
     if want("hero front"):
         only_render(front)
-        studio((0.10, 0, 0.305), -62, 14, 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
+        studio((0.125, 0, 0.305) if V6 else (0.10, 0, 0.305), -62, 14, 1.88 if V6 else 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("hero front")
     if want("strut front"):
         only_render(alone)
-        studio((0.12, 0, 0.305), -70, 10, 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
+        studio((0.135, 0, 0.305) if V6 else (0.12, 0, 0.305), -70, 10, 1.88 if V6 else 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("strut front")
     if want("top mount"):
         only_render(front)
-        studio((0.04, 0, 0.50), -58, 20, 1.0, 100, (2400, 2000), floor_z=-0.001, span=0.25, fstop=11)
+        studio((0.04, 0, 0.535 if V6 else 0.50), -58, 20, 1.0, 100, (2400, 2000), floor_z=-0.001, span=0.25, fstop=11)
         render("top mount")
+    if V6 and "limit strap" in fp:
+        # the droop strap, from its own side: the whole corner, then each anchor
+        a = math.radians(-90.0 + FR.get("STRAP_TURN", 0.0))
+        sx, sy = FR["STRAP_R"] * S * math.cos(a), FR["STRAP_R"] * S * math.sin(a)
+        az = math.degrees(a) - 38.0
+        if want("limit strap"):
+            only_render(front)
+            studio((sx * 0.45, sy * 0.45, 0.30), az, 12, 1.75, 85, (2400, 3000), floor_z=-0.001, span=0.7, fstop=16)
+            render("limit strap")
+        if want("strap top anchor"):
+            only_render(front)
+            studio((sx * 0.9, sy * 0.9, FR["Z_PLATE"] * S - 0.02), az, 16, 0.62, 100, (2400, 2000), floor_z=-0.001, span=0.18, fstop=11)
+            render("strap top anchor")
+        if want("strap axle anchor"):
+            only_render(front)
+            studio((sx * 0.9, sy * 0.9, FR["Z_STRAP_LOW"] * S + 0.01), az, 18, 0.7, 100, (2400, 2000), floor_z=-0.001, span=0.18, fstop=11, power=1.3)
+            render("strap axle anchor")
     if want("seal head"):
         only_render(alone)
         z = (FR["Z_SEAL_HEAD"] + FR["SEAL_HEAD_T"] + 6) * S
         studio((0.0, 0, z), -72, 32, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11, focus=0.478)
         render("seal head")
+    if PISTON_ACC:
+        tm = LAY[FOLDER]["marks"]["accumulator tube"]
+        acc_z = (tm["z_bottom"] + tm["z_port"] + 60.0) / 2 * S                                    # tube, valve and the hose's end
+    else:
+        acc_z = (LAY[FOLDER]["marks"]["accumulator label"]["z0"] + 51.0) * S if V6 else 0.375      # the middle of what its views show
     if want("accumulator"):
         only_render(alone)
-        studio((FR["ACC_X"] * S - 0.02, 0, 0.385), -58, 16, 1.12, 100, (2000, 2400), floor_z=-0.001, span=0.3, fstop=11)
+        studio((ACC_AXIS * S + (0.012 if PISTON_ACC else -0.005), 0, acc_z) if V6 else (FR["ACC_X"] * S - 0.02, 0, 0.385), -58, 16, 1.62 if PISTON_ACC else 1.3 if V6 else 1.12, 100, (2000, 2400),
+               floor_z=-0.001, span=0.3, fstop=11)
         render("accumulator")
 
     # --- cutaway: copies with the quadrant facing the camera removed
@@ -967,15 +1115,16 @@ def main():
         bpy.context.view_layer.update()
         on_axis = [ob for n, ob in cp.items() if not n.startswith(NO_CUT) and abs(ob.location.x) < 0.06
                    and not n.startswith(("accumulator", "gas valve", "clamp"))]
-        on_acc = [ob for n, ob in cp.items() if n.startswith(("accumulator", "gas valve", "damping block")) and not n.startswith(NO_CUT)]
-        decals = [ch for ob in cp.values() for ch in ob.children if ch.name.startswith(("cut label", "cut etch"))]
+        on_acc = [ob for n, ob in cp.items() if n.startswith(("accumulator", "gas valve", BLOCK)) and not n.startswith(NO_CUT)]
+        decals = [ch for n, ob in cp.items() if not n.startswith(NO_CUT) for ch in ob.children if ch.name.startswith(("cut label", "cut etch"))]
         quarter_cut(on_axis, cut, angle_deg=-45)
-        quarter_cut(on_acc, cut, angle_deg=-45, cx=FR["ACC_X"])
+        quarter_cut([ob for ob in on_acc if ob.name.endswith(BLOCK)], cut, angle_deg=-45, cx=FR["ACC_X"])
+        quarter_cut([ob for ob in on_acc if not ob.name.endswith(BLOCK)], cut, angle_deg=-45, cx=ACC_AXIS)
         for d in decals:
-            trim_decal(d, -45, FR["ACC_X"] if "hydac" in d.name or "block" in d.name else 0.0)
+            trim_decal(d, -45, ACC_AXIS if "hydac" in d.name or "acctube" in d.name else FR["ACC_X"] if "block" in d.name else 0.0)
         if want("cutaway"):
             only_render(cut)
-            studio((0.11, 0, 0.305), -45, 8, 1.8, 85, (2400, 3200), floor_z=-0.001, span=0.75, fstop=16)
+            studio((0.125, 0, 0.31) if V6 else (0.11, 0, 0.305), -45, 8, 1.98 if V6 else 1.8, 85, (2400, 3200), floor_z=-0.001, span=0.75, fstop=16)
             render("cutaway")
         if want("cutaway piston"):
             only_render(cut)
@@ -987,34 +1136,47 @@ def main():
             render("cutaway seal head")
         if want("cutaway accumulator"):
             only_render(cut)
-            studio((FR["ACC_X"] * S, 0, 0.375), -45, 12, 1.02, 100, (2000, 2400), floor_z=-0.001, span=0.28, fstop=11)
+            studio((ACC_AXIS * S, 0, acc_z), -45, 12, 1.6 if PISTON_ACC else 1.28 if V6 else 1.02, 100, (2000, 2400), floor_z=-0.001, span=0.28, fstop=11)
             render("cutaway accumulator")
 
-    # --- the Pro's valve block: close up, cut in half, and taken apart
-    if PRO and "damping block" in fp:
-        mk = LAY["remote reservoir"]["marks"]["damping block"]
-        bx, bz = mk["x"] * S, (mk["z0"] + mk["z1"]) / 2 * S
+    # --- v6's flat valve block: close up, cut through the valves, cut through the return drilling, and taken apart
+    if V6 and BLOCK in fp:
+        mk = LAY[FOLDER]["marks"][BLOCK]
+        bx, bz = (mk["x0"] + mk["x1"]) / 2 * S, (mk["z0"] + mk["z1"]) / 2 * S
+        by = ((mk["y0"] + mk["y1"]) / 2 - 26.0) * S                       # the middle of the block with its valves
         if want("valve block"):
             only_render(alone)
-            studio((bx - 0.012, 0, bz + 0.004), -56, 15, 0.74, 100, (2400, 2400), floor_z=-0.001, span=0.2, fstop=29, focus=0.70)
+            studio((bx, by, bz + 0.004), -56, 15, 0.98, 100, (2400, 2400), floor_z=-0.001, span=0.24, fstop=29, focus=0.93)
             render("valve block")
-        near = [n for n in strut_names if n in BLOCK_APART or n in BLOCK_SET or n.startswith(("accumulator", "gas valve", "clamp", "hose"))]
-        if want("cutaway block") or SAVE:
-            hb = new_collection("Block cut")
-            hp = {n: clone(fp[n], hb, "half ") for n in near}
-            for ob in hp.values():
+        near = [n for n in strut_names if n in BLOCK_APART or n in BLOCK_SET or n.startswith(("accumulator", "gas valve", "clamp", "hose", "block hose end"))]
+        loose = ("block plug 1", "block plug 2", "block plug 3", "block screw")      # in the metal that the cuts take away
+
+        def block_cut(tag, x_mm, also=()):
+            """Copies of the block's neighbourhood with everything beyond x_mm (the side away from the panel) cut off the block."""
+            coll = new_collection("Block cut " + tag)
+            cp = {n: clone(fp[n], coll, tag + " ") for n in near if not n.startswith(loose) and n not in also}
+            for ob in cp.values():
                 ob.data = ob.data.copy()
             bpy.context.view_layer.update()
-            quarter_cut([hp[n] for n in ("damping block", "valve elbow", "valve union", "accumulator") if n in hp], hb,
-                        angle_deg=0, cx=mk["x"], half=True)
-            for ob in hp.values():
+            quarter_cut([cp[n] for n in (BLOCK, "block elbow") if n in cp], coll, angle_deg=0, cx=x_mm, half=True)
+            for ob in cp.values():
                 for ch in list(ob.children):
-                    if ch.name.startswith(("half etch block", "half label")):
+                    if ch.name.startswith((tag + " etch block", tag + " label")):
                         bpy.data.objects.remove(ch)
+            return coll
+
+        if want("cutaway block") or SAVE:
+            hb = block_cut("half", mk["x_valves"], also=("block plug 4",))     # through the three valves and the strut's drilling
             if want("cutaway block"):
                 only_render(hb)
-                studio((bx, 0.002, bz + 0.002), -14, 7, 0.8, 100, (2400, 2400), floor_z=-0.001, span=0.2, fstop=13)
+                studio((bx, by, bz + 0.002), -14, 7, 0.98, 100, (2400, 2400), floor_z=-0.001, span=0.24, fstop=13)
                 render("cutaway block")
+        if want("cutaway block top") or SAVE:
+            tb = block_cut("top", mk["x_side"])                                # through the drilling that joins the three side ports
+            if want("cutaway block top"):
+                only_render(tb)
+                studio((bx, by, bz + 0.002), -14, 7, 0.98, 100, (2400, 2400), floor_z=-0.001, span=0.24, fstop=13)
+                render("cutaway block top")
         if want("exploded block") or SAVE:
             xb = new_collection("Block apart")
             xp = {}
@@ -1026,7 +1188,71 @@ def main():
             if want("exploded block"):
                 only_render(xb)
                 lowest = min(zrange(ob)[0] for ob in xp.values())
-                cam = studio((bx, 0.0, bz - 0.035), -38, 16, 1.5, 100, (2400, 3000), floor_z=lowest - 0.004, span=0.42, fstop=16)
+                cam = studio((bx + 0.012, by - 0.03, bz), -38, 16, 1.2, 100, (2400, 3000), floor_z=lowest - 0.004, span=0.42, fstop=16)
+                render("exploded block", labels=xp, cam=cam)
+
+    # --- the Pro's valve block: close up, cut in half, and taken apart
+    if PRO and not V6 and BLOCK in fp:
+        mk = LAY[FOLDER]["marks"][BLOCK]
+        bx, bz = mk["x"] * S, (mk["z0"] + mk["z1"]) / 2 * S
+        bmid = bx + ((mk["x1"] - mk["width"] / 2) / 2 * S if V6 else -0.012)      # the middle of what the close-up shows
+        if want("valve block"):
+            only_render(alone)
+            studio((bmid, 0, bz + 0.004), -56, 15, 0.8 if V6 else 0.74, 100, (2400, 2400), floor_z=-0.001, span=0.2, fstop=29, focus=0.76 if V6 else 0.70)
+            render("valve block")
+        near = [n for n in strut_names if n in BLOCK_APART or n in BLOCK_SET or n.startswith(("accumulator", "gas valve", "clamp", "hose", "block hose end"))]
+        if want("cutaway block") or SAVE:
+            hb = new_collection("Block cut")
+            hp = {n: clone(fp[n], hb, "half ") for n in near if n not in ("orifice check cartridge", "block plug 4", "block plug 5")}
+            for ob in hp.values():
+                ob.data = ob.data.copy()
+            bpy.context.view_layer.update()
+            quarter_cut([hp[n] for n in (BLOCK, "valve elbow", "block elbow", "valve union", "accumulator", "accumulator heat shield") if n in hp], hb,
+                        angle_deg=0, cx=mk["x"], half=True)
+            for ob in hp.values():
+                for ch in list(ob.children):
+                    if ch.name.startswith(("half etch block", "half label")):
+                        bpy.data.objects.remove(ch)
+            if want("cutaway block"):
+                only_render(hb)
+                studio((bx, 0.002, bz + 0.002), -14, 7, 0.8, 100, (2400, 2400), floor_z=-0.001, span=0.2, fstop=13)
+                render("cutaway block")
+        if V6 and (want("cutaway block top") or SAVE):
+            # the top of the block taken off at the cartridges' centre line: all three valves lie in their bores
+            tb = new_collection("Block top cut")
+            tp = {n: clone(fp[n], tb, "top ") for n in near if n not in ("block elbow", "block hose end", "hose")}
+            blk = tp[BLOCK]
+            blk.data = blk.data.copy()
+            bpy.ops.mesh.primitive_cube_add(size=1.0)
+            lid = bpy.context.active_object
+            lid.name = "cutter block top"
+            link_only(lid, tb)
+            lid.scale = (0.4, 0.4, 0.2)
+            lid.location = (bx, 0, mk["z_cartridges"] * S + 0.1)
+            lid.hide_render = True
+            lid.display_type = "WIRE"
+            lid.data.materials.append(MATS["cut alu"])
+            mod = blk.modifiers.new("cutaway", "BOOLEAN")
+            mod.operation, mod.solver, mod.object, mod.material_mode = "DIFFERENCE", "EXACT", lid, "TRANSFER"
+            for ch in list(blk.children):
+                bpy.data.objects.remove(ch)
+            bpy.context.view_layer.update()
+            if want("cutaway block top"):
+                only_render(tb)
+                studio((bmid, 0.0, mk["z_cartridges"] * S - 0.02), 0, 60, 0.9, 100, (2400, 2000), floor_z=-0.001, span=0.2, fstop=16)
+                render("cutaway block top")
+        if want("exploded block") or SAVE:
+            xb = new_collection("Block apart")
+            xp = {}
+            for n, (dx, dy, dz) in BLOCK_APART.items():
+                if n in fp:
+                    xp[n] = clone(fp[n], xb, "apart ")
+                    xp[n].location = Vector(fp[n].location) + Vector((dx, dy, dz)) * S
+            bpy.context.view_layer.update()
+            if want("exploded block"):
+                only_render(xb)
+                lowest = min(zrange(ob)[0] for ob in xp.values())
+                cam = studio((bmid + 0.02, 0.0, bz - 0.01) if V6 else (bx, 0.0, bz - 0.035), -38, 16, 1.5, 100, (2400, 3000), floor_z=lowest - 0.004, span=0.42, fstop=16)
                 render("exploded block", labels=xp, cam=cam)
 
     # --- exploded: copies drawn apart along the strut's axis, the gas side dropped below it, laid over on its side
@@ -1044,7 +1270,8 @@ def main():
         for n, host in RIDES_WITH.items():
             shift[n] = shift[host]
         for n, drop in ACC_DROP.items():
-            shift[n] = shift["banjo eye"] + drop
+            if n in fp:
+                shift[n] = shift[HOST] + drop
         total = cursor
         for n, dz in shift.items():
             ob = clone(fp[n], ex, "ex ")
@@ -1068,10 +1295,12 @@ def main():
     if want("flat lay") or SAVE:
         fl = new_collection("Flat lay")
         rows = [
-            (0.085, 14.0, ["rod wiper", "rod seal", "rod seal energiser", "rod bushing", "seal head", "seal head o-ring", "top-out spacer", "bottom-out cushion"]),
+            (0.085, 14.0, ["rod wiper", "rod seal", "rod seal energiser", "buffer seal", "buffer seal energiser", "rod wear ring", "seal head",
+                           "seal head o-ring", "top-out bumper", "top-out washer", "bottom-out cushion"] if V6 else
+             ["rod wiper", "rod seal", "rod seal energiser", "rod bushing", "seal head", "seal head o-ring", "top-out spacer", "bottom-out cushion"]),
             (0.0, 9.0, ["piston nut", "rebound clamp washer"] + SHIMS_R + ["piston wear band", "piston"] + SHIMS_C + ["compression clamp washer"]),
             (-0.075, 12.0, ["upper nut", "upper cup washer 2", "upper bush 2", "upper isolation washer", "upper bush 1",
-                            "upper cup washer 1", "banjo washer 1", "banjo washer 2", "banjo cap nut", "end cap o-ring"]),
+                            "upper cup washer 1"] + ([] if V6 else ["banjo washer 1", "banjo washer 2", "banjo cap nut"]) + ["end cap o-ring"]),
         ]
         for y, gap, names in rows:
             placed, x, lift = [], 0.0, 0.0
@@ -1089,10 +1318,10 @@ def main():
         bpy.context.view_layer.update()
         if want("flat lay"):
             only_render(fl)
-            studio((0.0, 0.045, 0.0), -90, 54, 1.32, 85, (3000, 1500), floor_z=0.0, span=0.34, fstop=13, material="paper", power=0.8)
+            studio((0.0, 0.045, 0.0), -90, 54, 1.6 if V6 else 1.32, 85, (3000, 1500), floor_z=0.0, span=0.42 if V6 else 0.34, fstop=13, material="paper", power=0.8)
             render("flat lay")
 
-    if want("icons"):
+    if want("icons") and not V6:                        # v6 has no parts list on the page yet
         # one small picture per line of the parts list (web/data/bom.json names the model parts for each)
         from mathutils import Matrix
         spec = json.loads((HERE.parent / "web" / "data" / ("bom-pro.json" if PRO else "bom.json")).read_text(encoding="utf-8"))
@@ -1128,7 +1357,7 @@ def main():
                     bpy.data.objects.remove(ch)
                 bpy.data.objects.remove(o)
 
-    if want("gas in rod top"):
+    if want("gas in rod top") and "gas in rod" in LAY:
         g, gp = load_folder("gas in rod", "Front gas in rod")
         dress(gp, g, "gas in rod")
         only_render(g)
@@ -1150,7 +1379,7 @@ def main():
         if bpy.data.collections.get("Exploded"):
             bpy.data.objects["exploded root"].location.y = -1.2
         bpy.ops.file.pack_all()
-        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / ("oleo strut pro photoreal.blend" if PRO else "oleo strut photoreal.blend")))
+        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / (f"oleo strut {VERSION} photoreal.blend" if V6 else "oleo strut pro photoreal.blend" if PRO else "oleo strut photoreal.blend")))
         print("SAVED", HERE / "oleo strut photoreal.blend")
 
 

@@ -132,7 +132,6 @@ export async function mountBom(host, base = new URL('.', import.meta.url), varia
   host.totals = { corner, four: corner * 4, car: corner * 4 + car };
   const four = corner * 4, set = four + car;
   const ref = bom.reference;
-  const both = ref.price + ref.kit_price;
   host.append(h('div', { class: 'bom-total' },
     h('p', {}, h('strong', { text: whole(corner) + ' per corner, ' + whole(four) + ' for four' }),
       '. Oil and the nitrogen tools add ' + whole(car) + ' once, which makes ' + whole(set) + ' for the car. ' + whole(estimated)
@@ -142,5 +141,5 @@ export async function mountBom(host, base = new URL('.', import.meta.url), varia
     h('p', {}, 'Not in the total: machining labour, filling the nitrogen cylinder, shipping and tax. For scale, the ', ref.name, ' is ',
       h('a', { href: ref.url, rel: 'noopener', text: whole(ref.price) }), ' and ' + ref.kit_name + ' is ',
       h('a', { href: ref.kit_url, rel: 'noopener', text: whole(ref.kit_price) }),
-      ': ' + whole(both) + ' together, against ' + whole(set) + ' here (' + Math.round(set / both * 100) + ' %).')));
+      '. That buys finished, tested and supported units; the figure here is parts only.')));
 }

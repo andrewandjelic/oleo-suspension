@@ -204,6 +204,7 @@ def plugs():
 
 
 def build(folder):
+    print(f"hose: bends at {G.hose_route()[1]:.0f} mm radius (minimum for this hose {G.HOSE_MIN_BEND:.0f})")
     G.THREADS.clear()
     G.MARKS.clear()
     rg, bg = G.rod_group(), G.body_group()

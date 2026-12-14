@@ -151,6 +151,35 @@ def ring(od, bore_d, z0, z1):
     return turned([(bore_d / 2, z0), (od / 2, z0), (od / 2, z1), (bore_d / 2, z1)])
 
 
+def hose_s_bend(p0, p1, axis, lead, step=6.0):
+    """Centre line for hose() of a hose held at both ends by fittings that point the same way, as a
+    real one hangs: from p0 it runs dead straight along `axis` for `lead` (hose cannot bend inside or
+    right at a crimped end), makes an S of two equal arcs of one radius, and runs straight for `lead`
+    again into p1, still heading along `axis`. -> (points, radius): points about `step` apart, for
+    hose(points, d, straight_ends=True); radius is the arcs', to hold against the hose's minimum bend
+    radius (math.inf when p1 is dead ahead of p0, and the points are then just the two ends)."""
+    a, b = Vector(*map(float, p0)), Vector(*map(float, p1))
+    u = Vector(*map(float, axis)).normalized()
+    run = (b - a).dot(u)
+    off = (b - a) - u * run
+    d, length = off.length, run - 2 * lead
+    if d < 1e-6:
+        if run <= 0:
+            raise ValueError("hose_s_bend: p1 is not ahead of p0 along the axis")
+        return [tuple(a), tuple(b)], math.inf
+    if length <= 0:
+        raise ValueError("hose_s_bend: no room between the two straight leads")
+    o = off / d
+    r = (length * length + d * d) / (4 * d)
+    theta = 2 * math.atan2(d, length)
+    n_lead, n_arc = max(1, round(lead / step)), max(3, round(r * theta / step))
+    first = [a + u * (lead * i / n_lead) for i in range(n_lead)]
+    arc = [(lead + r * math.sin(theta * i / n_arc), r * (1 - math.cos(theta * i / n_arc))) for i in range(n_arc + 1)]
+    first += [a + u * s + o * w for s, w in arc]
+    second = [b - u * s - o * w for s, w in reversed(arc[:-1])] + [b - u * (lead * i / n_lead) for i in range(n_lead - 1, -1, -1)]
+    return [tuple(p) for p in first + second], r
+
+
 def hose(points, d, bore_d=0.0, straight_ends=False):
     """A flexible hose or bent pipe of outside diameter d running smoothly through `points`
     [(x, y, z), ...]; it leaves the first point heading for the second and arrives at the last
@@ -162,6 +191,8 @@ def hose(points, d, bore_d=0.0, straight_ends=False):
         t0, t1 = (pts[1] - pts[0]).normalized(), (pts[-1] - pts[-2]).normalized()
         middle = Spline(*pts[1:-1], tangents=(t0, t1))
         path = Wire([Line(pts[0], pts[1]).edge(), middle.edge(), Line(pts[-2], pts[-1]).edge()])
+    elif len(pts) == 2:
+        path = Wire([Line(pts[0], pts[1]).edge()])
     else:
         path = Spline(*pts)
     plane = Plane(origin=path @ 0, z_dir=path % 0)

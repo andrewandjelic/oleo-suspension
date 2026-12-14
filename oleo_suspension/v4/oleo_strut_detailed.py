@@ -406,15 +406,8 @@ def mount_stack(prefix, z_shoulder, plate_t, up):
 
 # ------------------------------------------------------------------ gas side, remote reservoir
 def ferrule(length, d_in):
-    """Crimped hose ferrule lying along +X from the origin: a sleeve with four crimp grooves."""
-    r, ri = FERRULE_D / 2, d_in / 2
-    pts = [(ri, 0), (r - 0.8, 0, 0.6), (r, 1.5)]
-    pitch = (length - 6.0) / 4
-    for i in range(4):
-        x = 3.0 + i * pitch
-        pts += [(r, x + 0.2), (r - 0.9, x + 0.9), (r - 0.9, x + pitch - 1.9), (r, x + pitch - 1.2)]
-    pts += [(r, length - 1.2), (r - 0.8, length, 0.5), (ri, length)]
-    return Rot(0, 90, 0) * features.turned(outline(pts))
+    """Crimped hose shell lying along +X from the origin (the fitting's end), the hose leaving at x = length."""
+    return Rot(0, 90, 0) * fittings.crimp_shell(FERRULE_D, length, d_in)
 
 
 def banjo_parts():
@@ -436,9 +429,19 @@ def _line_ends():
 
 
 def hose_points():
+    return hose_route()[0]
+
+
+HOSE_MIN_BEND = 89.0        # 1/2 in SAE 100R16 hose: 3.5 in minimum bend radius
+
+
+def hose_route():
+    """-> (centre-line points, bend radius). The hose stops at the step inside each crimp shell's neck, leaves
+    each shell dead straight for one hose diameter, and takes up the drop between its ends in an S of two arcs."""
     x_nut0, x_tip, z_e = _line_ends()
-    xs, xe = x_nut0 + 20.0, x_tip - 5.0
-    return [(xs, 0, V.Z_EYE), (xs + 45, 0, V.Z_EYE), (xe - 45, 0, z_e), (xe, 0, z_e)]
+    xs, xe = x_nut0 + 23.3, x_tip - 8.3               # the steps inside the two shells
+    inside = 48.0 - 23.3                              # from the step out to the shell's mouth
+    return features.hose_s_bend((xs, 0, V.Z_EYE), (xe, 0, z_e), (1, 0, 0), inside + V.HOSE_OD)
 
 
 def _swivel_end(x_face, toward):
@@ -757,6 +760,7 @@ def build(folder, remote):
     parts += mount_stack("lower", V.Z_LOW_SHOULDER, V.AXLE_PLATE_T, up=False)
     parts += mount_stack("upper", V.Z_UP_SHOULDER, V.TURRET_PLATE_T, up=True)
     if remote:
+        print(f"hose: bends at {hose_route()[1]:.0f} mm radius (minimum for this hose {HOSE_MIN_BEND:.0f})")
         tip = PIN.nut_m + 2 * BANJO.washer_t + BANJO.eye_w + 12.0
         stem = rod_top_adapter(tip)
         stem -= features.cyl_x(STEM_PORT_D, -PIN.d, PIN.d, z=V.Z_EYE) + features.cyl_y(STEM_PORT_D, -PIN.d, PIN.d, z=V.Z_EYE)

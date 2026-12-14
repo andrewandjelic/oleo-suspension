@@ -6,6 +6,7 @@ pipe union (tube) nuts.
     eye = fittings.banjo_eye("M12", pipe_d=8.0, tail=20.0)
     washer = fittings.seal_washer("M12")
     nut = fittings.union_nut("M12", pipe_d=6.0)
+    shell = fittings.crimp_shell(26.0, 30.0, hose_od=20.6)   # crimped ferrule of a hydraulic hose end
 
 Sizes are the usual ones for fine-thread fittings (banjo bolt DIN 7643, eye DIN 7642, washer
 DIN 7603, union nut DIN 3870 light series). They were entered from memory, not copied from the
@@ -14,7 +15,7 @@ anything is made to them.
 """
 from dataclasses import dataclass
 
-from build123d import Align, Cylinder, Pos, RegularPolygon, Rot, chamfer, extrude, Axis
+from build123d import Align, Cylinder, Pos, RegularPolygon, Rot, Torus, chamfer, extrude, Axis
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,28 @@ def hex_prism(af, length, both=False):
     ends = cone.edges().group_by(Axis.Z)
     cone = chamfer(ends[-1] + ends[0] if both else ends[-1], min(af * 0.06, length / 3))
     return body & cone
+
+
+def crimp_shell(od, length, hose_od, neck_bore=None, flats=8, squeeze=0.9, rib=0.3):
+    """Crimped shell (ferrule) of a hydraulic hose end, axis on Z: the fitting is at Z = 0 and the hose
+    comes out at Z = length. od is the shell before crimping, which is what its two ends keep. From the
+    fitting: a short neck swaged onto the fitting's stem, a shoulder, the crimped barrel (squeezed in by
+    `squeeze` on the radius, with one flat per die and a low rib between dies, where a crimp is measured)
+    and a mouth left a little bell-shaped where the dies stop short of the end. The bore is hose_od from
+    5 mm in, and neck_bore (default hose_od - 5) under the neck. Proportions are typical of two-wire
+    hose ends, not copied from a maker's crimp chart."""
+    from partlib import features
+
+    r, rh = od / 2.0, hose_od / 2.0
+    rn = (neck_bore if neck_bore else hose_od - 5.0) / 2.0
+    r_flat, neck = r - squeeze, max(rh + 0.6, r - 2.4)
+    z1, z2 = 8.5, length - 4.6                        # the crimped barrel runs between these
+    outer = [(rn, 0.0), (neck, 0.0), (neck, 3.2), (r - 0.5, 4.4), (r, 5.4), (r, 6.6), (r_flat + rib, z1),
+             (r_flat + rib, z2), (r, z2 + 1.8), (r, length - 0.7), (r - 0.5, length), (rh, length), (rh, 5.0), (rn, 5.0)]
+    body = features.turned(outer)
+    dies = extrude(RegularPolygon(r_flat, flats, major_radius=False), amount=z2 - z1)
+    ring = Cylinder(r + 2.0, z2 - z1, align=(Align.CENTER, Align.CENTER, Align.MIN)) - dies
+    return body - Pos(0, 0, z1) * ring
 
 
 def banjo_bolt(size, eyes=1, engagement=None):
@@ -145,4 +168,37 @@ def tyre_valve_stem(height, hex_af=11.0, hex_h=4.0, shank_d=0.0, shank_l=0.0):
     if shank_d and shank_l:
         body += features.cyl_z(shank_d, -shank_l, 0.1)
     return body - features.cyl_z(TYRE_VALVE_BORE, hex_h + 1.0, hex_h + height + 1) - features.cyl_z(2.5, -shank_l - 1, hex_h + 2)
+
+
+def o_ring_fitted(dash, groove_d, bore_d, z=0.0):
+    """An AS568 O-ring as it sits in a radial gland between a groove of diameter groove_d and a bore of
+    diameter bore_d, centred at height z, axis on Z. Drawn as a round section that just fills the gap, so it
+    touches both without overlapping either (the real ring is squeezed flat there). Use
+    hardware.o_ring(dash) for the gland's own sizes."""
+    from . import hardware
+    hardware.o_ring(dash)                                   # the size must be a known one
+    r = (bore_d - groove_d) / 4 - 0.01
+    return Pos(0, 0, z) * Torus((bore_d + groove_d) / 4, r)
+
+
+def retaining_ring_internal(name, z=0.0, gap_deg=0.0):
+    """Internal retaining ring seated in its groove: its underside at height z, axis on Z, the gap and the two
+    lugs towards +X turned by gap_deg. Outside diameter, thickness and the lugs' clear diameter are the
+    maker's; the section's height round the ring is drawn even, where the real one tapers."""
+    import math
+    from . import features, hardware
+    g = hardware.internal_ring(name)
+    section = (g.groove_d - g.housing_d) / 2 + 2.4          # what stands out of the groove is about 2.4 (drawn)
+    ring = features.ring(g.groove_d, g.groove_d - 2 * section, 0.0, g.thickness)
+    ring -= features.box_at(0, g.groove_d, -3.0, 3.0, -1, g.thickness + 1)
+    lug_r = g.lug_clear_d / 2 + 3.2
+    for s in (-1, 1):
+        a = math.radians(s * 13.0)
+        x, y = lug_r * math.cos(a), lug_r * math.sin(a)
+        lug = features.cyl_z(6.4, 0.0, g.thickness, x=x, y=y) + features.box_at(x, x + 3.0, y - 3.2, y + 3.2, 0.0, g.thickness)
+        ring += lug & features.cyl_z(g.groove_d - 0.01, -1, g.thickness + 1)
+        ring -= features.cyl_z(2.4, -1, g.thickness + 1, x=x, y=y)
+    ring -= features.box_at(0, g.groove_d, -3.0, 3.0, -1, g.thickness + 1)
+    solids = sorted(ring.solids(), key=lambda q: -q.volume)
+    return Pos(0, 0, z) * (Rot(0, 0, gap_deg) * solids[0])
 
