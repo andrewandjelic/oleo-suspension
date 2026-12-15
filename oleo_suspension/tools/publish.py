@@ -28,8 +28,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent
 REPO = pathlib.Path(os.environ.get("OLEO_REPO", "D:/Coding Projects/oleo-suspension"))
 KEEP = ["*.py", "*.md", "*.json", "*.txt", "*.csv", "*.mjs"]
-SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox", "sim", "v6", "drafts"}
-# sim (the deeper model) and v6 (the corrected design) are not published yet; drafts holds private writing
+SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox", "sim", "drafts"}
+# sim (the deeper model) is not published yet; drafts holds private writing
 TEXTURES = ROOT / "blender" / "textures"
 # Words that must never reach a public repo (personal details, local paths): the 300Tdi project's list.
 PRIVATE_FILE = PROJECT / "engine_300tdi" / "tools" / ".private_words"
@@ -57,8 +57,6 @@ def mirror(src, dst, wanted):
 
 
 def code(rel):
-    if rel.parts[:2] == ("blender", "textures") and " v6" in rel.stem:
-        return False                                  # v6's labels wait with v6
     if any(p in SKIP_DIRS or p.startswith("renders") for p in rel.parts[:-1]):
         return rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png"
     return any(fnmatch.fnmatch(rel.name, k) for k in KEEP) or (rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png")

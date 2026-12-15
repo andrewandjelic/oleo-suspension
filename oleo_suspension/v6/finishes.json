@@ -1,0 +1,382 @@
+[
+ [
+  "accumulator tube",
+  "zinc plate"
+ ],
+ [
+  "accumulator gas plug o-ring",
+  "rubber"
+ ],
+ [
+  "accumulator oil plug o-ring",
+  "rubber"
+ ],
+ [
+  "accumulator gas plug",
+  "machined steel"
+ ],
+ [
+  "accumulator oil plug",
+  "machined steel"
+ ],
+ [
+  "accumulator piston o-ring",
+  "rubber"
+ ],
+ [
+  "accumulator piston band",
+  "ptfe bronze"
+ ],
+ [
+  "accumulator piston",
+  "machined alu"
+ ],
+ [
+  "accumulator retaining ring",
+  "black oxide"
+ ],
+ [
+  "accumulator gas valve cap",
+  "zinc"
+ ],
+ [
+  "accumulator gas valve",
+  "stainless"
+ ],
+ [
+  "accumulator oil port adapter",
+  "zinc"
+ ],
+ [
+  "accumulator clamp screw",
+  "black oxide"
+ ],
+ [
+  "accumulator clamp base",
+  "machined alu"
+ ],
+ [
+  "accumulator clamp cap",
+  "machined alu"
+ ],
+ [
+  "top stem",
+  "machined steel"
+ ],
+ [
+  "rod wear ring",
+  "nylon black"
+ ],
+ [
+  "rod seal energiser",
+  "rubber"
+ ],
+ [
+  "buffer seal energiser",
+  "rubber"
+ ],
+ [
+  "rod seal",
+  "ptfe bronze"
+ ],
+ [
+  "buffer seal",
+  "ptfe bronze"
+ ],
+ [
+  "rod wiper",
+  "urethane blue"
+ ],
+ [
+  "rod",
+  "chrome"
+ ],
+ [
+  "piston stem",
+  "machined steel"
+ ],
+ [
+  "piston wear band",
+  "ptfe bronze"
+ ],
+ [
+  "piston nut",
+  "zinc"
+ ],
+ [
+  "piston",
+  "anodised gold"
+ ],
+ [
+  "compression shim",
+  "shim"
+ ],
+ [
+  "rebound shim",
+  "shim"
+ ],
+ [
+  "compression clamp",
+  "ground steel"
+ ],
+ [
+  "rebound clamp",
+  "ground steel"
+ ],
+ [
+  "bottom-out cushion",
+  "cushion orange"
+ ],
+ [
+  "top-out bumper",
+  "urethane red"
+ ],
+ [
+  "top-out washer",
+  "zinc"
+ ],
+ [
+  "body tube",
+  "zinc plate"
+ ],
+ [
+  "end cap o-ring",
+  "rubber"
+ ],
+ [
+  "seal head o-ring",
+  "rubber"
+ ],
+ [
+  "end cap",
+  "black oxide"
+ ],
+ [
+  "seal head",
+  "machined alu"
+ ],
+ [
+  "lower cup",
+  "zinc yellow"
+ ],
+ [
+  "upper cup",
+  "zinc yellow"
+ ],
+ [
+  "lower bush",
+  "urethane amber"
+ ],
+ [
+  "upper bush",
+  "urethane amber"
+ ],
+ [
+  "lower isolation",
+  "nylon black"
+ ],
+ [
+  "upper isolation",
+  "nylon black"
+ ],
+ [
+  "lower nut",
+  "zinc"
+ ],
+ [
+  "upper nut",
+  "zinc"
+ ],
+ [
+  "stem hose end",
+  "zinc"
+ ],
+ [
+  "block hose end",
+  "zinc"
+ ],
+ [
+  "block elbow",
+  "zinc"
+ ],
+ [
+  "hose",
+  "rubber hose"
+ ],
+ [
+  "valve block",
+  "milled alu"
+ ],
+ [
+  "relief adjuster",
+  "zinc"
+ ],
+ [
+  "relief cartridge",
+  "zinc"
+ ],
+ [
+  "needle knob",
+  "plastic black"
+ ],
+ [
+  "needle cartridge",
+  "zinc"
+ ],
+ [
+  "orifice check cartridge",
+  "zinc"
+ ],
+ [
+  "block plug",
+  "zinc"
+ ],
+ [
+  "valve union",
+  "zinc"
+ ],
+ [
+  "accumulator port adapter",
+  "zinc"
+ ],
+ [
+  "accumulator hose end",
+  "zinc"
+ ],
+ [
+  "accumulator hose",
+  "rubber hose"
+ ],
+ [
+  "block spacer",
+  "zinc plate"
+ ],
+ [
+  "block screw",
+  "zinc"
+ ],
+ [
+  "accumulator heat shield",
+  "gold foil"
+ ],
+ [
+  "accumulator clamp ring",
+  "machined steel"
+ ],
+ [
+  "accumulator diaphragm",
+  "rubber"
+ ],
+ [
+  "accumulator valve plate",
+  "machined steel"
+ ],
+ [
+  "gas valve cap",
+  "machined alu"
+ ],
+ [
+  "accumulator clamp",
+  "stainless"
+ ],
+ [
+  "accumulator bracket",
+  "powder black"
+ ],
+ [
+  "accumulator",
+  "paint black"
+ ],
+ [
+  "gas valve",
+  "bronze"
+ ],
+ [
+  "clamp bolt",
+  "black oxide"
+ ],
+ [
+  "clamp nut",
+  "zinc"
+ ],
+ [
+  "bracket bolt",
+  "zinc"
+ ],
+ [
+  "limit strap",
+  "webbing black"
+ ],
+ [
+  "strap end",
+  "zinc"
+ ],
+ [
+  "strap anchor plate",
+  "zinc plate"
+ ],
+ [
+  "strap clevis",
+  "zinc"
+ ],
+ [
+  "clevis washer",
+  "zinc"
+ ],
+ [
+  "clevis jam nut",
+  "zinc"
+ ],
+ [
+  "strap upper bolt",
+  "zinc yellow"
+ ],
+ [
+  "strap lower bolt",
+  "zinc yellow"
+ ],
+ [
+  "strap upper nut",
+  "zinc"
+ ],
+ [
+  "strap lower nut",
+  "zinc"
+ ],
+ [
+  "strap spacer",
+  "zinc"
+ ],
+ [
+  "strap washer",
+  "zinc"
+ ],
+ [
+  "strap axle bracket",
+  "chassis black"
+ ],
+ [
+  "front turret",
+  "zinc yellow"
+ ],
+ [
+  "turret securing ring",
+  "zinc"
+ ],
+ [
+  "turret nut",
+  "zinc"
+ ],
+ [
+  "chassis",
+  "chassis black"
+ ],
+ [
+  "axle",
+  "chassis black"
+ ],
+ [
+  "coil spring",
+  "powder black"
+ ]
+]

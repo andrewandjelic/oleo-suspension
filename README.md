@@ -66,6 +66,31 @@ Basic unless it says Pro.
 
 ![The Pro's valve block cut in half](media/pro-cutaway-block.webp)
 
+## Version 6: the corrected design
+
+A review of the Basic and the Pro found faults in both as drawn: a body tube thinned by its bypass grooves,
+no pressure limit on the Basic, oil routed to the wrong side of the piston, and a rod seal sold as a buffer
+seal. Version 6 is the strut redrawn to answer them. It is one design for the front corner, not yet split
+into a Basic and a Pro, and it is no more built or tested than the others.
+
+- **The car keeps its own coil springs.** The gas only adds lift: 2.4 mm for every bar, about 36 mm at 15 bar.
+- **No thinned wall.** A steel body tube with 5.3 mm of wall and no grooves; two bleed jets in the piston
+  soften small bumps instead.
+- **A pressure ceiling.** A relief valve opens at 80 bar; the design pressure is 150 bar.
+- **A knob that cannot lock the strut solid.** A fixed 3 mm orifice stays open beside the needle valve.
+- **Two seals on the rod**, and oil that leaves from under the piston.
+- **A flat valve block** with all three valves in one face, and the accumulator on its own hose.
+- **A choice of accumulator**: a bought 0.5 litre diaphragm ball, or a slim floating-piston tube made from
+  catalogue parts.
+
+What it gives up: the car sits about 36 mm higher, there is more to machine, parts come to roughly $1,400
+a corner before machining (about the price of a Nimbus set for the car), road humps are still a little worse
+than the stock shock in the model, and the small-bump result rests on an assumed seal drag. The page has its
+3D model, renders, the fault-by-fault table and the open questions; the generator and the design notes are
+in `oleo_suspension/v6`.
+
+![Version 6 on the car's own coil, with the flat valve block and the accumulator](media/v6-hero.webp)
+
 ## What it does well
 
 - **Adjustable at home.** Ride height and rate are set by nitrogen pressure and the amount of oil.
@@ -110,8 +135,11 @@ Basic unless it says Pro.
 
 ## What is in the page
 
+A sidebar lists every section, and the longer tables and lists fold away until they are opened.
+
 - **3D model**: 76 parts (85 for the Pro), with explode, X-ray, section and wheel-travel controls; click
-  a part to see what it is and where it comes from. A switch shows either version.
+  a part to see what it is and where it comes from. A switch shows either version. Version 6 has its own
+  model (91 parts, or 98 with the piston-tube accumulator).
 - **Tuning calculator**: pick the corner, the load, the rod and the gas volume; it gives pressures,
   spring rate, ride frequency, accumulator pre-charge, how far the car rises when hot, and a first
   damping target.

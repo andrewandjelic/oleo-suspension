@@ -21,11 +21,12 @@ import numpy as np
 import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro
-V2 = ROOT / VERSION
-SUFFIX = "" if VERSION == "v4" else "-pro"                # web/model/strut-pro.glb, parts-pro.json
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro, "v6" and "v6p" = v6
+V6 = VERSION in ("v6", "v6p")                             # v6 with the HYDAC ball; v6p with the piston accumulator
+V2 = ROOT / ("v6" if V6 else VERSION)
+SUFFIX = {"v4": "", "v5": "-pro", "v6": "-v6", "v6p": "-v6-piston"}[VERSION]   # web/model/strut-pro.glb, parts-pro.json
 OUT = ROOT / "web" / "model"
-FOLDER = "remote reservoir"
+FOLDER = {"v6": "front strut", "v6p": "front strut piston accumulator"}.get(VERSION, "remote reservoir")
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
 SIMPLIFY = "-si 0.75 -se 0.00012"
 CREASE = 32.0          # degrees: an edge sharper than this stays hard in the shading
@@ -59,6 +60,10 @@ PBR = {
     "paint black": ((0.02, 0.02, 0.022), 0.0, 0.25, "Gloss black paint on steel"),
     "powder black": ((0.025, 0.025, 0.027), 0.0, 0.42, "Black powder coat"),
     "chassis black": ((0.035, 0.035, 0.037), 0.0, 0.55, "Chassis black"),
+    "zinc plate": ((0.72, 0.75, 0.79), 1.0, 0.36, "Zinc-plated steel"),
+    "urethane red": ((0.62, 0.05, 0.04), 0.0, 0.4, "Polyurethane"),
+    "gold foil": ((0.86, 0.66, 0.24), 1.0, 0.3, "Reflective heat shield"),
+    "webbing black": ((0.03, 0.03, 0.032), 0.0, 0.8, "Nylon webbing"),
 }
 
 # what each part is, where it comes from: first match on the start of the part name wins
@@ -131,6 +136,74 @@ INFO = [
     ("axle shock bracket", "Axle bracket", "Stand-in for the bracket on the axle that takes the lower pin.", "On the car"),
     ("axle spring seat", "Axle spring seat", "Stand-in for the seat on the axle.", "On the car"),
 ]
+# v6: the rows that differ from the Basic and the Pro. The longest matching start of the name wins (info_for).
+INFO_V6 = [
+    ("top stem", "Top stem", "Steel stem that screws into the top of the hollow rod and passes up through the turret. It is drilled through, and its tip is cut as a 37 degree flare (JIC -6), so the steel hose end seals on it metal to metal. Its M16 thread only clamps the mount.", "Make: turned from 4140 steel"),
+    ("rod wear ring", "Rod wear ring", "Nylon band that guides the rod in the seal head.", "Buy: CRC 612-150-050-SC"),
+    ("buffer seal energiser", "Seal O-ring", "The rubber ring behind the buffer seal.", "Buy: comes with the CRC KR-12502 seal"),
+    ("buffer seal", "Buffer seal", "The first of two PTFE seals on the rod. It takes the pressure spikes, so the rod seal behind it holds a steadier pressure.", "Buy: CRC KR-12502"),
+    ("rod seal energiser", "Seal O-ring", "The nitrile O-ring under the rod seal.", "Buy: comes with McMaster-Carr 1396N3"),
+    ("rod seal", "Rod seal", "Bronze-filled PTFE seal sold as a rod seal for a 1-1/4 in rod and rated 5,000 psi. It holds the charge. The drag of the two seals is assumed at 90 N and has to be measured on the shaft in hand.", "Buy: McMaster-Carr 1396N3"),
+    ("rod wiper", "Rod wiper", "Keeps grit off the seals.", "Buy: CRC ST-125-XL"),
+    ("rod", "Hollow chrome rod", "Gas pressure on the rod's 7.79 cm2 section pushes the corner up, 2.4 mm for every bar, and the oil the rod displaces is what squeezes the gas. The oil leaves through its bore.", "Buy: Fox 2.0 air shock shaft, 1.240 in OD, unwelded"),
+    ("top-out bumper", "Top-out bumper", "A 12 mm urethane ring under the seal head that cushions the piston at full droop. A limit strap is meant to go tight before the strut gets here.", "Make or buy: urethane ring"),
+    ("top-out washer", "Top-out washer", "Steel washer that spreads the bumper's load.", "Make: steel washer"),
+    ("piston stem", "Piston stem", "Plugs the bottom of the hollow rod and carries the piston. A 7.5 mm hole through it opens the rod's bore under the piston, so the oil for the accumulator leaves from the side the piston pushes on.", "Make: turned from 4140 steel, welded into the shaft"),
+    ("piston", "Damping piston with bleed jets", "Fox's 2.0 piston with two 0.070 in bleed holes. The jets let small quick movements pass without lifting the shims, which is what softens washboard, and they work at any ride height.", "Buy: Fox 222-07-001-A"),
+    ("body tube", "Body tube", "Steel tube, 2.250 x 0.250 in DOM bored to 1.834 in. There are no grooves in it: the wall is 5.3 mm, 3.6 mm under the end threads.", "Make: DOM tube bored, honed and threaded"),
+    ("end cap", "End cap and lower pin", "One steel part. It closes the bottom of the body, and its stem is the pin through the axle bracket.", "Make: turned from 4140 steel"),
+    ("seal head", "Seal head", "35 mm long, screwed into the top of the body. It carries the wear ring, the buffer seal, the rod seal and the wiper, with the top-out bumper under it.", "Make: turned"),
+    ("stem hose end", "Hose end, strut side", "Steel JIC -6 swivel elbow crimped on the hose. It seals on the top stem's flare.", "Buy: part of the hose assembly"),
+    ("block hose end", "Hose end, block side", "Steel JIC -6 swivel crimped on the hose.", "Buy: part of the hose assembly"),
+    ("hose", "Hydraulic hose", "3/8 in two-wire hose, SAE 100R16, rated 4,800 psi. It carries oil, not gas. It leaves each crimp straight and bends at 117 mm radius; the hose's minimum is 64.", "Buy: 3/8 in R16 hose assembly with JIC -6 swivel ends"),
+    ("block elbow", "Block elbow", "Steel 90 degree adapter from the block's port to the hose's JIC -6 cone.", "Buy: steel JIC to O-ring boss elbow"),
+    ("valve block", "Valve block", "A flat aluminium slab, 122 x 66 x 44 mm, held to a panel by two M6 screws. All three Sun cartridges screw into one face, and four drillings join them.", "Make: milled from aluminium bar, cavities to Sun's drawings"),
+    ("needle cartridge", "Needle valve", "Sets how hard the strut resists a big hit. Oil going to the accumulator passes the needle; oil coming back lifts its check.", "Buy: Sun NCCB-LCN"),
+    ("needle knob", "Needle valve knob", "Turn it to set the needle.", "Part of the needle valve"),
+    ("relief cartridge", "Relief valve", "Opens when the pressure across the valves reaches 80 bar and lets the oil round the needle, so a sharp hit cannot drive the strut past its design pressure of 150 bar.", "Buy: Sun RDDA-LAN"),
+    ("relief adjuster", "Relief valve adjuster", "Sets the opening pressure. It is set on a bench before fitting.", "Part of the relief valve"),
+    ("orifice check cartridge", "Fixed orifice with check", "A 3 mm hole that always stays open beside the needle, so closing the knob cannot lock the strut solid. Its check gives returning oil a second way back.", "Buy: Sun CNCC-XFN with a 0.118 in orifice"),
+    ("block plug", "Drilling plug", "Closes the end of one of the block's four drillings.", "Buy: hollow hex plug"),
+    ("block screw", "Block screw", "One of two that hold the block to the panel.", "Buy: M6 x 60"),
+    ("block spacer", "Block spacer", "Stands the block 12 mm off the panel, so its lower port lines up with the accumulator's hose.", "Make or buy: 12 mm spacer"),
+    ("accumulator port adapter", "Accumulator port adapter", "Steel adapter from the block's lower port to the second hose's JIC -8 cone.", "Buy: steel SAE-8 to JIC -8 adapter"),
+    ("accumulator hose end", "Hose end", "Steel JIC -8 swivel crimped on the accumulator's hose.", "Buy: part of the hose assembly"),
+    ("accumulator hose", "Accumulator hose", "1/2 in two-wire hose from the block to the accumulator. It is downstream of the valves, so it only ever sees the gas pressure.", "Buy: 1/2 in R16 hose assembly with JIC -8 swivel ends"),
+    ("valve union", "Accumulator adapter", "Stands the hose's cone on the accumulator's oil port.", "Buy: steel SAE-8 to JIC -8 adapter"),
+    ("accumulator heat shield", "Heat shield", "Reflective sheet on whichever side faces the heat.", "Buy: DEI 010392, cut to shape"),
+    ("accumulator diaphragm", "Diaphragm", "Rubber wall between the oil and the nitrogen, in HYDAC's ECO compound rated to 121 C.", "Part of the accumulator"),
+    ("accumulator clamp ring", "Diaphragm clamp ring", "Holds the edge of the diaphragm inside the shell (drawn from HYDAC's cutaway picture).", "Part of the accumulator"),
+    ("accumulator valve plate", "Valve plate", "Metal button that closes the oil port if the accumulator empties.", "Part of the accumulator"),
+    ("accumulator clamp", "Accumulator clamp", "Band clamp that holds the shell to its bracket.", "Buy: HYDAC clamp for the 0.5 l shell"),
+    ("accumulator bracket", "Accumulator bracket", "Plate that carries the clamp. Where it bolts to the car is not decided.", "Make: 4 mm steel plate"),
+    ("accumulator", "Diaphragm accumulator", "The gas spring's air volume: 0.5 l, rated 210 bar, welded shell. It holds 230 cc of nitrogen at 15 bar with the car standing.", "Buy: HYDAC SBO210-0.5E4/113S-210CK"),
+    ("coil spring", "Coil spring", "The car's own coil. It goes on carrying the car; the gas adds about 36 mm of lift at 15 bar.", "On the car"),
+    # the piston accumulator option
+    ("accumulator tube", "Accumulator tube", "Honed steel cylinder tube, 2.000 in bore and 60 mm outside. It is sized for the strut's 150 bar design pressure; in normal use it sees 11 to 29 bar.", "Make: CRC HT-2375X2000 cut to length, two ring grooves"),
+    ("accumulator gas plug o-ring", "Plug O-ring", "Static seal on the gas end plug.", "Buy: AS568-224 nitrile O-ring"),
+    ("accumulator oil plug o-ring", "Plug O-ring", "Static seal on the oil end plug.", "Buy: AS568-224 nitrile O-ring"),
+    ("accumulator gas plug", "Gas end plug", "Closes the gas end and carries the charging valve. Pressure pushes it onto its retaining ring.", "Make: turned steel"),
+    ("accumulator oil plug", "Oil end plug", "Closes the oil end. The hose adapter screws into it.", "Make: turned steel"),
+    ("accumulator piston o-ring", "Piston O-ring", "The one sliding seal between the oil and the nitrogen.", "Buy: AS568-224 nitrile O-ring"),
+    ("accumulator piston band", "Piston wear band", "PTFE band the piston slides on.", "Buy: PTFE wear-ring strip, 3/8 x 1/8 in"),
+    ("accumulator piston", "Floating piston", "Keeps the nitrogen and the oil apart, and slides as the rod pushes oil in and out: 83 mm over the wheel's whole travel.", "Make: turned 6061"),
+    ("accumulator retaining ring", "Retaining ring", "Internal ring in a groove that holds an end plug.", "Buy: Rotor Clip HO-200"),
+    ("accumulator gas valve cap", "Gas valve cap", "Screws over the gas valve to keep dirt out.", "Part of the gas valve"),
+    ("accumulator gas valve", "Gas valve", "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.", "Buy: AN6287-1"),
+    ("accumulator oil port adapter", "Oil port adapter", "Steel adapter from the oil end plug to the hose's JIC -8 cone.", "Buy: steel SAE-8 to JIC -8 adapter"),
+    ("accumulator clamp base", "Clamp base", "Half of a split clamp, fixed to the panel.", "Make, or a reservoir clamp kit"),
+    ("accumulator clamp cap", "Clamp cap", "The other half of the split clamp.", "Make, or a reservoir clamp kit"),
+    ("accumulator clamp screw", "Clamp screw", "Closes the split clamp.", "Buy: socket screw"),
+]
+GAS_V6 = ("hose", "stem hose end", "block", "valve block", "needle", "relief", "orifice", "accumulator", "gas valve", "clamp",
+          "bracket bolt", "valve union")
+# v6's gas side stays where it is in the exploded view, apart from these (dx, dy, dz in mm)
+OUT_V6 = {"needle cartridge": (0, -70, 0), "needle knob": (0, -70, 0), "relief cartridge": (0, -70, 0), "relief adjuster": (0, -70, 0),
+          "orifice check cartridge": (0, -70, 0), "block screw": (60, 0, 0), "block spacer": (-8, 0, 0),
+          "accumulator valve plate": (0, 0, -45), "accumulator diaphragm": (0, 0, -75), "accumulator clamp ring": (0, 0, -105),
+          "gas valve cap": (0, 0, -185), "gas valve": (0, 0, -150), "accumulator bracket": (-50, 0, 0), "bracket bolt": (-75, 0, 0),
+          "accumulator heat shield": (0, 60, 0), "accumulator clamp cap": (50, 0, 0), "accumulator clamp screw": (80, 0, 0),
+          "accumulator gas valve cap": (0, 0, -55), "accumulator gas valve": (0, 0, -30)}
 CAR = ("front turret", "turret securing ring", "turret nut", "chassis spring seat", "coil spring", "axle")
 GAS = ("hose", "accumulator", "gas valve", "clamp", "bracket bolt", "damping valve", "valve union", "valve elbow",
        "damping block", "relief", "needle", "float", "block plug")
@@ -163,6 +236,19 @@ ACC_OUT_PRO = {"valve elbow": (60, 0, -20), "damping block": (60, 0, -70),
                "gas valve": (60, 0, -386), "gas valve cap": (60, 0, -421), "accumulator bracket": (140, 0, -236),
                "bracket bolt 1": (165, 0, -236), "bracket bolt 2": (165, 0, -236)}
 GAPS = {"shim": 5.0, "o-ring": 9.0, "washer": 10.0}
+if V6:
+    GAS = GAS_V6
+    i, j = EXPLODE_ORDER.index("top-out spacer"), EXPLODE_ORDER.index("rod top adapter")
+    EXPLODE_ORDER = (EXPLODE_ORDER[:i] + ["top-out washer", "top-out bumper", "seal head o-ring", "seal head", "rod wear ring",
+                     "buffer seal energiser", "buffer seal", "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "top stem"] +
+                     [n for n in EXPLODE_ORDER[j + 1:] if not n.startswith("banjo")] + ["stem hose end"])
+    RIDES_WITH = {}
+
+
+def info_for(name):
+    """The row that describes a part: the longest matching start of its name, v6's own rows first on a tie."""
+    rows = [r for r in (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
+    return max(rows, key=lambda r: len(r[0])) if rows else None
 
 
 def first(table, name, col=1):
@@ -189,7 +275,7 @@ def main():
         smooth.apply_translation(-centre)             # each node turns about its own middle
         smooth.visual = trimesh.visual.TextureVisuals(material=materials[finish])
         scene.add_geometry(smooth, node_name=name, geom_name=name, transform=trimesh.transformations.translation_matrix(centre))
-        info = first(INFO, name, None) or (name, name.capitalize(), "", "")
+        info = (info_for(name) if V6 else first(INFO, name, None)) or (name, name.capitalize(), "", "")
         group = ("car" if name.startswith(CAR) else "gas" if name.startswith(GAS) else "rod" if name in front["rod_group"]
                  else "body" if name in front["body_group"] else "mount")
         parts.append({"name": name, "title": info[1], "what": info[2], "source": info[3], "finish": label, "group": group,
@@ -207,7 +293,13 @@ def main():
     by_name = {p["name"]: p for p in parts}
     for n, dz in shift.items():
         by_name[n]["explode"] = [0, 0, round(dz, 1)]
-    if VERSION == "v4":
+    if V6:                                    # the gas side rides up with the hose end; a few pieces come out of it
+        up = shift["stem hose end"]
+        for q in parts:
+            if q["group"] == "gas" and q["name"] != "stem hose end":
+                dx, dy, dz = max(((k, v) for k, v in OUT_V6.items() if q["name"].startswith(k)), key=lambda kv: len(kv[0]), default=("", (0, 0, 0)))[1]
+                q["explode"] = [dx, dy, round(up + dz, 1)]
+    elif VERSION == "v4":
         for n, (dx, dz) in ACC_OUT.items():
             by_name[n]["explode"] = [dx, 0, round(shift["banjo eye"] + dz, 1)]
     else:
@@ -234,9 +326,13 @@ def main():
                        "shut": front["SPRING_WIRE"] + front["SPRING_CLOSED_GAP"], "tight_travel": front["SPRING_TIGHT_TRAVEL"]},
             "cushion": {"top": front["Z_FLANGE"], "free": front["CUSHION_FREE"], "squashed": front["CUSHION_SQUASHED"],
                         "meets_at": round(front["Z_FLANGE"] - front["CUSHION_FREE"] - zr["rod wiper"][1], 1)},
-            "gas": {**layout["remote reservoir"]["marks"]["accumulator gas"],
-                    "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)},
+            "gas": None if VERSION == "v6p" else {**layout[FOLDER]["marks"]["accumulator gas"],
+                                                  "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)},
             "exploded_height": round(cursor, 1), "parts": parts}
+    if VERSION == "v6p":                      # the floating piston moves towards the gas end (down) as oil comes in
+        for q in parts:
+            if q["name"].startswith("accumulator piston"):
+                q["slide"] = round(-(front["ROD_OD"] / 50.8) ** 2, 4)       # mm per mm of wheel travel: rod area over bore area
     (OUT / f"parts{SUFFIX}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     tris = sum(len(g.faces) for g in scene.geometry.values())
     print(f"{len(parts)} parts, {tris} triangles, {glb.stat().st_size / 1e6:.2f} MB -> {glb}")

@@ -124,7 +124,7 @@ function toggle(label, on = false) {
   return { wrap: el('label', { class: 'v-toggle' }, input, el('span', { text: label })), input };
 }
 
-// variant '' = the Basic strut (model/strut.glb), '-pro' = the Pro (model/strut-pro.glb). Calling it again on the
+// variant '' = the Basic strut (model/strut.glb), '-pro' = the Pro (model/strut-pro.glb), '-v6' and '-v6-piston' = v6. Calling it again on the
 // same host swaps the model: the old renderer is stopped and its canvas removed first.
 export async function mountViewer(host, base = new URL('.', import.meta.url), variant = '') {
   if (host.viewer) {
@@ -254,7 +254,7 @@ export async function mountViewer(host, base = new URL('.', import.meta.url), va
   // ---- controls
   const sExplode = slider('Explode', 0, 100, 0, 1, (v) => `${v} %`);
   const sTravel = slider('Wheel travel', -travel.droop, travel.bump, 0, 1,
-    (v) => (v === 0 ? 'ride height' : v > 0 ? `${v} mm bump` : `${-v} mm droop`));
+    (v) => (Math.abs(v) < 0.5 ? 'ride height' : v > 0 ? `${Math.round(v)} mm bump` : `${Math.round(-v)} mm droop`));
   const tXray = toggle('X-ray');
   const tSection = toggle('Section');
   const tCar = toggle('Car parts', true);
@@ -303,6 +303,7 @@ export async function mountViewer(host, base = new URL('.', import.meta.url), va
       } else if (p.moves) {
         h.position.z += t;
       }
+      if (p.slide) h.position.z += p.slide * t;   // v6's floating piston: mm per mm of wheel travel
       const hidden = p.group === 'car' && (!tCar.input.checked || e > 0.02);
       h.visible = !hidden;
       const ghost = tXray.input.checked && p.shell;

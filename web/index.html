@@ -24,15 +24,28 @@
 <script type="importmap">{"imports": {"three": "./lib/three.module.js", "three/addons/": "./lib/addons/"}}</script>
 </head>
 <body>
+<div class="page">
+<nav class="toc" aria-label="On this page">
+  <details id="toc-box" open>
+    <summary>On this page<span id="toc-now"></span></summary>
+    <span class="nav-group">The basics</span>
+    <a href="#why">What it is for</a><a href="#versions">Basic and Pro</a><a href="#model">3D model</a><a href="#renders">Renders</a><a href="#how">How it works</a>
+    <span class="nav-group">The versions</span>
+    <a href="#pro">The Pro's valve block</a><a href="#v6">Version 6, corrected</a>
+    <span class="nav-group">Judging it</span>
+    <a href="#basics">Strengths and weaknesses</a><a href="#compare">Against a shock</a><a href="#parts">Parts and cost</a>
+    <span class="nav-group">The detail</span>
+    <a href="#setup">Reference setup</a><a href="#tune">Tuning calculator</a><a href="#bench">Shock bench</a><a href="#detail">Pressure, heat, mounting</a><a href="#patents">Patents</a><a href="#charging">Charging and upkeep</a><a href="#limits">Limits and safety</a>
+    <button type="button" id="fold-all" aria-pressed="false">Open every section</button>
+  </details>
+</nav>
+<script>document.documentElement.classList.add('js'); if (matchMedia('(max-width: 62rem)').matches) document.getElementById('toc-box').open = false;</script>
+<div class="content">
 <header class="wrap top">
   <p class="crumb"><a href="/">andrewandjelic.com</a> / projects</p>
   <h1>Oleo-pneumatic strut for the Defender</h1>
   <p class="lead">A design study for a home-built gas-sprung strut. The rod is the spring, nitrogen is the air in it, and nearly every part comes out of a catalogue.</p>
   <p class="status"><strong>Status: a design, not a product.</strong> Nothing on this page has been built or pressure tested. The renders are computer images of the CAD model.</p>
-  <nav aria-label="On this page">
-    <span class="nav-group">The basics</span><a href="#why">What it is for</a><a href="#versions">Two versions</a><a href="#model">3D model</a><a href="#renders">Renders</a><a href="#how">How it works</a><a href="#basics">Strengths and weaknesses</a><a href="#compare">Against a shock</a><a href="#parts">Parts and cost</a>
-    <span class="nav-group">The detail</span><a href="#setup">Reference setup</a><a href="#tune">Tuning calculator</a><a href="#bench">Shock bench</a><a href="#pro">The Pro's valve block</a><a href="#detail">Pressure, heat, mounting</a><a href="#patents">Patents</a><a href="#charging">Charging and upkeep</a><a href="#limits">Limits and safety</a>
-  </nav>
 </header>
 
 <main>
@@ -46,11 +59,11 @@
     <li><strong>Set at home:</strong> ride height with a nitrogen bottle, big-hit firmness with a knob</li>
     <li><strong>Not built:</strong> a design study, nothing here has been pressure tested</li>
   </ul>
-  <p class="design-status"><strong>Status, December 2026: a paper design with known faults.</strong> A review of both versions found problems serious enough that neither should be built as drawn. The bypass grooves thin the body tube's wall, the Basic has nothing that limits its pressure, the oil joins on the wrong side of the piston, and the one rod seal is a type sold to back up another seal. A corrected design is in progress and is not on this page yet.</p>
+  <p class="design-status"><strong>Status, December 2026: a paper design with known faults.</strong> A review of both versions found problems serious enough that neither should be built as drawn. The bypass grooves thin the body tube's wall, the Basic has nothing that limits its pressure, the oil joins on the wrong side of the piston, and the one rod seal is a type sold to back up another seal. The corrected design, version 6, is <a href="#v6">further down this page</a>.</p>
 </section>
 
 <figure class="wrap hero">
-  <img src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 70rem) 100vw, 68rem" width="1600" height="2000" alt="Render of the strut inside a Defender front coil spring and tubular shock turret, with a black hose running from its top to a valve with a knob on a small black accumulator.">
+  <img src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 62rem) 100vw, 68rem" width="1600" height="2000" alt="Render of the strut inside a Defender front coil spring and tubular shock turret, with a black hose running from its top to a valve with a knob on a small black accumulator.">
   <figcaption>The front corner: the strut hangs from the lowered tubular turret inside the coil, and a hose from its top stem feeds a needle valve standing on a 0.32 litre diaphragm accumulator. The accumulator hangs in the air here because where it bolts to the car is not decided.</figcaption>
 </figure>
 
@@ -94,6 +107,8 @@
       </ul>
     </div>
   </div>
+  <details class="fold">
+  <summary><h3>The numbers: both against the stock shock</h3></summary>
   <p>Both against the stock shock, from the bench model (this car, 35 psi). Lower is better in every row; the better of the two struts is in bold. Fine chatter is a 6 mm ripple every 300 mm, run with the bench's model but not one of its listed roads.</p>
   <div class="scroll-x">
   <table class="versions">
@@ -111,7 +126,9 @@
     </tbody>
   </table>
   </div>
+  </details>
   <p><strong>Which one.</strong> Start with the Basic: it already beats the stock shock on washboard and big hits in the model, and every part of it carries over. The Pro is worth its block only if big hits and body control matter enough to machine it. Where both lose to the stock shock is the road hump, because the gas adds spring rate, and the Pro's pothole.</p>
+  <p class="design-status"><strong>Version 6 is the corrected design.</strong> It keeps the car's own coils, puts a relief valve on every strut, and has no thinned walls. It is one design so far, not a Basic and a Pro, and it has <a href="#v6">its own section</a> with a 3D model, renders and what is still open.</p>
   <p>The <strong>Basic / Pro</strong> buttons above the 3D model and above the parts list switch both between the two. The rest of this page describes the Basic unless it says Pro; the Pro has <a href="#pro">its own section</a> further down. These are model results, and neither version has been built.</p>
 </section>
 
@@ -125,17 +142,22 @@
 <section class="wrap" id="renders">
   <h2>Renders</h2>
   <div class="gallery">
-    <figure class="wide"><img loading="lazy" src="img/exploded-1600.webp" srcset="img/exploded-800.webp 800w, img/exploded-1600.webp 1600w, img/exploded-3200.webp 3200w" sizes="(max-width: 70rem) 100vw, 68rem" alt="Every part of the strut laid out in a line in assembly order, with the hose, elbow, valve, union and accumulator above."><figcaption>Exploded in assembly order, top of the car at the left: banjo and top mount, top stem, seal head, rod, piston and shims, body, end cap and lower mount. The gas side sits above: hose, elbow, valve, union, accumulator and its gas valve.</figcaption></figure>
+    <figure class="wide"><img loading="lazy" src="img/exploded-1600.webp" srcset="img/exploded-800.webp 800w, img/exploded-1600.webp 1600w, img/exploded-3200.webp 3200w" sizes="(max-width: 62rem) 100vw, 68rem" alt="Every part of the strut laid out in a line in assembly order, with the hose, elbow, valve, union and accumulator above."><figcaption>Exploded in assembly order, top of the car at the left: banjo and top mount, top stem, seal head, rod, piston and shims, body, end cap and lower mount. The gas side sits above: hose, elbow, valve, union, accumulator and its gas valve.</figcaption></figure>
     <figure><img loading="lazy" src="img/cutaway-800.webp" srcset="img/cutaway-800.webp 800w, img/cutaway-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The strut and accumulator with a quarter cut away."><figcaption>A quarter cut away. Bare metal marks the cut faces.</figcaption></figure>
     <figure><img loading="lazy" src="img/cutaway-accumulator-800.webp" srcset="img/cutaway-accumulator-800.webp 800w, img/cutaway-accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The accumulator cut open: a rubber diaphragm divides the steel shell."><figcaption>The accumulator: oil comes in at the top, nitrogen is below the diaphragm. The button on the diaphragm closes the oil port if it ever empties.</figcaption></figure>
+  </div>
+  <details class="fold">
+  <summary><h3>More renders (7)</h3></summary>
+  <div class="gallery">
     <figure><img loading="lazy" src="img/cutaway-piston-800.webp" srcset="img/cutaway-piston-800.webp 800w, img/cutaway-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the piston inside the body tube."><figcaption>The damping piston on the end of the hollow rod, a shim stack on each face.</figcaption></figure>
     <figure><img loading="lazy" src="img/cutaway-seal-head-800.webp" srcset="img/cutaway-seal-head-800.webp 800w, img/cutaway-seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the seal head."><figcaption>The seal head: wiper at the top, then the PTFE rod seal with the O-ring that presses it onto the rod, then the bushing.</figcaption></figure>
-    <figure class="wide"><img loading="lazy" src="img/flat-lay-1600.webp" srcset="img/flat-lay-800.webp 800w, img/flat-lay-1600.webp 1600w" sizes="(max-width: 70rem) 100vw, 68rem" alt="Seals, the piston, both shim stacks and the top mount parts laid out flat."><figcaption>The service parts. Top row: wiper, PTFE rod seal and its O-ring, bushing, seal head, O-ring, top-out spacer, bottom-out cushion. Middle: the piston between its rebound and compression shim stacks. Bottom: the top mount and banjo seals.</figcaption></figure>
+    <figure class="wide"><img loading="lazy" src="img/flat-lay-1600.webp" srcset="img/flat-lay-800.webp 800w, img/flat-lay-1600.webp 1600w" sizes="(max-width: 62rem) 100vw, 68rem" alt="Seals, the piston, both shim stacks and the top mount parts laid out flat."><figcaption>The service parts. Top row: wiper, PTFE rod seal and its O-ring, bushing, seal head, O-ring, top-out spacer, bottom-out cushion. Middle: the piston between its rebound and compression shim stacks. Bottom: the top mount and banjo seals.</figcaption></figure>
     <figure><img loading="lazy" src="img/seal-head-800.webp" srcset="img/seal-head-800.webp 800w, img/seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Close view of the seal head and chrome rod."><figcaption>Seal head and rod, with the charge warning etched round the face.</figcaption></figure>
     <figure><img loading="lazy" src="img/accumulator-800.webp" srcset="img/accumulator-800.webp 800w, img/accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Close view of the needle valve with its black knob, standing on the accumulator."><figcaption>The valve on the accumulator's oil port: the knob sets how hard the strut resists a big hit. The accumulator's label and the valve's marks are redrawn from HYDAC's catalogue, not copied from real units.</figcaption></figure>
     <figure><img loading="lazy" src="img/top-mount-800.webp" srcset="img/top-mount-800.webp 800w, img/top-mount-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The top of the strut at the turret."><figcaption>Top mount: the hollow stem passes through the turret and the banjo takes the oil off sideways.</figcaption></figure>
     <figure><img loading="lazy" src="img/exploded-piston-800.webp" srcset="img/exploded-piston-800.webp 800w, img/exploded-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The piston, its two shim stacks, wear band, clamp washers and nut spread along the stem."><figcaption>The valving, spread out: stem, compression stack, piston, wear band, rebound stack, clamp washer and nut. The threads are cut into the model for the renders.</figcaption></figure>
   </div>
+  </details>
 </section>
 
 <section class="wrap prose" id="how">
@@ -143,10 +165,253 @@
   <p><strong>The rod is the spring.</strong> The body is full of oil at the gas pressure. That pressure acts on both faces of the piston, so the piston itself carries nothing; the net push is the pressure times the section of the rod. A 31.5 mm rod has 7.79 cm², so 25 bar holds up 1,950 N, about 199 kg.</p>
   <p><strong>The gas is the spring's air.</strong> As the wheel rises the rod enters the body and pushes its own volume of oil out through the hollow top stem, along the hose, through the valve and into the accumulator, squeezing the nitrogen. 72 mm of bump moves 56 cc. The less gas there is to begin with, the faster the pressure climbs.</p>
   <p><strong>The piston is only the damper.</strong> Oil has to pass through its ports and bend the shim stacks to get from one side to the other, just as in an ordinary monotube shock. Changing shims changes the damping without touching the spring.</p>
+  <details class="fold">
+  <summary><h3>Small bumps, big hits and what is adjusted</h3></summary>
   <p><strong>Three things are there for small bumps.</strong> The rod seal is a PTFE ring that slides with less drag than a rubber lip. Shallow grooves in the body let oil slip past the piston near ride height, so small movements meet less damping. And because the gas catches the big hits, the shim stack can be softer than a shock's.</p>
   <p><strong>The valve is for big hits.</strong> All the oil the rod pushes out has to pass a needle valve on its way to the accumulator. Its resistance grows with the square of speed, so it does almost nothing on washboard and a lot on a hard landing. Oil coming back bypasses the needle through a one-way valve.</p>
   <p><strong>Three things are adjusted.</strong> The nitrogen pre-charge in the accumulator sets how much gas there is at ride height, and so the rate. The amount of oil sets how far the strut stands out, and so the ride height and how much of the load it takes from the coil. The valve's knob sets the firmness on hard hits.</p>
+  </details>
   <p>The numbers behind this are in <a href="#setup">the reference setup</a> further down.</p>
+</section>
+
+<section class="wrap prose" id="pro">
+  <h2>The Pro's valve block</h2>
+  <p>The Basic has one valve between the strut and the accumulator. Closing it makes big hits softer, but it also raises the oil pressure and starts to be felt on washboard. The Pro replaces it with an aluminium block, 46 x 95 x 104 mm, that screws onto the accumulator in the same place and gives the oil three ways through instead of one.</p>
+  <div class="gallery">
+    <figure><img loading="lazy" src="img/pro-hero-800.webp" srcset="img/pro-hero-800.webp 800w, img/pro-hero-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The front corner with the Pro's valve block between the hose and the accumulator."><figcaption>The Pro on the front corner. Only the gas side differs from the Basic: the block sits where the single valve was.</figcaption></figure>
+    <figure><img loading="lazy" src="img/pro-valve-block-800.webp" srcset="img/pro-valve-block-800.webp 800w, img/pro-valve-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="An aluminium block on top of the accumulator with a black knurled knob on one side and a screw adjuster on the other."><figcaption>The block on the accumulator. The knob is the needle valve; the relief valve's screw is on the far side. The engraving is this design's own; the valves' marks are drawn the way Sun marks its cartridges, not copied from real ones.</figcaption></figure>
+    <figure><img loading="lazy" src="img/pro-cutaway-block-800.webp" srcset="img/pro-cutaway-block-800.webp 800w, img/pro-cutaway-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The block cut in half: two cartridge valves lie across the top, a steel ball between two springs sits in a bore down the middle, and drillings join the valves to the bottom."><figcaption>Cut in half. Oil from the strut comes in at the top. It can pass the needle valve (left), lift the relief valve (right), or push the ball down the middle bore. Three drillings carry it to the accumulator's side.</figcaption></figure>
+    <figure><img loading="lazy" src="img/pro-exploded-block-800.webp" srcset="img/pro-exploded-block-800.webp 800w, img/pro-exploded-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The block with its parts drawn out: elbow above, a valve from each side, and below it a spring, a ball, a retaining ring, another spring and the union, with three small plugs."><figcaption>Taken apart. The two valves screw into the sides. The upper spring, the ball, the retaining ring and the lower spring go in from the bottom, and the union that screws into the accumulator holds the lower spring. Three plugs close the drillings.</figcaption></figure>
+  </div>
+  <details class="fold">
+  <summary><h3>Three ways through</h3></summary>
+  <ul>
+    <li><strong>The needle valve</strong> is the knob, as on the Basic, but set tighter: like a 3.5 mm hole instead of 5 mm. That is what slows the body down and shortens the time it takes to settle. It takes 5 turns from shut to fully open, and this setting is about 4 turns. Oil coming back from the accumulator lifts a one-way valve inside it once the pressure across it passes 2 bar. It is a Sun NCCB-KCN cartridge.</li>
+    <li><strong>The relief valve</strong> opens a way round the needle when the pressure across it reaches a set figure, drawn here at 50 bar and adjustable from 20 to 105. A sharp hit that would otherwise jam against the tight needle goes through it instead, which caps both the jolt and the oil pressure. It is a Sun RDDA-LBN cartridge and opens in about two thousandths of a second. Sun says its screw may only be turned with the pressure off, so on this strut the nitrogen has to be let out to change it. It arrives set at 70 bar, and the screw moves it about 14 bar a turn.</li>
+    <li><strong>The floating ball</strong> is a 16 mm bearing ball between two light springs. It can move 15 mm each way, which lets 3 cc of oil cross without passing the needle at all: about 4 mm of wheel movement. Washboard and chatter stay inside that, so they do not feel the tight needle. Anything bigger pushes the ball onto its stop and the needle takes over.</li>
+  </ul>
+  </details>
+  <details class="fold">
+  <summary><h3>What it changes on the bench</h3></summary>
+  <p>This car, 35 psi, each road at the bench's own speed. Washboard is the average shake; the rest are the hardest jolt. Lower is better in every row but the last.</p>
+  <div class="scroll-x">
+  <table class="results">
+    <thead><tr><th></th><th>Stock shock</th><th>Fox 2.0</th><th>Basic</th><th>Pro</th></tr></thead>
+    <tbody>
+      <tr><td>Washboard, 50 km/h (g)</td><td>0.067</td><td>0.090</td><td>0.055</td><td>0.054</td></tr>
+      <tr><td>Road hump (g)</td><td>0.67</td><td>0.70</td><td>0.82</td><td>0.85</td></tr>
+      <tr><td>Pothole (g)</td><td>0.91</td><td>0.88</td><td>0.90</td><td>1.28</td></tr>
+      <tr><td>Sharp speed bump (g)</td><td>8.4</td><td>9.5</td><td>4.7</td><td>3.5</td></tr>
+      <tr><td>250 mm drop (g)</td><td>3.5</td><td>4.3</td><td>2.0</td><td>1.5</td></tr>
+      <tr><td>Rock step (g)</td><td>1.81</td><td>1.72</td><td>1.59</td><td>1.27</td></tr>
+      <tr><td>Time to settle after the hump (s)</td><td>1.18</td><td>0.77</td><td>1.37</td><td>1.04</td></tr>
+      <tr><td>Peak oil pressure (bar)</td><td>none</td><td>none</td><td>95</td><td>100</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>The gain</strong> is on big hits and body control, at the same washboard comfort and about the same peak pressure as the Basic.</li>
+    <li><strong>The floating ball earns its place.</strong> Without it the Pro's washboard figure rises from 0.054 to 0.073 g, worse than the stock shock's 0.067.</li>
+    <li><strong>The cost is the pothole.</strong> Its far edge lands harder, 1.28 against 0.90 g. Setting the relief valve to 40 bar brings that to 1.15 g and gives back part of the big-hit gain (the drop goes from 1.5 to 1.9 g).</li>
+    <li><strong>The road hump is no better.</strong> None of this fixes it; that takes a softer coil or more gas.</li>
+  </ul>
+  <p>These are model results, with the same caveats as the rest of the bench. You can try all three settings yourself in the <a href="#bench">shock bench</a>.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>What it adds to the build</h3></summary>
+  <ul>
+    <li><strong>Parts:</strong> about $47 more per corner than the Basic. The needle valve is $61 and the relief valve $51, in place of the Basic's $121 valve; the bar for the block is about $39; the ball, springs, ring and plugs come to about $17.</li>
+    <li><strong>Machining:</strong> the block is the hard part. It needs a mill, and the two valve cavities have to be bored to Sun's drawing or cut with Sun's form drill and reamer (994-013 and 995-013 for the needle valve's cavity). Sun asks for the bores true to the thread within 0.05 mm and a 1.6 finish where the seals sit. I found no published price for a job like it; one general guide puts a one-off block at $50 to $120.</li>
+    <li><strong>Size:</strong> the block is 31 mm taller than the Basic's valve and 95 mm wide, with the knob and the relief screw each standing about 60 mm out of a side.</li>
+  </ul>
+  </details>
+  <details class="fold">
+  <summary><h3>What is not settled</h3></summary>
+  <ul>
+    <li><strong>The relief valve cannot be adjusted on the car</strong> without letting the gas out first, so its setting is chosen on the bench and left.</li>
+    <li><strong>The cavity sizes</strong> are now Sun's own, from its T-10A and T-13A drawings (read 14 Dec 2026). A machinist should still work from Sun's drawing, not from this model.</li>
+    <li><strong>The ball's fit</strong> is untested. It has to slide freely and still leak little; the bench treats it as a perfect seal.</li>
+    <li><strong>The needle valve is rated 28 l/min</strong> and a hard hit pushes about 47 l/min towards it. The relief valve, rated 95 l/min, takes the excess, so the Pro should not be run with the relief valve screwed right down.</li>
+    <li><strong>Two small parts are not pinned down:</strong> the retaining ring has to be the spiral kind with no lugs, and I have not confirmed a part number; the springs' only price is a UK one.</li>
+    <li><strong>Pressure:</strong> Sun rates its own aluminium valve bodies at 210 bar. This block sees about 100 bar on the hardest hit in the table.</li>
+  </ul>
+  <p>Where the ideas came from, and two that were tried and dropped, is under <a href="#patents">patents</a>.</p>
+  </details>
+</section>
+
+<section class="wrap prose" id="v6">
+  <h2>Version 6: the corrected design</h2>
+  <p>A review of the Basic and the Pro found the faults listed at the top of this page. Version 6 is the strut redrawn to answer them. It is one design, not yet split into a Basic and a Pro, and it is drawn for the front corner only. Nothing has been built, and every figure in this section comes from the computer model.</p>
+  <div class="two vs">
+    <div class="vcard">
+      <h3>Its advantages</h3>
+      <p class="vwhat">Against the Basic and the Pro as drawn.</p>
+      <ul>
+        <li><strong>The car keeps its own coil springs.</strong> The gas only adds lift: 2.4 mm for every bar, about 36 mm at 15 bar. If a corner loses its gas it settles back to standard height, not 61 mm down onto the bump stop.</li>
+        <li><strong>No thinned wall.</strong> The body is a steel tube with 5.3 mm of wall and no grooves. Small bumps are softened by two bleed jets in the piston, which is how Fox sells that piston.</li>
+        <li><strong>A pressure ceiling on every strut.</strong> A relief valve opens at 80 bar. The design pressure is 150 bar, and the highest the model reached on 45 road and speed cases was 138.</li>
+        <li><strong>The knob cannot lock it solid.</strong> A fixed 3 mm orifice stays open beside the needle valve.</li>
+        <li><strong>Two seals on the rod.</strong> A PTFE seal sold as a rod seal holds the charge, with the buffer seal in front of it.</li>
+        <li><strong>Oil leaves from under the piston.</strong> The worst void in the model is 2 cc, where the earlier drawing opened 20 to 50 cc.</li>
+        <li><strong>A steel top joint.</strong> The stem ends in a flare that a steel hose end seals on. There is no banjo.</li>
+        <li><strong>Half the jolt on big hits,</strong> mostly because the lift gives 108 mm of bump travel where the stock shock on these mounts has 72.</li>
+        <li><strong>Smaller pieces on the hose's end.</strong> A flat valve block and the accumulator on its own hose, so the two can go in different places.</li>
+      </ul>
+    </div>
+    <div class="vcard">
+      <h3>What it gives up</h3>
+      <p class="vwhat">And what is still not solved.</p>
+      <ul>
+        <li><strong>The car sits about 36 mm higher.</strong> That is where the travel comes from, so it is part of the design.</li>
+        <li><strong>More to make, and more cost.</strong> A bored and honed steel tube, a seal head, a stem with a flare, and a milled block with three valve cavities. A rough total is $1,400 a corner in parts before machining, about the price of a Nimbus set for the car.</li>
+        <li><strong>Road humps are still worse than stock,</strong> 0.74 against 0.68 g, and the body takes 1.4 s to settle against 1.2 s.</li>
+        <li><strong>The small-bump result rests on a guess.</strong> It assumes 90 N of seal drag. At 150 N fine chatter is 57 % worse than the stock shock.</li>
+        <li><strong>Mount loads are not solved.</strong> The model puts up to 12.1 kN on the turret, against 9.8 kN for the stock shock on the same road, and the turret has not been checked.</li>
+        <li><strong>The ride figures need re-running.</strong> The model's coil and weights were set up for a Defender 110, and the car is a 90.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><img loading="lazy" src="img/v6-hero-800.webp" srcset="img/v6-hero-800.webp 800w, img/v6-hero-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The version 6 strut inside the front coil and turret, a hose from its top to a flat valve block, and a second hose down to a black accumulator."><figcaption>The front corner. A 3/8 in hose runs from the top stem to the valve block; a 1/2 in hose runs on to the accumulator. Each hose leaves its crimped ends straight.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-valve-block-800.webp" srcset="img/v6-valve-block-800.webp 800w, img/v6-valve-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="A flat aluminium block with three cartridge valves in one face: one with a black knob, one with a screw adjuster, one plain."><figcaption>The valve block, 122 x 66 x 44 mm. Needle valve with the knob, relief valve with the screw, and the fixed orifice. The engraving is this design's own; the valves' marks are drawn the way such cartridges are usually marked.</figcaption></figure>
+  </div>
+
+  <details class="fold">
+  <summary><h3>3D model</h3></summary>
+  <div class="pick" role="group" aria-label="Accumulator shown in the version 6 model"><span>Accumulator</span><button type="button" data-acc="ball" aria-pressed="true">HYDAC ball</button><button type="button" data-acc="piston" aria-pressed="false">Piston tube</button></div>
+  <p class="sub"><span data-acc-for="ball">91 parts</span><span data-acc-for="piston" hidden>98 parts</span> at ride height. The valve block and the accumulator are drawn on a panel that is left out; on the car they go wherever the hoses reach. <strong>Wheel travel</strong> moves the axle and, with it, the <span data-acc-for="ball">diaphragm</span><span data-acc-for="piston" hidden>floating piston</span> in the accumulator. <strong>Section</strong> cuts everything in half.</p>
+  <div id="viewer-v6"></div>
+  </details>
+  <details class="fold">
+  <summary><h3>More renders</h3></summary>
+  <div class="gallery">
+    <figure class="wide"><img loading="lazy" src="img/v6-exploded-1600.webp" srcset="img/v6-exploded-800.webp 800w, img/v6-exploded-1600.webp 1600w, img/v6-exploded-3200.webp 3200w" sizes="(max-width: 62rem) 100vw, 68rem" alt="Every part of the version 6 strut laid out in a line in assembly order, with the hoses, valve block and accumulator above."><figcaption>Version 6 exploded in assembly order.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-cutaway-800.webp" srcset="img/v6-cutaway-800.webp 800w, img/v6-cutaway-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The version 6 strut, valve block and accumulator with a quarter cut away."><figcaption>A quarter cut away. The body tube's wall is the same thickness all the way down.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-cutaway-block-800.webp" srcset="img/v6-cutaway-block-800.webp 800w, img/v6-cutaway-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The valve block cut in half through its three cartridges and the drillings that join them."><figcaption>The block cut in half. Oil from the strut can pass the needle, pass the fixed orifice, or lift the relief valve.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-cutaway-seal-head-800.webp" srcset="img/v6-cutaway-seal-head-800.webp 800w, img/v6-cutaway-seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the seal head: a wear ring, two seals and a wiper on the rod, with a red bumper underneath."><figcaption>The seal head: wiper, rod seal, buffer seal and wear ring, with the top-out bumper under it.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-cutaway-piston-800.webp" srcset="img/v6-cutaway-piston-800.webp 800w, img/v6-cutaway-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Cutaway at the piston: a hole through the piston stem joins the hollow rod to the oil under the piston."><figcaption>The piston. The hole through its stem is where the oil for the accumulator now leaves, from under the piston.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-top-mount-800.webp" srcset="img/v6-top-mount-800.webp 800w, img/v6-top-mount-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The top of the strut at the turret, with a steel elbow hose end on the stem."><figcaption>Top mount. A steel swivel elbow seals on a flare cut on the stem itself.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6-exploded-block-800.webp" srcset="img/v6-exploded-block-800.webp 800w, img/v6-exploded-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The valve block with its three cartridges, plugs, screws and fittings drawn out of it."><figcaption>The block taken apart: three Sun cartridges, four plugs, two fittings and two screws.</figcaption></figure>
+  </div>
+  </details>
+  <details class="fold">
+  <summary><h3>The accumulator is a choice</h3></summary>
+  <p>The same strut and valve block are drawn with either of two accumulators. The gas volume is the same, so the spring is the same.</p>
+  <div class="gallery">
+    <figure><img loading="lazy" src="img/v6-accumulator-800.webp" srcset="img/v6-accumulator-800.webp 800w, img/v6-accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="A black steel ball accumulator in a band clamp with a gold heat shield beside it."><figcaption>HYDAC's 0.5 litre diaphragm accumulator, a catalogue part rated 210 bar.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6p-cutaway-accumulator-800.webp" srcset="img/v6p-cutaway-accumulator-800.webp 800w, img/v6p-cutaway-accumulator-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="A slim steel tube cut open: a floating piston with one O-ring separates oil above from nitrogen below, and a plug closes each end."><figcaption>This design's own piston accumulator, cut open: a 60 mm tube built like a shock's reservoir, for this strut's pressure.</figcaption></figure>
+  </div>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th></th><th>HYDAC 0.5 l ball</th><th>Piston tube</th></tr></thead>
+    <tbody>
+      <tr><th>Size, mounted</th><td>139 x 139 x 191 mm</td><td>76 x 95 x 290 mm</td></tr>
+      <tr><th>What separates gas and oil</th><td>A welded-in rubber diaphragm, nothing sliding</td><td>A sliding piston with one O-ring</td></tr>
+      <tr><th>Pressure rating</th><td>210 bar, by HYDAC</td><td>Designed for 150 bar and a 225 bar water test. Not built, not tested</td></tr>
+      <tr><th>Oil in reserve, wheel hanging</th><td>187 cc</td><td>40 cc</td></tr>
+      <tr><th>Friction it adds</th><td>None</td><td>About 8 N at the strut moving, perhaps 23 N to break free (an estimate, not a test)</td></tr>
+      <tr><th>Can be opened and resealed</th><td>No. If the diaphragm fails it is replaced</td><td>Yes, three O-rings</td></tr>
+      <tr><th>Price</th><td>$505 (one seller's search result)</td><td>About $80 in bought parts plus three turned parts, not costed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The piston tube is a home-made gas pressure vessel. It is on this page as a drawing to be checked, and a first test of one would be with water, behind a guard.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>The faults, one by one</h3></summary>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th>Fault in the Basic and the Pro</th><th>What version 6 does</th><th>Still open</th></tr></thead>
+    <tbody>
+      <tr><th>Tube wall thinned to 1.3 mm at the grooves</th><td>Steel tube, 2.250 x 0.250 in, bored to 1.834 in. No grooves. 66 MPa in the wall at 150 bar, 105 MPa under the end threads</td><td>The seller does not state the tube's strength. Boring and honing a 300 mm tube is a cylinder shop's job</td></tr>
+      <tr><th>No pressure limit on the Basic</th><td>A Sun relief valve at 80 bar on every strut. Design pressure 150 bar, water test at 225</td><td>The model treats the valve as opening instantly. Peak flow is 147 l/min against its 95 l/min rating</td></tr>
+      <tr><th>Only one seal, of a type sold to back up another</th><td>A wear ring, the buffer seal, a rod seal rated 5,000 psi behind it, and a wiper</td><td>Seal drag is assumed. Whether oil can be trapped between the two seals is a question for a seal supplier</td></tr>
+      <tr><th>Top joint: mismatched threads, aluminium banjo</th><td>A 37 degree flare cut on the steel stem, and a steel hose end on it</td><td>The flare is machined, so its seat needs a good finish</td></tr>
+      <tr><th>Oil joined on the wrong side of the piston</th><td>A 7.5 mm hole through the piston stem opens the rod's bore under the piston</td><td>The hole leaves 1.8 mm of wall under the stem's thread</td></tr>
+      <tr><th>A hose failure drops the corner onto the bump stop</th><td>On its own coil a corner that loses its gas settles 36 mm, to standard height</td><td>Losing the oil still loses the damping</td></tr>
+      <tr><th>The strut was the droop stop, on an aluminium pin</th><td>Steel end cap and pin in one piece, a urethane top-out bumper, and a limit strap that goes tight 21 mm before the strut tops out</td><td>The strap's anchors on the car are not settled</td></tr>
+      <tr><th>The knob could lock the strut</th><td>A fixed 3 mm orifice beside the needle. With the needle shut the strut still moves, at 147 bar</td><td></td></tr>
+      <tr><th>Accumulator: heat and too little oil in reserve</th><td>0.5 litre size with HYDAC's 121 C diaphragm, a heat shield, and 187 cc in reserve where there were 15</td><td>Where it mounts is not settled</td></tr>
+      <tr><th>Mount loads</th><td>Not solved</td><td>12.1 kN at the turret against 9.8 kN for the stock shock. The turret has not been measured or checked</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </details>
+  <details class="fold">
+  <summary><h3>What the model says</h3></summary>
+  <p>Front corner, 35 psi unless stated, from the deeper of the project's two models. Washboard and chatter are the average shake; the rest are the hardest jolt. Lower is better.</p>
+  <div class="scroll-x">
+  <table class="results">
+    <thead><tr><th></th><th>Stock shock</th><th>Version 6</th></tr></thead>
+    <tbody>
+      <tr><td>Washboard, 50 km/h (g)</td><td>0.064</td><td>0.059</td></tr>
+      <tr><td>Washboard, 30 km/h at 26 psi (g)</td><td>0.102</td><td>0.091</td></tr>
+      <tr><td>Washboard, 20 km/h (g)</td><td>0.321</td><td>0.326</td></tr>
+      <tr><td>Fine chatter, 50 km/h (g)</td><td>0.009</td><td>0.010</td></tr>
+      <tr><td>Road hump (g)</td><td>0.68</td><td>0.74</td></tr>
+      <tr><td>Time to settle after the hump (s)</td><td>1.18</td><td>1.40</td></tr>
+      <tr><td>Pothole, 50 km/h (g)</td><td>0.93</td><td>1.04</td></tr>
+      <tr><td>Speed bump, 30 km/h (g)</td><td>4.6</td><td>2.3</td></tr>
+      <tr><td>Sharp speed bump, 15 km/h (g)</td><td>8.5</td><td>2.1</td></tr>
+      <tr><td>250 mm drop (g)</td><td>3.5</td><td>1.7</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>Big hits:</strong> half the jolt or less. Most of that is the lift, so it compares two cars at different heights more than two dampers.</li>
+    <li><strong>Small bumps:</strong> about 10 % better on washboard at 30 km/h and above, level below that, and level or slightly worse on fine chatter.</li>
+    <li><strong>Road humps and potholes at speed:</strong> worse than the stock shock, because the gas adds spring rate. In the model a softer front coil from the same spring family (150 lb/in) brings the road hump to 0.66 g, under stock.</li>
+    <li><strong>What this rests on:</strong> estimated damper curves, an assumed 90 N of seal drag, and a coil and weights set up for a Defender 110. These figures are not in the <a href="#bench">shock bench</a> above, which still runs the Basic and the Pro.</li>
+  </ul>
+  </details>
+  <details class="fold">
+  <summary><h3>The parts that changed</h3></summary>
+  <p>Prices as found in December 2026. The strut still uses Fox's rod, piston parts and shims, and the mounts' bushes, as in the <a href="#parts">parts list</a> above. Version 6 has no full parts list yet.</p>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th>Part</th><th>What it is</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><th>Body tube</th><td>2.250 x 0.250 in DOM steel tube, 12 in (Speedy Metals), then bored, honed and threaded</td><td>$46.67</td></tr>
+      <tr><th>Piston</th><td>Fox 2.0 piston with two 0.070 in bleed holes, 222-07-001-A (Kartek)</td><td>not confirmed</td></tr>
+      <tr><th>Buffer seal</th><td><a href="https://crconline.com/itemdetail/KR-12502" rel="noopener">CRC KR-12502</a></td><td>$24.56</td></tr>
+      <tr><th>Rod seal</th><td><a href="https://www.mcmaster.com/1396N3/" rel="noopener">McMaster-Carr 1396N3</a>, bronze-filled PTFE, 5,000 psi</td><td>$23.99</td></tr>
+      <tr><th>Wiper and wear ring</th><td>CRC ST-125-XL and CRC 612-150-050-SC</td><td>$5.61 and $8.70</td></tr>
+      <tr><th>Needle valve</th><td><a href="https://www.sunhydraulics.com/model/NCCB" rel="noopener">Sun NCCB-LCN</a> (Norcan)</td><td>$68.58</td></tr>
+      <tr><th>Relief valve</th><td><a href="https://www.sunhydraulics.com/model/RDDA" rel="noopener">Sun RDDA-LAN</a> (Norcan)</td><td>$74.85</td></tr>
+      <tr><th>Fixed orifice with check</th><td><a href="https://www.sunhydraulics.com/model/CNCC" rel="noopener">Sun CNCC-XFN</a> with a 0.118 in orifice (Norcan)</td><td>$49.46</td></tr>
+      <tr><th>Hose to the block</th><td>3/8 in SAE 100R16 hose, JIC -6 swivel ends, 24 in</td><td>about $22 to $28</td></tr>
+      <tr><th>Fittings</th><td>Steel JIC to O-ring boss adapters, Brennan 6400 series (One Hydraulics)</td><td>$3.66 to $7.49 each</td></tr>
+      <tr><th>Accumulator, ball</th><td><a href="https://www.motion.com/products/search;q=SBO210-0.5E4;origin=search" rel="noopener">HYDAC SBO210-0.5E4/113S-210CK</a> (Motion, a search result only)</td><td>$504.93</td></tr>
+      <tr><th>Accumulator, piston tube</th><td><a href="https://www.crconline.com/itemdetail/HT-2375X2000" rel="noopener">CRC honed tube HT-2375X2000</a> (about $34), <a href="https://www.aircraftspruce.com/catalog/pnpages/06-00395.php" rel="noopener">AN6287-1 gas valve</a> ($44.75), three O-rings, two retaining rings</td><td>about $80, plus three turned parts</td></tr>
+      <tr><th>Heat shield and hose sleeve</th><td>DEI 010392 sheet and DEI 10418 sleeve</td><td>$43.99 and $12.73</td></tr>
+      <tr><th>Limit strap</th><td>Kartek 12 in four-layer strap KTKLS312, if the car has none</td><td>$34.99</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Made parts:</strong> the body tube, seal head, end cap with its pin, top stem, piston stem, the valve block with three Sun cavities, the top-out bumper and washer, and the heat shield.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>Setting it up (planned, untried)</h3></summary>
+  <ol>
+    <li>Set the relief valve on a bench before the block is fitted.</li>
+    <li>Pour the oil reserve into the accumulator, fill the strut brim-full with the wheel hanging, connect and bleed at the block.</li>
+    <li>Charge with nitrogen, wheel still hanging. Lowered, the car settles at 15 bar, about 36 mm above standard height.</li>
+    <li>Each bar more or less moves the corner about 2.4 mm.</li>
+  </ol>
+  <p>The charge pressure with the wheel hanging is not settled: two of this project's own sums give 9.7 and 10.8 bar. It has to be resolved before anything is charged.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>Still open</h3></summary>
+  <ul>
+    <li><strong>Nothing is measured.</strong> The Fox shaft and piston in hand, seal drag, the turret, and the car's corner weights.</li>
+    <li><strong>Peak flow</strong> in the model is 147 l/min, above the 95 l/min ratings of the relief valve and the HYDAC accumulator.</li>
+    <li><strong>The valve block:</strong> Sun's minimum spacing between cavities and the real depth of the plugs are not checked.</li>
+    <li><strong>The piston tube</strong> is not in the ride model; its added friction is an estimate.</li>
+    <li><strong>Where it goes on the car.</strong> No place is chosen for the block or the accumulator, and the hose routes are not drawn on the car.</li>
+    <li><strong>Not started:</strong> the rear strut, a full parts list, a bench entry, and a Basic and Pro split.</li>
+  </ul>
+  <p>The generator and the design notes with the hand sums are in the repository's <a href="https://github.com/andrewandjelic/oleo-suspension/tree/main/oleo_suspension/v6">v6 folder</a>.</p>
+  </details>
 </section>
 
 <section class="wrap prose" id="basics">
@@ -236,7 +501,8 @@
   </div>
   <p class="sub">Prices are each, in US dollars. The stock shock's is a UK price (£24.94 for Britpart to £184.08 for Genuine, VAT included, at LR Direct) converted at $1.29 to the pound on 14 December 2026.</p>
   <p>The <a href="#bench">shock bench</a> puts numbers on the damping side of this. Read them as a comparison of types: no maker publishes a force curve for a Defender shock, so each curve there is either scaled from a test of another fitment or estimated.</p>
-  <h3>Nimbus is the benchmark</h3>
+  <details class="fold" open>
+  <summary><h3>Nimbus is the benchmark</h3></summary>
   <p>If you want this kind of suspension on a car you drive, Nimbus makes it. Its units are the standard this study looks up to, and nothing here claims to ride like one: no Nimbus unit has been measured or modelled on this page, and the shock bench compares this design with ordinary shocks only. The left column is from Nimbus's own site in December 2026.</p>
   <div class="scroll-x">
   <table class="plain nimbus">
@@ -252,7 +518,8 @@
     </tbody>
   </table>
   </div>
-  <p>The price gap is smaller than it looks. A corrected design now in progress comes to roughly $1,400 a corner in parts alone, which is about what a Nimbus set costs, with the testing still to pay for.</p>
+  <p>The price gap is smaller than it looks. The corrected design, <a href="#v6">version 6</a>, comes to roughly $1,400 a corner in parts alone, which is about what a Nimbus set costs, with the testing still to pay for.</p>
+  </details>
 </section>
 
 <section class="wrap" id="parts">
@@ -265,7 +532,8 @@
 <section class="wrap prose" id="setup">
   <h2>The detail</h2>
   <p class="sub">Everything from here down is for readers who want the numbers: the setup the sums use, a calculator, a simulator, the pressure and heat questions, charging, and the limits.</p>
-  <h3>The reference setup on this page</h3>
+  <details class="fold">
+  <summary><h3>The reference setup on this page</h3></summary>
   <table class="plain">
     <tbody>
       <tr><th>Corner</th><td>Defender 110, front, 433 kg on the spring, 32 N/mm coil kept, lowered turret: 72 mm bump and 148 mm droop. The 110's front coil is dual-rate (27 then 38 N/mm, tight coils at the top); the sums use one figure between the two.</td></tr>
@@ -277,83 +545,34 @@
       <tr><th>Result</th><td>The gas carries 199 kg (46 % of the corner) and adds 10.4 N/mm to the coil: 42.4 N/mm, 1.57 Hz. Full bump reaches 39 bar and 1.8 times the corner's weight.</td></tr>
     </tbody>
   </table>
+  </details>
 </section>
 
 <section class="wrap" id="tune">
   <h2>Tuning calculator</h2>
   <p class="sub">One corner at a time. Pick the car, the load and what the gas should do; it gives the pressures, the rate, the pre-charge and a first damping target.</p>
+  <details class="fold tool" id="calc-fold">
+  <summary><h3>Open the tuning calculator</h3></summary>
   <div id="calc"></div>
+  </details>
 </section>
 
 <section class="wrap" id="bench">
   <h2>Shock bench</h2>
   <p class="sub">A quarter-car simulator: one corner of the car driven over a bump, a pothole, washboard or a rock step, with up to five dampers side by side. None of the curves is a measured Defender damper: the Bilstein and Old Man Emu curves are scaled from a published dyno test of other fitments, and the stock, Fox and project struts are estimates. Each entry says which.</p>
+  <details class="fold tool" id="bench-fold">
+  <summary><h3>Open the shock bench</h3></summary>
   <p class="sub">The strut is on the bench four times. <strong>v3, as first drawn</strong>, has Fox's rubber seal, a shock's valving and a small hose. <strong>Basic (v4)</strong> has the PTFE seal, softer stack, bypass grooves and the single valve; its slider <strong>Accumulator valve opening</strong> is the knob. <strong>Pro (v5)</strong> is the Basic with the valve block: the three controls marked Pro set its needle, the pressure at which its relief valve opens, and whether the floating ball is there. The <strong>Bypass zone</strong> tick box turns the grooves off on both. <strong>Gas in strut</strong> has no accumulator, so some gas mixes into the oil and makes it springy; its slider sets how much.</p>
   <p class="sub">With the bench as it opens (this car, 35 psi), the Basic rides washboard at 50 km/h at about 0.055 g against 0.067 g for the stock shock, 0.090 g for a Fox 2.0 and 0.104 g for v3. Off a 250 mm drop it peaks at about 2.0 g against 3.5 g stock; closing the valve to 4 mm brings that to 1.4 g and raises the peak oil pressure from about 87 to 117 bar. Over a 75 mm road hump it is a little firmer than stock, 0.82 against 0.67 g. The Pro matches the Basic on washboard and takes the drop at about 1.5 g, but a pothole lands harder on it: 1.28 against 0.90 g. The road called <strong>Sharp speed bump</strong> is a 100 mm high, 400 mm long car-park bump, far harsher than a street hump; every shock here reaches the bump stop on it. Under the scorecard there is a guide to what the g figures feel like.</p>
   <div id="shock-bench"></div>
-</section>
-
-<section class="wrap prose" id="pro">
-  <h2>The Pro's valve block</h2>
-  <p>The Basic has one valve between the strut and the accumulator. Closing it makes big hits softer, but it also raises the oil pressure and starts to be felt on washboard. The Pro replaces it with an aluminium block, 46 x 95 x 104 mm, that screws onto the accumulator in the same place and gives the oil three ways through instead of one.</p>
-  <div class="gallery">
-    <figure><img loading="lazy" src="img/pro-hero-800.webp" srcset="img/pro-hero-800.webp 800w, img/pro-hero-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The front corner with the Pro's valve block between the hose and the accumulator."><figcaption>The Pro on the front corner. Only the gas side differs from the Basic: the block sits where the single valve was.</figcaption></figure>
-    <figure><img loading="lazy" src="img/pro-valve-block-800.webp" srcset="img/pro-valve-block-800.webp 800w, img/pro-valve-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="An aluminium block on top of the accumulator with a black knurled knob on one side and a screw adjuster on the other."><figcaption>The block on the accumulator. The knob is the needle valve; the relief valve's screw is on the far side. The engraving is this design's own; the valves' marks are drawn the way Sun marks its cartridges, not copied from real ones.</figcaption></figure>
-    <figure><img loading="lazy" src="img/pro-cutaway-block-800.webp" srcset="img/pro-cutaway-block-800.webp 800w, img/pro-cutaway-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The block cut in half: two cartridge valves lie across the top, a steel ball between two springs sits in a bore down the middle, and drillings join the valves to the bottom."><figcaption>Cut in half. Oil from the strut comes in at the top. It can pass the needle valve (left), lift the relief valve (right), or push the ball down the middle bore. Three drillings carry it to the accumulator's side.</figcaption></figure>
-    <figure><img loading="lazy" src="img/pro-exploded-block-800.webp" srcset="img/pro-exploded-block-800.webp 800w, img/pro-exploded-block-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The block with its parts drawn out: elbow above, a valve from each side, and below it a spring, a ball, a retaining ring, another spring and the union, with three small plugs."><figcaption>Taken apart. The two valves screw into the sides. The upper spring, the ball, the retaining ring and the lower spring go in from the bottom, and the union that screws into the accumulator holds the lower spring. Three plugs close the drillings.</figcaption></figure>
-  </div>
-  <h3>Three ways through</h3>
-  <ul>
-    <li><strong>The needle valve</strong> is the knob, as on the Basic, but set tighter: like a 3.5 mm hole instead of 5 mm. That is what slows the body down and shortens the time it takes to settle. It takes 5 turns from shut to fully open, and this setting is about 4 turns. Oil coming back from the accumulator lifts a one-way valve inside it once the pressure across it passes 2 bar. It is a Sun NCCB-KCN cartridge.</li>
-    <li><strong>The relief valve</strong> opens a way round the needle when the pressure across it reaches a set figure, drawn here at 50 bar and adjustable from 20 to 105. A sharp hit that would otherwise jam against the tight needle goes through it instead, which caps both the jolt and the oil pressure. It is a Sun RDDA-LBN cartridge and opens in about two thousandths of a second. Sun says its screw may only be turned with the pressure off, so on this strut the nitrogen has to be let out to change it. It arrives set at 70 bar, and the screw moves it about 14 bar a turn.</li>
-    <li><strong>The floating ball</strong> is a 16 mm bearing ball between two light springs. It can move 15 mm each way, which lets 3 cc of oil cross without passing the needle at all: about 4 mm of wheel movement. Washboard and chatter stay inside that, so they do not feel the tight needle. Anything bigger pushes the ball onto its stop and the needle takes over.</li>
-  </ul>
-  <h3>What it changes on the bench</h3>
-  <p>This car, 35 psi, each road at the bench's own speed. Washboard is the average shake; the rest are the hardest jolt. Lower is better in every row but the last.</p>
-  <div class="scroll-x">
-  <table class="results">
-    <thead><tr><th></th><th>Stock shock</th><th>Fox 2.0</th><th>Basic</th><th>Pro</th></tr></thead>
-    <tbody>
-      <tr><td>Washboard, 50 km/h (g)</td><td>0.067</td><td>0.090</td><td>0.055</td><td>0.054</td></tr>
-      <tr><td>Road hump (g)</td><td>0.67</td><td>0.70</td><td>0.82</td><td>0.85</td></tr>
-      <tr><td>Pothole (g)</td><td>0.91</td><td>0.88</td><td>0.90</td><td>1.28</td></tr>
-      <tr><td>Sharp speed bump (g)</td><td>8.4</td><td>9.5</td><td>4.7</td><td>3.5</td></tr>
-      <tr><td>250 mm drop (g)</td><td>3.5</td><td>4.3</td><td>2.0</td><td>1.5</td></tr>
-      <tr><td>Rock step (g)</td><td>1.81</td><td>1.72</td><td>1.59</td><td>1.27</td></tr>
-      <tr><td>Time to settle after the hump (s)</td><td>1.18</td><td>0.77</td><td>1.37</td><td>1.04</td></tr>
-      <tr><td>Peak oil pressure (bar)</td><td>none</td><td>none</td><td>95</td><td>100</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <ul>
-    <li><strong>The gain</strong> is on big hits and body control, at the same washboard comfort and about the same peak pressure as the Basic.</li>
-    <li><strong>The floating ball earns its place.</strong> Without it the Pro's washboard figure rises from 0.054 to 0.073 g, worse than the stock shock's 0.067.</li>
-    <li><strong>The cost is the pothole.</strong> Its far edge lands harder, 1.28 against 0.90 g. Setting the relief valve to 40 bar brings that to 1.15 g and gives back part of the big-hit gain (the drop goes from 1.5 to 1.9 g).</li>
-    <li><strong>The road hump is no better.</strong> None of this fixes it; that takes a softer coil or more gas.</li>
-  </ul>
-  <p>These are model results, with the same caveats as the rest of the bench. You can try all three settings yourself in the <a href="#bench">shock bench</a>.</p>
-  <h3>What it adds to the build</h3>
-  <ul>
-    <li><strong>Parts:</strong> about $47 more per corner than the Basic. The needle valve is $61 and the relief valve $51, in place of the Basic's $121 valve; the bar for the block is about $39; the ball, springs, ring and plugs come to about $17.</li>
-    <li><strong>Machining:</strong> the block is the hard part. It needs a mill, and the two valve cavities have to be bored to Sun's drawing or cut with Sun's form drill and reamer (994-013 and 995-013 for the needle valve's cavity). Sun asks for the bores true to the thread within 0.05 mm and a 1.6 finish where the seals sit. I found no published price for a job like it; one general guide puts a one-off block at $50 to $120.</li>
-    <li><strong>Size:</strong> the block is 31 mm taller than the Basic's valve and 95 mm wide, with the knob and the relief screw each standing about 60 mm out of a side.</li>
-  </ul>
-  <h3>What is not settled</h3>
-  <ul>
-    <li><strong>The relief valve cannot be adjusted on the car</strong> without letting the gas out first, so its setting is chosen on the bench and left.</li>
-    <li><strong>The cavity sizes</strong> are now Sun's own, from its T-10A and T-13A drawings (read 14 Dec 2026). A machinist should still work from Sun's drawing, not from this model.</li>
-    <li><strong>The ball's fit</strong> is untested. It has to slide freely and still leak little; the bench treats it as a perfect seal.</li>
-    <li><strong>The needle valve is rated 28 l/min</strong> and a hard hit pushes about 47 l/min towards it. The relief valve, rated 95 l/min, takes the excess, so the Pro should not be run with the relief valve screwed right down.</li>
-    <li><strong>Two small parts are not pinned down:</strong> the retaining ring has to be the spiral kind with no lugs, and I have not confirmed a part number; the springs' only price is a UK one.</li>
-    <li><strong>Pressure:</strong> Sun rates its own aluminium valve bodies at 210 bar. This block sees about 100 bar on the hardest hit in the table.</li>
-  </ul>
-  <p>Where the ideas came from, and two that were tried and dropped, is under <a href="#patents">patents</a>.</p>
+  </details>
 </section>
 
 <section class="wrap prose" id="detail">
   <h2>Pressure, heat and where the gas goes</h2>
 
-  <h3 id="pressure">What the 500 psi figure means</h3>
+  <details class="fold" id="pressure">
+  <summary><h3>What the 500 psi figure means</h3></summary>
   <p>Fox's manual says its air shocks "can be filled with 10 to 500 psi of nitrogen". That is a range for filling, at full length. It is not a limit on the pressure inside, and Fox publishes no burst or test pressure. An air shock squeezes its gas as it closes: Fox quotes a standard compression ratio of 3 to 1, so one filled to 200 psi reaches about 600 psi at full bump, and one filled to the 500 psi maximum reaches about 1,500 psi (103 bar). Those are my sums from Fox's ratio.</p>
   <p>This strut sits at 25 bar (363 psi) at ride height and reaches 39 bar (570 psi) at full bump, a ratio of 1.6 to 1. So the Fox parts see less here than they do in Fox's own shock at its normal fill. An earlier draft of this page called the 500 psi figure a rating that a hard bump would break; that was a misreading.</p>
   <p>The same pressures are routine elsewhere:</p>
@@ -368,8 +587,9 @@
     </tbody>
   </table>
   <p>The Fox body is the thinnest part. A 1.834 in bore inside a 2.0 in tube leaves a wall of about 2.1 mm. At 39 bar the stress round that wall is about 43 MPa. If the tube is 6061-T6, which Fox does not state, that is about a sixth of what it takes to stretch it. The weak points are the ends, where threads or a snap-ring groove cut into that thin wall. That is the reason for the water test, and it is the one part of this design where a thicker made tube might be the better answer.</p>
-
-  <h3 id="valve-pressure">What the valve adds to the pressure</h3>
+  </details>
+  <details class="fold" id="valve-pressure">
+  <summary><h3>What the valve adds to the pressure</h3></summary>
   <p>Those figures are the gas spring alone. Damping adds to them for an instant on a hard hit, and the valve at the accumulator adds the most, because whatever it holds back pushes on the whole strut. The bench's peak figures for this car:</p>
   <table class="plain">
     <tbody>
@@ -381,8 +601,9 @@
     </tbody>
   </table>
   <p>For scale, Fox's own air shock filled to its 500 psi maximum reaches about 103 bar at full bump before any damping is added. At 95 bar the stress round the 2.1 mm wall is about 105 MPa, a little over a third of what stretches 6061-T6; at 125 bar it is about half. The rod seal is rated 345 bar, the valve 350 bar, the hose 276 bar and the accumulator 210 bar. So the body tube's ends and the aluminium banjo are what limit how far the knob can be closed, and the water test has to be to 1.5 times the highest of these figures that will be used. Until that is done the knob stays wide open. The Basic's parts list has an optional blow-off valve that caps the pressure instead; the Pro has a relief valve built in for the same reason.</p>
-
-  <h3 id="heat">Gas temperature and ride height</h3>
+  </details>
+  <details class="fold" id="heat">
+  <summary><h3>Gas temperature and ride height</h3></summary>
   <p>Gas pressure follows absolute temperature: from 20 °C to 80 °C it rises by a fifth, whatever the size of the chamber. A bigger reservoir does not change that. Four things do help, and other makers use all of them.</p>
   <ul>
     <li><strong>Keep the gas away from the heat.</strong> The heat is made at the piston, in the body. In this design the gas is in the accumulator on the end of a hose, and only the oil that passes back and forth reaches it. This is also much of what the reservoirs on big Fox and King shocks are for: more oil, more surface to cool it, and the gas held apart from the oil so it cannot foam. King measured a finned reservoir running up to 107 °F cooler than a plain one in a race.</li>
@@ -391,8 +612,9 @@
     <li><strong>Live with it.</strong> One long-term Fox air shock owner found no measurable change in ride height between +15 and −15 °C. A builder's estimate for a Fox 2.0 in hard use is 8 to 13 mm. King's own advice is that air shocks stiffen as they heat and suit short, slow use better than long fast trails.</li>
   </ul>
   <p>The calculator's "hot" figure shows the rise for any setup.</p>
-
-  <h3 id="mounting">Where the accumulator goes</h3>
+  </details>
+  <details class="fold" id="mounting">
+  <summary><h3>Where the accumulator goes</h3></summary>
   <p>The model shows it on a plain bracket beside the turret. That is a stand-in: it has not been placed on the car. This is where the makers of remote-reservoir shocks for the Defender, and owners, put theirs.</p>
   <ul>
     <li><strong>On the chassis rail beside the spring.</strong> Old Man Emu's BP-51 kit for the 110 does this at the front, on the steering box bolts on one side and two spare holes on the other, reservoir upright with the hose on top. Fox's instructions also say to use the frame. It is the strongest place and the lowest, which puts it in the mud.</li>
@@ -401,11 +623,14 @@
     <li><strong>At the rear,</strong> on or beside the chassis's upper spring seat (Old Man Emu lays it flat above the spring) or bolted to the chassis rail.</li>
   </ul>
   <p>For this strut the hose leaves the top stem above the turret, so the turret face or the inner wing next to it gives the shortest run, and the hose does not have to flex because that end is fixed to the chassis. The accumulator is 93 mm across, nearly twice a 2 in shock reservoir, and the valve stands another 110 mm above it with its knob reaching 82 mm to one side. The Pro's block is bulkier: 104 mm tall and 95 mm wide, with the knob and the relief screw each standing about 60 mm further out, about 215 mm across in all. So wherever it goes has to be checked with the wheel on full lock and at full bump, and the knob has to stay reachable. Fox gives the same warning. Either way up works for a diaphragm accumulator; oil port up is drawn.</p>
+  </details>
 </section>
 
 <section class="wrap prose" id="patents">
   <h2>What others have patented</h2>
   <p>I searched for patents on small-bump comfort in dampers and gas-sprung struts. The useful ones are old enough to have run out, which means the ideas are free to use; the statuses are as Google Patents showed them in December 2026 and are not legal advice.</p>
+  <details class="fold">
+  <summary><h3>The patents, one by one</h3></summary>
   <table class="plain">
     <tbody>
       <tr><th>Citroën, 1988<br><a href="https://patents.google.com/?oq=EP0346186" rel="noopener">EP0346186</a></th><td>The damper at the sphere floats between two rubber rings. Small movements shift the whole damper instead of forcing oil through it, so they pass almost undamped. Run out. This is the nearest thing to a free small-bump fix for a strut with its damper at the accumulator. The Pro does it with a ball that floats beside its needle valve.</td></tr>
@@ -418,6 +643,7 @@
       <tr><th>Fournales, 1980<br><a href="https://patents.google.com/?oq=US4428567" rel="noopener">US4428567</a></th><td>The original combined gas spring and damper. Nothing in it about small bumps.</td></tr>
     </tbody>
   </table>
+  </details>
   <p>What this design takes from the list. The Basic's valve at the accumulator and the grooves in its body are both long-established ideas. The Pro adds two more: Citroën's floating damper, as a ball that lets the first 3 cc of oil reach the gas without passing the needle, and Citroën's blow-off, as a relief valve. Two other ideas were tried on the bench and dropped. The second accumulator is in the table. The other was a tapered pin in the hollow stem that narrows the oil's way out as the strut closes, as aircraft landing gear uses: it raised the peak oil pressure from about 109 to 152 bar for a small gain.</p>
 </section>
 
@@ -425,7 +651,8 @@
   <h2>Charging and upkeep</h2>
   <p>The accumulator is HYDAC's version with a tyre-type gas valve (gas valve "version 4", the same 8V1 valve used on shock absorbers and aircraft struts). An ordinary nitrogen shock chuck screws straight onto it. The standard HYDAC version has a sealing screw instead, which only HYDAC's own charging unit can open; that unit costs $770 to $1,300, and it is no longer needed.</p>
 
-  <h3>How it is filled</h3>
+  <details class="fold">
+  <summary><h3>How it is filled</h3></summary>
   <p>No oil pump is needed, because the oil goes in before the gas. This is the plan; it has not been tried.</p>
   <ol>
     <li><strong>Hang the axle</strong> so the strut is at full length, with no gas in the accumulator.</li>
@@ -435,8 +662,9 @@
     <li><strong>Lower the car.</strong> The rod pushes 115 cc of oil into the accumulator and the gas rises to 25 bar (363 psi) at ride height.</li>
   </ol>
   <p>Ride height is then trimmed with gas alone: each 1 bar (15 psi) more or less when charging moves the corner about 3 mm. A bigger change in height, or a change in rate, means changing the oil quantity. The 15 cc is a reserve that keeps the diaphragm's valve plate off the oil port when the wheel hangs.</p>
-
-  <h3>Is charging a service you can buy?</h3>
+  </details>
+  <details class="fold">
+  <summary><h3>Is charging a service you can buy?</h3></summary>
   <p>Not reliably. Here is what I found for the United States.</p>
   <table class="plain">
     <tbody>
@@ -448,21 +676,24 @@
     </tbody>
   </table>
   <p>So a shock or motorcycle suspension shop is the likeliest, by phone first, and a home-built part may be turned away. With four corners and a check or two a year, owning the kit pays for itself within a few visits.</p>
-
-  <h3>Owning the kit</h3>
+  </details>
+  <details class="fold">
+  <summary><h3>Owning the kit</h3></summary>
   <p id="kit-cost">A small nitrogen cylinder, a regulator with a hose, and a no-loss chuck with a gauge. The <a href="#bom">parts list</a> has the prices.</p>
   <ul>
     <li><strong>How far a cylinder goes.</strong> A 20 cu ft cylinder holds about 566 litres of gas. One corner takes about 8 litres, so a cylinder does roughly 59 fills, or 14 sets of four. A refill or swap runs $17 to $40.</li>
     <li><strong>Not a bicycle shock pump.</strong> A $55 pump reaches 600 psi, but it pumps air. HYDAC and Fox both say nitrogen only: air brings moisture and oxygen, and if a diaphragm ever failed it would put air and oil mist together under pressure.</li>
   </ul>
-
-  <h3>Upkeep</h3>
+  </details>
+  <details class="fold">
+  <summary><h3>Upkeep</h3></summary>
   <ul>
     <li><strong>Check the gas</strong> after the first week, again after three to four months, then once a year. That is the accumulator makers' advice. The chuck's gauge reads the pressure at ride height directly.</li>
     <li><strong>Expect a slow loss.</strong> A distributor's figure for diaphragm accumulators is about 10 % of the charge a year. On the reference setup that lowers the corner about 5 mm.</li>
     <li><strong>Seals and oil</strong> are Fox's: the seal kit is $35 a corner, the PTFE rod seal $25, and the oil about $18 a quart. Fox charges $175 to rebuild one of its 2.0 air shocks, as a guide to what a shop would ask.</li>
     <li><strong>The diaphragm</strong> cannot be replaced in a welded accumulator. If it fails the accumulator is replaced.</li>
   </ul>
+  </details>
 </section>
 
 <section class="wrap prose" id="limits">
@@ -474,7 +705,8 @@
     <li><strong>What is measured and what is not.</strong> Lengths, the rod, the shims and the accumulator come from data sheets. The turret and mounts are scaled from photographs. The body bore (1.834 in) is from a Fox wear-band listing. The valve's sizes are from HYDAC's sheet. The Pro's valve cavities, valve heights and flow curves are from Sun's own pages. The piston's ports, the bypass grooves, the seal's drag, the flow resistance of the line, the accumulator's inside and how the coil's nine turns divide are assumed. The list is in <code>dimension-sources.md</code> in the repository.</li>
     <li><strong>The car.</strong> Corner weights, ride height and bump-stop gaps on the car this is drawn for have not been measured yet; the figures used are book values for a 110.</li>
   </ul>
-  <h3>Sources</h3>
+  <details class="fold">
+  <summary><h3>Sources</h3></summary>
   <ul class="sources">
     <li><a href="https://nimbus-suspensions.com/technology" rel="noopener">Nimbus: technology</a> and <a href="https://nimbus-suspensions.com/shop/deltap/system" rel="noopener">kit price</a></li>
     <li><a href="https://www.kartek.com/parts-categories/20-air-shocks.html" rel="noopener">Kartek: Fox 2.0 air shocks and parts</a></li>
@@ -493,12 +725,15 @@
     <li><a href="https://gwynlewis4x4.co.uk/product/old-man-emu-standard-length-rear-eye-pin-shock-single-gl2003/" rel="noopener">Gwyn Lewis 4x4: Old Man Emu shock lengths</a></li>
     <li><a href="https://www.lrdirect.com/tf503-skeleton-lowered-front-shock-turret" rel="noopener">LR Direct: Terrafirma TF503 lowered turret</a></li>
   </ul>
+  </details>
 </section>
 </main>
 
 <footer class="wrap foot">
   <p>Design study by <a href="/">Andrew Andjelic</a>. Not engineering advice: build and use at your own risk. The code for every part, the renders and this page are on GitHub at <a href="https://github.com/andrewandjelic/oleo-suspension">andrewandjelic/oleo-suspension</a>.</p>
 </footer>
+</div>
+</div>
 
 <script type="module">
   import { mountViewer } from './viewer.js';
@@ -508,7 +743,7 @@
   const say = (id) => (err) => { console.error(err); document.getElementById(id).textContent = 'This part of the page failed to load.'; };
   // Basic / Pro: the 3D model and the parts list follow the buttons
   const viewerHost = document.getElementById('viewer'), bomHost = document.getElementById('bom');
-  const picks = [...document.querySelectorAll('.pick button')];
+  const picks = [...document.querySelectorAll('.pick button[data-product]')];
   let product = null, busy = false;
   const show = async (which) => {
     if (busy || which === product) return;
@@ -525,8 +760,66 @@
   };
   for (const b of picks) b.addEventListener('click', () => show(b.dataset.product));
   show('basic');
-  mountCalc(document.getElementById('calc')).catch(say('calc'));
-  mountBench(document.getElementById('shock-bench'), { base: './bench/' }).catch(say('shock-bench'));
+  // version 6 has its own viewer, loaded when its section comes near; the buttons pick the accumulator
+  const v6Host = document.getElementById('viewer-v6'), v6Picks = [...document.querySelectorAll('.pick button[data-acc]')];
+  let v6Acc = null, v6Busy = false;
+  const showV6 = async (which) => {
+    if (v6Busy || which === v6Acc) return;
+    v6Busy = true;
+    v6Acc = which;
+    for (const b of v6Picks) b.setAttribute('aria-pressed', String(b.dataset.acc === which));
+    for (const n of document.querySelectorAll('[data-acc-for]')) n.hidden = n.dataset.accFor !== which;
+    await mountViewer(v6Host, undefined, which === 'piston' ? '-v6-piston' : '-v6').catch(say('viewer-v6'));
+    v6Busy = false;
+  };
+  for (const b of v6Picks) b.addEventListener('click', () => showV6(b.dataset.acc));
+  new IntersectionObserver((entries, watch) => {
+    if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); showV6('ball'); }
+  }, { rootMargin: '800px' }).observe(v6Host);
+  // the two tools are built the first time their fold is opened
+  const once = (id, build) => document.getElementById(id).addEventListener('toggle', (e) => { if (e.target.open) build(); }, { once: true });
+  once('calc-fold', () => mountCalc(document.getElementById('calc')).catch(say('calc')));
+  once('bench-fold', () => mountBench(document.getElementById('shock-bench'), { base: './bench/' }).catch(say('shock-bench')));
+
+  // a link to something inside a fold opens the folds round it first
+  const tocBox = document.getElementById('toc-box'), narrow = matchMedia('(max-width: 62rem)');
+  const openTo = (id) => {
+    const n = id && document.getElementById(id);
+    if (!n) return null;
+    for (let d = n.closest('details.fold'); d; d = d.parentElement.closest('details.fold')) d.open = true;
+    return n;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    openTo(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (narrow.matches && a.closest('.toc')) tocBox.open = false;
+  });
+  const arrive = () => { const n = openTo(decodeURIComponent(location.hash.slice(1))); if (n) n.scrollIntoView(); };
+  addEventListener('hashchange', arrive);
+  if (location.hash) arrive();
+  narrow.addEventListener('change', () => { tocBox.open = !narrow.matches; });
+
+  // the sidebar marks the section being read
+  const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const now = document.getElementById('toc-now');
+  const mark = (id) => {
+    for (const [k, a] of links) a.toggleAttribute('aria-current', k === id);
+    now.textContent = links.has(id) ? ': ' + links.get(id).textContent : '';
+  };
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  for (const id of links.keys()) seen.observe(document.getElementById(id));
+
+  // one button opens or closes every fold (the two tools stay as they are)
+  const all = document.getElementById('fold-all');
+  all.addEventListener('click', () => {
+    const open = all.getAttribute('aria-pressed') !== 'true';
+    for (const d of document.querySelectorAll('details.fold:not(.tool)')) d.open = open;
+    all.setAttribute('aria-pressed', String(open));
+    all.textContent = open ? 'Close every section' : 'Open every section';
+  });
 </script>
 </body>
 </html>

@@ -1,0 +1,2392 @@
+{
+ "units": "mm",
+ "frame": "Z up, strut axis at X = Y = 0, Z = 0 at the bottom of the lower pin's nut",
+ "travel": {
+  "bump": 108.53021848270868,
+  "droop": 106.46978151729132,
+  "spring_top": 326.8302184827087,
+  "spring_length": 286.5302184827087
+ },
+ "spring": {
+  "od": 152.0,
+  "wire": 15.2,
+  "bottom": 40.3,
+  "length": 286.5302184827087,
+  "free": 384.3,
+  "soft": 27.1,
+  "firm": 37.7,
+  "turns": [
+   0.75,
+   5.47,
+   2.12,
+   0.66
+  ],
+  "shut": 15.799999999999999,
+  "tight_travel": 25.0
+ },
+ "cushion": {
+  "top": 490.3302184827087,
+  "free": 10.0,
+  "squashed": 4.0,
+  "meets_at": 100.9
+ },
+ "gas": null,
+ "exploded_height": 1639.6,
+ "parts": [
+  {
+   "name": "rod",
+   "title": "Hollow chrome rod",
+   "what": "Gas pressure on the rod's 7.79 cm2 section pushes the corner up, 2.4 mm for every bar, and the oil the rod displaces is what squeezes the gas. The oil leaves through its bore.",
+   "source": "Buy: Fox 2.0 air shock shaft, 1.240 in OD, unwelded",
+   "finish": "Hard chrome, ground",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    356.33
+   ],
+   "size": [
+    31.5,
+    31.5,
+    268.0
+   ],
+   "explode": [
+    0,
+    0,
+    560.9
+   ]
+  },
+  {
+   "name": "piston stem",
+   "title": "Piston stem",
+   "what": "Plugs the bottom of the hollow rod and carries the piston. A 7.5 mm hole through it opens the rod's bore under the piston, so the oil for the accumulator leaves from the side the piston pushes on.",
+   "source": "Make: turned from 4140 steel, welded into the shaft",
+   "finish": "Machined steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    206.43
+   ],
+   "size": [
+    38.0,
+    38.0,
+    43.8
+   ],
+   "explode": [
+    0,
+    0,
+    538.9
+   ]
+  },
+  {
+   "name": "compression shim 1",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    215.48
+   ],
+   "size": [
+    40.6,
+    40.6,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    464.1
+   ]
+  },
+  {
+   "name": "compression shim 2",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    215.78
+   ],
+   "size": [
+    36.2,
+    36.2,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    469.1
+   ]
+  },
+  {
+   "name": "compression shim 3",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    216.08
+   ],
+   "size": [
+    34.3,
+    34.3,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    474.1
+   ]
+  },
+  {
+   "name": "compression shim 4",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    216.38
+   ],
+   "size": [
+    27.9,
+    27.9,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    479.1
+   ]
+  },
+  {
+   "name": "compression shim 5",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    216.68
+   ],
+   "size": [
+    24.1,
+    24.1,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    484.1
+   ]
+  },
+  {
+   "name": "compression shim 6",
+   "title": "Compression shim",
+   "what": "One leaf of the stack that bends open when the wheel moves up. Changing these leaves is how the compression damping is tuned.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    216.98
+   ],
+   "size": [
+    20.3,
+    20.3,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    489.1
+   ]
+  },
+  {
+   "name": "compression clamp washer",
+   "title": "Clamp washer",
+   "what": "Backs the smallest compression shim and sets where the stack bends.",
+   "source": "Buy: with the shim set",
+   "finish": "Ground steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    218.23
+   ],
+   "size": [
+    22.0,
+    22.0,
+    2.2
+   ],
+   "explode": [
+    0,
+    0,
+    494.1
+   ]
+  },
+  {
+   "name": "piston",
+   "title": "Damping piston with bleed jets",
+   "what": "Fox's 2.0 piston with two 0.070 in bleed holes. The jets let small quick movements pass without lifting the shims, which is what softens washboard, and they work at any ride height.",
+   "source": "Buy: Fox 222-07-001-A",
+   "finish": "Gold anodise",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    208.33
+   ],
+   "size": [
+    46.4,
+    46.4,
+    14.0
+   ],
+   "explode": [
+    0,
+    0,
+    448.1
+   ]
+  },
+  {
+   "name": "piston wear band",
+   "title": "Wear band",
+   "what": "Bronze-filled PTFE band the piston slides on.",
+   "source": "Buy: Fox 2.0 wear band",
+   "finish": "Bronze-filled PTFE",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    208.33
+   ],
+   "size": [
+    46.5,
+    46.5,
+    6.0
+   ],
+   "explode": [
+    0,
+    0,
+    422.1
+   ]
+  },
+  {
+   "name": "rebound shim 1",
+   "title": "Rebound shim",
+   "what": "One leaf of the stack that bends open when the wheel moves down.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    201.18
+   ],
+   "size": [
+    36.2,
+    36.2,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    421.1
+   ]
+  },
+  {
+   "name": "rebound shim 2",
+   "title": "Rebound shim",
+   "what": "One leaf of the stack that bends open when the wheel moves down.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    200.88
+   ],
+   "size": [
+    34.3,
+    34.3,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    416.1
+   ]
+  },
+  {
+   "name": "rebound shim 3",
+   "title": "Rebound shim",
+   "what": "One leaf of the stack that bends open when the wheel moves down.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    200.58
+   ],
+   "size": [
+    27.9,
+    27.9,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    411.1
+   ]
+  },
+  {
+   "name": "rebound shim 4",
+   "title": "Rebound shim",
+   "what": "One leaf of the stack that bends open when the wheel moves down.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    200.28
+   ],
+   "size": [
+    24.1,
+    24.1,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    406.1
+   ]
+  },
+  {
+   "name": "rebound shim 5",
+   "title": "Rebound shim",
+   "what": "One leaf of the stack that bends open when the wheel moves down.",
+   "source": "Buy: 0.504 in bore valve shims",
+   "finish": "Spring steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    199.98
+   ],
+   "size": [
+    20.3,
+    20.3,
+    0.3
+   ],
+   "explode": [
+    0,
+    0,
+    401.1
+   ]
+  },
+  {
+   "name": "rebound clamp washer",
+   "title": "Clamp washer",
+   "what": "Backs the smallest rebound shim.",
+   "source": "Buy: with the shim set",
+   "finish": "Ground steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    198.58
+   ],
+   "size": [
+    22.0,
+    22.0,
+    2.5
+   ],
+   "explode": [
+    0,
+    0,
+    391.1
+   ]
+  },
+  {
+   "name": "piston nut",
+   "title": "Piston nut",
+   "what": "Clamps the shim stacks and the piston against the stem's shoulder.",
+   "source": "Buy: M12 nyloc",
+   "finish": "Clear zinc plate",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    191.93
+   ],
+   "size": [
+    20.8,
+    18.0,
+    10.8
+   ],
+   "explode": [
+    0,
+    0,
+    375.1
+   ]
+  },
+  {
+   "name": "bottom-out cushion",
+   "title": "Bottom-out cushion",
+   "what": "Cellular urethane bump rubber for the last of the stroke, on top of the gas spring's own rise.",
+   "source": "Buy: 1-1/4 in shaft bump rubber",
+   "finish": "Cellular urethane",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    485.33
+   ],
+   "size": [
+    43.1,
+    43.1,
+    10.0
+   ],
+   "explode": [
+    0,
+    0,
+    817.9
+   ]
+  },
+  {
+   "name": "top stem",
+   "title": "Top stem",
+   "what": "Steel stem that screws into the top of the hollow rod and passes up through the turret. It is drilled through, and its tip is cut as a 37 degree flare (JIC -6), so the steel hose end seals on it metal to metal. Its M16 thread only clamps the mount.",
+   "source": "Make: turned from 4140 steel",
+   "finish": "Machined steel",
+   "group": "rod",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    528.73
+   ],
+   "size": [
+    44.0,
+    44.0,
+    100.8
+   ],
+   "explode": [
+    0,
+    0,
+    845.9
+   ]
+  },
+  {
+   "name": "body tube",
+   "title": "Body tube",
+   "what": "Steel tube, 2.250 x 0.250 in DOM bored to 1.834 in. There are no grooves in it: the wall is 5.3 mm, 3.6 mm under the end threads.",
+   "source": "Make: DOM tube bored, honed and threaded",
+   "finish": "Zinc-plated steel",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    215.3
+   ],
+   "size": [
+    57.2,
+    57.1,
+    303.0
+   ],
+   "explode": [
+    0,
+    0,
+    178.8
+   ]
+  },
+  {
+   "name": "end cap o-ring",
+   "title": "End cap O-ring",
+   "what": "Static seal at the bottom of the body.",
+   "source": "Buy: standard O-ring",
+   "finish": "Nitrile rubber",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    64.8
+   ],
+   "size": [
+    54.0,
+    54.0,
+    2.0
+   ],
+   "explode": [
+    0,
+    0,
+    167.8
+   ]
+  },
+  {
+   "name": "seal head",
+   "title": "Seal head",
+   "what": "35 mm long, screwed into the top of the body. It carries the wear ring, the buffer seal, the rod seal and the wiper, with the top-out bumper under it.",
+   "source": "Make: turned",
+   "finish": "Machined aluminium",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    360.3
+   ],
+   "size": [
+    57.2,
+    57.2,
+    35.0
+   ],
+   "explode": [
+    0,
+    0,
+    775.7
+   ]
+  },
+  {
+   "name": "seal head o-ring",
+   "title": "Seal head O-ring",
+   "what": "Static seal at the top of the body.",
+   "source": "Buy: standard O-ring",
+   "finish": "Nitrile rubber",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    347.05
+   ],
+   "size": [
+    46.6,
+    46.6,
+    2.3
+   ],
+   "explode": [
+    0,
+    0,
+    761.3
+   ]
+  },
+  {
+   "name": "rod wear ring",
+   "title": "Rod wear ring",
+   "what": "Nylon band that guides the rod in the seal head.",
+   "source": "Buy: CRC 612-150-050-SC",
+   "finish": "Nylon",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    350.15
+   ],
+   "size": [
+    38.0,
+    38.0,
+    12.5
+   ],
+   "explode": [
+    0,
+    0,
+    825.6
+   ]
+  },
+  {
+   "name": "buffer seal",
+   "title": "Buffer seal",
+   "what": "The first of two PTFE seals on the rod. It takes the pressure spikes, so the rod seal behind it holds a steadier pressure.",
+   "source": "Buy: CRC KR-12502",
+   "finish": "Bronze-filled PTFE",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    361.11
+   ],
+   "size": [
+    36.3,
+    36.3,
+    4.0
+   ],
+   "explode": [
+    0,
+    0,
+    857.8
+   ]
+  },
+  {
+   "name": "buffer seal energiser",
+   "title": "Seal O-ring",
+   "what": "The rubber ring behind the buffer seal.",
+   "source": "Buy: comes with the CRC KR-12502 seal",
+   "finish": "Nitrile rubber",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    361.11
+   ],
+   "size": [
+    42.4,
+    42.4,
+    3.0
+   ],
+   "explode": [
+    0,
+    0,
+    838.4
+   ]
+  },
+  {
+   "name": "rod seal",
+   "title": "Rod seal",
+   "what": "Bronze-filled PTFE seal sold as a rod seal for a 1-1/4 in rod and rated 5,000 psi. It holds the charge. The drag of the two seals is assumed at 90 N and has to be measured on the shaft in hand.",
+   "source": "Buy: McMaster-Carr 1396N3",
+   "finish": "Bronze-filled PTFE",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    368.33
+   ],
+   "size": [
+    36.3,
+    36.3,
+    4.0
+   ],
+   "explode": [
+    0,
+    0,
+    889.6
+   ]
+  },
+  {
+   "name": "rod seal energiser",
+   "title": "Seal O-ring",
+   "what": "The nitrile O-ring under the rod seal.",
+   "source": "Buy: comes with McMaster-Carr 1396N3",
+   "finish": "Nitrile rubber",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    368.33
+   ],
+   "size": [
+    42.4,
+    42.4,
+    3.0
+   ],
+   "explode": [
+    0,
+    0,
+    870.1
+   ]
+  },
+  {
+   "name": "rod wiper",
+   "title": "Rod wiper",
+   "what": "Keeps grit off the seals.",
+   "source": "Buy: CRC ST-125-XL",
+   "finish": "Polyurethane",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    376.25
+   ],
+   "size": [
+    41.1,
+    41.1,
+    6.3
+   ],
+   "explode": [
+    0,
+    0,
+    902.9
+   ]
+  },
+  {
+   "name": "top-out bumper",
+   "title": "Top-out bumper",
+   "what": "A 12 mm urethane ring under the seal head that cushions the piston at full droop. A limit strap is meant to go tight before the strut gets here.",
+   "source": "Make or buy: urethane ring",
+   "finish": "Polyurethane",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    336.8
+   ],
+   "size": [
+    42.1,
+    42.1,
+    12.0
+   ],
+   "explode": [
+    0,
+    0,
+    748.4
+   ]
+  },
+  {
+   "name": "top-out washer",
+   "title": "Top-out washer",
+   "what": "Steel washer that spreads the bumper's load.",
+   "source": "Make: steel washer",
+   "finish": "Clear zinc plate",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    329.79
+   ],
+   "size": [
+    42.6,
+    42.6,
+    2.0
+   ],
+   "explode": [
+    0,
+    0,
+    738.4
+   ]
+  },
+  {
+   "name": "end cap",
+   "title": "End cap and lower pin",
+   "what": "One steel part. It closes the bottom of the body, and its stem is the pin through the axle bracket.",
+   "source": "Make: turned from 4140 steel",
+   "finish": "Black oxide",
+   "group": "body",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    36.9
+   ],
+   "size": [
+    57.2,
+    57.2,
+    73.8
+   ],
+   "explode": [
+    0,
+    0,
+    141.8
+   ]
+  },
+  {
+   "name": "lower cup washer 1",
+   "title": "Cup washer",
+   "what": "Holds a bush on the lower pin.",
+   "source": "Buy: Defender shock washer kit",
+   "finish": "Yellow zinc passivate",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    57.55
+   ],
+   "size": [
+    42.0,
+    42.0,
+    4.5
+   ],
+   "explode": [
+    0,
+    0,
+    72.0
+   ]
+  },
+  {
+   "name": "lower bush 1",
+   "title": "Lower bush",
+   "what": "Polyurethane bush at the axle bracket.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Polyurethane",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    49.8
+   ],
+   "size": [
+    38.0,
+    38.0,
+    15.0
+   ],
+   "explode": [
+    0,
+    0,
+    54.0
+   ]
+  },
+  {
+   "name": "lower isolation washer",
+   "title": "Isolation washer",
+   "what": "Keeps the pin off the bracket's hole.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Nylon",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    38.8
+   ],
+   "size": [
+    42.0,
+    42.0,
+    7.0
+   ],
+   "explode": [
+    0,
+    0,
+    44.0
+   ]
+  },
+  {
+   "name": "lower bush 2",
+   "title": "Lower bush",
+   "what": "Polyurethane bush at the axle bracket.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Polyurethane",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    27.8
+   ],
+   "size": [
+    38.0,
+    38.0,
+    15.0
+   ],
+   "explode": [
+    0,
+    0,
+    28.0
+   ]
+  },
+  {
+   "name": "lower cup washer 2",
+   "title": "Cup washer",
+   "what": "Holds a bush on the lower pin.",
+   "source": "Buy: Defender shock washer kit",
+   "finish": "Yellow zinc passivate",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    20.05
+   ],
+   "size": [
+    42.0,
+    42.0,
+    4.5
+   ],
+   "explode": [
+    0,
+    0,
+    16.0
+   ]
+  },
+  {
+   "name": "lower nut",
+   "title": "Lower nut",
+   "what": "Nyloc nut on the lower pin.",
+   "source": "Buy: standard nut",
+   "finish": "Clear zinc plate",
+   "group": "mount",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    10.4
+   ],
+   "size": [
+    27.7,
+    24.0,
+    14.8
+   ],
+   "explode": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "name": "upper cup washer 1",
+   "title": "Cup washer",
+   "what": "Holds a bush on the top stem.",
+   "source": "Buy: Defender shock washer kit",
+   "finish": "Yellow zinc passivate",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    500.58
+   ],
+   "size": [
+    42.0,
+    42.0,
+    4.5
+   ],
+   "explode": [
+    0,
+    0,
+    942.7
+   ]
+  },
+  {
+   "name": "upper bush 1",
+   "title": "Upper bush",
+   "what": "Polyurethane bush at the turret.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Polyurethane",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    508.33
+   ],
+   "size": [
+    38.0,
+    38.0,
+    15.0
+   ],
+   "explode": [
+    0,
+    0,
+    954.7
+   ]
+  },
+  {
+   "name": "upper isolation washer",
+   "title": "Isolation washer",
+   "what": "Keeps the stem off the turret's hole.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Nylon",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    519.33
+   ],
+   "size": [
+    42.0,
+    42.0,
+    7.0
+   ],
+   "explode": [
+    0,
+    0,
+    970.7
+   ]
+  },
+  {
+   "name": "upper bush 2",
+   "title": "Upper bush",
+   "what": "Polyurethane bush at the turret.",
+   "source": "Buy: Defender shock bush kit",
+   "finish": "Polyurethane",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    530.33
+   ],
+   "size": [
+    38.0,
+    38.0,
+    15.0
+   ],
+   "explode": [
+    0,
+    0,
+    980.7
+   ]
+  },
+  {
+   "name": "upper cup washer 2",
+   "title": "Cup washer",
+   "what": "Holds a bush on the top stem.",
+   "source": "Buy: Defender shock washer kit",
+   "finish": "Yellow zinc passivate",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    538.08
+   ],
+   "size": [
+    42.0,
+    42.0,
+    4.5
+   ],
+   "explode": [
+    0,
+    0,
+    998.7
+   ]
+  },
+  {
+   "name": "upper nut",
+   "title": "Upper nut",
+   "what": "Clamps the top bushes.",
+   "source": "Buy: standard nut",
+   "finish": "Clear zinc plate",
+   "group": "mount",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    547.73
+   ],
+   "size": [
+    27.7,
+    24.0,
+    14.8
+   ],
+   "explode": [
+    0,
+    0,
+    1008.7
+   ]
+  },
+  {
+   "name": "stem hose end",
+   "title": "Hose end, strut side",
+   "what": "Steel JIC -6 swivel elbow crimped on the hose. It seals on the top stem's flare.",
+   "source": "Buy: part of the hose assembly",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    17.04,
+    3.19,
+    588.28
+   ],
+   "size": [
+    55.9,
+    26.7,
+    43.7
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "hose",
+   "title": "Hydraulic hose",
+   "what": "3/8 in two-wire hose, SAE 100R16, rated 4,800 psi. It carries oil, not gas. It leaves each crimp straight and bends at 117 mm radius; the hose's minimum is 64.",
+   "source": "Buy: 3/8 in R16 hose assembly with JIC -6 swivel ends",
+   "finish": "Synthetic rubber cover",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    113.14,
+    14.87,
+    586.63
+   ],
+   "size": [
+    153.2,
+    37.1,
+    42.4
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block hose end",
+   "title": "Hose end, block side",
+   "what": "Steel JIC -6 swivel crimped on the hose.",
+   "source": "Buy: part of the hose assembly",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    203.42,
+    26.05,
+    574.13
+   ],
+   "size": [
+    44.2,
+    25.7,
+    22.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block elbow",
+   "title": "Block elbow",
+   "what": "Steel 90 degree adapter from the block's port to the hose's JIC -6 cone.",
+   "source": "Buy: steel JIC to O-ring boss elbow",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    231.17,
+    31.56,
+    561.43
+   ],
+   "size": [
+    43.4,
+    23.7,
+    44.6
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "valve block",
+   "title": "Valve block",
+   "what": "A flat aluminium slab, 122 x 66 x 44 mm, held to a panel by two M6 screws. All three Sun cartridges screw into one face, and four drillings join them.",
+   "source": "Make: milled from aluminium bar, cavities to Sun's drawings",
+   "finish": "Milled aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    245.16,
+    13.56,
+    489.13
+   ],
+   "size": [
+    44.0,
+    66.0,
+    122.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "needle cartridge",
+   "title": "Needle valve",
+   "what": "Sets how hard the strut resists a big hit. Oil going to the accumulator passes the needle; oil coming back lifts its check.",
+   "source": "Buy: Sun NCCB-LCN",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    240.16,
+    -15.89,
+    526.13
+   ],
+   "size": [
+    22.2,
+    62.1,
+    25.6
+   ],
+   "explode": [
+    0,
+    -70,
+    1013.4
+   ]
+  },
+  {
+   "name": "needle knob",
+   "title": "Needle valve knob",
+   "what": "Turn it to set the needle.",
+   "source": "Part of the needle valve",
+   "finish": "Plastic",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    240.16,
+    -64.94,
+    526.13
+   ],
+   "size": [
+    31.7,
+    36.0,
+    31.7
+   ],
+   "explode": [
+    0,
+    -70,
+    1013.4
+   ]
+  },
+  {
+   "name": "relief cartridge",
+   "title": "Relief valve",
+   "what": "Opens when the pressure across the valves reaches 80 bar and lets the oil round the needle, so a sharp hit cannot drive the strut past its design pressure of 150 bar.",
+   "source": "Buy: Sun RDDA-LAN",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    240.16,
+    -19.87,
+    492.13
+   ],
+   "size": [
+    22.2,
+    79.5,
+    25.6
+   ],
+   "explode": [
+    0,
+    -70,
+    1013.4
+   ]
+  },
+  {
+   "name": "relief adjuster",
+   "title": "Relief valve adjuster",
+   "what": "Sets the opening pressure. It is set on a bench before fitting.",
+   "source": "Part of the relief valve",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    240.16,
+    -69.14,
+    492.13
+   ],
+   "size": [
+    14.3,
+    19.0,
+    16.5
+   ],
+   "explode": [
+    0,
+    -70,
+    1013.4
+   ]
+  },
+  {
+   "name": "orifice check cartridge",
+   "title": "Fixed orifice with check",
+   "what": "A 3 mm hole that always stays open beside the needle, so closing the knob cannot lock the strut solid. Its check gives returning oil a second way back.",
+   "source": "Buy: Sun CNCC-XFN with a 0.118 in orifice",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    240.16,
+    -10.14,
+    458.13
+   ],
+   "size": [
+    22.2,
+    50.6,
+    25.6
+   ],
+   "explode": [
+    0,
+    -70,
+    1013.4
+   ]
+  },
+  {
+   "name": "block plug 1",
+   "title": "Drilling plug",
+   "what": "Closes the end of one of the block's four drillings.",
+   "source": "Buy: hollow hex plug",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    263.97,
+    -1.18,
+    526.13
+   ],
+   "size": [
+    5.6,
+    14.2,
+    14.2
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block plug 2",
+   "title": "Drilling plug",
+   "what": "Closes the end of one of the block's four drillings.",
+   "source": "Buy: hollow hex plug",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    263.97,
+    1.18,
+    492.13
+   ],
+   "size": [
+    5.6,
+    14.2,
+    14.2
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block plug 3",
+   "title": "Drilling plug",
+   "what": "Closes the end of one of the block's four drillings.",
+   "source": "Buy: hollow hex plug",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    263.97,
+    -1.18,
+    458.13
+   ],
+   "size": [
+    5.6,
+    14.2,
+    14.2
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block plug 4",
+   "title": "Drilling plug",
+   "what": "Closes the end of one of the block's four drillings.",
+   "source": "Buy: hollow hex plug",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    256.46,
+    0.0,
+    546.94
+   ],
+   "size": [
+    14.2,
+    14.2,
+    5.6
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block screw 1",
+   "title": "Block screw",
+   "what": "One of two that hold the block to the panel.",
+   "source": "Buy: M6 x 60",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    233.66,
+    20.06,
+    509.13
+   ],
+   "size": [
+    66.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    60,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block spacer 1",
+   "title": "Block spacer",
+   "what": "Stands the block 12 mm off the panel, so its lower port lines up with the accumulator's hose.",
+   "source": "Make or buy: 12 mm spacer",
+   "finish": "Zinc-plated steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    217.08,
+    20.05,
+    509.13
+   ],
+   "size": [
+    12.2,
+    12.0,
+    12.0
+   ],
+   "explode": [
+    -8,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block screw 2",
+   "title": "Block screw",
+   "what": "One of two that hold the block to the panel.",
+   "source": "Buy: M6 x 60",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    233.66,
+    20.06,
+    475.13
+   ],
+   "size": [
+    66.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    60,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "block spacer 2",
+   "title": "Block spacer",
+   "what": "Stands the block 12 mm off the panel, so its lower port lines up with the accumulator's hose.",
+   "source": "Make or buy: 12 mm spacer",
+   "finish": "Zinc-plated steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    217.08,
+    20.05,
+    475.13
+   ],
+   "size": [
+    12.2,
+    12.0,
+    12.0
+   ],
+   "explode": [
+    -8,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator port adapter",
+   "title": "Accumulator port adapter",
+   "what": "Steel adapter from the block's lower port to the second hose's JIC -8 cone.",
+   "source": "Buy: steel SAE-8 to JIC -8 adapter",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    423.63
+   ],
+   "size": [
+    25.6,
+    22.2,
+    31.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator hose end 1",
+   "title": "Hose end",
+   "what": "Steel JIC -8 swivel crimped on the accumulator's hose.",
+   "source": "Buy: part of the hose assembly",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    399.14
+   ],
+   "size": [
+    27.4,
+    26.0,
+    46.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator hose",
+   "title": "Accumulator hose",
+   "what": "1/2 in two-wire hose from the block to the accumulator. It is downstream of the valves, so it only ever sees the gas pressure.",
+   "source": "Buy: 1/2 in R16 hose assembly with JIC -8 swivel ends",
+   "finish": "Synthetic rubber cover",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    350.14
+   ],
+   "size": [
+    20.6,
+    20.6,
+    64.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator hose end 2",
+   "title": "Hose end",
+   "what": "Steel JIC -8 swivel crimped on the accumulator's hose.",
+   "source": "Buy: part of the hose assembly",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    301.15
+   ],
+   "size": [
+    27.4,
+    26.0,
+    46.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator tube",
+   "title": "Accumulator tube",
+   "what": "Honed steel cylinder tube, 2.000 in bore and 60 mm outside. It is sized for the strut's 150 bar design pressure; in normal use it sees 11 to 29 bar.",
+   "source": "Make: CRC HT-2375X2000 cut to length, two ring grooves",
+   "finish": "Zinc-plated steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    155.98
+   ],
+   "size": [
+    60.3,
+    60.3,
+    251.5
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator gas plug",
+   "title": "Gas end plug",
+   "what": "Closes the gas end and carries the charging valve. Pressure pushes it onto its retaining ring.",
+   "source": "Make: turned steel",
+   "finish": "Machined steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    48.8
+   ],
+   "size": [
+    50.7,
+    50.7,
+    18.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator gas plug o-ring",
+   "title": "Plug O-ring",
+   "what": "Static seal on the gas end plug.",
+   "source": "Buy: AS568-224 nitrile O-ring",
+   "finish": "Nitrile rubber",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    51.4
+   ],
+   "size": [
+    50.8,
+    50.8,
+    2.8
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator oil plug",
+   "title": "Oil end plug",
+   "what": "Closes the oil end. The hose adapter screws into it.",
+   "source": "Make: turned steel",
+   "finish": "Machined steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    263.15
+   ],
+   "size": [
+    50.7,
+    50.7,
+    18.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator oil plug o-ring",
+   "title": "Plug O-ring",
+   "what": "Static seal on the oil end plug.",
+   "source": "Buy: AS568-224 nitrile O-ring",
+   "finish": "Nitrile rubber",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    260.55
+   ],
+   "size": [
+    50.8,
+    50.8,
+    2.8
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator piston",
+   "title": "Floating piston",
+   "what": "Keeps the nitrogen and the oil apart, and slides as the rod pushes oil in and out: 83 mm over the wheel's whole travel.",
+   "source": "Make: turned 6061",
+   "finish": "Machined aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    177.23
+   ],
+   "size": [
+    50.5,
+    50.5,
+    32.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ],
+   "slide": -0.3845
+  },
+  {
+   "name": "accumulator piston o-ring",
+   "title": "Piston O-ring",
+   "what": "The one sliding seal between the oil and the nitrogen.",
+   "source": "Buy: AS568-224 nitrile O-ring",
+   "finish": "Nitrile rubber",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    168.63
+   ],
+   "size": [
+    50.8,
+    50.8,
+    3.1
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ],
+   "slide": -0.3845
+  },
+  {
+   "name": "accumulator piston band",
+   "title": "Piston wear band",
+   "what": "PTFE band the piston slides on.",
+   "source": "Buy: PTFE wear-ring strip, 3/8 x 1/8 in",
+   "finish": "Bronze-filled PTFE",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    181.85
+   ],
+   "size": [
+    50.8,
+    50.8,
+    9.5
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ],
+   "slide": -0.3845
+  },
+  {
+   "name": "accumulator retaining ring 1",
+   "title": "Retaining ring",
+   "what": "Internal ring in a groove that holds an end plug.",
+   "source": "Buy: Rotor Clip HO-200",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    -0.08,
+    39.01
+   ],
+   "size": [
+    53.9,
+    53.7,
+    1.6
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator retaining ring 2",
+   "title": "Retaining ring",
+   "what": "Internal ring in a groove that holds an end plug.",
+   "source": "Buy: Rotor Clip HO-200",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    -0.08,
+    272.94
+   ],
+   "size": [
+    53.9,
+    53.7,
+    1.6
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator gas valve",
+   "title": "Gas valve",
+   "what": "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.",
+   "source": "Buy: AN6287-1",
+   "finish": "Stainless steel",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    26.65
+   ],
+   "size": [
+    22.0,
+    19.0,
+    45.3
+   ],
+   "explode": [
+    0,
+    0,
+    983.4
+   ]
+  },
+  {
+   "name": "accumulator gas valve cap",
+   "title": "Gas valve cap",
+   "what": "Screws over the gas valve to keep dirt out.",
+   "source": "Part of the gas valve",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    7.5
+   ],
+   "size": [
+    11.0,
+    11.0,
+    11.0
+   ],
+   "explode": [
+    0,
+    0,
+    958.4
+   ]
+  },
+  {
+   "name": "accumulator oil port adapter",
+   "title": "Oil port adapter",
+   "what": "Steel adapter from the oil end plug to the hose's JIC -8 cone.",
+   "source": "Buy: steel SAE-8 to JIC -8 adapter",
+   "finish": "Clear zinc plate",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    249.16,
+    0.0,
+    276.65
+   ],
+   "size": [
+    25.6,
+    22.2,
+    31.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp base 1",
+   "title": "Clamp base",
+   "what": "Half of a split clamp, fixed to the panel.",
+   "source": "Make, or a reservoir clamp kit",
+   "finish": "Machined aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    229.83,
+    0.0,
+    82.22
+   ],
+   "size": [
+    37.7,
+    95.3,
+    22.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp cap 1",
+   "title": "Clamp cap",
+   "what": "The other half of the split clamp.",
+   "source": "Make, or a reservoir clamp kit",
+   "finish": "Machined aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    268.49,
+    0.0,
+    82.22
+   ],
+   "size": [
+    37.7,
+    95.3,
+    22.0
+   ],
+   "explode": [
+    50,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp screw 1.1",
+   "title": "Clamp screw",
+   "what": "Closes the split clamp.",
+   "source": "Buy: socket screw",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    238.83,
+    -39.66,
+    82.22
+   ],
+   "size": [
+    96.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    80,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp screw 1.2",
+   "title": "Clamp screw",
+   "what": "Closes the split clamp.",
+   "source": "Buy: socket screw",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    238.83,
+    39.66,
+    82.22
+   ],
+   "size": [
+    96.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    80,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp base 2",
+   "title": "Clamp base",
+   "what": "Half of a split clamp, fixed to the panel.",
+   "source": "Make, or a reservoir clamp kit",
+   "finish": "Machined aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    229.83,
+    0.0,
+    229.73
+   ],
+   "size": [
+    37.7,
+    95.3,
+    22.0
+   ],
+   "explode": [
+    0,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp cap 2",
+   "title": "Clamp cap",
+   "what": "The other half of the split clamp.",
+   "source": "Make, or a reservoir clamp kit",
+   "finish": "Machined aluminium",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    268.49,
+    0.0,
+    229.73
+   ],
+   "size": [
+    37.7,
+    95.3,
+    22.0
+   ],
+   "explode": [
+    50,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp screw 2.1",
+   "title": "Clamp screw",
+   "what": "Closes the split clamp.",
+   "source": "Buy: socket screw",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    238.83,
+    -39.66,
+    229.73
+   ],
+   "size": [
+    96.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    80,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "accumulator clamp screw 2.2",
+   "title": "Clamp screw",
+   "what": "Closes the split clamp.",
+   "source": "Buy: socket screw",
+   "finish": "Black oxide",
+   "group": "gas",
+   "moves": false,
+   "centre": [
+    238.83,
+    39.66,
+    229.73
+   ],
+   "size": [
+    96.0,
+    10.2,
+    10.2
+   ],
+   "explode": [
+    80,
+    0,
+    1013.4
+   ]
+  },
+  {
+   "name": "front turret",
+   "title": "Front shock turret",
+   "what": "Terrafirma tubular turret, 2 in lowered: the top of the strut hangs from it.",
+   "source": "On the car: Terrafirma TF503",
+   "finish": "Yellow zinc passivate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    435.31
+   ],
+   "size": [
+    150.0,
+    150.0,
+    195.0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "turret securing ring",
+   "title": "Turret securing ring",
+   "what": "Ring with four studs that clamps the turret to the chassis spring seat.",
+   "source": "On the car",
+   "finish": "Clear zinc plate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    340.23
+   ],
+   "size": [
+    150.0,
+    150.0,
+    26.8
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "chassis spring seat",
+   "title": "Chassis spring seat",
+   "what": "Stand-in for the chassis: the top of the coil sits here.",
+   "source": "On the car",
+   "finish": "Chassis black",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.0,
+    0.0,
+    335.33
+   ],
+   "size": [
+    170.0,
+    169.9,
+    5.0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "coil spring",
+   "title": "Coil spring",
+   "what": "The car's own coil. It goes on carrying the car; the gas adds about 36 mm of lift at 15 bar.",
+   "source": "On the car",
+   "finish": "Black powder coat",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.01,
+    -0.0,
+    183.57
+   ],
+   "size": [
+    152.0,
+    152.0,
+    286.5
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "axle shock bracket",
+   "title": "Axle bracket",
+   "what": "Stand-in for the bracket on the axle that takes the lower pin.",
+   "source": "On the car",
+   "finish": "Chassis black",
+   "group": "car",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    37.8
+   ],
+   "size": [
+    70.0,
+    70.0,
+    5.0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "axle spring seat",
+   "title": "Axle spring seat",
+   "what": "Stand-in for the seat on the axle.",
+   "source": "On the car",
+   "finish": "Chassis black",
+   "group": "car",
+   "moves": true,
+   "centre": [
+    0.0,
+    0.0,
+    37.3
+   ],
+   "size": [
+    168.0,
+    167.9,
+    6.0
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "turret nut 1",
+   "title": "Turret nut",
+   "what": "One of four.",
+   "source": "On the car",
+   "finish": "Clear zinc plate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    66.0,
+    0.0,
+    346.23
+   ],
+   "size": [
+    15.0,
+    13.0,
+    6.8
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "turret nut 2",
+   "title": "Turret nut",
+   "what": "One of four.",
+   "source": "On the car",
+   "finish": "Clear zinc plate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.0,
+    66.0,
+    346.23
+   ],
+   "size": [
+    15.0,
+    13.0,
+    6.8
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "turret nut 3",
+   "title": "Turret nut",
+   "what": "One of four.",
+   "source": "On the car",
+   "finish": "Clear zinc plate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    -66.0,
+    0.0,
+    346.23
+   ],
+   "size": [
+    15.0,
+    13.0,
+    6.8
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "turret nut 4",
+   "title": "Turret nut",
+   "what": "One of four.",
+   "source": "On the car",
+   "finish": "Clear zinc plate",
+   "group": "car",
+   "moves": false,
+   "centre": [
+    0.0,
+    -66.0,
+    346.23
+   ],
+   "size": [
+    15.0,
+    13.0,
+    6.8
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

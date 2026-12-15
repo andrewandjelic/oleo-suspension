@@ -14,7 +14,12 @@ SHOTS = {"hero front": "hero", "strut front": "strut", "top mount": "top-mount",
          "accumulator": "accumulator", "cutaway": "cutaway", "cutaway piston": "cutaway-piston",
          "cutaway seal head": "cutaway-seal-head", "cutaway accumulator": "cutaway-accumulator", "exploded": "exploded",
          "exploded piston": "exploded-piston", "flat lay": "flat-lay", "gas in rod top": "gas-in-rod"}
-WIDTHS = {"exploded": (800, 1600, 3200), "pro-exploded": (800, 1600, 3200)}
+WIDTHS = {"exploded": (800, 1600, 3200), "pro-exploded": (800, 1600, 3200), "v6-exploded": (800, 1600, 3200)}
+# version 6's shots, from "renders v6" and, for the piston accumulator, "renders v6 piston accumulator"
+V6_SHOTS = {"hero front": "v6-hero", "cutaway": "v6-cutaway", "exploded": "v6-exploded", "valve block": "v6-valve-block",
+            "cutaway block": "v6-cutaway-block", "exploded block": "v6-exploded-block", "cutaway seal head": "v6-cutaway-seal-head",
+            "cutaway piston": "v6-cutaway-piston", "top mount": "v6-top-mount", "accumulator": "v6-accumulator"}
+V6P_SHOTS = {"cutaway accumulator": "v6p-cutaway-accumulator"}
 # the Pro's own shots, from "renders v5" (blender/photo_scene.py -- --version v5)
 PRO_SHOTS = {"hero front": "pro-hero", "strut front": "pro-strut", "valve block": "pro-valve-block", "cutaway block": "pro-cutaway-block",
              "exploded block": "pro-exploded-block", "cutaway": "pro-cutaway", "exploded": "pro-exploded"}
@@ -23,7 +28,8 @@ PRO_SHOTS = {"hero front": "pro-hero", "strut front": "pro-strut", "valve block"
 def main():
     out = ROOT / "web" / "img"
     out.mkdir(parents=True, exist_ok=True)
-    for folder, shot, name in [("renders", k, v) for k, v in SHOTS.items()] + [("renders v5", k, v) for k, v in PRO_SHOTS.items()]:
+    for folder, shot, name in [("renders", k, v) for k, v in SHOTS.items()] + [("renders v5", k, v) for k, v in PRO_SHOTS.items()] + \
+            [("renders v6", k, v) for k, v in V6_SHOTS.items()] + [("renders v6 piston accumulator", k, v) for k, v in V6P_SHOTS.items()]:
         src = ROOT / folder / f"{shot}.png"
         if not src.exists():
             print("missing", folder, src.name)
