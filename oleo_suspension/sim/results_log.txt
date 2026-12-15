@@ -1,0 +1,321 @@
+
+===== ablation
+  154 runs in 147 s
+
+rms_g: each effect on its own, on top of the bench's physics
+ stock
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                    0.067       0.098       0.013       0.201       0.147       0.428       0.680
+  + seal that sticks, grows with pressure          0.067       0.098       0.011       0.201       0.147       0.428       0.680
+  + rubber bushes                                  0.064       0.102       0.009       0.204       0.151       0.440       0.684
+  everything                                       0.064       0.102       0.009       0.204       0.151       0.440       0.684
+ Basic
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                    0.055       0.080       0.015       0.274       0.147       0.352       0.571
+  + relief valve beside the needle                 0.055       0.080       0.015       0.274       0.147       0.352       0.571
+  + oil and hose give                              0.056       0.081       0.015       0.274       0.149       0.358       0.574
+  + oil's inertia in the line                      0.054       0.074       0.015       0.269       0.139       0.340       0.564
+  + voids allowed, real gas                        0.055       0.081       0.015       0.281       0.148       0.354       0.577
+  + seal that sticks, grows with pressure          0.056       0.081       0.012       0.273       0.148       0.351       0.570
+  + rubber bushes                                  0.055       0.082       0.011       0.277       0.150       0.361       0.578
+  + leak past the ball                             0.055       0.080       0.015       0.274       0.147       0.352       0.571
+  everything                                       0.054       0.077       0.010       0.279       0.145       0.354       0.578
+ Pro
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                    0.054       0.081       0.015       0.243       0.182       0.336       0.487
+  + relief valve beside the needle                 0.054       0.081       0.015       0.243       0.173       0.343       0.519
+  + oil and hose give                              0.055       0.081       0.015       0.243       0.185       0.346       0.493
+  + oil's inertia in the line                      0.052       0.072       0.015       0.239       0.180       0.326       0.481
+  + voids allowed, real gas                        0.054       0.081       0.015       0.247       0.182       0.338       0.494
+  + seal that sticks, grows with pressure          0.055       0.082       0.013       0.243       0.183       0.335       0.484
+  + rubber bushes                                  0.054       0.083       0.011       0.246       0.185       0.346       0.492
+  + leak past the ball                             0.054       0.080       0.015       0.246       0.178       0.338       0.496
+  everything                                       0.052       0.075       0.010       0.251       0.170       0.353       0.538
+
+peak_g: each effect on its own, on top of the bench's physics
+ stock
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                     0.15        0.21        0.04        0.67        0.91        4.52        3.45
+  + seal that sticks, grows with pressure           0.15        0.21        0.04        0.67        0.91        4.52        3.45
+  + rubber bushes                                   0.15        0.23        0.05        0.68        0.93        4.62        3.48
+  everything                                        0.15        0.23        0.05        0.68        0.93        4.62        3.48
+ Basic
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                     0.12        0.16        0.05        0.82        0.90        2.32        2.01
+  + relief valve beside the needle                  0.12        0.16        0.05        0.82        0.90        2.32        2.01
+  + oil and hose give                               0.12        0.16        0.05        0.82        0.95        2.37        2.01
+  + oil's inertia in the line                       0.12        0.14        0.05        0.81        0.84        2.12        1.97
+  + voids allowed, real gas                         0.12        0.16        0.05        0.84        0.90        2.32        2.04
+  + seal that sticks, grows with pressure           0.12        0.16        0.05        0.82        0.90        2.29        2.01
+  + rubber bushes                                   0.12        0.16        0.05        0.83        0.93        2.41        2.05
+  + leak past the ball                              0.12        0.16        0.05        0.82        0.90        2.32        2.01
+  everything                                        0.12        0.15        0.05        0.82        0.92        2.16        2.03
+ Pro
+                                             washboard-5 washboard-3 chatter-50-   road-hump     pothole  speed-bump    drop-off
+  bench physics                                     0.12        0.26        0.05        0.85        1.28        2.42        1.54
+  + relief valve beside the needle                  0.12        0.26        0.05        0.85        1.17        2.63        1.83
+  + oil and hose give                               0.12        0.23        0.05        0.85        1.30        2.64        1.60
+  + oil's inertia in the line                       0.12        0.28        0.05        0.84        1.84        2.13        1.51
+  + voids allowed, real gas                         0.12        0.26        0.05        0.87        1.28        2.42        1.57
+  + seal that sticks, grows with pressure           0.12        0.26        0.05        0.85        1.29        2.40        1.51
+  + rubber bushes                                   0.12        0.23        0.05        0.86        1.30        2.54        1.58
+  + leak past the ball                              0.12        0.23        0.05        0.85        1.26        2.41        1.60
+  everything                                        0.12        0.18        0.05        0.85        1.25        2.68        1.92
+
+===== settings
+  126 runs in 49 s
+
+basic 3.0
+  drop-off           rms 0.475  jolt  2.05 g  peak  156 bar  min under piston  12.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  10.2 droop 119.3 mm
+  pothole            rms 0.247  jolt  2.16 g  peak  142 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  11.6 droop  37.8 mm
+  rock-step          rms 0.324  jolt  1.13 g  peak   64 bar  min under piston  18.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  52.3 droop  74.1 mm
+  whoops             rms 0.315  jolt  0.67 g  peak   40 bar  min under piston  19.5 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  44.9 droop  58.0 mm
+  speed-bump         rms 0.423  jolt  4.23 g  peak  230 bar  min under piston   4.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  38.4 droop  66.5 mm
+  washboard-20-35    rms 0.441  jolt  0.98 g  peak   79 bar  min under piston  18.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   9.8 droop  36.9 mm
+  washboard-50-35    rms 0.074  jolt  0.16 g  peak   32 bar  min under piston  22.8 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   1.6 droop   2.1 mm
+
+basic 4.0
+  drop-off           rms 0.456  jolt  1.56 g  peak  121 bar  min under piston  12.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  53.2 droop 119.3 mm
+  pothole            rms 0.177  jolt  1.40 g  peak   98 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  20.3 droop  37.8 mm
+  rock-step          rms 0.344  jolt  1.38 g  peak   50 bar  min under piston  17.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  57.3 droop  74.2 mm
+  whoops             rms 0.332  jolt  0.76 g  peak   42 bar  min under piston  19.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.2 droop  59.6 mm
+  speed-bump         rms 0.354  jolt  3.03 g  peak  161 bar  min under piston   3.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  51.8 droop  64.6 mm
+  washboard-20-35    rms 0.347  jolt  0.75 g  peak   60 bar  min under piston  18.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  16.3 droop  24.5 mm
+  washboard-50-35    rms 0.059  jolt  0.12 g  peak   31 bar  min under piston  23.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   3.5 droop   2.1 mm
+
+basic 5.0
+  drop-off           rms 0.578  jolt  2.03 g  peak   89 bar  min under piston  12.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  61.8 droop 119.3 mm
+  pothole            rms 0.145  jolt  0.92 g  peak   69 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  32.5 droop  37.8 mm
+  rock-step          rms 0.367  jolt  1.57 g  peak   52 bar  min under piston  17.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  59.0 droop  75.7 mm
+  whoops             rms 0.342  jolt  0.86 g  peak   43 bar  min under piston  19.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  51.9 droop  60.2 mm
+  speed-bump         rms 0.354  jolt  2.16 g  peak  111 bar  min under piston   1.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  62.8 droop  64.5 mm
+  washboard-20-35    rms 0.277  jolt  0.54 g  peak   47 bar  min under piston  18.5 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  25.0 droop  17.4 mm
+  washboard-50-35    rms 0.054  jolt  0.12 g  peak   31 bar  min under piston  24.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.2 droop   2.1 mm
+
+basic 6.0
+  drop-off           rms 0.675  jolt  2.93 g  peak   65 bar  min under piston  12.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  65.9 droop 119.3 mm
+  pothole            rms 0.140  jolt  0.79 g  peak   51 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  40.7 droop  37.8 mm
+  rock-step          rms 0.382  jolt  1.68 g  peak   54 bar  min under piston  16.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  59.8 droop  76.6 mm
+  whoops             rms 0.346  jolt  0.92 g  peak   43 bar  min under piston  19.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  52.7 droop  60.4 mm
+  speed-bump         rms 0.400  jolt  3.46 g  peak   80 bar  min under piston   0.1 bar  void A   0.1 cc for   11 ms  void B   0.0 cc for    0 ms  bump  68.5 droop  65.0 mm
+  washboard-20-35    rms 0.256  jolt  0.47 g  peak   44 bar  min under piston  17.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  29.9 droop  16.5 mm
+  washboard-50-35    rms 0.053  jolt  0.12 g  peak   31 bar  min under piston  24.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 2.5 30
+  drop-off           rms 0.586  jolt  2.22 g  peak   75 bar  min under piston  11.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  62.6 droop 116.0 mm
+  pothole            rms 0.161  jolt  1.07 g  peak   85 bar  min under piston  12.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  29.6 droop  37.4 mm
+  rock-step          rms 0.326  jolt  1.23 g  peak   64 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  51.8 droop  71.8 mm
+  whoops             rms 0.306  jolt  0.65 g  peak   38 bar  min under piston  18.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  42.6 droop  53.6 mm
+  speed-bump         rms 0.361  jolt  3.11 g  peak   95 bar  min under piston   0.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  65.1 droop  64.8 mm
+  washboard-20-35    rms 0.421  jolt  0.94 g  peak   74 bar  min under piston  16.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  13.7 droop  28.3 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 2.5 50
+  drop-off           rms 0.508  jolt  1.68 g  peak   93 bar  min under piston  11.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  58.7 droop 116.0 mm
+  pothole            rms 0.186  jolt  1.45 g  peak  105 bar  min under piston  12.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  21.2 droop  37.4 mm
+  rock-step          rms 0.329  jolt  1.19 g  peak   68 bar  min under piston  16.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.8 droop  72.4 mm
+  whoops             rms 0.306  jolt  0.65 g  peak   38 bar  min under piston  18.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  42.6 droop  53.6 mm
+  speed-bump         rms 0.343  jolt  2.60 g  peak  115 bar  min under piston   1.5 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  60.4 droop  64.6 mm
+  washboard-20-35    rms 0.492  jolt  1.19 g  peak   87 bar  min under piston  16.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  11.8 droop  35.0 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 2.5 80
+  drop-off           rms 0.454  jolt  1.58 g  peak  120 bar  min under piston  11.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  45.3 droop 116.0 mm
+  pothole            rms 0.222  jolt  1.92 g  peak  130 bar  min under piston  12.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  11.2 droop  37.4 mm
+  rock-step          rms 0.329  jolt  1.19 g  peak   68 bar  min under piston  16.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.8 droop  72.4 mm
+  whoops             rms 0.306  jolt  0.65 g  peak   38 bar  min under piston  18.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  42.6 droop  53.6 mm
+  speed-bump         rms 0.345  jolt  2.54 g  peak  146 bar  min under piston   2.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  53.5 droop  64.7 mm
+  washboard-20-35    rms 0.531  jolt  1.42 g  peak  100 bar  min under piston  16.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  11.8 droop  37.4 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 3.0 30
+  drop-off           rms 0.598  jolt  2.32 g  peak   71 bar  min under piston  12.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  63.2 droop 117.3 mm
+  pothole            rms 0.158  jolt  1.04 g  peak   83 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  30.5 droop  37.7 mm
+  rock-step          rms 0.331  jolt  1.16 g  peak   59 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  54.7 droop  72.1 mm
+  whoops             rms 0.315  jolt  0.66 g  peak   40 bar  min under piston  18.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  46.3 droop  55.2 mm
+  speed-bump         rms 0.368  jolt  3.22 g  peak   93 bar  min under piston   2.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  65.6 droop  66.2 mm
+  washboard-20-35    rms 0.399  jolt  0.88 g  peak   70 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  15.8 droop  26.7 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 3.0 50
+  drop-off           rms 0.521  jolt  1.79 g  peak   88 bar  min under piston  12.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  60.2 droop 117.3 mm
+  pothole            rms 0.179  jolt  1.35 g  peak  100 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  22.5 droop  37.7 mm
+  rock-step          rms 0.331  jolt  1.16 g  peak   59 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  54.7 droop  72.1 mm
+  whoops             rms 0.315  jolt  0.66 g  peak   40 bar  min under piston  18.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  46.3 droop  55.2 mm
+  speed-bump         rms 0.347  jolt  2.68 g  peak  112 bar  min under piston   3.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  61.3 droop  65.8 mm
+  washboard-20-35    rms 0.457  jolt  1.13 g  peak   82 bar  min under piston  16.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  14.0 droop  31.9 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 3.0 80
+  drop-off           rms 0.452  jolt  1.53 g  peak  113 bar  min under piston  12.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  51.0 droop 117.3 mm
+  pothole            rms 0.209  jolt  1.80 g  peak  122 bar  min under piston  13.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  14.0 droop  37.7 mm
+  rock-step          rms 0.331  jolt  1.16 g  peak   59 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  54.7 droop  72.1 mm
+  whoops             rms 0.315  jolt  0.66 g  peak   40 bar  min under piston  18.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  46.3 droop  55.2 mm
+  speed-bump         rms 0.344  jolt  2.54 g  peak  141 bar  min under piston   4.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  55.1 droop  65.5 mm
+  washboard-20-35    rms 0.481  jolt  1.23 g  peak   88 bar  min under piston  16.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  14.0 droop  33.3 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.4 droop   2.1 mm
+
+pro 3.5 30
+  drop-off           rms 0.612  jolt  2.38 g  peak   66 bar  min under piston  12.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  63.5 droop 118.6 mm
+  pothole            rms 0.153  jolt  0.98 g  peak   79 bar  min under piston  14.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  31.6 droop  38.0 mm
+  rock-step          rms 0.340  jolt  1.32 g  peak   52 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  56.7 droop  73.0 mm
+  whoops             rms 0.324  jolt  0.71 g  peak   41 bar  min under piston  18.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  48.8 droop  56.4 mm
+  speed-bump         rms 0.376  jolt  3.33 g  peak   89 bar  min under piston   3.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  66.2 droop  67.5 mm
+  washboard-20-35    rms 0.376  jolt  0.83 g  peak   66 bar  min under piston  17.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  18.7 droop  24.9 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 3.5 50
+  drop-off           rms 0.538  jolt  1.92 g  peak   83 bar  min under piston  12.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  61.1 droop 118.6 mm
+  pothole            rms 0.170  jolt  1.25 g  peak   93 bar  min under piston  14.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  24.5 droop  38.0 mm
+  rock-step          rms 0.340  jolt  1.32 g  peak   52 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  56.7 droop  73.0 mm
+  whoops             rms 0.324  jolt  0.71 g  peak   41 bar  min under piston  18.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  48.8 droop  56.4 mm
+  speed-bump         rms 0.353  jolt  2.68 g  peak  109 bar  min under piston   4.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  62.3 droop  67.0 mm
+  washboard-20-35    rms 0.411  jolt  1.03 g  peak   75 bar  min under piston  17.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  16.3 droop  27.9 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 3.5 80
+  drop-off           rms 0.463  jolt  1.44 g  peak  107 bar  min under piston  12.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  55.0 droop 118.6 mm
+  pothole            rms 0.191  jolt  1.67 g  peak  114 bar  min under piston  14.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  18.5 droop  38.0 mm
+  rock-step          rms 0.340  jolt  1.32 g  peak   52 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  56.7 droop  73.0 mm
+  whoops             rms 0.324  jolt  0.71 g  peak   41 bar  min under piston  18.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  48.8 droop  56.4 mm
+  speed-bump         rms 0.346  jolt  2.47 g  peak  136 bar  min under piston   5.5 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  56.8 droop  66.5 mm
+  washboard-20-35    rms 0.411  jolt  1.03 g  peak   75 bar  min under piston  17.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  16.3 droop  27.9 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 3.9 30
+  drop-off           rms 0.624  jolt  2.41 g  peak   64 bar  min under piston  13.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  63.6 droop 119.6 mm
+  pothole            rms 0.150  jolt  0.96 g  peak   75 bar  min under piston  14.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  32.6 droop  38.2 mm
+  rock-step          rms 0.349  jolt  1.41 g  peak   50 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  57.7 droop  74.3 mm
+  whoops             rms 0.330  jolt  0.76 g  peak   42 bar  min under piston  19.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.0 droop  57.1 mm
+  speed-bump         rms 0.383  jolt  3.40 g  peak   87 bar  min under piston   5.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  66.8 droop  68.6 mm
+  washboard-20-35    rms 0.346  jolt  0.77 g  peak   62 bar  min under piston  18.4 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  21.0 droop  22.6 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 3.9 50
+  drop-off           rms 0.555  jolt  1.97 g  peak   79 bar  min under piston  13.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  61.4 droop 119.6 mm
+  pothole            rms 0.163  jolt  1.17 g  peak   88 bar  min under piston  14.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  26.5 droop  38.2 mm
+  rock-step          rms 0.349  jolt  1.41 g  peak   50 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  57.7 droop  74.3 mm
+  whoops             rms 0.330  jolt  0.76 g  peak   42 bar  min under piston  19.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.0 droop  57.1 mm
+  speed-bump         rms 0.358  jolt  2.69 g  peak  105 bar  min under piston   5.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  63.2 droop  68.0 mm
+  washboard-20-35    rms 0.357  jolt  0.87 g  peak   66 bar  min under piston  18.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  20.0 droop  23.7 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro 3.9 80
+  drop-off           rms 0.486  jolt  1.35 g  peak  104 bar  min under piston  13.2 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  57.1 droop 119.6 mm
+  pothole            rms 0.177  jolt  1.52 g  peak  103 bar  min under piston  14.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  22.4 droop  38.2 mm
+  rock-step          rms 0.349  jolt  1.41 g  peak   50 bar  min under piston  16.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  57.7 droop  74.3 mm
+  whoops             rms 0.330  jolt  0.76 g  peak   42 bar  min under piston  19.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.0 droop  57.1 mm
+  speed-bump         rms 0.348  jolt  2.40 g  peak  130 bar  min under piston   6.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  58.4 droop  67.4 mm
+  washboard-20-35    rms 0.357  jolt  0.87 g  peak   66 bar  min under piston  18.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  20.0 droop  23.7 mm
+  washboard-50-35    rms 0.052  jolt  0.12 g  peak   31 bar  min under piston  24.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm
+
+pro no ball
+  drop-off           rms 0.514  jolt  1.79 g  peak   82 bar  min under piston  12.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  60.3 droop 117.9 mm
+  pothole            rms 0.174  jolt  1.12 g  peak   86 bar  min under piston  13.9 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  20.6 droop  37.4 mm
+  rock-step          rms 0.329  jolt  1.21 g  peak   56 bar  min under piston  16.8 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  55.6 droop  71.7 mm
+  whoops             rms 0.320  jolt  0.67 g  peak   40 bar  min under piston  18.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  48.1 droop  55.8 mm
+  speed-bump         rms 0.339  jolt  2.49 g  peak  104 bar  min under piston   4.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  60.5 droop  66.7 mm
+  washboard-20-35    rms 0.400  jolt  0.87 g  peak   68 bar  min under piston  18.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  13.4 droop  29.8 mm
+  washboard-50-35    rms 0.074  jolt  0.15 g  peak   30 bar  min under piston  23.3 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   4.0 droop   2.0 mm
+
+basic no grooves
+  drop-off           rms 0.565  jolt  2.04 g  peak   92 bar  min under piston  14.7 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  61.9 droop 113.7 mm
+  pothole            rms 0.153  jolt  0.89 g  peak   61 bar  min under piston  16.6 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  32.8 droop  32.4 mm
+  rock-step          rms 0.344  jolt  1.58 g  peak   48 bar  min under piston  18.8 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  59.2 droop  67.2 mm
+  whoops             rms 0.323  jolt  0.78 g  peak   42 bar  min under piston  20.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  50.6 droop  50.1 mm
+  speed-bump         rms 0.350  jolt  2.12 g  peak  110 bar  min under piston   7.1 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  62.6 droop  59.6 mm
+  washboard-20-35    rms 0.346  jolt  0.58 g  peak   45 bar  min under piston  21.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump  29.3 droop  11.8 mm
+  washboard-50-35    rms 0.084  jolt  0.18 g  peak   35 bar  min under piston  24.0 bar  void A   0.0 cc for    0 ms  void B   0.0 cc for    0 ms  bump   6.2 droop   1.8 mm
+
+===== friction
+  180 runs in 55 s
+
+body rms g on the small-bump roads
+                                           chatter-50-35   chatter-80-35    ripple-80-35  washboard-50-3  washboard-50-2     cattle-grid
+stock   as listed                                 0.0095          0.0100          0.0198          0.0641          0.0459          0.0120
+Fox 2.0 as listed                                 0.0119          0.0126          0.0281          0.0861          0.0637          0.0145
+Basic   30 N x1.0                                 0.0093          0.0137          0.0150          0.0499          0.0370          0.0120
+Basic   30 N x1.15                                0.0093          0.0137          0.0151          0.0499          0.0369          0.0121
+Basic   30 N x1.6                                 0.0092          0.0137          0.0152          0.0499          0.0369          0.0123
+Basic   60 N x1.0                                 0.0101          0.0137          0.0198          0.0545          0.0415          0.0129
+Basic   60 N x1.15                                0.0102          0.0138          0.0199          0.0545          0.0415          0.0129
+Basic   60 N x1.6                                 0.0106          0.0141          0.0200          0.0545          0.0415          0.0133
+Basic   120 N x1.0                                0.0138          0.0174          0.0290          0.0634          0.0503          0.0164
+Basic   120 N x1.15                               0.0141          0.0180          0.0291          0.0634          0.0503          0.0168
+Basic   120 N x1.6                                0.0150          0.0192          0.0294          0.0634          0.0503          0.0177
+Basic   200 N x1.0                                0.0187          0.0221          0.0398          0.0748          0.0612          0.0231
+Basic   200 N x1.15                               0.0192          0.0225          0.0399          0.0748          0.0612          0.0241
+Basic   200 N x1.6                                0.0201          0.0240          0.0402          0.0748          0.0612          0.0263
+Basic   60 N, no rise with pressure               0.0102          0.0138          0.0198          0.0542          0.0413          0.0129
+Basic   60 N, 3 N per bar                         0.0102          0.0138          0.0200          0.0549          0.0418          0.0130
+Pro     30 N x1.0                                 0.0093          0.0136          0.0155          0.0472          0.0360          0.0122
+Pro     30 N x1.15                                0.0093          0.0136          0.0155          0.0472          0.0360          0.0123
+Pro     30 N x1.6                                 0.0092          0.0136          0.0157          0.0472          0.0360          0.0124
+Pro     60 N x1.0                                 0.0102          0.0136          0.0203          0.0519          0.0407          0.0130
+Pro     60 N x1.15                                0.0103          0.0137          0.0204          0.0519          0.0407          0.0131
+Pro     60 N x1.6                                 0.0107          0.0141          0.0205          0.0520          0.0407          0.0135
+Pro     120 N x1.0                                0.0138          0.0173          0.0295          0.0612          0.0497          0.0167
+Pro     120 N x1.15                               0.0142          0.0179          0.0296          0.0612          0.0497          0.0171
+Pro     120 N x1.6                                0.0150          0.0191          0.0299          0.0612          0.0497          0.0182
+Pro     200 N x1.0                                0.0188          0.0219          0.0404          0.0729          0.0608          0.0232
+Pro     200 N x1.15                               0.0193          0.0224          0.0405          0.0729          0.0608          0.0243
+Pro     200 N x1.6                                0.0202          0.0238          0.0408          0.0729          0.0608          0.0266
+Pro     60 N, no rise with pressure               0.0103          0.0137          0.0203          0.0517          0.0405          0.0131
+Pro     60 N, 3 N per bar                         0.0103          0.0137          0.0205          0.0523          0.0410          0.0131
+
+===== montecarlo
+  5400 runs in 1255 s
+
+washboard-50-35
+  Basic  smoother than stock in  61 % of draws; shake / stock 0.64 .. 0.95 .. 1.41;  softer jolt in  68 %, jolt / stock 0.64 .. 0.91 .. 1.34;  peak 32 (95 %: 35, max 37) bar;  void in 0 %
+         moved most by: strut_midFactor (+0.62), strut_dampScale (+0.45), stock_dampScale (-0.43), strut_frictionN (+0.29)
+  Pro    smoother than stock in  68 % of draws; shake / stock 0.61 .. 0.91 .. 1.37;  softer jolt in  68 %, jolt / stock 0.63 .. 0.91 .. 1.33;  peak 32 (95 %: 35, max 37) bar;  void in 0 %
+         moved most by: strut_midFactor (+0.63), strut_dampScale (+0.46), stock_dampScale (-0.41), strut_frictionN (+0.30)
+  Pro smoother than Basic in 100 %, softer jolt in 57 %
+
+washboard-30-26
+  Basic  smoother than stock in  78 % of draws; shake / stock 0.57 .. 0.85 .. 1.27;  softer jolt in  85 %, jolt / stock 0.51 .. 0.75 .. 1.14;  peak 33 (95 %: 37, max 39) bar;  void in 0 %
+         moved most by: strut_midFactor (+0.66), strut_dampScale (+0.49), stock_dampScale (-0.39), strut_frictionN (+0.27)
+  Pro    smoother than stock in  78 % of draws; shake / stock 0.55 .. 0.83 .. 1.26;  softer jolt in  82 %, jolt / stock 0.61 .. 0.82 .. 1.17;  peak 34 (95 %: 38, max 40) bar;  void in 0 %
+         moved most by: strut_midFactor (+0.66), strut_dampScale (+0.50), stock_dampScale (-0.38), strut_frictionN (+0.27)
+  Pro smoother than Basic in 99 %, softer jolt in 3 %
+
+chatter-50-35
+  Basic  smoother than stock in  19 % of draws; shake / stock 0.84 .. 1.22 .. 1.83;  softer jolt in   4 %, jolt / stock 1.01 .. 1.32 .. 1.91;  peak 28 (95 %: 30, max 31) bar;  void in 0 %
+         moved most by: strut_frictionN (+0.60), stock_frictionN (-0.48), k_oil (-0.31), line_inertance (+0.25)
+  Pro    smoother than stock in  19 % of draws; shake / stock 0.85 .. 1.22 .. 1.79;  softer jolt in   4 %, jolt / stock 1.01 .. 1.32 .. 1.95;  peak 28 (95 %: 30, max 32) bar;  void in 0 %
+         moved most by: strut_frictionN (+0.62), stock_frictionN (-0.48), k_oil (-0.29), line_inertance (+0.23)
+  Pro smoother than Basic in 28 %, softer jolt in 67 %
+
+road-hump
+  Basic  smoother than stock in   0 % of draws; shake / stock 1.21 .. 1.32 .. 1.47;  softer jolt in   0 %, jolt / stock 1.14 .. 1.21 .. 1.29;  peak 42 (95 %: 47, max 48) bar;  void in 0 %
+         moved most by: strut_dampScale (-0.75), strut_midFactor (-0.49), strut_gasVolumeRideCc (-0.24), line_inertance (-0.20)
+  Pro    smoother than stock in   0 % of draws; shake / stock 1.16 .. 1.22 .. 1.29;  softer jolt in   0 %, jolt / stock 1.17 .. 1.25 .. 1.31;  peak 42 (95 %: 45, max 46) bar;  void in 0 %
+         moved most by: strut_midFactor (-0.51), strut_dampScale (-0.46), stock_dampScale (+0.44), strut_gasVolumeRideCc (-0.34)
+  Pro smoother than Basic in 100 %, softer jolt in 0 %
+
+pothole
+  Basic  smoother than stock in  79 % of draws; shake / stock 0.91 .. 0.97 .. 1.04;  softer jolt in  69 %, jolt / stock 0.91 .. 0.97 .. 1.05;  peak 66 (95 %: 72, max 75) bar;  void in 0 %
+         moved most by: strut_dampScale (+0.53), stock_dampScale (-0.48), strut_midFactor (+0.42), line_inertance (-0.38)
+  Pro    smoother than stock in   0 % of draws; shake / stock 1.07 .. 1.13 .. 1.20;  softer jolt in   0 %, jolt / stock 1.23 .. 1.37 .. 1.53;  peak 91 (95 %: 99, max 103) bar;  void in 0 %
+         moved most by: stock_dampScale (-0.65), ball_leak_mm2 (-0.41), strut_midFactor (+0.37), strut_dampScale (+0.29)
+  Pro smoother than Basic in 0 %, softer jolt in 0 %
+
+drop-off
+  Basic  smoother than stock in 100 % of draws; shake / stock 0.79 .. 0.85 .. 0.90;  softer jolt in 100 %, jolt / stock 0.55 .. 0.59 .. 0.66;  peak 90 (95 %: 91, max 92) bar;  void in 0 %
+         moved most by: stock_dampScale (+0.94), strut_dampScale (+0.27), k_oil (-0.20), line_inertance (-0.19)
+  Pro    smoother than stock in 100 % of draws; shake / stock 0.73 .. 0.79 .. 0.86;  softer jolt in 100 %, jolt / stock 0.52 .. 0.55 .. 0.58;  peak 84 (95 %: 92, max 96) bar;  void in 0 %
+         moved most by: stock_dampScale (+0.76), strut_dampScale (+0.62), ball_leak_mm2 (+0.24), k_oil (-0.22)
+  Pro smoother than Basic in 100 %, softer jolt in 88 %
+
+===== traces
+  Pro    drop-off           rms 0.538 jolt 1.92
+  Basic  drop-off           rms 0.578 jolt 2.03
+  Pro    pothole            rms 0.170 jolt 1.25
+  Basic  pothole            rms 0.145 jolt 0.92
+  Pro    speed-bump         rms 0.353 jolt 2.68
+  Basic  speed-bump         rms 0.354 jolt 2.16
+  Pro    washboard-50-35    rms 0.052 jolt 0.12
+  Basic  washboard-50-35    rms 0.054 jolt 0.12
+  stock  washboard-50-35    rms 0.064 jolt 0.15
+  stock  drop-off           rms 0.684 jolt 3.48

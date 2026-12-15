@@ -29,7 +29,8 @@ def main():
     out = ROOT / "web" / "img"
     out.mkdir(parents=True, exist_ok=True)
     for folder, shot, name in [("renders", k, v) for k, v in SHOTS.items()] + [("renders v5", k, v) for k, v in PRO_SHOTS.items()] + \
-            [("renders v6", k, v) for k, v in V6_SHOTS.items()] + [("renders v6 piston accumulator", k, v) for k, v in V6P_SHOTS.items()]:
+            [("renders v6", k, v) for k, v in V6_SHOTS.items()] + [("renders v6 piston accumulator", k, v) for k, v in V6P_SHOTS.items()] + \
+            [("renders v3", "hero front", "v3-hero")]:      # the timeline's picture of version 3
         src = ROOT / folder / f"{shot}.png"
         if not src.exists():
             print("missing", folder, src.name)

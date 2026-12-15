@@ -1,0 +1,487 @@
+{
+ "n": 300,
+ "ranges": {
+  "k_oil": [
+   600000000.0,
+   1600000000.0
+  ],
+  "hose_cc_per_bar": [
+   0.0008,
+   0.0035
+  ],
+  "line_inertance": [
+   4000000.0,
+   16000000.0
+  ],
+  "tau": [
+   0.5,
+   6.0
+  ],
+  "friction_per_bar": [
+   0.3,
+   3.0
+  ],
+  "stiction_ratio": [
+   1.0,
+   1.8
+  ],
+  "k_bush": [
+   600000.0,
+   3000000.0
+  ],
+  "c_bush": [
+   1000.0,
+   5000.0
+  ],
+  "ball_leak_mm2": [
+   0.3,
+   3.0
+  ],
+  "strut frictionN": [
+   30.0,
+   150.0
+  ],
+  "strut dampScale": [
+   0.7,
+   1.4
+  ],
+  "strut midFactor": [
+   0.4,
+   0.9
+  ],
+  "strut gasVolumeRideCc": [
+   175.0,
+   205.0
+  ],
+  "stock frictionN": [
+   20.0,
+   80.0
+  ],
+  "stock dampScale": [
+   0.8,
+   1.25
+  ]
+ },
+ "table": {
+  "washboard-50-35": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 0.6066666666666667,
+    "ratio_p5": 0.64099724406325,
+    "ratio_p50": 0.9528791697809449,
+    "ratio_p95": 1.4104990312443586,
+    "softer_jolt_than_stock": 0.6833333333333333,
+    "jolt_ratio_p50": 0.9124647612770693,
+    "jolt_ratio_p5": 0.6359640390975815,
+    "jolt_ratio_p95": 1.3449968637690881,
+    "peak_bar_p50": 31.907121691030312,
+    "peak_bar_p95": 35.144907844067966,
+    "peak_bar_max": 36.873173514597674,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_midFactor",
+      0.6177948643873821
+     ],
+     [
+      "strut_dampScale",
+      0.45150590562117354
+     ],
+     [
+      "stock_dampScale",
+      -0.4268251869465216
+     ],
+     [
+      "strut_frictionN",
+      0.2888752097245525
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 0.6766666666666666,
+    "ratio_p5": 0.6054966139793698,
+    "ratio_p50": 0.9122594238590713,
+    "ratio_p95": 1.3691550981012788,
+    "softer_jolt_than_stock": 0.6833333333333333,
+    "jolt_ratio_p50": 0.9075857349816079,
+    "jolt_ratio_p5": 0.6344731022539362,
+    "jolt_ratio_p95": 1.3283509254956463,
+    "peak_bar_p50": 32.084856655924405,
+    "peak_bar_p95": 35.187399724413055,
+    "peak_bar_max": 36.736396691603,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_midFactor",
+      0.6267127412526805
+     ],
+     [
+      "strut_dampScale",
+      0.46081356459516215
+     ],
+     [
+      "stock_dampScale",
+      -0.4102876698629984
+     ],
+     [
+      "strut_frictionN",
+      0.2985588728763653
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.5733333333333334,
+   "pro_smoother_than_basic": 1.0
+  },
+  "washboard-30-26": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 0.7766666666666666,
+    "ratio_p5": 0.5730555491343555,
+    "ratio_p50": 0.8493015555172947,
+    "ratio_p95": 1.2667099695259274,
+    "softer_jolt_than_stock": 0.8533333333333334,
+    "jolt_ratio_p50": 0.7528062446201575,
+    "jolt_ratio_p5": 0.5095472663670984,
+    "jolt_ratio_p95": 1.1412392378828249,
+    "peak_bar_p50": 33.093318910977615,
+    "peak_bar_p95": 37.15111956000676,
+    "peak_bar_max": 38.95207047255505,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_midFactor",
+      0.6619735774841942
+     ],
+     [
+      "strut_dampScale",
+      0.4925770286336515
+     ],
+     [
+      "stock_dampScale",
+      -0.39470883009811214
+     ],
+     [
+      "strut_frictionN",
+      0.26642073800820004
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 0.78,
+    "ratio_p5": 0.5545524791104125,
+    "ratio_p50": 0.8337771167937743,
+    "ratio_p95": 1.2608242784701684,
+    "softer_jolt_than_stock": 0.8166666666666667,
+    "jolt_ratio_p50": 0.8154578813535076,
+    "jolt_ratio_p5": 0.613147941209109,
+    "jolt_ratio_p95": 1.1715135353713126,
+    "peak_bar_p50": 33.93986665656259,
+    "peak_bar_p95": 38.020162410757834,
+    "peak_bar_max": 39.561825622107975,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_midFactor",
+      0.6624695829953665
+     ],
+     [
+      "strut_dampScale",
+      0.49878598651096123
+     ],
+     [
+      "stock_dampScale",
+      -0.38006244513827925
+     ],
+     [
+      "strut_frictionN",
+      0.2651931688129868
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.03,
+   "pro_smoother_than_basic": 0.9866666666666667
+  },
+  "chatter-50-35": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 0.19333333333333333,
+    "ratio_p5": 0.8400913247466452,
+    "ratio_p50": 1.2222585890365516,
+    "ratio_p95": 1.82909261459157,
+    "softer_jolt_than_stock": 0.043333333333333335,
+    "jolt_ratio_p50": 1.3208653127174674,
+    "jolt_ratio_p5": 1.0101975231160214,
+    "jolt_ratio_p95": 1.9076536290376769,
+    "peak_bar_p50": 28.056241161872542,
+    "peak_bar_p95": 29.685736593972287,
+    "peak_bar_max": 31.022615643427944,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_frictionN",
+      0.6028004755608395
+     ],
+     [
+      "stock_frictionN",
+      -0.4765901843353815
+     ],
+     [
+      "k_oil",
+      -0.3076816409071212
+     ],
+     [
+      "line_inertance",
+      0.25462060689563215
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 0.18666666666666668,
+    "ratio_p5": 0.8516493118815877,
+    "ratio_p50": 1.2224225915987543,
+    "ratio_p95": 1.7897870884410187,
+    "softer_jolt_than_stock": 0.04,
+    "jolt_ratio_p50": 1.315380880610474,
+    "jolt_ratio_p5": 1.014404298579996,
+    "jolt_ratio_p95": 1.9461009382211485,
+    "peak_bar_p50": 27.98547923504744,
+    "peak_bar_p95": 29.62470363536774,
+    "peak_bar_max": 32.08363477648346,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_frictionN",
+      0.6180397559972888
+     ],
+     [
+      "stock_frictionN",
+      -0.48031867020744673
+     ],
+     [
+      "k_oil",
+      -0.28969832998144424
+     ],
+     [
+      "line_inertance",
+      0.23015766841853796
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.6733333333333333,
+   "pro_smoother_than_basic": 0.28
+  },
+  "road-hump": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 0.0,
+    "ratio_p5": 1.2089159833612282,
+    "ratio_p50": 1.322134647390973,
+    "ratio_p95": 1.474439290073186,
+    "softer_jolt_than_stock": 0.0,
+    "jolt_ratio_p50": 1.2145667757618255,
+    "jolt_ratio_p5": 1.1417385693060598,
+    "jolt_ratio_p95": 1.2866713980438735,
+    "peak_bar_p50": 42.253709328517274,
+    "peak_bar_p95": 46.70620263454788,
+    "peak_bar_max": 47.645943535491334,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_dampScale",
+      -0.7525110279003099
+     ],
+     [
+      "strut_midFactor",
+      -0.4877783086478738
+     ],
+     [
+      "strut_gasVolumeRideCc",
+      -0.24166624073600818
+     ],
+     [
+      "line_inertance",
+      -0.19619506883409815
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 0.0,
+    "ratio_p5": 1.160181119905674,
+    "ratio_p50": 1.2192156093480628,
+    "ratio_p95": 1.2908619363475538,
+    "softer_jolt_than_stock": 0.0,
+    "jolt_ratio_p50": 1.2457556046158893,
+    "jolt_ratio_p5": 1.1690936096212763,
+    "jolt_ratio_p95": 1.314406201317067,
+    "peak_bar_p50": 41.79561827030739,
+    "peak_bar_p95": 45.02761841172035,
+    "peak_bar_max": 46.02630765132317,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_midFactor",
+      -0.5145483838709318
+     ],
+     [
+      "strut_dampScale",
+      -0.4637078189757664
+     ],
+     [
+      "stock_dampScale",
+      0.4399311103456705
+     ],
+     [
+      "strut_gasVolumeRideCc",
+      -0.3394655496172179
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.0,
+   "pro_smoother_than_basic": 1.0
+  },
+  "pothole": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 0.7933333333333333,
+    "ratio_p5": 0.9134531968398589,
+    "ratio_p50": 0.9694194672082516,
+    "ratio_p95": 1.041130805839998,
+    "softer_jolt_than_stock": 0.69,
+    "jolt_ratio_p50": 0.9723225905984072,
+    "jolt_ratio_p5": 0.9076684288271751,
+    "jolt_ratio_p95": 1.0522776521836557,
+    "peak_bar_p50": 66.3460448886959,
+    "peak_bar_p95": 71.54405519920688,
+    "peak_bar_max": 74.69641905333638,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "strut_dampScale",
+      0.5259045100501116
+     ],
+     [
+      "stock_dampScale",
+      -0.4788017644640496
+     ],
+     [
+      "strut_midFactor",
+      0.4163459593995488
+     ],
+     [
+      "line_inertance",
+      -0.38325848064978496
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 0.0,
+    "ratio_p5": 1.0737135075754844,
+    "ratio_p50": 1.130197930916749,
+    "ratio_p95": 1.1994581483440998,
+    "softer_jolt_than_stock": 0.0,
+    "jolt_ratio_p50": 1.3744592002748668,
+    "jolt_ratio_p5": 1.228435904589042,
+    "jolt_ratio_p95": 1.5306788457280522,
+    "peak_bar_p50": 91.31056284043677,
+    "peak_bar_p95": 99.26236162156222,
+    "peak_bar_max": 102.79395360906528,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "stock_dampScale",
+      -0.6493076589739887
+     ],
+     [
+      "ball_leak_mm2",
+      -0.41156723963599595
+     ],
+     [
+      "strut_midFactor",
+      0.36863965155168393
+     ],
+     [
+      "strut_dampScale",
+      0.2896085512061245
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.0,
+   "pro_smoother_than_basic": 0.0
+  },
+  "drop-off": {
+   "diy-oleo-tuned": {
+    "smoother_than_stock": 1.0,
+    "ratio_p5": 0.786200807633382,
+    "ratio_p50": 0.8463118642405631,
+    "ratio_p95": 0.8958366735716934,
+    "softer_jolt_than_stock": 1.0,
+    "jolt_ratio_p50": 0.5931625030814378,
+    "jolt_ratio_p5": 0.5542635412863788,
+    "jolt_ratio_p95": 0.655684380829433,
+    "peak_bar_p50": 89.62083501958283,
+    "peak_bar_p95": 91.14336931712496,
+    "peak_bar_max": 91.79831342163492,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "stock_dampScale",
+      0.9353352815031278
+     ],
+     [
+      "strut_dampScale",
+      0.2701030011444572
+     ],
+     [
+      "k_oil",
+      -0.19808086756519516
+     ],
+     [
+      "line_inertance",
+      -0.1886363181813131
+     ]
+    ]
+   },
+   "diy-oleo-pro": {
+    "smoother_than_stock": 1.0,
+    "ratio_p5": 0.7262854040020388,
+    "ratio_p50": 0.7906072571946596,
+    "ratio_p95": 0.8617224412886815,
+    "softer_jolt_than_stock": 1.0,
+    "jolt_ratio_p50": 0.5471609592162321,
+    "jolt_ratio_p5": 0.5188701102842093,
+    "jolt_ratio_p95": 0.5825274158650297,
+    "peak_bar_p50": 84.46555891514298,
+    "peak_bar_p95": 91.81896317699277,
+    "peak_bar_max": 95.52236523331511,
+    "void_share": 0.0,
+    "void_cc_p95": 0.0,
+    "drivers": [
+     [
+      "stock_dampScale",
+      0.763222258025089
+     ],
+     [
+      "strut_dampScale",
+      0.6189744330492561
+     ],
+     [
+      "ball_leak_mm2",
+      0.23863109590106554
+     ],
+     [
+      "k_oil",
+      -0.22181668685207614
+     ]
+    ]
+   },
+   "pro_softer_jolt_than_basic": 0.8833333333333333,
+   "pro_smoother_than_basic": 1.0
+  }
+ }
+}

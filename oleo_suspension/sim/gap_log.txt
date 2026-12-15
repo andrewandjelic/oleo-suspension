@@ -1,0 +1,362 @@
+
+===== ladder
+  132 runs in 154 s
+
+washboard-50-35   stock: shake 0.064 g  jolt  0.15 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump   6.2 droop   2.0 mm  settles 0.00 s
+ Basic   (page's bench: shake 0.055, jolt 0.12 g, peak 30 bar)
+   round one                                  shake 0.055 g  jolt  0.12 g  peak   31 bar  lowest: under piston  24.0, ring  23.5 bar  void   0.0 cc for    0 ms  bump   4.2 droop   2.1 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.031 g  jolt  0.07 g  peak   28 bar  lowest: under piston  23.9, ring  23.9 bar  void   0.0 cc for    0 ms  bump   2.0 droop   2.4 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.052 g  jolt  0.12 g  peak   29 bar  lowest: under piston  22.9, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.9 droop   2.1 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.087 g  jolt  0.19 g  peak   26 bar  lowest: under piston  16.4, ring  19.5 bar  void   0.0 cc for    0 ms  bump   6.5 droop   1.8 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.053 g  jolt  0.12 g  peak   24 bar  lowest: under piston  18.5, ring  19.2 bar  void   0.0 cc for    0 ms  bump   3.0 droop   2.1 mm  settles 0.00 s
+ Pro   (page's bench: shake 0.054, jolt 0.12 g, peak 30 bar)
+   round one                                  shake 0.052 g  jolt  0.12 g  peak   31 bar  lowest: under piston  24.7, ring  23.4 bar  void   0.0 cc for    0 ms  bump   4.5 droop   2.1 mm  settles 0.00 s
+   + the Pro's line                           shake 0.054 g  jolt  0.13 g  peak   31 bar  lowest: under piston  24.6, ring  23.8 bar  void   0.0 cc for    0 ms  bump   4.4 droop   2.0 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.030 g  jolt  0.07 g  peak   28 bar  lowest: under piston  24.3, ring  24.3 bar  void   0.0 cc for    0 ms  bump   2.0 droop   2.3 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.051 g  jolt  0.12 g  peak   28 bar  lowest: under piston  22.8, ring  24.3 bar  void   0.0 cc for    0 ms  bump   3.1 droop   2.1 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.087 g  jolt  0.19 g  peak   26 bar  lowest: under piston  16.3, ring  20.1 bar  void   0.0 cc for    0 ms  bump   6.7 droop   1.9 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.052 g  jolt  0.12 g  peak   24 bar  lowest: under piston  18.4, ring  19.7 bar  void   0.0 cc for    0 ms  bump   3.2 droop   2.1 mm  settles 0.00 s
+
+washboard-30-26   stock: shake 0.102 g  jolt  0.23 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  10.9 droop   3.8 mm  settles 0.01 s
+ Basic   (page's bench: shake 0.080, jolt 0.16 g, peak 31 bar)
+   round one                                  shake 0.077 g  jolt  0.15 g  peak   32 bar  lowest: under piston  24.8, ring  24.1 bar  void   0.0 cc for    0 ms  bump   7.4 droop   4.0 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.048 g  jolt  0.11 g  peak   29 bar  lowest: under piston  24.6, ring  24.6 bar  void   0.0 cc for    0 ms  bump   5.4 droop   4.9 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.079 g  jolt  0.16 g  peak   30 bar  lowest: under piston  21.6, ring  24.7 bar  void   0.0 cc for    0 ms  bump   6.0 droop   4.2 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.120 g  jolt  0.24 g  peak   26 bar  lowest: under piston  15.2, ring  20.2 bar  void   0.0 cc for    0 ms  bump  10.2 droop   3.3 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.079 g  jolt  0.16 g  peak   26 bar  lowest: under piston  17.1, ring  19.9 bar  void   0.0 cc for    0 ms  bump   6.2 droop   4.2 mm  settles 0.00 s
+ Pro   (page's bench: shake 0.081, jolt 0.26 g, peak 35 bar)
+   round one                                  shake 0.075 g  jolt  0.18 g  peak   33 bar  lowest: under piston  24.4, ring  24.1 bar  void   0.0 cc for    0 ms  bump   7.9 droop   4.0 mm  settles 0.00 s
+   + the Pro's line                           shake 0.080 g  jolt  0.17 g  peak   32 bar  lowest: under piston  24.4, ring  24.2 bar  void   0.0 cc for    0 ms  bump   7.7 droop   4.0 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.051 g  jolt  0.15 g  peak   30 bar  lowest: under piston  24.2, ring  24.2 bar  void   0.0 cc for    0 ms  bump   5.6 droop   4.8 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.082 g  jolt  0.17 g  peak   31 bar  lowest: under piston  21.3, ring  24.4 bar  void   0.0 cc for    0 ms  bump   6.4 droop   4.2 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.122 g  jolt  0.25 g  peak   26 bar  lowest: under piston  15.0, ring  20.1 bar  void   0.0 cc for    0 ms  bump  10.6 droop   3.3 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.081 g  jolt  0.17 g  peak   26 bar  lowest: under piston  16.7, ring  19.7 bar  void   0.0 cc for    0 ms  bump   6.6 droop   4.2 mm  settles 0.00 s
+
+washboard-20-35   stock: shake 0.321 g  jolt  0.65 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  42.4 droop  10.5 mm  settles 0.21 s
+ Basic   (page's bench: shake 0.293, jolt 0.55 g, peak 46 bar)
+   round one                                  shake 0.277 g  jolt  0.55 g  peak   47 bar  lowest: under piston  18.6, ring  22.8 bar  void   0.0 cc for    0 ms  bump  25.1 droop  17.4 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.281 g  jolt  0.53 g  peak   45 bar  lowest: under piston  18.1, ring  22.9 bar  void   0.0 cc for    0 ms  bump  21.6 droop  19.5 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.316 g  jolt  0.55 g  peak   47 bar  lowest: under piston   9.5, ring  20.0 bar  void   0.0 cc for    0 ms  bump  24.9 droop  15.6 mm  settles 0.10 s
+   as drawn, on the car's own coil            shake 0.341 g  jolt  0.61 g  peak   42 bar  lowest: under piston   2.7, ring  15.4 bar  void   0.0 cc for    0 ms  bump  28.7 droop  12.3 mm  settles 0.18 s
+   same, grooves cut at the real height       shake 0.312 g  jolt  0.54 g  peak   43 bar  lowest: under piston   5.1, ring  15.4 bar  void   0.0 cc for    0 ms  bump  25.6 droop  15.5 mm  settles 0.12 s
+ Pro   (page's bench: shake 0.426, jolt 0.99 g, peak 77 bar)
+   round one                                  shake 0.413 g  jolt  1.03 g  peak   74 bar  lowest: under piston  17.4, ring  22.0 bar  void   0.0 cc for    0 ms  bump  16.3 droop  28.1 mm  settles 0.34 s
+   + the Pro's line                           shake 0.425 g  jolt  1.01 g  peak   73 bar  lowest: under piston  14.1, ring  22.5 bar  void   0.0 cc for    0 ms  bump  15.8 droop  25.0 mm  settles 0.30 s
+   + grooves as a hole                        shake 0.424 g  jolt  0.99 g  peak   72 bar  lowest: under piston  14.0, ring  22.1 bar  void   0.0 cc for    0 ms  bump  14.6 droop  26.9 mm  settles 0.33 s
+   + oil joins above the piston (as drawn)    shake 0.432 g  jolt  0.95 g  peak   71 bar  lowest: under piston   6.4, ring  16.0 bar  void   0.0 cc for    0 ms  bump  15.5 droop  19.5 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.438 g  jolt  0.92 g  peak   63 bar  lowest: under piston   0.7, ring  12.3 bar  void   0.0 cc for    0 ms  bump  18.5 droop  14.4 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.430 g  jolt  0.95 g  peak   66 bar  lowest: under piston   1.9, ring  11.5 bar  void   0.0 cc for    0 ms  bump  15.6 droop  19.5 mm  settles 0.00 s
+
+chatter-50-35   stock: shake 0.009 g  jolt  0.05 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump   2.7 droop   2.2 mm  settles 0.00 s
+ Basic   (page's bench: shake 0.015, jolt 0.05 g, peak 26 bar)
+   round one                                  shake 0.010 g  jolt  0.05 g  peak   28 bar  lowest: under piston  25.5, ring  25.5 bar  void   0.0 cc for    0 ms  bump   2.5 droop   2.1 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.009 g  jolt  0.05 g  peak   27 bar  lowest: under piston  25.3, ring  25.3 bar  void   0.0 cc for    0 ms  bump   2.7 droop   2.7 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.009 g  jolt  0.05 g  peak   27 bar  lowest: under piston  25.3, ring  25.3 bar  void   0.0 cc for    0 ms  bump   2.6 droop   2.5 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.012 g  jolt  0.06 g  peak   23 bar  lowest: under piston  20.5, ring  21.1 bar  void   0.0 cc for    0 ms  bump   2.4 droop   1.6 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.009 g  jolt  0.05 g  peak   22 bar  lowest: under piston  20.9, ring  20.9 bar  void   0.0 cc for    0 ms  bump   2.6 droop   2.6 mm  settles 0.00 s
+ Pro   (page's bench: shake 0.015, jolt 0.05 g, peak 26 bar)
+   round one                                  shake 0.010 g  jolt  0.05 g  peak   28 bar  lowest: under piston  25.5, ring  25.5 bar  void   0.0 cc for    0 ms  bump   2.5 droop   2.0 mm  settles 0.00 s
+   + the Pro's line                           shake 0.010 g  jolt  0.05 g  peak   28 bar  lowest: under piston  25.5, ring  25.5 bar  void   0.0 cc for    0 ms  bump   2.5 droop   2.0 mm  settles 0.00 s
+   + grooves as a hole                        shake 0.009 g  jolt  0.05 g  peak   27 bar  lowest: under piston  25.3, ring  25.3 bar  void   0.0 cc for    0 ms  bump   2.7 droop   2.7 mm  settles 0.00 s
+   + oil joins above the piston (as drawn)    shake 0.009 g  jolt  0.05 g  peak   27 bar  lowest: under piston  25.3, ring  25.4 bar  void   0.0 cc for    0 ms  bump   2.6 droop   2.5 mm  settles 0.00 s
+   as drawn, on the car's own coil            shake 0.013 g  jolt  0.06 g  peak   23 bar  lowest: under piston  20.5, ring  21.1 bar  void   0.0 cc for    0 ms  bump   2.3 droop   1.6 mm  settles 0.00 s
+   same, grooves cut at the real height       shake 0.009 g  jolt  0.05 g  peak   22 bar  lowest: under piston  20.9, ring  21.0 bar  void   0.0 cc for    0 ms  bump   2.6 droop   2.5 mm  settles 0.00 s
+
+road-hump   stock: shake 0.204 g  jolt  0.68 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  45.5 droop  54.7 mm  settles 1.18 s
+ Basic   (page's bench: shake 0.274, jolt 0.82 g, peak 42 bar)
+   round one                                  shake 0.279 g  jolt  0.82 g  peak   42 bar  lowest: under piston  18.8, ring  17.3 bar  void   0.0 cc for    0 ms  bump  50.1 droop  66.3 mm  settles 1.35 s
+   + grooves as a hole                        shake 0.287 g  jolt  0.83 g  peak   42 bar  lowest: under piston  18.8, ring  17.3 bar  void   0.0 cc for    0 ms  bump  49.5 droop  67.0 mm  settles 2.34 s
+   + oil joins above the piston (as drawn)    shake 0.268 g  jolt  0.82 g  peak   37 bar  lowest: under piston  10.4, ring  19.0 bar  void   0.0 cc for    0 ms  bump  48.3 droop  63.3 mm  settles 1.66 s
+   as drawn, on the car's own coil            shake 0.251 g  jolt  0.82 g  peak   30 bar  lowest: under piston   6.1, ring  15.9 bar  void   0.0 cc for    0 ms  bump  49.8 droop  62.4 mm  settles 1.08 s
+   same, grooves cut at the real height       shake 0.243 g  jolt  0.78 g  peak   30 bar  lowest: under piston   7.7, ring  16.1 bar  void   0.0 cc for    0 ms  bump  48.9 droop  61.8 mm  settles 1.43 s
+ Pro   (page's bench: shake 0.242, jolt 0.85 g, peak 44 bar)
+   round one                                  shake 0.251 g  jolt  0.85 g  peak   41 bar  lowest: under piston  17.2, ring  16.7 bar  void   0.0 cc for    0 ms  bump  39.8 droop  66.4 mm  settles 1.04 s
+   + the Pro's line                           shake 0.248 g  jolt  0.85 g  peak   43 bar  lowest: under piston  16.1, ring  17.2 bar  void   0.0 cc for    0 ms  bump  37.6 droop  64.1 mm  settles 1.03 s
+   + grooves as a hole                        shake 0.253 g  jolt  0.86 g  peak   42 bar  lowest: under piston  16.0, ring  17.2 bar  void   0.0 cc for    0 ms  bump  37.0 droop  65.0 mm  settles 1.66 s
+   + oil joins above the piston (as drawn)    shake 0.245 g  jolt  0.85 g  peak   44 bar  lowest: under piston   8.4, ring  16.6 bar  void   0.0 cc for    0 ms  bump  35.9 droop  61.5 mm  settles 1.28 s
+   as drawn, on the car's own coil            shake 0.237 g  jolt  0.85 g  peak   39 bar  lowest: under piston   3.6, ring  13.3 bar  void   0.0 cc for    0 ms  bump  36.2 droop  60.4 mm  settles 0.70 s
+   same, grooves cut at the real height       shake 0.230 g  jolt  0.81 g  peak   39 bar  lowest: under piston   5.6, ring  13.5 bar  void   0.0 cc for    0 ms  bump  36.2 droop  60.4 mm  settles 1.06 s
+
+pothole   stock: shake 0.151 g  jolt  0.93 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  40.5 droop  32.8 mm  settles 0.73 s
+ Basic   (page's bench: shake 0.148, jolt 0.90 g, peak 68 bar)
+   round one                                  shake 0.146 g  jolt  0.93 g  peak   69 bar  lowest: under piston  13.3, ring  24.9 bar  void   0.0 cc for    0 ms  bump  32.5 droop  37.8 mm  settles 0.26 s
+   + grooves as a hole                        shake 0.149 g  jolt  0.96 g  peak   68 bar  lowest: under piston  13.2, ring  22.9 bar  void   0.0 cc for    0 ms  bump  31.5 droop  38.6 mm  settles 0.54 s
+   + oil joins above the piston (as drawn)    shake 0.152 g  jolt  0.92 g  peak   69 bar  lowest: under piston   4.3, ring  15.0 bar  void   0.0 cc for    0 ms  bump  32.1 droop  35.5 mm  settles 0.56 s
+   as drawn, on the car's own coil            shake 0.152 g  jolt  0.88 g  peak   62 bar  lowest: under piston   0.4, ring  12.8 bar  void   0.0 cc for    0 ms  bump  32.7 droop  32.8 mm  settles 0.31 s
+   same, grooves cut at the real height       shake 0.151 g  jolt  0.92 g  peak   65 bar  lowest: under piston   0.5, ring  11.4 bar  void   0.0 cc for    0 ms  bump  32.0 droop  35.8 mm  settles 0.58 s
+ Pro   (page's bench: shake 0.182, jolt 1.28 g, peak 88 bar)
+   round one                                  shake 0.170 g  jolt  1.25 g  peak   93 bar  lowest: under piston  14.2, ring  23.9 bar  void   0.0 cc for    0 ms  bump  24.6 droop  38.0 mm  settles 0.11 s
+   + the Pro's line                           shake 0.182 g  jolt  1.38 g  peak   99 bar  lowest: under piston   9.3, ring  23.0 bar  void   0.0 cc for    0 ms  bump  20.9 droop  36.4 mm  settles 0.38 s
+   + grooves as a hole                        shake 0.188 g  jolt  1.42 g  peak   99 bar  lowest: under piston   9.2, ring  22.9 bar  void   0.0 cc for    0 ms  bump  19.9 droop  37.2 mm  settles 0.70 s
+   + oil joins above the piston (as drawn)    shake 0.187 g  jolt  1.42 g  peak  101 bar  lowest: under piston   1.0, ring  11.4 bar  void   0.0 cc for    0 ms  bump  20.3 droop  34.3 mm  settles 0.41 s
+   as drawn, on the car's own coil            shake 0.187 g  jolt  1.43 g  peak   95 bar  lowest: under piston   0.1, ring   9.2 bar  void   0.8 cc for   17 ms  bump  20.8 droop  32.0 mm  settles 0.16 s
+   same, grooves cut at the real height       shake 0.187 g  jolt  1.44 g  peak   97 bar  lowest: under piston   0.1, ring   7.6 bar  void   0.7 cc for   16 ms  bump  20.1 droop  34.7 mm  settles 0.42 s
+
+speed-bump   stock: shake 0.440 g  jolt  4.62 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  72.0 droop  55.4 mm  settles 1.01 s
+ Basic   (page's bench: shake 0.351, jolt 2.32 g, peak 109 bar)
+   round one                                  shake 0.355 g  jolt  2.21 g  peak  111 bar  lowest: under piston   1.2, ring  18.9 bar  void   0.0 cc for    0 ms  bump  62.8 droop  64.4 mm  settles 1.26 s
+   + grooves as a hole                        shake 0.361 g  jolt  2.16 g  peak  110 bar  lowest: under piston   3.0, ring  19.0 bar  void   0.0 cc for    0 ms  bump  62.8 droop  63.3 mm  settles 2.20 s
+   + oil joins above the piston (as drawn)    shake 0.362 g  jolt  2.16 g  peak  116 bar  lowest: under piston   0.1, ring   5.0 bar  void  22.6 cc for   86 ms  bump  62.7 droop  65.3 mm  settles 1.54 s
+   as drawn, on the car's own coil            shake 0.313 g  jolt  2.10 g  peak  110 bar  lowest: under piston   0.1, ring   0.1 bar  void  39.8 cc for   94 ms  bump  67.8 droop  67.3 mm  settles 0.91 s
+   same, grooves cut at the real height       shake 0.307 g  jolt  2.12 g  peak  110 bar  lowest: under piston   0.1, ring   0.3 bar  void  34.6 cc for   94 ms  bump  67.7 droop  67.0 mm  settles 1.54 s
+ Pro   (page's bench: shake 0.334, jolt 2.37 g, peak 101 bar)
+   round one                                  shake 0.353 g  jolt  2.68 g  peak  109 bar  lowest: under piston   4.6, ring  15.3 bar  void   0.0 cc for    0 ms  bump  62.4 droop  67.0 mm  settles 1.23 s
+   + the Pro's line                           shake 0.343 g  jolt  2.20 g  peak  121 bar  lowest: under piston   0.1, ring  17.7 bar  void   1.6 cc for   33 ms  bump  57.8 droop  60.0 mm  settles 1.19 s
+   + grooves as a hole                        shake 0.347 g  jolt  2.19 g  peak  120 bar  lowest: under piston   0.1, ring  17.7 bar  void   0.5 cc for   25 ms  bump  57.6 droop  58.8 mm  settles 1.56 s
+   + oil joins above the piston (as drawn)    shake 0.351 g  jolt  2.19 g  peak  126 bar  lowest: under piston   0.1, ring   1.4 bar  void  26.0 cc for   91 ms  bump  57.5 droop  65.7 mm  settles 1.22 s
+   as drawn, on the car's own coil            shake 0.331 g  jolt  2.19 g  peak  121 bar  lowest: under piston   0.1, ring   0.1 bar  void  42.7 cc for  109 ms  bump  59.6 droop  68.5 mm  settles 0.88 s
+   same, grooves cut at the real height       shake 0.327 g  jolt  2.20 g  peak  121 bar  lowest: under piston   0.1, ring   0.1 bar  void  39.0 cc for  108 ms  bump  59.6 droop  69.0 mm  settles 1.24 s
+
+speed-bump@15   stock: shake 0.635 g  jolt  8.52 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  76.9 droop  75.4 mm  settles 1.38 s
+ Basic   (page's bench: shake 0.511, jolt 4.67 g, peak 95 bar)
+   round one                                  shake 0.516 g  jolt  4.53 g  peak   97 bar  lowest: under piston   0.1, ring  15.7 bar  void   0.6 cc for   27 ms  bump  71.2 droop  85.6 mm  settles 1.54 s
+   + grooves as a hole                        shake 0.525 g  jolt  4.56 g  peak   97 bar  lowest: under piston   0.1, ring  15.7 bar  void   0.2 cc for   20 ms  bump  71.5 droop  84.8 mm  settles 2.52 s
+   + oil joins above the piston (as drawn)    shake 0.530 g  jolt  4.56 g  peak  103 bar  lowest: under piston   0.1, ring   2.3 bar  void  51.6 cc for  116 ms  bump  71.4 droop  92.7 mm  settles 1.84 s
+   as drawn, on the car's own coil            shake 0.380 g  jolt  1.97 g  peak   97 bar  lowest: under piston   0.1, ring   0.1 bar  void  64.6 cc for  131 ms  bump  85.5 droop  92.3 mm  settles 1.25 s
+   same, grooves cut at the real height       shake 0.375 g  jolt  1.97 g  peak   97 bar  lowest: under piston   0.1, ring   0.1 bar  void  61.0 cc for  130 ms  bump  85.4 droop  91.6 mm  settles 1.60 s
+ Pro   (page's bench: shake 0.453, jolt 3.53 g, peak 100 bar)
+   round one                                  shake 0.485 g  jolt  4.34 g  peak   95 bar  lowest: under piston   2.5, ring  13.7 bar  void   0.0 cc for    0 ms  bump  69.0 droop  90.8 mm  settles 1.25 s
+   + the Pro's line                           shake 0.465 g  jolt  3.60 g  peak  108 bar  lowest: under piston   0.1, ring  15.6 bar  void   4.4 cc for   62 ms  bump  66.0 droop  84.0 mm  settles 1.22 s
+   + grooves as a hole                        shake 0.470 g  jolt  3.57 g  peak  108 bar  lowest: under piston   0.1, ring  15.5 bar  void   3.2 cc for   62 ms  bump  66.1 droop  83.2 mm  settles 1.84 s
+   + oil joins above the piston (as drawn)    shake 0.476 g  jolt  3.57 g  peak  113 bar  lowest: under piston   0.1, ring   0.1 bar  void  51.1 cc for  128 ms  bump  66.1 droop  97.1 mm  settles 1.48 s
+   as drawn, on the car's own coil            shake 0.405 g  jolt  2.07 g  peak  106 bar  lowest: under piston   0.1, ring   0.1 bar  void  68.7 cc for  149 ms  bump  73.2 droop  98.9 mm  settles 0.90 s
+   same, grooves cut at the real height       shake 0.402 g  jolt  2.08 g  peak  106 bar  lowest: under piston   0.1, ring   0.1 bar  void  65.6 cc for  149 ms  bump  73.1 droop  98.9 mm  settles 1.26 s
+
+drop-off   stock: shake 0.684 g  jolt  3.48 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  68.8 droop 114.6 mm  settles 1.82 s
+ Basic   (page's bench: shake 0.571, jolt 2.01 g, peak 87 bar)
+   round one                                  shake 0.578 g  jolt  2.03 g  peak   89 bar  lowest: under piston  12.2, ring  14.8 bar  void   0.0 cc for    0 ms  bump  61.8 droop 119.3 mm  settles 1.96 s
+   + grooves as a hole                        shake 0.571 g  jolt  1.93 g  peak   90 bar  lowest: under piston  12.5, ring  16.5 bar  void   0.0 cc for    0 ms  bump  61.2 droop 121.1 mm  settles 2.95 s
+   + oil joins above the piston (as drawn)    shake 0.565 g  jolt  1.95 g  peak   97 bar  lowest: under piston   1.1, ring  13.8 bar  void   0.0 cc for    0 ms  bump  61.4 droop 118.3 mm  settles 2.00 s
+   as drawn, on the car's own coil            shake 0.555 g  jolt  1.73 g  peak   83 bar  lowest: under piston   0.1, ring  11.0 bar  void   0.6 cc for   44 ms  bump 106.2 droop 104.0 mm  settles 1.70 s
+   same, grooves cut at the real height       shake 0.549 g  jolt  1.69 g  peak   86 bar  lowest: under piston   0.1, ring  10.2 bar  void   2.6 cc for   60 ms  bump 105.8 droop 104.2 mm  settles 2.11 s
+ Pro   (page's bench: shake 0.485, jolt 1.53 g, peak 90 bar)
+   round one                                  shake 0.539 g  jolt  1.92 g  peak   83 bar  lowest: under piston  12.7, ring  11.5 bar  void   0.0 cc for    0 ms  bump  61.1 droop 118.6 mm  settles 1.65 s
+   + the Pro's line                           shake 0.497 g  jolt  1.52 g  peak   98 bar  lowest: under piston   9.1, ring  15.8 bar  void   0.0 cc for    0 ms  bump  58.4 droop 111.8 mm  settles 1.61 s
+   + grooves as a hole                        shake 0.496 g  jolt  1.48 g  peak   98 bar  lowest: under piston   9.3, ring  16.7 bar  void   0.0 cc for    0 ms  bump  58.3 droop 112.4 mm  settles 2.01 s
+   + oil joins above the piston (as drawn)    shake 0.497 g  jolt  1.51 g  peak  104 bar  lowest: under piston   0.1, ring  10.7 bar  void   0.6 cc for   34 ms  bump  58.6 droop 109.9 mm  settles 1.65 s
+   as drawn, on the car's own coil            shake 0.487 g  jolt  1.48 g  peak   97 bar  lowest: under piston   0.1, ring   7.9 bar  void   6.9 cc for  105 ms  bump  82.6 droop 101.9 mm  settles 1.13 s
+   same, grooves cut at the real height       shake 0.485 g  jolt  1.68 g  peak   98 bar  lowest: under piston   0.1, ring   6.5 bar  void   8.9 cc for  105 ms  bump  82.3 droop 102.4 mm  settles 1.73 s
+
+rock-step   stock: shake 0.325 g  jolt  1.81 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  61.8 droop  66.8 mm  settles 1.43 s
+ Basic   (page's bench: shake 0.364, jolt 1.59 g, peak 50 bar)
+   round one                                  shake 0.367 g  jolt  1.57 g  peak   52 bar  lowest: under piston  17.1, ring  16.4 bar  void   0.0 cc for    0 ms  bump  59.0 droop  75.7 mm  settles 1.57 s
+   + grooves as a hole                        shake 0.373 g  jolt  1.58 g  peak   48 bar  lowest: under piston  17.2, ring  16.4 bar  void   0.0 cc for    0 ms  bump  59.3 droop  75.3 mm  settles 2.55 s
+   + oil joins above the piston (as drawn)    shake 0.357 g  jolt  1.58 g  peak   46 bar  lowest: under piston   8.3, ring  18.4 bar  void   0.0 cc for    0 ms  bump  59.2 droop  71.5 mm  settles 1.86 s
+   as drawn, on the car's own coil            shake 0.277 g  jolt  0.82 g  peak   40 bar  lowest: under piston   7.3, ring  16.9 bar  void   0.0 cc for    0 ms  bump  71.4 droop  58.0 mm  settles 1.28 s
+   same, grooves cut at the real height       shake 0.270 g  jolt  0.83 g  peak   40 bar  lowest: under piston   8.5, ring  17.0 bar  void   0.0 cc for    0 ms  bump  71.5 droop  56.8 mm  settles 1.65 s
+ Pro   (page's bench: shake 0.330, jolt 1.27 g, peak 55 bar)
+   round one                                  shake 0.340 g  jolt  1.32 g  peak   52 bar  lowest: under piston  16.7, ring  16.2 bar  void   0.0 cc for    0 ms  bump  56.7 droop  73.0 mm  settles 1.26 s
+   + the Pro's line                           shake 0.332 g  jolt  1.28 g  peak   54 bar  lowest: under piston  13.8, ring  16.8 bar  void   0.0 cc for    0 ms  bump  56.3 droop  68.7 mm  settles 1.25 s
+   + grooves as a hole                        shake 0.336 g  jolt  1.27 g  peak   54 bar  lowest: under piston  13.8, ring  16.8 bar  void   0.0 cc for    0 ms  bump  56.5 droop  68.7 mm  settles 1.86 s
+   + oil joins above the piston (as drawn)    shake 0.328 g  jolt  1.25 g  peak   57 bar  lowest: under piston   5.8, ring  15.4 bar  void   0.0 cc for    0 ms  bump  56.3 droop  65.2 mm  settles 1.25 s
+   as drawn, on the car's own coil            shake 0.281 g  jolt  0.96 g  peak   51 bar  lowest: under piston   4.7, ring  14.2 bar  void   0.0 cc for    0 ms  bump  63.7 droop  56.2 mm  settles 0.93 s
+   same, grooves cut at the real height       shake 0.275 g  jolt  0.96 g  peak   51 bar  lowest: under piston   6.2, ring  14.2 bar  void   0.0 cc for    0 ms  bump  63.7 droop  55.5 mm  settles 1.30 s
+
+whoops@20   stock: shake 1.513 g  jolt 13.73 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  82.4 droop 135.4 mm  settles 2.49 s
+ Basic   (page's bench: shake 1.155, jolt 5.77 g, peak 159 bar)
+   round one                                  shake 1.161 g  jolt  5.21 g  peak  166 bar  lowest: under piston   3.1, ring  12.1 bar  void   0.0 cc for    0 ms  bump  72.7 droop 150.6 mm  settles 2.09 s
+   + grooves as a hole                        shake 1.171 g  jolt  5.57 g  peak  166 bar  lowest: under piston   5.4, ring  11.7 bar  void   0.0 cc for    0 ms  bump  73.2 droop 152.5 mm  settles 3.06 s
+   + oil joins above the piston (as drawn)    shake 1.172 g  jolt  5.53 g  peak  173 bar  lowest: under piston   0.1, ring   8.7 bar  void  21.1 cc for  576 ms  bump  73.1 droop 152.0 mm  settles 2.38 s
+   as drawn, on the car's own coil            shake 1.116 g  jolt  4.61 g  peak  161 bar  lowest: under piston   0.1, ring   0.1 bar  void  82.1 cc for  607 ms  bump 120.2 droop 117.9 mm  settles 1.78 s
+   same, grooves cut at the real height       shake 1.114 g  jolt  4.45 g  peak  161 bar  lowest: under piston   0.1, ring   0.1 bar  void  79.2 cc for  607 ms  bump 119.8 droop 118.0 mm  settles 2.14 s
+ Pro   (page's bench: shake 1.071, jolt 6.84 g, peak 112 bar)
+   round one                                  shake 1.149 g  jolt  7.82 g  peak  100 bar  lowest: under piston   5.8, ring  10.0 bar  void   0.0 cc for    0 ms  bump  75.3 droop 150.4 mm  settles 1.71 s
+   + the Pro's line                           shake 1.080 g  jolt  4.66 g  peak  151 bar  lowest: under piston   0.1, ring  12.2 bar  void   0.9 cc for   88 ms  bump  70.0 droop 150.4 mm  settles 1.70 s
+   + grooves as a hole                        shake 1.071 g  jolt  4.50 g  peak  150 bar  lowest: under piston   0.3, ring  12.3 bar  void   0.0 cc for    0 ms  bump  69.8 droop 151.5 mm  settles 2.32 s
+   + oil joins above the piston (as drawn)    shake 1.056 g  jolt  4.48 g  peak  158 bar  lowest: under piston   0.1, ring   6.0 bar  void  36.0 cc for  752 ms  bump  69.6 droop 151.5 mm  settles 1.70 s
+   as drawn, on the car's own coil            shake 1.094 g  jolt  3.70 g  peak  149 bar  lowest: under piston   0.1, ring   0.1 bar  void  94.2 cc for  661 ms  bump 115.1 droop 119.1 mm  settles 1.15 s
+   same, grooves cut at the real height       shake 1.094 g  jolt  3.71 g  peak  150 bar  lowest: under piston   0.1, ring   0.1 bar  void  91.8 cc for  671 ms  bump 114.6 droop 119.2 mm  settles 1.78 s
+
+===== sweep
+  150 runs in 170 s
+
+                   stock | Basic: bench  round 1  as drawn                       | Pro: bench  round 1  as drawn
+
+hardest jolt, g
+speed-bump@10       5.39 |         3.75     3.61      3.65  void 33.8 cc 120 ms |         2.09     2.71      2.40  void 45.1 cc 137 ms
+speed-bump@15       8.52 |         4.67     4.53      4.56  void 51.6 cc 116 ms |         3.53     4.34      3.57  void 51.1 cc 128 ms
+speed-bump@20       8.33 |         4.08     4.02      4.00  void 43.8 cc 108 ms |         3.50     4.28      3.32  void 44.8 cc 117 ms
+speed-bump@30       4.62 |         2.32     2.21      2.16  void 22.6 cc  86 ms |         2.37     2.68      2.19  void 26.0 cc  91 ms
+speed-bump@40       2.50 |         1.83     1.89      1.86  void  9.1 cc  62 ms |         1.81     1.98      2.21  void 12.8 cc  69 ms
+speed-bump@50       1.17 |         1.59     1.61      1.59  void  2.6 cc  40 ms |         1.70     1.92      2.13  void  5.6 cc  50 ms
+pothole@15          9.87 |         4.29     4.06      4.31  void  0.0 cc   7 ms |         3.65     4.39      3.64  void  1.3 cc  32 ms
+pothole@20         11.45 |         2.70     2.79      2.79  void  0.0 cc   7 ms |         4.32     5.38      2.92  void  1.4 cc  32 ms
+pothole@30          3.96 |         2.01     2.20      2.19  void  0.0 cc   7 ms |         1.97     2.30      2.05  void  1.2 cc  25 ms
+pothole@50          0.93 |         0.90     0.93      0.92  void  0.0 cc   0 ms |         1.28     1.25      1.42  void  0.0 cc   0 ms
+pothole@70          0.79 |         0.61     0.61      0.70  void  0.0 cc   0 ms |         1.05     1.02      1.03  void  0.0 cc   0 ms
+rock-step@5         1.81 |         1.59     1.57      1.58  void  0.0 cc   0 ms |         1.27     1.32      1.25  void  0.0 cc   0 ms
+rock-step@10        8.58 |         5.89     5.66      5.87  void 21.8 cc 150 ms |         4.07     4.83      4.37  void 32.9 cc 173 ms
+rock-step@15       13.85 |         9.85     9.65      9.90  void 21.6 cc 156 ms |         9.43    10.58      9.04  void 34.2 cc 197 ms
+rock-step@20       17.35 |        12.14    12.11     12.41  void 19.9 cc 171 ms |        13.26    14.16     12.04  void 33.0 cc 213 ms
+whoops@10           1.32 |         0.90     0.86      0.82  void  0.0 cc   0 ms |         0.68     0.71      0.67  void  0.0 cc   0 ms
+whoops@20          13.73 |         5.77     5.21      5.53  void 21.1 cc 576 ms |         6.84     7.82      4.48  void 36.0 cc 752 ms
+whoops@30          30.84 |        13.26    11.95     12.51  void 26.1 cc 482 ms |        18.07    21.60     11.71  void 47.4 cc 605 ms
+drop-off@5          3.03 |         2.23     2.25      2.26  void  0.0 cc   0 ms |         1.48     1.67      1.50  void  0.0 cc   0 ms
+drop-off@10         3.48 |         2.01     2.03      1.95  void  0.0 cc   0 ms |         1.53     1.92      1.51  void  0.6 cc  34 ms
+drop-off@20         3.49 |         2.00     2.03      1.94  void  0.0 cc   4 ms |         1.52     1.92      1.51  void  1.8 cc  54 ms
+road-hump@20        0.51 |         0.75     0.77      0.69  void  0.0 cc   0 ms |         0.62     0.63      0.61  void  0.0 cc   0 ms
+road-hump@30        0.68 |         0.82     0.82      0.82  void  0.0 cc   0 ms |         0.85     0.85      0.85  void  0.0 cc   0 ms
+road-hump@40        0.91 |         1.03     1.03      0.99  void  0.0 cc   0 ms |         1.04     1.05      1.04  void  0.0 cc   0 ms
+washboard@15        0.63 |         0.59     0.59      0.57  void  0.0 cc   0 ms |         0.73     0.81      0.78  void  0.0 cc   0 ms
+washboard@20        0.65 |         0.55     0.55      0.55  void  0.0 cc   0 ms |         0.99     1.03      0.95  void  0.0 cc   0 ms
+washboard@25        0.52 |         0.35     0.34      0.42  void  0.0 cc   0 ms |         0.78     0.64      0.62  void  0.0 cc   0 ms
+washboard@30        0.37 |         0.25     0.23      0.28  void  0.0 cc   0 ms |         0.49     0.34      0.35  void  0.0 cc   0 ms
+washboard@40        0.19 |         0.15     0.15      0.15  void  0.0 cc   0 ms |         0.15     0.14      0.15  void  0.0 cc   0 ms
+washboard@50        0.15 |         0.12     0.12      0.12  void  0.0 cc   0 ms |         0.12     0.12      0.12  void  0.0 cc   0 ms
+
+peak oil pressure, bar
+speed-bump@10            |           70       72        77  void 33.8 cc 120 ms |           93       87        97  void 45.1 cc 137 ms
+speed-bump@15            |           95       97       103  void 51.6 cc 116 ms |          100       95       113  void 51.1 cc 128 ms
+speed-bump@20            |          107      110       115  void 43.8 cc 108 ms |          102      100       120  void 44.8 cc 117 ms
+speed-bump@30            |          109      111       116  void 22.6 cc  86 ms |          101      109       126  void 26.0 cc  91 ms
+speed-bump@40            |          100      101       105  void  9.1 cc  62 ms |           98      112       128  void 12.8 cc  69 ms
+speed-bump@50            |           90       90        94  void  2.6 cc  40 ms |           96      111       125  void  5.6 cc  50 ms
+pothole@15               |          100      103       110  void  0.0 cc   7 ms |          102       93       122  void  1.3 cc  32 ms
+pothole@20               |          149      156       161  void  0.0 cc   7 ms |          108      101       145  void  1.4 cc  32 ms
+pothole@30               |          130      136       135  void  0.0 cc   7 ms |          102      119       135  void  1.2 cc  25 ms
+pothole@50               |           68       69        69  void  0.0 cc   0 ms |           88       93       101  void  0.0 cc   0 ms
+pothole@70               |           46       46        48  void  0.0 cc   0 ms |           82       76        77  void  0.0 cc   0 ms
+rock-step@5              |           50       52        46  void  0.0 cc   0 ms |           55       52        57  void  0.0 cc   0 ms
+rock-step@10             |           83       85        90  void 21.8 cc 150 ms |           99       91       106  void 32.9 cc 173 ms
+rock-step@15             |          118      122       128  void 21.6 cc 156 ms |          107      102       129  void 34.2 cc 197 ms
+rock-step@20             |          145      150       156  void 19.9 cc 171 ms |          113      110       148  void 33.0 cc 213 ms
+whoops@10                |           42       43        37  void  0.0 cc   0 ms |           39       41        37  void  0.0 cc   0 ms
+whoops@20                |          159      166       173  void 21.1 cc 576 ms |          112      100       158  void 36.0 cc 752 ms
+whoops@30                |          228      242       252  void 26.1 cc 482 ms |          125      140       192  void 47.4 cc 605 ms
+drop-off@5               |           71       73        76  void  0.0 cc   0 ms |           89       80        93  void  0.0 cc   0 ms
+drop-off@10              |           87       89        97  void  0.0 cc   0 ms |           90       83       104  void  0.6 cc  34 ms
+drop-off@20              |           87       89        97  void  0.0 cc   4 ms |           90       82       104  void  1.8 cc  54 ms
+road-hump@20             |           41       43        37  void  0.0 cc   0 ms |           41       40        42  void  0.0 cc   0 ms
+road-hump@30             |           42       42        37  void  0.0 cc   0 ms |           44       41        44  void  0.0 cc   0 ms
+road-hump@40             |           44       45        40  void  0.0 cc   0 ms |           44       45        47  void  0.0 cc   0 ms
+washboard@15             |           45       45        46  void  0.0 cc   0 ms |           65       65        63  void  0.0 cc   0 ms
+washboard@20             |           46       47        47  void  0.0 cc   0 ms |           77       74        71  void  0.0 cc   0 ms
+washboard@25             |           35       35        37  void  0.0 cc   0 ms |           65       54        53  void  0.0 cc   0 ms
+washboard@30             |           33       34        33  void  0.0 cc   0 ms |           47       38        39  void  0.0 cc   0 ms
+washboard@40             |           31       32        30  void  0.0 cc   0 ms |           31       33        29  void  0.0 cc   0 ms
+washboard@50             |           30       31        29  void  0.0 cc   0 ms |           30       31        28  void  0.0 cc   0 ms
+
+body shake, rms g
+speed-bump@10      0.507 |        0.472    0.477     0.486  void 33.8 cc 120 ms |        0.418    0.432     0.438  void 45.1 cc 137 ms
+speed-bump@15      0.635 |        0.511    0.516     0.530  void 51.6 cc 116 ms |        0.453    0.485     0.476  void 51.1 cc 128 ms
+speed-bump@20      0.615 |        0.471    0.477     0.489  void 43.8 cc 108 ms |        0.429    0.464     0.449  void 44.8 cc 117 ms
+speed-bump@30      0.440 |        0.351    0.355     0.362  void 22.6 cc  86 ms |        0.334    0.353     0.351  void 26.0 cc  91 ms
+speed-bump@40      0.303 |        0.260    0.262     0.267  void  9.1 cc  62 ms |        0.265    0.266     0.281  void 12.8 cc  69 ms
+speed-bump@50      0.217 |        0.203    0.203     0.208  void  2.6 cc  40 ms |        0.223    0.218     0.234  void  5.6 cc  50 ms
+pothole@15         0.672 |        0.464    0.465     0.486  void  0.0 cc   7 ms |        0.436    0.463     0.466  void  1.3 cc  32 ms
+pothole@20         0.744 |        0.411    0.412     0.426  void  0.0 cc   7 ms |        0.448    0.492     0.433  void  1.4 cc  32 ms
+pothole@30         0.378 |        0.297    0.300     0.298  void  0.0 cc   7 ms |        0.305    0.313     0.315  void  1.2 cc  25 ms
+pothole@50         0.151 |        0.148    0.146     0.152  void  0.0 cc   0 ms |        0.182    0.170     0.187  void  0.0 cc   0 ms
+pothole@70         0.105 |        0.095    0.093     0.100  void  0.0 cc   0 ms |        0.126    0.118     0.125  void  0.0 cc   0 ms
+rock-step@5        0.325 |        0.364    0.367     0.357  void  0.0 cc   0 ms |        0.330    0.340     0.328  void  0.0 cc   0 ms
+rock-step@10       0.746 |        0.669    0.673     0.679  void 21.8 cc 150 ms |        0.589    0.608     0.599  void 32.9 cc 173 ms
+rock-step@15       1.077 |        0.890    0.893     0.909  void 21.6 cc 156 ms |        0.832    0.864     0.816  void 34.2 cc 197 ms
+rock-step@20       1.292 |        1.037    1.040     1.053  void 19.9 cc 171 ms |        1.021    1.057     0.977  void 33.0 cc 213 ms
+whoops@10          0.373 |        0.345    0.342     0.338  void  0.0 cc   0 ms |        0.321    0.324     0.320  void  0.0 cc   0 ms
+whoops@20          1.513 |        1.155    1.161     1.172  void 21.1 cc 576 ms |        1.071    1.149     1.056  void 36.0 cc 752 ms
+whoops@30          2.569 |        1.683    1.681     1.720  void 26.1 cc 482 ms |        1.670    1.851     1.524  void 47.4 cc 605 ms
+drop-off@5         0.584 |        0.546    0.553     0.547  void  0.0 cc   0 ms |        0.435    0.486     0.453  void  0.0 cc   0 ms
+drop-off@10        0.684 |        0.571    0.578     0.565  void  0.0 cc   0 ms |        0.485    0.539     0.497  void  0.6 cc  34 ms
+drop-off@20        0.700 |        0.583    0.590     0.575  void  0.0 cc   4 ms |        0.493    0.548     0.506  void  1.8 cc  54 ms
+road-hump@20       0.182 |        0.243    0.246     0.236  void  0.0 cc   0 ms |        0.203    0.212     0.205  void  0.0 cc   0 ms
+road-hump@30       0.204 |        0.274    0.279     0.268  void  0.0 cc   0 ms |        0.242    0.251     0.245  void  0.0 cc   0 ms
+road-hump@40       0.223 |        0.264    0.268     0.266  void  0.0 cc   0 ms |        0.257    0.261     0.263  void  0.0 cc   0 ms
+washboard@15       0.345 |        0.331    0.333     0.351  void  0.0 cc   0 ms |        0.402    0.381     0.396  void  0.0 cc   0 ms
+washboard@20       0.321 |        0.293    0.277     0.316  void  0.0 cc   0 ms |        0.426    0.413     0.432  void  0.0 cc   0 ms
+washboard@25       0.223 |        0.174    0.162     0.192  void  0.0 cc   0 ms |        0.267    0.220     0.257  void  0.0 cc   0 ms
+washboard@30       0.155 |        0.115    0.109     0.125  void  0.0 cc   0 ms |        0.137    0.110     0.134  void  0.0 cc   0 ms
+washboard@40       0.092 |        0.073    0.071     0.073  void  0.0 cc   0 ms |        0.071    0.067     0.073  void  0.0 cc   0 ms
+washboard@50       0.064 |        0.055    0.055     0.052  void  0.0 cc   0 ms |        0.054    0.052     0.051  void  0.0 cc   0 ms
+
+===== fixes
+  70 runs in 99 s
+
+washboard-50-35
+   stock                                            shake 0.064 g  jolt  0.15 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump   6.2 droop   2.0 mm  settles 0.00 s
+   as drawn                                         shake 0.052 g  jolt  0.12 g  peak   29 bar  lowest: under piston  22.9, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.9 droop   2.1 mm  settles 0.00 s
+   + relief valve at 60 bar                         shake 0.052 g  jolt  0.12 g  peak   29 bar  lowest: under piston  22.9, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.9 droop   2.1 mm  settles 0.00 s
+   + rebound ports 3x bigger                        shake 0.052 g  jolt  0.12 g  peak   29 bar  lowest: under piston  22.9, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.9 droop   2.1 mm  settles 0.00 s
+   oil under the piston through an 8 mm bolt hole   shake 0.032 g  jolt  0.07 g  peak   28 bar  lowest: under piston  23.8, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.0 droop   2.3 mm  settles 0.00 s
+     the same + relief valve at 60 bar              shake 0.032 g  jolt  0.07 g  peak   28 bar  lowest: under piston  23.8, ring  23.8 bar  void   0.0 cc for    0 ms  bump   2.0 droop   2.3 mm  settles 0.00 s
+   no grooves at all, as drawn                      shake 0.087 g  jolt  0.19 g  peak   30 bar  lowest: under piston  20.9, ring  24.0 bar  void   0.0 cc for    0 ms  bump   6.2 droop   1.8 mm  settles 0.00 s
+
+washboard-30-26
+   stock                                            shake 0.102 g  jolt  0.23 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  10.9 droop   3.8 mm  settles 0.01 s
+   as drawn                                         shake 0.079 g  jolt  0.16 g  peak   30 bar  lowest: under piston  21.6, ring  24.7 bar  void   0.0 cc for    0 ms  bump   6.0 droop   4.2 mm  settles 0.00 s
+   + relief valve at 60 bar                         shake 0.079 g  jolt  0.16 g  peak   30 bar  lowest: under piston  21.6, ring  24.7 bar  void   0.0 cc for    0 ms  bump   6.0 droop   4.2 mm  settles 0.00 s
+   + rebound ports 3x bigger                        shake 0.079 g  jolt  0.16 g  peak   30 bar  lowest: under piston  21.6, ring  24.7 bar  void   0.0 cc for    0 ms  bump   6.0 droop   4.2 mm  settles 0.00 s
+   oil under the piston through an 8 mm bolt hole   shake 0.050 g  jolt  0.12 g  peak   29 bar  lowest: under piston  24.6, ring  24.6 bar  void   0.0 cc for    0 ms  bump   5.3 droop   4.9 mm  settles 0.00 s
+     the same + relief valve at 60 bar              shake 0.050 g  jolt  0.12 g  peak   29 bar  lowest: under piston  24.6, ring  24.6 bar  void   0.0 cc for    0 ms  bump   5.3 droop   4.9 mm  settles 0.00 s
+   no grooves at all, as drawn                      shake 0.120 g  jolt  0.24 g  peak   30 bar  lowest: under piston  19.8, ring  24.8 bar  void   0.0 cc for    0 ms  bump   9.7 droop   3.3 mm  settles 0.00 s
+
+road-hump
+   stock                                            shake 0.204 g  jolt  0.68 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  45.5 droop  54.7 mm  settles 1.18 s
+   as drawn                                         shake 0.268 g  jolt  0.82 g  peak   37 bar  lowest: under piston  10.4, ring  19.0 bar  void   0.0 cc for    0 ms  bump  48.3 droop  63.3 mm  settles 1.66 s
+   + relief valve at 60 bar                         shake 0.268 g  jolt  0.82 g  peak   37 bar  lowest: under piston  10.4, ring  19.0 bar  void   0.0 cc for    0 ms  bump  48.3 droop  63.3 mm  settles 1.66 s
+   + rebound ports 3x bigger                        shake 0.268 g  jolt  0.82 g  peak   37 bar  lowest: under piston  10.4, ring  19.0 bar  void   0.0 cc for    0 ms  bump  48.3 droop  63.3 mm  settles 1.66 s
+   oil under the piston through an 8 mm bolt hole   shake 0.282 g  jolt  0.84 g  peak   42 bar  lowest: under piston  17.8, ring  17.5 bar  void   0.0 cc for    0 ms  bump  48.7 droop  66.1 mm  settles 2.33 s
+     the same + relief valve at 60 bar              shake 0.282 g  jolt  0.84 g  peak   42 bar  lowest: under piston  17.8, ring  17.5 bar  void   0.0 cc for    0 ms  bump  48.7 droop  66.1 mm  settles 2.33 s
+   no grooves at all, as drawn                      shake 0.257 g  jolt  0.81 g  peak   37 bar  lowest: under piston  10.0, ring  19.3 bar  void   0.0 cc for    0 ms  bump  47.4 droop  60.1 mm  settles 1.02 s
+
+pothole
+   stock                                            shake 0.151 g  jolt  0.93 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  40.5 droop  32.8 mm  settles 0.73 s
+   as drawn                                         shake 0.152 g  jolt  0.92 g  peak   69 bar  lowest: under piston   4.3, ring  15.0 bar  void   0.0 cc for    0 ms  bump  32.1 droop  35.5 mm  settles 0.56 s
+   + relief valve at 60 bar                         shake 0.152 g  jolt  0.92 g  peak   69 bar  lowest: under piston   4.3, ring  15.0 bar  void   0.0 cc for    0 ms  bump  32.1 droop  35.5 mm  settles 0.56 s
+   + rebound ports 3x bigger                        shake 0.152 g  jolt  0.92 g  peak   69 bar  lowest: under piston   4.3, ring  15.0 bar  void   0.0 cc for    0 ms  bump  32.1 droop  35.5 mm  settles 0.56 s
+   oil under the piston through an 8 mm bolt hole   shake 0.153 g  jolt  1.02 g  peak   72 bar  lowest: under piston  11.2, ring  22.9 bar  void   0.0 cc for    0 ms  bump  30.0 droop  38.0 mm  settles 0.52 s
+     the same + relief valve at 60 bar              shake 0.153 g  jolt  1.02 g  peak   72 bar  lowest: under piston  11.2, ring  22.9 bar  void   0.0 cc for    0 ms  bump  30.0 droop  38.0 mm  settles 0.52 s
+   no grooves at all, as drawn                      shake 0.153 g  jolt  0.89 g  peak   66 bar  lowest: under piston   4.1, ring  16.5 bar  void   0.0 cc for    0 ms  bump  32.6 droop  32.5 mm  settles 0.32 s
+
+pothole@20
+   stock                                            shake 0.744 g  jolt 11.45 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  80.1 droop  63.2 mm  settles 1.19 s
+   as drawn                                         shake 0.426 g  jolt  2.79 g  peak  161 bar  lowest: under piston   0.1, ring  13.1 bar  void   0.0 cc for    7 ms  bump  64.5 droop  66.2 mm  settles 1.42 s
+   + relief valve at 60 bar                         shake 0.542 g  jolt  6.62 g  peak  106 bar  lowest: under piston   0.1, ring  10.1 bar  void   8.8 cc for   44 ms  bump  74.3 droop  66.2 mm  settles 1.43 s
+   + rebound ports 3x bigger                        shake 0.427 g  jolt  2.79 g  peak  161 bar  lowest: under piston   0.1, ring  13.1 bar  void   0.0 cc for    7 ms  bump  64.5 droop  66.2 mm  settles 1.42 s
+   oil under the piston through an 8 mm bolt hole   shake 0.420 g  jolt  2.86 g  peak  161 bar  lowest: under piston   9.9, ring  19.8 bar  void   0.0 cc for    0 ms  bump  61.5 droop  67.5 mm  settles 2.08 s
+     the same + relief valve at 60 bar              shake 0.462 g  jolt  3.93 g  peak  113 bar  lowest: under piston   9.9, ring  19.8 bar  void   0.0 cc for    0 ms  bump  69.2 droop  67.5 mm  settles 2.09 s
+   no grooves at all, as drawn                      shake 0.435 g  jolt  2.84 g  peak  163 bar  lowest: under piston   2.0, ring  14.6 bar  void   0.0 cc for    0 ms  bump  65.5 droop  63.3 mm  settles 0.79 s
+
+speed-bump
+   stock                                            shake 0.440 g  jolt  4.62 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  72.0 droop  55.4 mm  settles 1.01 s
+   as drawn                                         shake 0.362 g  jolt  2.16 g  peak  116 bar  lowest: under piston   0.1, ring   5.0 bar  void  22.6 cc for   86 ms  bump  62.7 droop  65.3 mm  settles 1.54 s
+   + relief valve at 60 bar                         shake 0.370 g  jolt  2.43 g  peak  108 bar  lowest: under piston   0.1, ring   4.4 bar  void  25.0 cc for   88 ms  bump  64.2 droop  66.0 mm  settles 1.54 s
+   + rebound ports 3x bigger                        shake 0.363 g  jolt  2.16 g  peak  116 bar  lowest: under piston   0.1, ring   4.7 bar  void  21.3 cc for   81 ms  bump  62.7 droop  68.6 mm  settles 1.55 s
+   oil under the piston through an 8 mm bolt hole   shake 0.356 g  jolt  2.27 g  peak  117 bar  lowest: under piston   0.2, ring  19.6 bar  void   0.0 cc for    0 ms  bump  61.4 droop  60.6 mm  settles 2.18 s
+     the same + relief valve at 60 bar              shake 0.358 g  jolt  2.14 g  peak  111 bar  lowest: under piston   0.1, ring  19.5 bar  void   0.0 cc for   11 ms  bump  62.4 droop  60.7 mm  settles 2.18 s
+   no grooves at all, as drawn                      shake 0.360 g  jolt  2.16 g  peak  116 bar  lowest: under piston   0.1, ring   4.9 bar  void  25.9 cc for   88 ms  bump  62.6 droop  62.3 mm  settles 0.89 s
+
+speed-bump@15
+   stock                                            shake 0.635 g  jolt  8.52 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  76.9 droop  75.4 mm  settles 1.38 s
+   as drawn                                         shake 0.530 g  jolt  4.56 g  peak  103 bar  lowest: under piston   0.1, ring   2.3 bar  void  51.6 cc for  116 ms  bump  71.4 droop  92.7 mm  settles 1.84 s
+   + relief valve at 60 bar                         shake 0.531 g  jolt  4.59 g  peak  102 bar  lowest: under piston   0.1, ring   2.3 bar  void  51.8 cc for  116 ms  bump  71.5 droop  92.7 mm  settles 1.84 s
+   + rebound ports 3x bigger                        shake 0.536 g  jolt  4.56 g  peak  103 bar  lowest: under piston   0.1, ring   1.6 bar  void  47.7 cc for  110 ms  bump  71.4 droop  99.8 mm  settles 1.86 s
+   oil under the piston through an 8 mm bolt hole   shake 0.513 g  jolt  4.28 g  peak  102 bar  lowest: under piston   0.1, ring  16.4 bar  void   3.2 cc for   62 ms  bump  70.5 droop  82.0 mm  settles 2.49 s
+     the same + relief valve at 60 bar              shake 0.513 g  jolt  4.28 g  peak  102 bar  lowest: under piston   0.1, ring  16.4 bar  void   3.2 cc for   62 ms  bump  70.5 droop  82.0 mm  settles 2.49 s
+   no grooves at all, as drawn                      shake 0.526 g  jolt  4.55 g  peak  103 bar  lowest: under piston   0.1, ring   2.7 bar  void  53.5 cc for  118 ms  bump  71.3 droop  90.1 mm  settles 1.21 s
+
+drop-off
+   stock                                            shake 0.684 g  jolt  3.48 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  68.8 droop 114.6 mm  settles 1.82 s
+   as drawn                                         shake 0.565 g  jolt  1.95 g  peak   97 bar  lowest: under piston   1.1, ring  13.8 bar  void   0.0 cc for    0 ms  bump  61.4 droop 118.3 mm  settles 2.00 s
+   + relief valve at 60 bar                         shake 0.574 g  jolt  2.00 g  peak   89 bar  lowest: under piston   1.1, ring  13.8 bar  void   0.0 cc for    0 ms  bump  61.6 droop 118.3 mm  settles 2.00 s
+   + rebound ports 3x bigger                        shake 0.565 g  jolt  1.95 g  peak   97 bar  lowest: under piston   1.1, ring  13.8 bar  void   0.0 cc for    0 ms  bump  61.4 droop 118.3 mm  settles 2.00 s
+   oil under the piston through an 8 mm bolt hole   shake 0.555 g  jolt  1.82 g  peak   96 bar  lowest: under piston  11.0, ring  16.8 bar  void   0.0 cc for    0 ms  bump  60.6 droop 117.9 mm  settles 2.67 s
+     the same + relief valve at 60 bar              shake 0.558 g  jolt  1.84 g  peak   92 bar  lowest: under piston  11.0, ring  16.8 bar  void   0.0 cc for    0 ms  bump  60.7 droop 117.9 mm  settles 2.67 s
+   no grooves at all, as drawn                      shake 0.563 g  jolt  2.01 g  peak   98 bar  lowest: under piston   2.8, ring  14.6 bar  void   0.0 cc for    0 ms  bump  61.7 droop 114.8 mm  settles 1.57 s
+
+rock-step@15
+   stock                                            shake 1.077 g  jolt 13.85 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  82.5 droop 131.6 mm  settles 2.12 s
+   as drawn                                         shake 0.909 g  jolt  9.90 g  peak  128 bar  lowest: under piston   0.1, ring   8.4 bar  void  21.6 cc for  156 ms  bump  78.1 droop 151.8 mm  settles 2.31 s
+   + relief valve at 60 bar                         shake 0.939 g  jolt 10.96 g  peak  109 bar  lowest: under piston   0.1, ring   7.9 bar  void  22.0 cc for  172 ms  bump  79.2 droop 151.8 mm  settles 2.32 s
+   + rebound ports 3x bigger                        shake 0.909 g  jolt  9.90 g  peak  128 bar  lowest: under piston   0.1, ring   8.2 bar  void  21.8 cc for  157 ms  bump  78.1 droop 151.6 mm  settles 2.32 s
+   oil under the piston through an 8 mm bolt hole   shake 0.892 g  jolt  9.36 g  peak  128 bar  lowest: under piston   2.4, ring  13.0 bar  void   0.0 cc for    0 ms  bump  77.5 droop 152.0 mm  settles 2.98 s
+     the same + relief valve at 60 bar              shake 0.912 g  jolt 10.12 g  peak  113 bar  lowest: under piston   2.4, ring  12.9 bar  void   0.0 cc for    0 ms  bump  78.3 droop 152.0 mm  settles 2.98 s
+   no grooves at all, as drawn                      shake 0.906 g  jolt  9.91 g  peak  128 bar  lowest: under piston   0.1, ring   8.9 bar  void  19.7 cc for  142 ms  bump  78.1 droop 151.8 mm  settles 1.64 s
+
+whoops@20
+   stock                                            shake 1.513 g  jolt 13.73 g  peak    0 bar  lowest: under piston 10000000.0, ring 10000000.0 bar  void   0.0 cc for    0 ms  bump  82.4 droop 135.4 mm  settles 2.49 s
+   as drawn                                         shake 1.172 g  jolt  5.53 g  peak  173 bar  lowest: under piston   0.1, ring   8.7 bar  void  21.1 cc for  576 ms  bump  73.1 droop 152.0 mm  settles 2.38 s
+   + relief valve at 60 bar                         shake 1.288 g  jolt  8.79 g  peak  102 bar  lowest: under piston   0.1, ring   8.0 bar  void  27.7 cc for  620 ms  bump  76.9 droop 152.0 mm  settles 2.41 s
+   + rebound ports 3x bigger                        shake 1.171 g  jolt  5.55 g  peak  173 bar  lowest: under piston   0.1, ring   8.3 bar  void  22.5 cc for  591 ms  bump  73.1 droop 152.0 mm  settles 2.38 s
+   oil under the piston through an 8 mm bolt hole   shake 1.128 g  jolt  4.99 g  peak  173 bar  lowest: under piston   2.8, ring  11.8 bar  void   0.0 cc for    0 ms  bump  72.4 droop 152.3 mm  settles 3.02 s
+     the same + relief valve at 60 bar              shake 1.190 g  jolt  6.15 g  peak  116 bar  lowest: under piston   1.7, ring  11.8 bar  void   0.0 cc for    0 ms  bump  73.8 droop 152.2 mm  settles 3.05 s
+   no grooves at all, as drawn                      shake 1.166 g  jolt  5.40 g  peak  173 bar  lowest: under piston   0.1, ring   9.1 bar  void  19.5 cc for  529 ms  bump  72.9 droop 152.2 mm  settles 1.74 s

@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent
 REPO = pathlib.Path(os.environ.get("OLEO_REPO", "D:/Coding Projects/oleo-suspension"))
 KEEP = ["*.py", "*.md", "*.json", "*.txt", "*.csv", "*.mjs"]
-SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox", "sim", "drafts"}
+SKIP_DIRS = {"__pycache__", "photos", "renders", "web", ".pytest_cache", "inbox", "drafts", "roads"}
 # sim (the deeper model) is not published yet; drafts holds private writing
 TEXTURES = ROOT / "blender" / "textures"
 # Words that must never reach a public repo (personal details, local paths): the 300Tdi project's list.
@@ -59,6 +59,8 @@ def mirror(src, dst, wanted):
 def code(rel):
     if any(p in SKIP_DIRS or p.startswith("renders") for p in rel.parts[:-1]):
         return rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png"
+    if rel.parts[:2] == ("sim", "results") and rel.name in ("robustness.png", "robustness.html"):
+        return True     # the one chart the design review points to
     return any(fnmatch.fnmatch(rel.name, k) for k in KEEP) or (rel.parts[:2] == ("blender", "textures") and rel.suffix == ".png")
 
 

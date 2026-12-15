@@ -1,0 +1,1869 @@
+{
+ "rateHz": 20000,
+ "vehicle": {
+  "id": "this-car-front",
+  "name": "This car: 110 with lowered shock mounts, front corner",
+  "default": true,
+  "sprungKg": 433,
+  "unsprungKg": 114.5,
+  "coilRateNmm": 32,
+  "tyreRateNmm": 250,
+  "bumpTravelMm": 72,
+  "droopTravelMm": 148,
+  "bumpStopGapMm": 30,
+  "tyreRadiusM": 0.4,
+  "note": "Travel figures supplied for this car with its lowered front turrets: 72 mm bump, 148 mm droop. Masses, coil and tyre as the standard 110 front corner; the car's own corner weights have not been measured.",
+  "dataQuality": "estimated",
+  "sources": []
+ },
+ "constants": {
+  "simHz": 2000,
+  "outHz": 250,
+  "gasExponent": 1.3,
+  "gasMinVolumeFraction": 0.05,
+  "ambientC": 25,
+  "fadeStartC": 40,
+  "fadeFloor": 0.45,
+  "frictionSmoothingMs": 0.005,
+  "aerationRate": 0.6,
+  "aerationDecayS": 4,
+  "aerationDampingLoss": 0.5,
+  "nonGasAerationOnsetMs": 0.45,
+  "atmosphereBar": 1,
+  "oilDensityKgM3": 850,
+  "holeCd": 0.7,
+  "blowOffRiseNsPerM": 150,
+  "tyreDampingNsPerM": 350,
+  "tyreRadiusM": 0.4,
+  "contactLengthMinM": 0.08,
+  "contactLengthMaxOfDiameter": 0.4,
+  "bumpStopRateNPerM": 60000,
+  "bumpStopFullLoadFactor": 4,
+  "metalRateNPerM": 1500000,
+  "topOutRateNPerM": 500000,
+  "leadInS": 0.4,
+  "tailS": 4,
+  "metricWindowAfterS": 2,
+  "settleBandM": 0.005,
+  "wornDampingFactor": 0.6,
+  "wornFrictionFactor": 0.5,
+  "oilGasMinCc": 1,
+  "oilGasMinRatio": 0.3,
+  "G": 9.80665
+ },
+ "shocks": {
+  "stock-lr": {
+   "id": "stock-lr",
+   "name": "Stock Land Rover twin-tube",
+   "maker": "Land Rover (Boge / Girling / Britpart pattern)",
+   "line": "Genuine STC3766 front, STC3767 rear",
+   "construction": "twin-tube hydraulic",
+   "pistonDiameterMm": 35.47,
+   "rodDiameterMm": 12.5,
+   "gasPressureBar": 0,
+   "rebound": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     260
+    ],
+    [
+     0.26,
+     760
+    ],
+    [
+     0.52,
+     1600
+    ],
+    [
+     1,
+     3250
+    ],
+    [
+     1.5,
+     5100
+    ]
+   ],
+   "compression": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     110
+    ],
+    [
+     0.26,
+     300
+    ],
+    [
+     0.52,
+     620
+    ],
+    [
+     1,
+     1250
+    ],
+    [
+     1.5,
+     1950
+    ]
+   ],
+   "frictionN": 40,
+   "thermalMassJperK": 1500,
+   "coolingWperK": 6,
+   "fadePerK": 0.002,
+   "aerationOnsetMs": 0.45,
+   "priceUsdEach": null,
+   "priceNote": "about $32 (Britpart) to $238 (Genuine) each: GBP 24.94 to 184.08 inc VAT at LR Direct, at $1.29 to the pound on 14 December 2026",
+   "adjustable": null,
+   "dataQuality": "estimated from class",
+   "sources": [
+    {
+     "label": "Defender Td5 workshop manual, general data: telescopic, double-acting, bore 35.47 mm",
+     "url": "https://workshop-manuals.com/landrover/defendertd5/general_specification_data/brakes/"
+    },
+    {
+     "label": "LR Direct STC3766 listing (prices)",
+     "url": "https://www.lrdirect.com/stc3766-shock-absorber-front"
+    }
+   ],
+   "notes": "Only the bore (35.47 mm) is published. No damping force figure was found for any stock Defender damper, so the curve is a class-typical soft, near-linear twin-tube curve set for a body damping ratio of about 0.3. Twin-tube with no gas charge is assumed; the rod diameter, thermal figures, fade and aeration onset are estimates."
+  },
+  "fox-20-rr": {
+   "id": "fox-20-rr",
+   "name": "Fox 2.0 Performance Series remote reservoir",
+   "maker": "Fox",
+   "line": "2.0 Performance Series reservoir (985-24-122 front, 985-24-123 rear)",
+   "construction": "monotube remote reservoir",
+   "pistonDiameterMm": 46.6,
+   "rodDiameterMm": 15.9,
+   "gasPressureBar": 13.8,
+   "rebound": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     480
+    ],
+    [
+     0.26,
+     950
+    ],
+    [
+     0.52,
+     1850
+    ],
+    [
+     1,
+     3100
+    ],
+    [
+     1.5,
+     4300
+    ]
+   ],
+   "compression": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     230
+    ],
+    [
+     0.26,
+     450
+    ],
+    [
+     0.52,
+     850
+    ],
+    [
+     1,
+     1450
+    ],
+    [
+     1.5,
+     2000
+    ]
+   ],
+   "frictionN": 60,
+   "thermalMassJperK": 1800,
+   "coolingWperK": 14,
+   "fadePerK": 0.0006,
+   "aerationOnsetMs": null,
+   "priceUsdEach": 375.95,
+   "priceNote": "each; the front needs an aftermarket shock tower",
+   "adjustable": null,
+   "dataQuality": "estimated from class",
+   "sources": [
+    {
+     "label": "Fox, 985-24-122: remote reservoir, Defender front, USD 375.95, aftermarket shock tower required",
+     "url": "https://ridefox.com/products/land-rover-2-0-performance-series-93c19621"
+    },
+    {
+     "label": "Poly Performance, 985-24-123: remote reservoir, Defender rear, lengths and price",
+     "url": "https://www.polyperformance.com/fox-985-24-123-83-95-defender-and-94-98-discovery-i-land-rover-rear-ps-rr-79-0-1-lift"
+    }
+   ],
+   "notes": "No published force figures. The same valving as the IFP version is assumed, so the two Fox curves are identical here; the reservoir version differs by its larger oil volume and cooling surface (both estimated)."
+  },
+  "bilstein-b6-4600": {
+   "id": "bilstein-b6-4600",
+   "name": "Bilstein B6 4600",
+   "maker": "Bilstein",
+   "line": "B6 4600 (24-188296 front, 24-188302 rear)",
+   "construction": "monotube",
+   "ownersCar": true,
+   "pistonDiameterMm": 46,
+   "rodDiameterMm": 14,
+   "gasPressureBar": 24.8,
+   "rebound": [
+    [
+     0,
+     0
+    ],
+    [
+     0.05,
+     205
+    ],
+    [
+     0.1,
+     655
+    ],
+    [
+     0.2,
+     1785
+    ],
+    [
+     0.25,
+     1975
+    ],
+    [
+     0.33,
+     2160
+    ],
+    [
+     0.5,
+     2460
+    ],
+    [
+     0.66,
+     2710
+    ],
+    [
+     0.8,
+     2925
+    ],
+    [
+     1,
+     3220
+    ]
+   ],
+   "compression": [
+    [
+     0,
+     0
+    ],
+    [
+     0.05,
+     265
+    ],
+    [
+     0.1,
+     335
+    ],
+    [
+     0.2,
+     410
+    ],
+    [
+     0.25,
+     450
+    ],
+    [
+     0.33,
+     500
+    ],
+    [
+     0.5,
+     625
+    ],
+    [
+     0.66,
+     755
+    ],
+    [
+     0.8,
+     860
+    ],
+    [
+     1,
+     1015
+    ]
+   ],
+   "frictionN": 60,
+   "thermalMassJperK": 1300,
+   "coolingWperK": 9,
+   "fadePerK": 0.0006,
+   "aerationOnsetMs": null,
+   "priceUsdEach": 183,
+   "priceNote": "MSRP front; rear MSRP USD 162, seen at USD 109",
+   "adjustable": null,
+   "dataQuality": "scaled from published",
+   "sources": [
+    {
+     "label": "Bilstein US, 24-188296: monotube, 2.0 in body, 330.8 / 548.0 mm, MSRP USD 183",
+     "url": "https://cart.bilsteinus.com/shock-24-188296.html"
+    },
+    {
+     "label": "Bilstein Off-Road catalogue 2008: forces rated in newtons at 0.52 m/s, 255/70 valving = 2550 N rebound, 700 N compression; 46 mm piston, 14 mm rod, 360 psi",
+     "url": "https://www.therangerstation.com/tech_library/pdf_documents/Bilstein_OffRoad_application_guide_Jul08.pdf"
+    },
+    {
+     "label": "4WD Action shock comparison: dyno table for a Bilstein B6 Off-road (LandCruiser 100 rear), 0.05 to 1 m/s, cold and hot",
+     "url": "https://www.defender2.net/gallery/albums/userpics/11014/Shock%20reviews.pdf"
+    }
+   ],
+   "notes": "Bilstein does not publish the valving of the Defender part numbers. The curve takes its shape from the 4WD Action dyno of a B6 Off-road valved for a LandCruiser 100 rear (cold run, gas force offset of about 525 N removed, each value read to +/- 100 N), scaled to pass through Bilstein's catalogue 255/70 valving at 0.52 m/s (2550 N rebound, 700 N compression, seal friction included), which is what Bilstein suggests for a truck with a solid front axle. Scale factors: rebound 0.637, compression 0.790. Fade (9 % at 187 C) is from the same dyno test; gas pressure is the 360 psi Bilstein quotes for its 5150 series; thermal figures are estimates."
+  },
+  "diy-oleo-tuned": {
+   "id": "diy-oleo-tuned",
+   "name": "DIY oleo strut, Basic (v4): one needle valve at the accumulator",
+   "maker": "This project",
+   "line": "v4: PTFE rod seal, softer shim stack, bypass grooves round ride height, HYDAC needle valve at the accumulator, -8 hose",
+   "construction": "oleo-pneumatic strut",
+   "projectDesign": true,
+   "pistonDiameterMm": 46.6,
+   "rodDiameterMm": 31.5,
+   "gasPressureBar": 25,
+   "gasSpring": {
+    "rodDiameterMm": 31.5,
+    "pressureRideBar": 25,
+    "gasVolumeRideCc": 190
+   },
+   "rebound": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     480
+    ],
+    [
+     0.26,
+     880
+    ],
+    [
+     0.52,
+     1450
+    ],
+    [
+     1,
+     2200
+    ],
+    [
+     1.5,
+     2900
+    ]
+   ],
+   "compression": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     180
+    ],
+    [
+     0.26,
+     300
+    ],
+    [
+     0.52,
+     430
+    ],
+    [
+     1,
+     600
+    ],
+    [
+     1.5,
+     760
+    ]
+   ],
+   "frictionN": 60,
+   "thermalMassJperK": 3200,
+   "coolingWperK": 15,
+   "fadePerK": 0.0006,
+   "aerationOnsetMs": null,
+   "priceUsdEach": 993,
+   "priceNote": "parts per corner, accumulator, valve and hose included; see the parts list",
+   "adjustable": "valve at the accumulator (a knob); gas pressure sets ride height; shim stack can be re-valved",
+   "dataQuality": "estimated from class",
+   "sources": [
+    {
+     "label": "HYDAC DV/DRV flow control valves, catalogue sheet",
+     "url": "https://www.hydac.com/media/local_resources_usa/downloads/catalog/accessories/accessories-valves-pdfs/dv_drv.pdf"
+    },
+    {
+     "label": "CRC KR-12502 PTFE rod seal",
+     "url": "https://crconline.com/itemdetail/KR-12502"
+    }
+   ],
+   "notes": "The project's simpler design, the Basic, not built. It is the v3 strut with four changes aimed at small bumps. 1. Rod seal friction 60 N instead of 120 N, for a bronze-filled PTFE seal (CRC KR-12502) in place of Fox's urethane U-cup: the 60 N is my assumption, nobody lists a drag figure. 2. A softer, more digressive shim stack: compression about 40 % and rebound about 70 % of the v3 forces at 1 m/s. 3. A bypass zone: grooves in the bore let oil past the piston for the first quarter of travel either side of ride height, modelled as 55 % of the shim force there, rising to 160 % over the last quarter. 4. A needle valve with a free-return check (HYDAC DRV-12) between the strut and the accumulator. The line and valve are modelled as one sharp-edged hole each way: force = k x speed squared, so it does little on washboard and a lot on a hard hit. The slider is that hole's size going in, 3 to 6 mm; 6 mm is the valve wide open, where the -8 line, the stem's drillings and the valve body are what is left (my estimate from listed bores and HYDAC's free-flow figure of about 1 bar at 40 l/min). Which knob position gives which hole has to be found on the car: HYDAC's curves are in turns, and I have not converted them. The peak oil pressure column is the price of this valve: closing it raises the pressure in the whole strut on a hard hit. Damping, friction, groove effect and thermal figures are all estimates.",
+   "positionSensitive": {
+    "midFraction": 0.25,
+    "midFactor": 0.55,
+    "endFraction": 0.25,
+    "endFactor": 1.6
+   },
+   "accPath": {
+    "compressionHoleMm": 5,
+    "returnHoleMm": 6,
+    "minHoleMm": 3,
+    "maxHoleMm": 6,
+    "adjustable": true
+   },
+   "product": "basic"
+  },
+  "diy-oleo-pro": {
+   "id": "diy-oleo-pro",
+   "name": "DIY oleo strut, Pro (v5): valve block with needle, relief valve and floating ball",
+   "maker": "This project",
+   "line": "v5: the Basic strut with a made valve block on the accumulator holding a Sun needle valve, a Sun relief valve and a floating ball",
+   "construction": "oleo-pneumatic strut",
+   "projectDesign": true,
+   "pistonDiameterMm": 46.6,
+   "rodDiameterMm": 31.5,
+   "gasPressureBar": 25,
+   "gasSpring": {
+    "rodDiameterMm": 31.5,
+    "pressureRideBar": 25,
+    "gasVolumeRideCc": 190
+   },
+   "rebound": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     480
+    ],
+    [
+     0.26,
+     880
+    ],
+    [
+     0.52,
+     1450
+    ],
+    [
+     1,
+     2200
+    ],
+    [
+     1.5,
+     2900
+    ]
+   ],
+   "compression": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     180
+    ],
+    [
+     0.26,
+     300
+    ],
+    [
+     0.52,
+     430
+    ],
+    [
+     1,
+     600
+    ],
+    [
+     1.5,
+     760
+    ]
+   ],
+   "frictionN": 60,
+   "thermalMassJperK": 3200,
+   "coolingWperK": 15,
+   "fadePerK": 0.0006,
+   "aerationOnsetMs": null,
+   "priceUsdEach": null,
+   "priceNote": "about $1,040 in parts per corner plus machining one valve block; see the parts list",
+   "adjustable": "needle valve (a knob), relief valve setting (a screw), gas pressure for ride height; shim stack can be re-valved",
+   "dataQuality": "estimated from class",
+   "sources": [
+    {
+     "label": "Sun NCCB needle valve with reverse check (Sun's own page: 5 turns, flow curves, 2 bar check)",
+     "url": "https://www.sunhydraulics.com/model/NCCB"
+    },
+    {
+     "label": "Sun RDDA direct-acting relief valve (Sun's own page: B range 20 to 105 bar, pressure rise curves)",
+     "url": "https://www.sunhydraulics.com/model/RDDA"
+    },
+    {
+     "label": "Citroen EP0346186, floating damper",
+     "url": "https://patents.google.com/?oq=EP0346186"
+    },
+    {
+     "label": "Citroen EP0264324, dampers in series with a blow-off",
+     "url": "https://patents.google.com/?oq=EP0264324"
+    }
+   ],
+   "notes": "The project's second design, not built. It is the Basic strut with its single HYDAC valve replaced by a made valve block holding three things in parallel. 1. A Sun NCCB-KCN needle valve with a return check. Sun's curve gives about 20 l/min at 7 bar fully open (5 turns), which is like a 3.9 mm hole. On the way back oil uses the needle until the check's 2 bar spring gives; past that Sun's curve (19 bar at 60 l/min with the needle shut) is like a 5.4 mm hole. 2. A Sun RDDA-LBN relief valve across the needle (range 20 to 105 bar, drawn at 50 bar): it opens in about 2 ms and Sun's B-range curve rises about 0.19 bar per l/min. An earlier draft assumed a steeper rise and a 40 bar setting; with Sun's own curve 50 bar gives about the same results. 3. A floating ball across the needle, 16 mm, between two catalogue springs: 3 cc of oil can cross each way before the needle sees any flow, so quick small strokes miss the valve. The 3 cc and the 8 mm passage are this project's picks; the springs (1.26 N/mm) give about 1 bar at the stop. The ball is treated as a perfect seal. The needle is rated 28 l/min and a hard hit pushes about 47 l/min; the relief valve (95 l/min) takes the excess. Piston, shims, seal, bypass grooves and gas are the Basic strut's.",
+   "positionSensitive": {
+    "midFraction": 0.25,
+    "midFactor": 0.55,
+    "endFraction": 0.25,
+    "endFactor": 1.6
+   },
+   "accPath": {
+    "compressionHoleMm": 3.5,
+    "returnHoleMm": 5.4,
+    "minHoleMm": 2.5,
+    "maxHoleMm": 3.9,
+    "adjustable": true,
+    "blowOffBar": 50,
+    "blowOffMinBar": 20,
+    "blowOffMaxBar": 105,
+    "blowOffN": 3896,
+    "blowOffRiseNsPerM": 690,
+    "float": {
+     "ccEachWay": 3,
+     "holeMm": 8,
+     "centreBar": 1
+    },
+    "returnCrackBar": 2
+   },
+   "product": "pro"
+  }
+ },
+ "cases": [
+  {
+   "name": "washboard-30-26",
+   "file": "roads/washboard-30-26.f64",
+   "samples": 232001,
+   "speedKmh": 30,
+   "psi": 26,
+   "durationS": 11.6,
+   "scoredFromS": 0.4,
+   "scoredToS": 9.6,
+   "tObstacleEndS": 7.6,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 211.77150334950176,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.025353462529559136,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.09785888685239398,
+     "peakAccG": 0.21349046336005775,
+     "peakBumpMm": 10.559198377787926,
+     "peakDroopMm": 3.5777278362999168,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.3830573809923627,
+     "energyJ": 680.4648267363948,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.12383779496980696,
+     "peakAccG": 0.251391448678334,
+     "peakBumpMm": 10.367611132919112,
+     "peakDroopMm": 3.1962982235506407,
+     "settleS": 0.012000000000000455,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.3515280812827041,
+     "energyJ": 828.4822290597626,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.18834332189515798,
+     "peakAccG": 0.41584269720880385,
+     "peakBumpMm": 17.39585388286666,
+     "peakDroopMm": 2.3578028738809436,
+     "settleS": 0.17600000000000016,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.33199357231248217,
+     "energyJ": 962.6414611784196,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.08030992260319623,
+     "peakAccG": 0.15735764062189114,
+     "peakBumpMm": 7.641304651776325,
+     "peakDroopMm": 4.030308237438064,
+     "settleS": 0,
+     "peakPressureBar": 31.007909460206122,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.40202300370191496,
+     "energyJ": 574.361038743184,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.08099820645369712,
+     "peakAccG": 0.2637306833914978,
+     "peakBumpMm": 7.990473640445085,
+     "peakDroopMm": 3.999898045411788,
+     "settleS": 0,
+     "peakPressureBar": 34.71525638079025,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.41854519498243226,
+     "energyJ": 570.0932605541243,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "washboard-50-26",
+   "file": "roads/washboard-50-26.f64",
+   "samples": 174401,
+   "speedKmh": 50,
+   "psi": 26,
+   "durationS": 8.72,
+   "scoredFromS": 0.4,
+   "scoredToS": 6.720000000000001,
+   "tObstacleEndS": 4.720000000000001,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 211.77150334950176,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.025353462529559136,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.04781273417287115,
+     "peakAccG": 0.10529997485101145,
+     "peakBumpMm": 4.399857733653643,
+     "peakDroopMm": 1.370720947902552,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.18728536195653592,
+     "energyJ": 111.09006407210764,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.06690620565388739,
+     "peakAccG": 0.13769416495054562,
+     "peakBumpMm": 4.723039698632508,
+     "peakDroopMm": 1.2879238062664138,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.1847521566504265,
+     "energyJ": 153.4278740489893,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.10929816753272902,
+     "peakAccG": 0.24678433545615855,
+     "peakBumpMm": 6.304228949701594,
+     "peakDroopMm": 1.1670030849672455,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.18219710020985241,
+     "energyJ": 227.91147500018317,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.04264197154711591,
+     "peakAccG": 0.09053008839091334,
+     "peakBumpMm": 3.1828549338531804,
+     "peakDroopMm": 1.5059462705910005,
+     "settleS": 0,
+     "peakPressureBar": 28.445617804833315,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.18919669217818474,
+     "energyJ": 99.55459184090648,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.042629157911646356,
+     "peakAccG": 0.09235910848743734,
+     "peakBumpMm": 3.2826725592518007,
+     "peakDroopMm": 1.5045152219843425,
+     "settleS": 0,
+     "peakPressureBar": 28.511439483154494,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.1928085092508646,
+     "energyJ": 99.05371460146208,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "washboard-50-35",
+   "file": "roads/washboard-50-35.f64",
+   "samples": 174401,
+   "speedKmh": 50,
+   "psi": 35,
+   "durationS": 8.72,
+   "scoredFromS": 0.4,
+   "scoredToS": 6.720000000000001,
+   "tObstacleEndS": 4.720000000000001,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.06658837579842038,
+     "peakAccG": 0.1526176218332742,
+     "peakBumpMm": 6.454942308561874,
+     "peakDroopMm": 1.8842537619415043,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.269191672741841,
+     "energyJ": 218.32667404279894,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.08991699747712638,
+     "peakAccG": 0.1903226265677073,
+     "peakBumpMm": 6.708726436359244,
+     "peakDroopMm": 1.7789864760823786,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.2639944536752018,
+     "energyJ": 292.1101761453566,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.15631682930226795,
+     "peakAccG": 0.36695242063880895,
+     "peakBumpMm": 12.258928284990882,
+     "peakDroopMm": 1.4555059992551054,
+     "settleS": 0.15999999999999925,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.27141823162099765,
+     "energyJ": 448.15244210115037,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.05536114462433668,
+     "peakAccG": 0.11862871584904892,
+     "peakBumpMm": 4.387255896245002,
+     "peakDroopMm": 2.0880452432335965,
+     "settleS": 0,
+     "peakPressureBar": 29.59625939584459,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.2718004573312163,
+     "energyJ": 182.97721952084376,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.054274322844749597,
+     "peakAccG": 0.12034332541139191,
+     "peakBumpMm": 4.601961018186653,
+     "peakDroopMm": 2.0923348700538593,
+     "settleS": 0,
+     "peakPressureBar": 29.80950664028869,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.2784449525286728,
+     "energyJ": 177.69848099203486,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "washboard-20-35",
+   "file": "roads/washboard-20-35.f64",
+   "samples": 304001,
+   "speedKmh": 20,
+   "psi": 35,
+   "durationS": 15.200000000000001,
+   "scoredFromS": 0.4,
+   "scoredToS": 13.200000000000001,
+   "tObstacleEndS": 11.200000000000001,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.30734228463540636,
+     "peakAccG": 0.6206904584074876,
+     "peakBumpMm": 41.25324434524967,
+     "peakDroopMm": 9.960771983386824,
+     "settleS": 0.2079999999999984,
+     "peakPressureBar": null,
+     "airShare": 0.20272645599781258,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.1145506974014474,
+     "energyJ": 10040.916725449004,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.3474792626101705,
+     "peakAccG": 0.598779669201909,
+     "peakBumpMm": 37.733970551328404,
+     "peakDroopMm": 9.643332845675278,
+     "settleS": 0.2159999999999993,
+     "peakPressureBar": null,
+     "airShare": 0.1638998476622007,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.0389528896676796,
+     "energyJ": 10543.153234224445,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.3630765012586452,
+     "peakAccG": 0.7814104266516619,
+     "peakBumpMm": 52.34861376479532,
+     "peakDroopMm": 4.557261725947916,
+     "settleS": 0.2959999999999994,
+     "peakPressureBar": null,
+     "airShare": 0.14780672629975392,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 1.0510740552051137,
+     "energyJ": 10350.371579126848,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.29251930870271614,
+     "peakAccG": 0.5492236787956917,
+     "peakBumpMm": 25.535493095025057,
+     "peakDroopMm": 17.651833052514483,
+     "settleS": 0,
+     "peakPressureBar": 46.323177752337486,
+     "airShare": 0.22190539432053435,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.2308706701825098,
+     "energyJ": 10087.866973052329,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.42610598514482784,
+     "peakAccG": 0.9917843996881144,
+     "peakBumpMm": 14.68913487624928,
+     "peakDroopMm": 29.227435977829806,
+     "settleS": 0.35999999999999943,
+     "peakPressureBar": 77.22478352613983,
+     "airShare": 0.13745556814186946,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.031935327973625,
+     "energyJ": 11863.135647165518,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "washboard-70-26",
+   "file": "roads/washboard-70-26.f64",
+   "samples": 149681,
+   "speedKmh": 70,
+   "psi": 26,
+   "durationS": 7.484,
+   "scoredFromS": 0.4,
+   "scoredToS": 5.485714285714286,
+   "tObstacleEndS": 3.4857142857142858,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 211.77150334950176,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.025353462529559136,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.03259355832467436,
+     "peakAccG": 0.07407988427481096,
+     "peakBumpMm": 2.7682495769674698,
+     "peakDroopMm": 0.685697778284557,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.12139081239286309,
+     "energyJ": 40.33318618370845,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.04750291630248217,
+     "peakAccG": 0.10044142436302966,
+     "peakBumpMm": 3.092011906994119,
+     "peakDroopMm": 0.6690277881585388,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.12295775969732203,
+     "energyJ": 58.36556362974264,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.07512286088656063,
+     "peakAccG": 0.1640338991314453,
+     "peakBumpMm": 2.582272530476528,
+     "peakDroopMm": 0.6844699695591497,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.11928395682795849,
+     "energyJ": 88.91587290071026,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.030788871197043394,
+     "peakAccG": 0.06830615022976347,
+     "peakBumpMm": 1.9974541749513426,
+     "peakDroopMm": 0.7471230466762367,
+     "settleS": 0,
+     "peakPressureBar": 27.500367128908984,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.12083119027483236,
+     "energyJ": 38.06720458729505,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.030739562476791937,
+     "peakAccG": 0.06917122920294641,
+     "peakBumpMm": 2.0383606639778638,
+     "peakDroopMm": 0.7474568857584287,
+     "settleS": 0,
+     "peakPressureBar": 27.52676023074894,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.12209757352047589,
+     "energyJ": 37.89811484305614,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "chatter-50-35",
+   "file": "roads/chatter-50-35.f64",
+   "samples": 145601,
+   "speedKmh": 50,
+   "psi": 35,
+   "durationS": 7.28,
+   "scoredFromS": 0.4,
+   "scoredToS": 5.279999999999999,
+   "tObstacleEndS": 3.28,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.01269442803374052,
+     "peakAccG": 0.04437412203183639,
+     "peakBumpMm": 2.725378879147211,
+     "peakDroopMm": 2.0834359348925076,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.0655895325712084,
+     "energyJ": 3.1687899166507107,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.01776510357002114,
+     "peakAccG": 0.051252927003917516,
+     "peakBumpMm": 2.3495895993204856,
+     "peakDroopMm": 1.6429533299031673,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.058363289820323766,
+     "energyJ": 4.232568880336362,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.022318288018931584,
+     "peakAccG": 0.07540796895732758,
+     "peakBumpMm": 1.6867587191923856,
+     "peakDroopMm": 2.0012497353215837,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.049515199291758474,
+     "energyJ": 5.101871229349142,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.014929888619950104,
+     "peakAccG": 0.04742741501231342,
+     "peakBumpMm": 2.5328288636880445,
+     "peakDroopMm": 2.0536963293891177,
+     "settleS": 0,
+     "peakPressureBar": 26.494881501564706,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.06337601092527162,
+     "energyJ": 3.586691969163397,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.0150330366130562,
+     "peakAccG": 0.04809941321755237,
+     "peakBumpMm": 2.5022028890054906,
+     "peakDroopMm": 2.023974191651043,
+     "settleS": 0,
+     "peakPressureBar": 26.413868786334085,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.06292912211344619,
+     "energyJ": 3.606014456533192,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "chatter-80-35",
+   "file": "roads/chatter-80-35.f64",
+   "samples": 124001,
+   "speedKmh": 80,
+   "psi": 35,
+   "durationS": 6.2,
+   "scoredFromS": 0.4,
+   "scoredToS": 4.2,
+   "tObstacleEndS": 2.2,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.011986572539555564,
+     "peakAccG": 0.059688429942184144,
+     "peakBumpMm": 3.3231119458753926,
+     "peakDroopMm": 2.5532204261551654,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.09075652061587339,
+     "energyJ": 2.307732138453133,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.015918415874098982,
+     "peakAccG": 0.06956336637474819,
+     "peakBumpMm": 2.854218384520123,
+     "peakDroopMm": 2.0635939163173584,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.08068703906681282,
+     "energyJ": 2.748157415794118,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.01940440748779645,
+     "peakAccG": 0.08783193565702745,
+     "peakBumpMm": 1.9453725964058892,
+     "peakDroopMm": 2.2683636080875775,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.05824823939494981,
+     "energyJ": 3.053875049971785,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.013900906735142665,
+     "peakAccG": 0.06098662759783119,
+     "peakBumpMm": 3.1362504401748863,
+     "peakDroopMm": 2.5506014974610305,
+     "settleS": 0,
+     "peakPressureBar": 26.750885894688807,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.08856038860234587,
+     "energyJ": 2.498230923038779,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.014051280240596644,
+     "peakAccG": 0.06255808377530475,
+     "peakBumpMm": 3.087567815837039,
+     "peakDroopMm": 2.5061372398826722,
+     "settleS": 0,
+     "peakPressureBar": 26.633975856688075,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.08798596625877227,
+     "energyJ": 2.509073610970391,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "ripple-80-35",
+   "file": "roads/ripple-80-35.f64",
+   "samples": 142001,
+   "speedKmh": 80,
+   "psi": 35,
+   "durationS": 7.1000000000000005,
+   "scoredFromS": 0.4,
+   "scoredToS": 5.1,
+   "tObstacleEndS": 3.1,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.018550674273947666,
+     "peakAccG": 0.03969156970752396,
+     "peakBumpMm": 1.95004521012394,
+     "peakDroopMm": 0.7014827717580736,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.07060701995096563,
+     "energyJ": 9.607619871766554,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.025315440063897087,
+     "peakAccG": 0.05633513025858989,
+     "peakBumpMm": 1.6496234022091856,
+     "peakDroopMm": 0.3541895361822425,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.06152159088689567,
+     "energyJ": 11.659852364060542,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.03165774713299703,
+     "peakAccG": 0.07243105744925518,
+     "peakBumpMm": 1.1070606411524389,
+     "peakDroopMm": 1.3426728028234165,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.05434006826937239,
+     "energyJ": 12.264285956462283,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.019504825971512502,
+     "peakAccG": 0.041340934015993744,
+     "peakBumpMm": 1.8472676957341672,
+     "peakDroopMm": 0.8598376466773571,
+     "settleS": 0,
+     "peakPressureBar": 26.390585783345195,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.06835285552635108,
+     "energyJ": 9.997168309874574,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.02002809900220732,
+     "peakAccG": 0.04257186884412771,
+     "peakBumpMm": 1.8322618495949563,
+     "peakDroopMm": 0.8415656224672264,
+     "settleS": 0,
+     "peakPressureBar": 26.34781285743457,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.06808409644316395,
+     "energyJ": 10.28145983538947,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "road-hump",
+   "file": "roads/road-hump.f64",
+   "samples": 96881,
+   "speedKmh": 30,
+   "psi": 35,
+   "durationS": 4.844,
+   "scoredFromS": 0.4,
+   "scoredToS": 2.8440000000000003,
+   "tObstacleEndS": 0.8440000000000001,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.2005987803240841,
+     "peakAccG": 0.6711583730297632,
+     "peakBumpMm": 45.10500865951732,
+     "peakDroopMm": 54.36752152712135,
+     "settleS": 1.176,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.6839754029127303,
+     "energyJ": 273.85006406366887,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.19613456464442824,
+     "peakAccG": 0.6961380410696947,
+     "peakBumpMm": 39.932252518992705,
+     "peakDroopMm": 51.484767777559604,
+     "settleS": 0.772,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.6677789328586606,
+     "energyJ": 286.7413453385034,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.2029508325691848,
+     "peakAccG": 0.7293650378629827,
+     "peakBumpMm": 46.25881994630855,
+     "peakDroopMm": 35.70736398064871,
+     "settleS": 0.6239999999999999,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.7853204196241526,
+     "energyJ": 289.92193687580595,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.27377997587000447,
+     "peakAccG": 0.8222666031254025,
+     "peakBumpMm": 49.69122037757873,
+     "peakDroopMm": 66.52621928656562,
+     "settleS": 1.368,
+     "peakPressureBar": 41.91339889766278,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.845905420684774,
+     "energyJ": 319.55894408468004,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.24243520635338747,
+     "peakAccG": 0.8528372592873738,
+     "peakBumpMm": 35.31422699617351,
+     "peakDroopMm": 66.81604841978147,
+     "settleS": 1.036,
+     "peakPressureBar": 43.84303390090032,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.8164499838391412,
+     "energyJ": 338.98624924399513,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "pothole",
+   "file": "roads/pothole.f64",
+   "samples": 88881,
+   "speedKmh": 50,
+   "psi": 35,
+   "durationS": 4.444,
+   "scoredFromS": 0.4,
+   "scoredToS": 2.4432,
+   "tObstacleEndS": 0.44320000000000004,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.14666531155732962,
+     "peakAccG": 0.9111150744618943,
+     "peakBumpMm": 40.0435360440959,
+     "peakDroopMm": 31.886722456294002,
+     "settleS": 0.7287999999999999,
+     "peakPressureBar": null,
+     "airShare": 0.02666992904330805,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.7514217213550358,
+     "energyJ": 279.16997001822057,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.1470444715971331,
+     "peakAccG": 0.8847222802698027,
+     "peakBumpMm": 39.33019559625578,
+     "peakDroopMm": 30.932996924535793,
+     "settleS": 0.42879999999999996,
+     "peakPressureBar": null,
+     "airShare": 0.02324443356985564,
+     "cavitationS": 0.017,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.7151046360862614,
+     "energyJ": 273.02299645046963,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.15384332966126144,
+     "peakAccG": 0.8574791169749838,
+     "peakBumpMm": 43.00760302807116,
+     "peakDroopMm": 25.599575729527633,
+     "settleS": 0.5768,
+     "peakPressureBar": null,
+     "airShare": 0.020063616344506974,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 1.6424211425739255,
+     "energyJ": 231.16843798522527,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.14759354251636603,
+     "peakAccG": 0.8953170737759034,
+     "peakBumpMm": 32.67582481196283,
+     "peakDroopMm": 38.299860919860286,
+     "settleS": 0.27679999999999993,
+     "peakPressureBar": 68.10824832775508,
+     "airShare": 0.022999755321751896,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.7937176087450044,
+     "energyJ": 327.5388440789384,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.18241666924643457,
+     "peakAccG": 1.2789887031071967,
+     "peakBumpMm": 20.88876102549876,
+     "peakDroopMm": 38.37718683380502,
+     "settleS": 0.3728,
+     "peakPressureBar": 87.7154931171331,
+     "airShare": 0.019574259848299486,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 1.5751641226033688,
+     "energyJ": 341.61384631674247,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "speed-bump",
+   "file": "roads/speed-bump.f64",
+   "samples": 88961,
+   "speedKmh": 30,
+   "psi": 35,
+   "durationS": 4.448,
+   "scoredFromS": 0.4,
+   "scoredToS": 2.448,
+   "tObstacleEndS": 0.448,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.427849155016997,
+     "peakAccG": 4.514891685357231,
+     "peakBumpMm": 71.83830389659487,
+     "peakDroopMm": 55.95730177634058,
+     "settleS": 1.016,
+     "peakPressureBar": null,
+     "airShare": 0.03734439834024896,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.7821257270101385,
+     "energyJ": 887.1713768288919,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.4792565855136239,
+     "peakAccG": 6.08385512815501,
+     "peakBumpMm": 73.9709489808954,
+     "peakDroopMm": 61.81653335561872,
+     "settleS": 0.736,
+     "peakPressureBar": null,
+     "airShare": 0.032462777642177205,
+     "cavitationS": 0.0245,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.911257386500758,
+     "energyJ": 888.9950059691714,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.48550684620107953,
+     "peakAccG": 6.258746511213369,
+     "peakBumpMm": 74.14942578027467,
+     "peakDroopMm": 66.8748462239043,
+     "settleS": 0.8200000000000001,
+     "peakPressureBar": null,
+     "airShare": 0.030021967293141324,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.926358878016574,
+     "energyJ": 888.952001402176,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.3514962378127757,
+     "peakAccG": 2.3240007435068213,
+     "peakBumpMm": 63.034357689513264,
+     "peakDroopMm": 63.95590496665217,
+     "settleS": 1.276,
+     "peakPressureBar": 108.81565383625761,
+     "airShare": 0.0366121552355382,
+     "cavitationS": 0.0045000000000000005,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.3967892655488567,
+     "energyJ": 852.1841305935321,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.3343215923898875,
+     "peakAccG": 2.372082137452138,
+     "peakBumpMm": 58.68365173159708,
+     "peakDroopMm": 65.87450119575227,
+     "settleS": 1.1960000000000002,
+     "peakPressureBar": 100.70046456013158,
+     "airShare": 0.037100317305345375,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.2551427638675423,
+     "energyJ": 829.1597834071738,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "drop-off",
+   "file": "roads/drop-off.f64",
+   "samples": 90721,
+   "speedKmh": 10,
+   "psi": 35,
+   "durationS": 4.5360000000000005,
+   "scoredFromS": 0.4,
+   "scoredToS": 2.5342056630697827,
+   "tObstacleEndS": 0.5342056630697826,
+   "roadEndHeightM": -0.25,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.6796778082611167,
+     "peakAccG": 3.4533697648106085,
+     "peakBumpMm": 68.77715868286433,
+     "peakDroopMm": 114.7900270502497,
+     "settleS": 1.8297943369302172,
+     "peakPressureBar": null,
+     "airShare": 0.06746310611384398,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.656124527466705,
+     "energyJ": 1195.566490229089,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.7224080088787511,
+     "peakAccG": 4.256738977150949,
+     "peakBumpMm": 71.1327253928481,
+     "peakDroopMm": 111.12776615817421,
+     "settleS": 1.4337943369302173,
+     "peakPressureBar": null,
+     "airShare": 0.08245490747247598,
+     "cavitationS": 0.059500000000000004,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.889567275149182,
+     "energyJ": 1180.7560172920785,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.7536112693885407,
+     "peakAccG": 5.4019250672327,
+     "peakBumpMm": 73.05967345596204,
+     "peakDroopMm": 94.10182418464333,
+     "settleS": 1.2617943369302176,
+     "peakPressureBar": null,
+     "airShare": 0.08456312953853362,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.857709848583875,
+     "energyJ": 1181.1388919273788,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.571150569658391,
+     "peakAccG": 2.0090088785377045,
+     "peakBumpMm": 61.809745744002775,
+     "peakDroopMm": 119.42641062657732,
+     "settleS": 1.9497943369302173,
+     "peakPressureBar": 87.28460318013234,
+     "airShare": 0.06535488404778636,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.231117888716179,
+     "energyJ": 1217.7290353910544,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.48515425399912837,
+     "peakAccG": 1.5252773433489581,
+     "peakBumpMm": 58.54567917954429,
+     "peakDroopMm": 118.1643279121043,
+     "settleS": 1.3737943369302177,
+     "peakPressureBar": 89.76673511252686,
+     "airShare": 0.06535488404778636,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 2.095027387447329,
+     "energyJ": 1228.172282937372,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "rock-step",
+   "file": "roads/rock-step.f64",
+   "samples": 92481,
+   "speedKmh": 5,
+   "psi": 35,
+   "durationS": 4.624,
+   "scoredFromS": 0.4,
+   "scoredToS": 2.6258379596082113,
+   "tObstacleEndS": 0.6258379596082111,
+   "roadEndHeightM": 0.15,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.3220926713840582,
+     "peakAccG": 1.8051356861840933,
+     "peakBumpMm": 61.86472453886477,
+     "peakDroopMm": 66.42987950750101,
+     "settleS": 1.434162040391789,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.9433274818088893,
+     "energyJ": 399.0397275969147,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.30345416830832345,
+     "peakAccG": 1.722006233186572,
+     "peakBumpMm": 61.25948455867678,
+     "peakDroopMm": 61.22893717717059,
+     "settleS": 0.970162040391789,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.9257545999883287,
+     "energyJ": 394.2675121978348,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.29956539182741915,
+     "peakAccG": 1.9020236912230324,
+     "peakBumpMm": 62.075850773579745,
+     "peakDroopMm": 46.513877613200336,
+     "settleS": 0.750162040391789,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 1.0022161185981546,
+     "energyJ": 377.50896868282445,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.36396568064360907,
+     "peakAccG": 1.5882781352410495,
+     "peakBumpMm": 58.97098387990095,
+     "peakDroopMm": 76.33441075480535,
+     "settleS": 1.590162040391789,
+     "peakPressureBar": 49.521527632217406,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 1.0965495230637456,
+     "energyJ": 414.62184832702076,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.33045372101053044,
+     "peakAccG": 1.2660989323010823,
+     "peakBumpMm": 56.20455733693483,
+     "peakDroopMm": 72.59833771751862,
+     "settleS": 1.250162040391789,
+     "peakPressureBar": 54.61275381908223,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 1.0394234880254227,
+     "energyJ": 427.8386167521119,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "whoops",
+   "file": "roads/whoops.f64",
+   "samples": 174401,
+   "speedKmh": 10,
+   "psi": 35,
+   "durationS": 8.72,
+   "scoredFromS": 0.4,
+   "scoredToS": 6.720000000000001,
+   "tObstacleEndS": 4.720000000000001,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.3728339252863309,
+     "peakAccG": 1.3206279481386045,
+     "peakBumpMm": 58.80189247442957,
+     "peakDroopMm": 65.47849125120281,
+     "settleS": 1.1919999999999993,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.5311869901770064,
+     "energyJ": 662.9770463031845,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.3409071461397697,
+     "peakAccG": 1.0543467519389185,
+     "peakBumpMm": 56.51583216928318,
+     "peakDroopMm": 56.523129298751336,
+     "settleS": 0.8839999999999995,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.44068156351423127,
+     "energyJ": 711.5938731317497,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.3059515523342901,
+     "peakAccG": 0.9219090713930871,
+     "peakBumpMm": 54.95407492384776,
+     "peakDroopMm": 31.154503336357774,
+     "settleS": 0.47199999999999953,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.36021537221799094,
+     "energyJ": 693.9654040803289,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.3448089908369707,
+     "peakAccG": 0.8983395570727927,
+     "peakBumpMm": 52.727667328929215,
+     "peakDroopMm": 61.32898522345834,
+     "settleS": 1.404,
+     "peakPressureBar": 41.769063092865785,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.4583208410147274,
+     "energyJ": 496.094081122017,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.32129131966062796,
+     "peakAccG": 0.6799244155542282,
+     "peakBumpMm": 48.59810840132648,
+     "peakDroopMm": 56.84693533154348,
+     "settleS": 0.8479999999999999,
+     "peakPressureBar": 39.14458692390013,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": true,
+     "peakShaftSpeedMs": 0.3858125387275619,
+     "energyJ": 563.2131610251232,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  },
+  {
+   "name": "cattle-grid",
+   "file": "roads/cattle-grid.f64",
+   "samples": 116801,
+   "speedKmh": 15,
+   "psi": 35,
+   "durationS": 5.84,
+   "scoredFromS": 0.4,
+   "scoredToS": 3.84,
+   "tObstacleEndS": 1.8399999999999999,
+   "roadEndHeightM": 0,
+   "tyreRateNmm": 273.36562056663695,
+   "tyreDampingNsPerM": 350,
+   "staticTyreDeflectionM": 0.019640878263589814,
+   "bench": {
+    "stock-lr": {
+     "rmsAccG": 0.01222121274372877,
+     "peakAccG": 0.07357738944332501,
+     "peakBumpMm": 3.7596590204056235,
+     "peakDroopMm": 3.044291106571169,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.11174193320074602,
+     "energyJ": 2.4868345666638128,
+     "sagMm": -1.4210854715202004e-14
+    },
+    "fox-20-rr": {
+     "rmsAccG": 0.01490638390945925,
+     "peakAccG": 0.08684622096510154,
+     "peakBumpMm": 3.2454064410334147,
+     "peakDroopMm": 2.5844314705206695,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.0984941874200776,
+     "energyJ": 2.62317927198898,
+     "sagMm": -7.105427357601002e-15
+    },
+    "bilstein-b6-4600": {
+     "rmsAccG": 0.017551288440134434,
+     "peakAccG": 0.10073331267104883,
+     "peakBumpMm": 2.275010611197878,
+     "peakDroopMm": 2.508809280873943,
+     "settleS": 0,
+     "peakPressureBar": null,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.0721743176793478,
+     "energyJ": 2.683769177424035,
+     "sagMm": -2.1316282072803006e-14
+    },
+    "diy-oleo-tuned": {
+     "rmsAccG": 0.013484144262790536,
+     "peakAccG": 0.07376047923182032,
+     "peakBumpMm": 3.6081312037757276,
+     "peakDroopMm": 3.090407700029242,
+     "settleS": 0,
+     "peakPressureBar": 26.971926328786285,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.10997320567200732,
+     "energyJ": 2.5280370647372634,
+     "sagMm": -7.105427357601002e-15
+    },
+    "diy-oleo-pro": {
+     "rmsAccG": 0.013701629726118011,
+     "peakAccG": 0.07620537396437563,
+     "peakBumpMm": 3.5521440691195885,
+     "peakDroopMm": 3.030163016252083,
+     "settleS": 0,
+     "peakPressureBar": 26.889574876246765,
+     "airShare": 0,
+     "cavitationS": 0,
+     "hitBumpStop": false,
+     "peakShaftSpeedMs": 0.10968772920051345,
+     "energyJ": 2.541087220808028,
+     "sagMm": -7.105427357601002e-15
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+case              shock                rms g   bench  peak g   bench  bump mm   bench peak bar   bench
+washboard-30-26   stock-lr             0.098   0.098    0.21    0.21     10.6    10.6      nan     nan
+washboard-30-26   fox-20-rr            0.124   0.124    0.25    0.25     10.4    10.4      nan     nan
+washboard-30-26   diy-oleo-tuned       0.080   0.080    0.16    0.16      7.6     7.6       31      31
+washboard-30-26   diy-oleo-pro         0.081   0.081    0.26    0.26      8.0     8.0       34      35
+washboard-50-35   stock-lr             0.067   0.067    0.15    0.15      6.5     6.5      nan     nan
+washboard-50-35   fox-20-rr            0.090   0.090    0.19    0.19      6.7     6.7      nan     nan
+washboard-50-35   diy-oleo-tuned       0.055   0.055    0.12    0.12      4.4     4.4       30      30
+washboard-50-35   diy-oleo-pro         0.054   0.054    0.12    0.12      4.6     4.6       30      30
+chatter-50-35     stock-lr             0.013   0.013    0.04    0.04      2.7     2.7      nan     nan
+chatter-50-35     fox-20-rr            0.018   0.018    0.05    0.05      2.3     2.3      nan     nan
+chatter-50-35     diy-oleo-tuned       0.015   0.015    0.05    0.05      2.5     2.5       26      26
+chatter-50-35     diy-oleo-pro         0.015   0.015    0.05    0.05      2.5     2.5       26      26
+road-hump         stock-lr             0.201   0.201    0.67    0.67     45.1    45.1      nan     nan
+road-hump         fox-20-rr            0.196   0.196    0.70    0.70     39.9    39.9      nan     nan
+road-hump         diy-oleo-tuned       0.274   0.274    0.82    0.82     49.7    49.7       42      42
+road-hump         diy-oleo-pro         0.243   0.242    0.85    0.85     35.3    35.3       44      44
+pothole           stock-lr             0.147   0.147    0.91    0.91     40.1    40.0      nan     nan
+pothole           fox-20-rr            0.147   0.147    0.88    0.88     39.3    39.3      nan     nan
+pothole           diy-oleo-tuned       0.147   0.148    0.90    0.90     32.6    32.7       68      68
+pothole           diy-oleo-pro         0.182   0.182    1.28    1.28     20.8    20.9       88      88
+speed-bump        stock-lr             0.428   0.428    4.52    4.51     71.8    71.8      nan     nan
+speed-bump        fox-20-rr            0.479   0.479    6.08    6.08     74.0    74.0      nan     nan
+speed-bump        diy-oleo-tuned       0.352   0.351    2.32    2.32     63.0    63.0      109     109
+speed-bump        diy-oleo-pro         0.336   0.334    2.42    2.37     59.0    58.7      101     101
+drop-off          stock-lr             0.680   0.680    3.45    3.45     68.8    68.8      nan     nan
+drop-off          fox-20-rr            0.722   0.722    4.26    4.26     71.1    71.1      nan     nan
+drop-off          diy-oleo-tuned       0.571   0.571    2.01    2.01     61.8    61.8       87      87
+drop-off          diy-oleo-pro         0.487   0.485    1.54    1.53     58.6    58.5       90      90
+largest difference in rms: 0.5 %   (248 s)

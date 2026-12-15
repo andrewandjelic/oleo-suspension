@@ -1,0 +1,231 @@
+
+===== screen
+  348 runs in 247 s
+
+                                             | shake / stock on                 | hump          | jolt / stock on                     | worst over all roads
+candidate                                    | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  droop used
+stock                                        | 1.00  1.00  1.00  1.00 | 0.68  1.18 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0     135
+21 bar 230 cc, jets 0.0 mm2                  | 1.32  1.16  1.06  1.25 | 0.76  1.03 s | 0.23  0.48  0.24  0.48  0.23  0.31 |     150      0.0     109 of 98
+21 bar 230 cc, jets 4.0 mm2 both ways        | 0.88  0.83  0.99  0.92 | 0.76  1.42 s | 0.23  0.48  0.24  0.54  0.23  0.32 |     150      0.0     111 of 98
+21 bar 230 cc, jets 8.0 mm2 both ways        | 0.64  0.62  0.93  0.88 | 0.76  2.09 s | 0.23  0.48  0.24  0.60  0.23  0.33 |     150      0.0     114 of 98
+21 bar 230 cc, jets 12.8 mm2 both ways       | 0.49  0.47  0.86  0.88 | 0.76  2.77 s | 0.23  0.48  0.24  0.65  0.23  0.35 |     150      0.0     116 of 98
+21 bar 230 cc, jets 4.0 mm2 bump only        | 1.24  1.11  1.05  1.16 | 0.76  1.07 s | 0.23  0.48  0.24  0.48  0.23  0.31 |     150      0.0     109 of 98
+21 bar 230 cc, jets 8.0 mm2 bump only        | 1.18  1.08  1.05  1.14 | 0.76  1.08 s | 0.23  0.48  0.24  0.48  0.23  0.32 |     150      0.0     109 of 98
+21 bar 230 cc, jets 12.8 mm2 bump only       | 1.14  1.04  1.04  1.12 | 0.76  1.09 s | 0.23  0.48  0.24  0.48  0.23  0.32 |     150      0.0     109 of 98
+21 bar 300 cc, jets 0.0 mm2                  | 1.32  1.16  1.05  1.25 | 0.74  1.01 s | 0.23  0.48  0.24  0.49  0.23  0.31 |     150      0.0     109 of 98
+21 bar 300 cc, jets 4.0 mm2 both ways        | 0.88  0.83  0.98  0.91 | 0.74  1.44 s | 0.23  0.48  0.24  0.56  0.23  0.32 |     150      0.0     112 of 98
+21 bar 300 cc, jets 8.0 mm2 both ways        | 0.64  0.62  0.92  0.87 | 0.74  2.12 s | 0.23  0.48  0.24  0.61  0.24  0.33 |     150      0.0     114 of 98
+21 bar 300 cc, jets 12.8 mm2 both ways       | 0.50  0.46  0.85  0.86 | 0.73  2.53 s | 0.23  0.48  0.24  0.66  0.24  0.35 |     150      0.0     116 of 98
+21 bar 300 cc, jets 4.0 mm2 bump only        | 1.24  1.11  1.04  1.15 | 0.74  1.07 s | 0.23  0.48  0.24  0.49  0.23  0.31 |     150      0.0     109 of 98
+21 bar 300 cc, jets 8.0 mm2 bump only        | 1.18  1.07  1.04  1.12 | 0.73  1.09 s | 0.23  0.48  0.24  0.49  0.24  0.32 |     150      0.0     109 of 98
+21 bar 300 cc, jets 12.8 mm2 bump only       | 1.14  1.04  1.03  1.11 | 0.73  1.11 s | 0.23  0.48  0.24  0.49  0.24  0.32 |     151      0.0     109 of 98
+15 bar 230 cc, jets 0.0 mm2                  | 1.30  1.16  1.05  1.23 | 0.74  1.01 s | 0.23  0.48  0.24  0.46  0.34  0.33 |     145      0.0     119 of 111
+15 bar 230 cc, jets 4.0 mm2 both ways        | 0.88  0.83  0.98  0.90 | 0.74  1.44 s | 0.23  0.48  0.24  0.51  0.34  0.34 |     145      0.0     122 of 111
+15 bar 230 cc, jets 8.0 mm2 both ways        | 0.64  0.62  0.92  0.86 | 0.73  2.12 s | 0.23  0.48  0.24  0.55  0.35  0.34 |     145      2.4     124 of 111
+15 bar 230 cc, jets 12.8 mm2 both ways       | 0.50  0.46  0.85  0.86 | 0.73  2.54 s | 0.23  0.48  0.24  0.61  0.35  0.34 |     145      6.3     127 of 111
+15 bar 230 cc, jets 4.0 mm2 bump only        | 1.23  1.11  1.05  1.14 | 0.74  1.07 s | 0.23  0.48  0.24  0.47  0.34  0.33 |     145      0.0     118 of 111
+15 bar 230 cc, jets 8.0 mm2 bump only        | 1.17  1.08  1.04  1.11 | 0.73  1.10 s | 0.23  0.48  0.24  0.48  0.35  0.33 |     145      0.0     118 of 111
+15 bar 230 cc, jets 12.8 mm2 bump only       | 1.13  1.04  1.03  1.10 | 0.73  1.11 s | 0.23  0.48  0.24  0.49  0.35  0.33 |     145      0.0     118 of 111
+15 bar 300 cc, jets 0.0 mm2                  | 1.30  1.16  1.05  1.22 | 0.72  0.77 s | 0.23  0.48  0.24  0.47  0.34  0.33 |     145      0.0     119 of 111
+15 bar 300 cc, jets 4.0 mm2 both ways        | 0.88  0.83  0.98  0.89 | 0.72  1.46 s | 0.23  0.48  0.24  0.52  0.35  0.34 |     145      0.0     122 of 111
+15 bar 300 cc, jets 8.0 mm2 both ways        | 0.64  0.62  0.91  0.86 | 0.71  2.14 s | 0.23  0.48  0.24  0.56  0.35  0.34 |     145      1.7     124 of 111
+15 bar 300 cc, jets 12.8 mm2 both ways       | 0.50  0.46  0.84  0.85 | 0.71  2.57 s | 0.23  0.48  0.24  0.62  0.35  0.34 |     145      5.6     127 of 111
+15 bar 300 cc, jets 4.0 mm2 bump only        | 1.23  1.11  1.04  1.13 | 0.72  1.07 s | 0.23  0.48  0.24  0.48  0.35  0.33 |     145      0.0     119 of 111
+15 bar 300 cc, jets 8.0 mm2 bump only        | 1.17  1.07  1.03  1.10 | 0.71  1.10 s | 0.23  0.48  0.24  0.48  0.35  0.33 |     145      0.0     119 of 111
+15 bar 300 cc, jets 12.8 mm2 bump only       | 1.13  1.04  1.03  1.09 | 0.71  1.11 s | 0.23  0.48  0.24  0.49  0.35  0.33 |     145      0.0     119 of 111
+
+===== valve
+  300 runs in 207 s
+
+                                             | shake / stock on                 | hump          | jolt / stock on                     | worst over all roads
+candidate                                    | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  droop used
+stock                                        | 1.00  1.00  1.00  1.00 | 0.68  1.18 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0     135
+centre                                       | 0.88  0.84  1.01  1.10 | 0.74  1.43 s | 0.22  0.50  0.25  0.49  0.32  0.34 |     138      6.0     116 of 106
+no jets                                      | 1.38  1.23  1.09  1.40 | 0.74  0.75 s | 0.22  0.50  0.25  0.44  0.32  0.32 |     138      1.1     113 of 106
+one jet (2.5 mm2)                            | 1.09  1.01  1.05  1.22 | 0.74  1.10 s | 0.22  0.50  0.25  0.47  0.32  0.33 |     138      3.3     114 of 106
+three jets (7.4 mm2)                         | 0.74  0.71  0.97  1.04 | 0.74  1.74 s | 0.22  0.50  0.25  0.53  0.32  0.35 |     138      8.7     117 of 106
+four jets (9.9 mm2)                          | 0.64  0.61  0.94  1.02 | 0.73  1.82 s | 0.22  0.50  0.24  0.56  0.32  0.35 |     138     11.4     119 of 106
+two jets, rebound only                       | 0.97  0.90  1.02  1.22 | 0.74  1.12 s | 0.22  0.50  0.25  0.49  0.32  0.34 |     138      5.9     116 of 106
+three jets, rebound only                     | 0.87  0.80  0.99  1.19 | 0.74  1.44 s | 0.22  0.50  0.25  0.53  0.32  0.34 |     137      8.6     117 of 106
+relief at 60 bar                             | 0.88  0.84  1.01  1.10 | 0.74  1.43 s | 0.20  0.48  0.25  0.49  0.37  0.33 |     125      6.0     116 of 106
+relief at 100 bar                            | 0.88  0.84  1.01  1.10 | 0.74  1.43 s | 0.25  0.50  0.25  0.49  0.32  0.34 |     154      6.0     116 of 106
+no relief valve                              | 0.88  0.84  1.01  1.10 | 0.74  1.43 s | 0.27  0.50  0.25  0.49  0.32  0.34 |     165      6.0     116 of 106
+needle like 3 mm                             | 1.18  1.21  1.37  1.14 | 0.78  0.76 s | 0.22  0.55  0.27  0.51  0.26  0.27 |     147      4.6     116 of 106
+needle like 4 mm                             | 0.95  0.92  1.17  1.11 | 0.75  1.12 s | 0.22  0.56  0.28  0.49  0.27  0.26 |     142      5.4     116 of 106
+needle like 6 mm                             | 0.85  0.81  0.93  1.10 | 0.74  1.44 s | 0.22  0.40  0.21  0.64  0.52  0.41 |     128      9.3     116 of 106
+needle shut, 2.5 mm fixed hole only          | 1.48  1.62  1.47  1.18 | 0.81  0.18 s | 0.23  0.55  0.27  0.51  0.25  0.26 |     150      4.3     116 of 106
+seal drag 60 N                               | 0.82  0.78  1.00  0.88 | 0.74  1.72 s | 0.22  0.50  0.25  0.50  0.32  0.34 |     138      6.5     116 of 106
+seal drag 150 N                              | 1.01  0.95  1.03  1.56 | 0.74  1.10 s | 0.22  0.50  0.25  0.48  0.32  0.34 |     138      5.1     116 of 106
+shims 20 % softer                            | 0.81  0.76  0.94  1.09 | 0.73  1.47 s | 0.22  0.49  0.24  0.56  0.33  0.35 |     138     13.6     120 of 106
+shims 20 % firmer                            | 0.94  0.91  1.07  1.11 | 0.75  1.35 s | 0.23  0.50  0.25  0.45  0.31  0.33 |     137      0.7     114 of 106
+shims 20 % firmer, three jets                | 0.77  0.75  1.02  1.04 | 0.75  1.47 s | 0.22  0.50  0.25  0.48  0.32  0.34 |     137      2.9     115 of 106
+gas 300 cc                                   | 0.88  0.84  1.00  1.09 | 0.72  1.43 s | 0.22  0.50  0.24  0.50  0.33  0.34 |     138      5.5     116 of 106
+gas 190 cc                                   | 0.88  0.84  1.02  1.11 | 0.76  1.42 s | 0.22  0.50  0.25  0.48  0.32  0.34 |     137      6.6     116 of 106
+20.6 bar (50 mm lift)                        | 0.88  0.84  1.02  1.11 | 0.77  1.41 s | 0.22  0.50  0.25  0.55  0.21  0.31 |     143      0.0     106 of 93
+return path like 10 mm                       | 0.88  0.83  1.00  1.10 | 0.74  1.43 s | 0.22  0.50  0.25  0.51  0.32  0.34 |     138      0.7     118 of 106
+piston bolt hole 6 mm                        | 0.90  0.86  1.06  1.10 | 0.74  1.40 s | 0.25  0.53  0.26  0.46  0.28  0.32 |     158     18.5     114 of 106
+
+===== final
+  315 runs in 176 s
+
+                                             | shake / stock on                 | hump          | jolt / stock on                     | worst over all roads
+candidate                                    | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  droop used
+stock                                        | 1.00  1.00  1.00  1.00 | 0.68  1.18 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0     136
+v6 as drawn                                  | 0.93  0.89  1.04  1.11 | 0.74  1.38 s | 0.22  0.51  0.25  0.47  0.31  0.33 |     138     11.6     115 of 106
+needle shut (3.0 mm jet only)                | 1.38  1.32  1.37  1.18 | 0.78  0.72 s | 0.23  0.55  0.27  0.50  0.26  0.27 |     147     21.1     114 of 106
+relief at 60 bar                             | 0.93  0.89  1.04  1.11 | 0.74  1.38 s | 0.20  0.48  0.25  0.47  0.37  0.32 |     125     11.5     115 of 106
+with a second return check (back like 9 mm)  | 0.93  0.89  1.02  1.11 | 0.74  1.40 s | 0.22  0.51  0.25  0.50  0.31  0.33 |     138      2.2     117 of 106
+seal drag 60 N                               | 0.86  0.84  1.03  0.89 | 0.74  1.44 s | 0.22  0.51  0.25  0.47  0.32  0.33 |     138     12.1     115 of 106
+seal drag 150 N                              | 1.05  1.00  1.06  1.57 | 0.75  1.08 s | 0.22  0.51  0.25  0.45  0.31  0.33 |     138     10.8     114 of 106
+
+v6 as drawn: every road (stock in brackets)
+  washboard-30-26    shake 0.092 (0.102)  jolt  0.19 ( 0.23)  peak   21 bar  void   0.0 cc    0 ms  bump   6.7 droop   4.2  flow   18 l/min  mount  1.8 kN ( 1.0)  settle 0.00 (0.01) s  gas 28 C
+  washboard-50-26    shake 0.041 (0.046)  jolt  0.09 ( 0.10)  peak   18 bar  void   0.0 cc    0 ms  bump   2.2 droop   1.6  flow    9 l/min  mount  1.5 kN ( 0.4)  settle 0.00 (0.00) s  gas 26 C
+  washboard-50-35    shake 0.059 (0.064)  jolt  0.13 ( 0.15)  peak   19 bar  void   0.0 cc    0 ms  bump   3.3 droop   2.2  flow   13 l/min  mount  1.6 kN ( 0.6)  settle 0.00 (0.00) s  gas 26 C
+  washboard-20-35    shake 0.333 (0.321)  jolt  0.58 ( 0.65)  peak   36 bar  void   0.0 cc    0 ms  bump  23.1 droop  14.8  flow   49 l/min  mount  3.4 kN ( 3.2)  settle 0.11 (0.21) s  gas 35 C
+  washboard-70-26    shake 0.027 (0.029)  jolt  0.06 ( 0.07)  peak   18 bar  void   0.0 cc    0 ms  bump   1.1 droop   0.8  flow    6 l/min  mount  1.4 kN ( 0.3)  settle 0.00 (0.00) s  gas 25 C
+  chatter-50-35      shake 0.010 (0.009)  jolt  0.05 ( 0.05)  peak   17 bar  void   0.0 cc    0 ms  bump   2.4 droop   2.3  flow    3 l/min  mount  1.3 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  chatter-80-35      shake 0.015 (0.010)  jolt  0.07 ( 0.06)  peak   18 bar  void   0.0 cc    0 ms  bump   3.0 droop   2.9  flow    5 l/min  mount  1.4 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  ripple-80-35       shake 0.020 (0.020)  jolt  0.04 ( 0.04)  peak   17 bar  void   0.0 cc    0 ms  bump   1.8 droop   1.3  flow    3 l/min  mount  1.3 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  road-hump          shake 0.232 (0.204)  jolt  0.74 ( 0.68)  peak   26 bar  void   0.0 cc    0 ms  bump  46.3 droop  64.4  flow   34 l/min  mount  2.1 kN ( 2.2)  settle 1.38 (1.18) s  gas 46 C
+  pothole            shake 0.156 (0.151)  jolt  1.03 ( 0.93)  peak   61 bar  void   0.0 cc    0 ms  bump  28.8 droop  34.9  flow   74 l/min  mount  5.6 kN ( 3.1)  settle 0.24 (0.73) s  gas 38 C
+  speed-bump         shake 0.303 (0.440)  jolt  2.34 ( 4.62)  peak  112 bar  void   2.5 cc   46 ms  bump  63.2 droop  60.7  flow  106 l/min  mount  9.8 kN ( 6.6)  settle 1.27 (1.01) s  gas 55 C
+  drop-off           shake 0.535 (0.684)  jolt  1.62 ( 3.48)  peak   79 bar  void   0.0 cc    0 ms  bump  93.8 droop 112.7  flow   89 l/min  mount  7.1 kN ( 3.9)  settle 1.81 (1.82) s  gas 75 C
+  rock-step          shake 0.265 (0.325)  jolt  0.82 ( 1.81)  peak   32 bar  void   0.0 cc    0 ms  bump  71.4 droop  59.5  flow   39 l/min  mount  3.0 kN ( 2.9)  settle 1.37 (1.43) s  gas 59 C
+  whoops             shake 0.348 (0.373)  jolt  0.71 ( 1.32)  peak   25 bar  void   0.0 cc    0 ms  bump  72.3 droop  64.4  flow   22 l/min  mount  2.1 kN ( 1.7)  settle 1.23 (1.20) s  gas 60 C
+  cattle-grid        shake 0.014 (0.012)  jolt  0.07 ( 0.08)  peak   17 bar  void   0.0 cc    0 ms  bump   3.5 droop   3.3  flow    5 l/min  mount  1.4 kN ( 0.3)  settle 0.00 (0.00) s  gas 26 C
+  speed-bump@10      shake 0.339 (0.507)  jolt  1.55 ( 5.39)  peak   67 bar  void   9.3 cc   81 ms  bump  81.2 droop  83.4  flow   81 l/min  mount  6.0 kN ( 5.2)  settle 1.26 (1.34) s  gas 65 C
+  speed-bump@15      shake 0.364 (0.635)  jolt  2.12 ( 8.52)  peak   96 bar  void   9.1 cc   81 ms  bump  80.8 droop  83.2  flow   95 l/min  mount  8.5 kN ( 8.2)  settle 1.30 (1.38) s  gas 65 C
+  speed-bump@20      shake 0.355 (0.615)  jolt  2.38 ( 8.33)  peak  110 bar  void   6.9 cc   71 ms  bump  75.4 droop  76.6  flow  104 l/min  mount  9.7 kN ( 8.2)  settle 1.31 (1.38) s  gas 62 C
+  speed-bump@30      shake 0.303 (0.440)  jolt  2.34 ( 4.62)  peak  112 bar  void   2.5 cc   46 ms  bump  63.2 droop  60.7  flow  106 l/min  mount  9.8 kN ( 6.6)  settle 1.27 (1.01) s  gas 55 C
+  speed-bump@40      shake 0.251 (0.303)  jolt  2.07 ( 2.50)  peak  101 bar  void   0.2 cc   18 ms  bump  52.8 droop  47.8  flow  100 l/min  mount  8.9 kN ( 5.2)  settle 0.95 (0.95) s  gas 49 C
+  speed-bump@50      shake 0.208 (0.217)  jolt  1.77 ( 1.17)  peak   89 bar  void   0.0 cc    0 ms  bump  44.7 droop  38.3  flow   92 l/min  mount  7.8 kN ( 4.6)  settle 0.90 (0.86) s  gas 45 C
+  pothole@15         shake 0.334 (0.672)  jolt  2.17 ( 9.87)  peak  105 bar  void   0.0 cc    0 ms  bump  78.8 droop  67.8  flow  102 l/min  mount  9.2 kN ( 7.1)  settle 1.20 (1.22) s  gas 65 C
+  pothole@20         shake 0.371 (0.744)  jolt  2.55 (11.45)  peak  138 bar  void   0.0 cc    0 ms  bump  66.0 droop  67.9  flow  146 l/min  mount 12.0 kN ( 9.1)  settle 0.85 (1.19) s  gas 57 C
+  pothole@30         shake 0.304 (0.378)  jolt  2.24 ( 3.96)  peak  127 bar  void   0.0 cc    0 ms  bump  45.0 droop  59.4  flow  129 l/min  mount 11.1 kN ( 5.9)  settle 0.74 (0.56) s  gas 46 C
+  pothole@50         shake 0.156 (0.151)  jolt  1.03 ( 0.93)  peak   61 bar  void   0.0 cc    0 ms  bump  28.8 droop  34.9  flow   74 l/min  mount  5.6 kN ( 3.1)  settle 0.24 (0.73) s  gas 38 C
+  pothole@70         shake 0.102 (0.105)  jolt  0.70 ( 0.79)  peak   38 bar  void   0.0 cc    0 ms  bump  21.1 droop  23.4  flow   51 l/min  mount  3.6 kN ( 2.8)  settle 0.29 (0.67) s  gas 34 C
+  rock-step@5        shake 0.265 (0.325)  jolt  0.82 ( 1.81)  peak   32 bar  void   0.0 cc    0 ms  bump  71.4 droop  59.5  flow   39 l/min  mount  3.0 kN ( 2.9)  settle 1.37 (1.43) s  gas 59 C
+  rock-step@10       shake 0.461 (0.746)  jolt  2.42 ( 8.58)  peak   83 bar  void   0.0 cc    0 ms  bump  99.3 droop  87.5  flow   87 l/min  mount  7.4 kN ( 5.2)  settle 1.72 (1.74) s  gas 77 C
+  rock-step@15       shake 0.634 (1.077)  jolt  4.35 (13.85)  peak  126 bar  void   0.0 cc    0 ms  bump 106.4 droop 109.5  flow  116 l/min  mount 10.9 kN ( 7.9)  settle 1.77 (2.12) s  gas 83 C
+  rock-step@20       shake 0.771 (1.292)  jolt  7.20 (17.35)  peak  138 bar  void   0.1 cc    2 ms  bump 111.0 droop 114.0  flow  138 l/min  mount 12.1 kN ( 9.8)  settle 1.79 (2.19) s  gas 86 C
+  whoops@10          shake 0.348 (0.373)  jolt  0.71 ( 1.32)  peak   25 bar  void   0.0 cc    0 ms  bump  72.3 droop  64.4  flow   22 l/min  mount  2.1 kN ( 1.7)  settle 1.23 (1.20) s  gas 60 C
+  whoops@20          shake 1.100 (1.513)  jolt  4.56 (13.73)  peak  138 bar  void   8.3 cc  285 ms  bump 107.3 droop 114.8  flow  148 l/min  mount 12.1 kN ( 8.0)  settle 1.86 (2.49) s  gas 87 C
+  whoops@30          shake 1.076 (2.569)  jolt  6.50 (30.84)  peak  126 bar  void  11.6 cc  205 ms  bump 110.5 droop 114.9  flow  130 l/min  mount 11.1 kN (14.9)  settle 1.95 (3.39) s  gas 90 C
+  drop-off@5         shake 0.430 (0.584)  jolt  1.33 ( 3.03)  peak   62 bar  void   0.0 cc    0 ms  bump  91.1 droop  98.5  flow   76 l/min  mount  5.6 kN ( 3.5)  settle 1.76 (1.78) s  gas 73 C
+  drop-off@10        shake 0.535 (0.684)  jolt  1.62 ( 3.48)  peak   79 bar  void   0.0 cc    0 ms  bump  93.8 droop 112.7  flow   89 l/min  mount  7.1 kN ( 3.9)  settle 1.81 (1.82) s  gas 75 C
+  drop-off@20        shake 0.548 (0.700)  jolt  1.64 ( 3.49)  peak   80 bar  void   0.0 cc    0 ms  bump  93.9 droop 112.9  flow   89 l/min  mount  7.1 kN ( 3.9)  settle 1.86 (1.87) s  gas 76 C
+  road-hump@20       shake 0.203 (0.182)  jolt  0.52 ( 0.51)  peak   23 bar  void   0.0 cc    0 ms  bump  49.4 droop  50.4  flow   26 l/min  mount  2.1 kN ( 1.2)  settle 1.31 (1.10) s  gas 47 C
+  road-hump@30       shake 0.232 (0.204)  jolt  0.74 ( 0.68)  peak   26 bar  void   0.0 cc    0 ms  bump  46.3 droop  64.4  flow   34 l/min  mount  2.1 kN ( 2.2)  settle 1.38 (1.18) s  gas 46 C
+  road-hump@40       shake 0.232 (0.223)  jolt  0.86 ( 0.91)  peak   28 bar  void   0.0 cc    0 ms  bump  49.2 droop  65.0  flow   46 l/min  mount  2.5 kN ( 3.2)  settle 1.16 (1.20) s  gas 47 C
+  washboard@15       shake 0.361 (0.345)  jolt  0.59 ( 0.63)  peak   35 bar  void   0.0 cc    0 ms  bump  30.2 droop  18.1  flow   47 l/min  mount  3.3 kN ( 3.1)  settle 0.07 (0.44) s  gas 38 C
+  washboard@20       shake 0.333 (0.321)  jolt  0.58 ( 0.65)  peak   36 bar  void   0.0 cc    0 ms  bump  23.1 droop  14.8  flow   49 l/min  mount  3.4 kN ( 3.2)  settle 0.11 (0.21) s  gas 35 C
+  washboard@25       shake 0.211 (0.223)  jolt  0.43 ( 0.52)  peak   27 bar  void   0.0 cc    0 ms  bump  16.0 droop   8.6  flow   34 l/min  mount  2.5 kN ( 2.3)  settle 0.00 (0.17) s  gas 31 C
+  washboard@30       shake 0.143 (0.155)  jolt  0.31 ( 0.37)  peak   25 bar  void   0.0 cc    0 ms  bump  10.6 droop   5.5  flow   26 l/min  mount  2.1 kN ( 1.7)  settle 0.00 (0.14) s  gas 29 C
+  washboard@40       shake 0.084 (0.092)  jolt  0.18 ( 0.19)  peak   21 bar  void   0.0 cc    0 ms  bump   5.4 droop   3.3  flow   18 l/min  mount  1.8 kN ( 0.9)  settle 0.00 (0.00) s  gas 27 C
+  washboard@50       shake 0.059 (0.064)  jolt  0.13 ( 0.15)  peak   19 bar  void   0.0 cc    0 ms  bump   3.3 droop   2.2  flow   13 l/min  mount  1.6 kN ( 0.6)  settle 0.00 (0.00) s  gas 26 C
+
+with a second return check (back like 9 mm): every road (stock in brackets)
+  washboard-30-26    shake 0.091 (0.102)  jolt  0.18 ( 0.23)  peak   22 bar  void   0.0 cc    0 ms  bump   6.7 droop   4.2  flow   18 l/min  mount  1.8 kN ( 1.0)  settle 0.00 (0.01) s  gas 28 C
+  washboard-50-26    shake 0.041 (0.046)  jolt  0.09 ( 0.10)  peak   18 bar  void   0.0 cc    0 ms  bump   2.2 droop   1.6  flow    9 l/min  mount  1.5 kN ( 0.4)  settle 0.00 (0.00) s  gas 26 C
+  washboard-50-35    shake 0.059 (0.064)  jolt  0.13 ( 0.15)  peak   19 bar  void   0.0 cc    0 ms  bump   3.3 droop   2.2  flow   13 l/min  mount  1.6 kN ( 0.6)  settle 0.00 (0.00) s  gas 26 C
+  washboard-20-35    shake 0.326 (0.321)  jolt  0.59 ( 0.65)  peak   37 bar  void   0.0 cc    0 ms  bump  21.8 droop  15.5  flow   50 l/min  mount  3.5 kN ( 3.2)  settle 0.00 (0.21) s  gas 34 C
+  washboard-70-26    shake 0.027 (0.029)  jolt  0.06 ( 0.07)  peak   18 bar  void   0.0 cc    0 ms  bump   1.1 droop   0.8  flow    6 l/min  mount  1.4 kN ( 0.3)  settle 0.00 (0.00) s  gas 25 C
+  chatter-50-35      shake 0.010 (0.009)  jolt  0.05 ( 0.05)  peak   17 bar  void   0.0 cc    0 ms  bump   2.4 droop   2.3  flow    3 l/min  mount  1.3 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  chatter-80-35      shake 0.015 (0.010)  jolt  0.07 ( 0.06)  peak   18 bar  void   0.0 cc    0 ms  bump   3.0 droop   2.9  flow    5 l/min  mount  1.4 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  ripple-80-35       shake 0.020 (0.020)  jolt  0.04 ( 0.04)  peak   17 bar  void   0.0 cc    0 ms  bump   1.8 droop   1.3  flow    3 l/min  mount  1.3 kN ( 0.2)  settle 0.00 (0.00) s  gas 26 C
+  road-hump          shake 0.233 (0.204)  jolt  0.74 ( 0.68)  peak   28 bar  void   0.0 cc    0 ms  bump  46.6 droop  66.0  flow   34 l/min  mount  2.1 kN ( 2.2)  settle 1.40 (1.18) s  gas 46 C
+  pothole            shake 0.155 (0.151)  jolt  1.04 ( 0.93)  peak   62 bar  void   0.0 cc    0 ms  bump  28.5 droop  35.6  flow   75 l/min  mount  5.6 kN ( 3.1)  settle 0.23 (0.73) s  gas 38 C
+  speed-bump         shake 0.302 (0.440)  jolt  2.34 ( 4.62)  peak  112 bar  void   0.0 cc    0 ms  bump  63.2 droop  63.4  flow  106 l/min  mount  9.8 kN ( 6.6)  settle 1.28 (1.01) s  gas 55 C
+  drop-off           shake 0.542 (0.684)  jolt  1.73 ( 3.48)  peak   79 bar  void   0.0 cc    0 ms  bump  93.9 droop 113.6  flow   89 l/min  mount  7.1 kN ( 3.9)  settle 1.81 (1.82) s  gas 76 C
+  rock-step          shake 0.269 (0.325)  jolt  0.82 ( 1.81)  peak   32 bar  void   0.0 cc    0 ms  bump  71.4 droop  61.8  flow   39 l/min  mount  3.0 kN ( 2.9)  settle 1.38 (1.43) s  gas 59 C
+  whoops             shake 0.349 (0.373)  jolt  0.71 ( 1.32)  peak   26 bar  void   0.0 cc    0 ms  bump  72.7 droop  66.0  flow   22 l/min  mount  2.1 kN ( 1.7)  settle 1.23 (1.20) s  gas 60 C
+  cattle-grid        shake 0.014 (0.012)  jolt  0.07 ( 0.08)  peak   17 bar  void   0.0 cc    0 ms  bump   3.5 droop   3.3  flow    5 l/min  mount  1.4 kN ( 0.3)  settle 0.00 (0.00) s  gas 26 C
+  speed-bump@10      shake 0.336 (0.507)  jolt  1.55 ( 5.39)  peak   67 bar  void   1.0 cc   45 ms  bump  81.2 droop  85.9  flow   90 l/min  mount  6.0 kN ( 5.2)  settle 1.27 (1.34) s  gas 65 C
+  speed-bump@15      shake 0.362 (0.635)  jolt  2.12 ( 8.52)  peak   96 bar  void   0.9 cc   44 ms  bump  80.8 droop  85.8  flow   95 l/min  mount  8.5 kN ( 8.2)  settle 1.31 (1.38) s  gas 65 C
+  speed-bump@20      shake 0.353 (0.615)  jolt  2.38 ( 8.33)  peak  110 bar  void   0.2 cc   27 ms  bump  75.4 droop  79.4  flow  104 l/min  mount  9.7 kN ( 8.2)  settle 1.32 (1.38) s  gas 62 C
+  speed-bump@30      shake 0.302 (0.440)  jolt  2.34 ( 4.62)  peak  112 bar  void   0.0 cc    0 ms  bump  63.2 droop  63.4  flow  106 l/min  mount  9.8 kN ( 6.6)  settle 1.28 (1.01) s  gas 55 C
+  speed-bump@40      shake 0.249 (0.303)  jolt  2.07 ( 2.50)  peak  101 bar  void   0.0 cc    0 ms  bump  52.8 droop  50.1  flow  100 l/min  mount  8.9 kN ( 5.2)  settle 0.96 (0.95) s  gas 49 C
+  speed-bump@50      shake 0.206 (0.217)  jolt  1.77 ( 1.17)  peak   89 bar  void   0.0 cc    0 ms  bump  44.7 droop  40.2  flow   92 l/min  mount  7.8 kN ( 4.6)  settle 0.92 (0.86) s  gas 45 C
+  pothole@15         shake 0.329 (0.672)  jolt  2.13 ( 9.87)  peak  103 bar  void   0.0 cc    0 ms  bump  77.4 droop  69.3  flow  101 l/min  mount  9.1 kN ( 7.1)  settle 1.20 (1.22) s  gas 64 C
+  pothole@20         shake 0.370 (0.744)  jolt  2.54 (11.45)  peak  137 bar  void   0.0 cc    0 ms  bump  65.0 droop  69.4  flow  146 l/min  mount 12.0 kN ( 9.1)  settle 1.10 (1.19) s  gas 57 C
+  pothole@30         shake 0.305 (0.378)  jolt  2.25 ( 3.96)  peak  128 bar  void   0.0 cc    0 ms  bump  44.5 droop  60.9  flow  131 l/min  mount 11.2 kN ( 5.9)  settle 0.76 (0.56) s  gas 46 C
+  pothole@50         shake 0.155 (0.151)  jolt  1.04 ( 0.93)  peak   62 bar  void   0.0 cc    0 ms  bump  28.5 droop  35.6  flow   75 l/min  mount  5.6 kN ( 3.1)  settle 0.23 (0.73) s  gas 38 C
+  pothole@70         shake 0.100 (0.105)  jolt  0.68 ( 0.79)  peak   38 bar  void   0.0 cc    0 ms  bump  20.9 droop  23.8  flow   52 l/min  mount  3.6 kN ( 2.8)  settle 0.28 (0.67) s  gas 34 C
+  rock-step@5        shake 0.269 (0.325)  jolt  0.82 ( 1.81)  peak   32 bar  void   0.0 cc    0 ms  bump  71.4 droop  61.8  flow   39 l/min  mount  3.0 kN ( 2.9)  settle 1.38 (1.43) s  gas 59 C
+  rock-step@10       shake 0.467 (0.746)  jolt  2.42 ( 8.58)  peak   83 bar  void   0.0 cc    0 ms  bump  99.3 droop  91.3  flow   87 l/min  mount  7.4 kN ( 5.2)  settle 1.74 (1.74) s  gas 77 C
+  rock-step@15       shake 0.641 (1.077)  jolt  4.35 (13.85)  peak  126 bar  void   0.0 cc    0 ms  bump 106.4 droop 111.3  flow  116 l/min  mount 10.9 kN ( 7.9)  settle 1.78 (2.12) s  gas 83 C
+  rock-step@20       shake 0.777 (1.292)  jolt  7.20 (17.35)  peak  138 bar  void   0.1 cc    2 ms  bump 111.0 droop 115.3  flow  138 l/min  mount 12.1 kN ( 9.8)  settle 1.80 (2.19) s  gas 86 C
+  whoops@10          shake 0.349 (0.373)  jolt  0.71 ( 1.32)  peak   26 bar  void   0.0 cc    0 ms  bump  72.7 droop  66.0  flow   22 l/min  mount  2.1 kN ( 1.7)  settle 1.23 (1.20) s  gas 60 C
+  whoops@20          shake 1.104 (1.513)  jolt  4.58 (13.73)  peak  137 bar  void   0.4 cc   86 ms  bump 107.4 droop 117.1  flow  147 l/min  mount 12.0 kN ( 8.0)  settle 1.86 (2.49) s  gas 87 C
+  whoops@30          shake 1.067 (2.569)  jolt  6.48 (30.84)  peak  124 bar  void   2.2 cc   93 ms  bump 110.5 droop 117.4  flow  128 l/min  mount 10.9 kN (14.9)  settle 1.96 (3.39) s  gas 90 C
+  drop-off@5         shake 0.428 (0.584)  jolt  1.31 ( 3.03)  peak   62 bar  void   0.0 cc    0 ms  bump  90.9 droop 100.1  flow   76 l/min  mount  5.6 kN ( 3.5)  settle 1.76 (1.78) s  gas 73 C
+  drop-off@10        shake 0.542 (0.684)  jolt  1.73 ( 3.48)  peak   79 bar  void   0.0 cc    0 ms  bump  93.9 droop 113.6  flow   89 l/min  mount  7.1 kN ( 3.9)  settle 1.81 (1.82) s  gas 76 C
+  drop-off@20        shake 0.554 (0.700)  jolt  1.76 ( 3.49)  peak   81 bar  void   0.0 cc    0 ms  bump  93.9 droop 113.9  flow   90 l/min  mount  7.2 kN ( 3.9)  settle 1.86 (1.87) s  gas 76 C
+  road-hump@20       shake 0.204 (0.182)  jolt  0.53 ( 0.51)  peak   23 bar  void   0.0 cc    0 ms  bump  49.8 droop  51.5  flow   27 l/min  mount  2.2 kN ( 1.2)  settle 1.32 (1.10) s  gas 48 C
+  road-hump@30       shake 0.233 (0.204)  jolt  0.74 ( 0.68)  peak   28 bar  void   0.0 cc    0 ms  bump  46.6 droop  66.0  flow   34 l/min  mount  2.1 kN ( 2.2)  settle 1.40 (1.18) s  gas 46 C
+  road-hump@40       shake 0.232 (0.223)  jolt  0.85 ( 0.91)  peak   30 bar  void   0.0 cc    0 ms  bump  49.2 droop  66.6  flow   46 l/min  mount  2.5 kN ( 3.2)  settle 1.17 (1.20) s  gas 47 C
+  washboard@15       shake 0.357 (0.345)  jolt  0.58 ( 0.63)  peak   35 bar  void   0.0 cc    0 ms  bump  28.9 droop  19.8  flow   48 l/min  mount  3.3 kN ( 3.1)  settle 0.00 (0.44) s  gas 37 C
+  washboard@20       shake 0.326 (0.321)  jolt  0.59 ( 0.65)  peak   37 bar  void   0.0 cc    0 ms  bump  21.8 droop  15.5  flow   50 l/min  mount  3.5 kN ( 3.2)  settle 0.00 (0.21) s  gas 34 C
+  washboard@25       shake 0.205 (0.223)  jolt  0.41 ( 0.52)  peak   28 bar  void   0.0 cc    0 ms  bump  15.0 droop   9.0  flow   35 l/min  mount  2.5 kN ( 2.3)  settle 0.00 (0.17) s  gas 31 C
+  washboard@30       shake 0.138 (0.155)  jolt  0.29 ( 0.37)  peak   26 bar  void   0.0 cc    0 ms  bump  10.0 droop   5.5  flow   26 l/min  mount  2.1 kN ( 1.7)  settle 0.00 (0.14) s  gas 29 C
+  washboard@40       shake 0.084 (0.092)  jolt  0.17 ( 0.19)  peak   21 bar  void   0.0 cc    0 ms  bump   5.4 droop   3.3  flow   18 l/min  mount  1.8 kN ( 0.9)  settle 0.00 (0.00) s  gas 27 C
+  washboard@50       shake 0.059 (0.064)  jolt  0.13 ( 0.15)  peak   19 bar  void   0.0 cc    0 ms  bump   3.3 droop   2.2  flow   13 l/min  mount  1.6 kN ( 0.6)  settle 0.00 (0.00) s  gas 26 C
+
+===== coil
+  96 runs in 53 s
+
+                                             | shake / stock on                 | hump          | jolt / stock on                     | worst over all roads
+candidate                                    | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  droop used
+stock                                        | 1.00  1.00  1.00  1.00 | 0.68  1.18 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0     135
+own coil (modelled 32 N/mm), 15 bar          | 0.93  0.89  1.02  1.11 | 0.74  1.40 s | 0.22  0.51  0.25  0.50  0.31  0.33 |     137      0.9     117 of 106
+Discovery Tdi front NRC2119, 150 lb/in, 15 bar | 0.92  0.87  0.99  1.06 | 0.66  1.21 s | 0.22  0.50  0.24  0.61  0.29  0.32 |     138      0.7     116 of 102
+Discovery Tdi front NRC2119, 150 lb/in, 20 bar | 0.93  0.88  0.99  1.07 | 0.68  1.19 s | 0.22  0.50  0.25  0.64  0.20  0.30 |     142      0.0     103 of 87
+Range Rover / Discovery V8 front NRC4306, 133 lb/in, 15 bar | 0.92  0.87  0.97  1.03 | 0.62  1.24 s | 0.22  0.50  0.24  0.62  0.36  0.32 |     138      0.4     123 of 109
+Range Rover / Discovery V8 front NRC4306, 133 lb/in, 20 bar | 0.93  0.87  0.98  1.04 | 0.64  1.23 s | 0.22  0.50  0.24  0.66  0.22  0.29 |     142      0.0     109 of 92
+133 lb/in coil, 15 bar, three jets           | 0.78  0.74  0.93  0.97 | 0.61  1.30 s | 0.22  0.50  0.24  0.65  0.36  0.32 |     138      2.2     124 of 109
+133 lb/in coil, 15 bar, shims 20 % firmer    | 0.98  0.94  1.03  1.04 | 0.63  1.18 s | 0.22  0.50  0.24  0.55  0.35  0.31 |     137      0.0     120 of 109
+
+  own coil (modelled 32 N/mm), 15 bar                        coil alone  +0.0 mm, with gas +36.5 mm  bump 108.5 droop 106.5  rate 32.0+5.5=37.5 N/mm  1.48 Hz  hump shake 0.233 (0.204)  max bump used 107
+  Discovery Tdi front NRC2119, 150 lb/in, 15 bar             coil alone  -3.6 mm, with gas +40.9 mm  bump 112.9 droop 102.1  rate 26.3+5.5=31.8 N/mm  1.36 Hz  hump shake 0.201 (0.204)  max bump used 111
+  Discovery Tdi front NRC2119, 150 lb/in, 20 bar             coil alone  -3.6 mm, with gas +55.8 mm  bump 127.8 droop  87.2  rate 26.3+7.2=33.5 N/mm  1.40 Hz  hump shake 0.211 (0.204)  max bump used 125
+  Range Rover / Discovery V8 front NRC4306, 133 lb/in, 15 bar coil alone -16.4 mm, with gas +33.8 mm  bump 105.8 droop 109.2  rate 23.3+5.5=28.8 N/mm  1.30 Hz  hump shake 0.186 (0.204)  max bump used 106
+  Range Rover / Discovery V8 front NRC4306, 133 lb/in, 20 bar coil alone -16.4 mm, with gas +50.6 mm  bump 122.6 droop  92.4  rate 23.3+7.2=30.5 N/mm  1.34 Hz  hump shake 0.195 (0.204)  max bump used 120
+  133 lb/in coil, 15 bar, three jets                         coil alone -16.4 mm, with gas +33.8 mm  bump 105.8 droop 109.2  rate 23.3+5.5=28.8 N/mm  1.30 Hz  hump shake 0.189 (0.204)  max bump used 106
+  133 lb/in coil, 15 bar, shims 20 % firmer                  coil alone -16.4 mm, with gas +33.8 mm  bump 105.8 droop 109.2  rate 23.3+5.5=28.8 N/mm  1.30 Hz  hump shake 0.185 (0.204)  max bump used 106
+
+===== strap
+  315 runs in 298 s
+
+strut tops out at 106.5 mm of droop; strap rates 1.62 and 0.40 kN/mm
+strap                              | most droop  stretch  strap load  on            | reaches the strut's own stop on
+stiff strap, tight at 75 mm        |     84.9      9.9     16.0 kN  whoops@30     | none
+                                   |   whoops@30 16.0  whoops@20 15.9  rock-step@20 13.6  drop-off@20 11.6  drop-off@10 11.2
+stiff strap, tight at 85 mm        |     93.9      8.9     14.3 kN  whoops@30     | none
+                                   |   whoops@30 14.3  whoops@20 14.1  rock-step@20 12.0  drop-off@20 10.2  drop-off@10 9.9
+stiff strap, tight at 95 mm        |    102.7      7.7     12.5 kN  whoops@30     | none
+                                   |   whoops@30 12.5  whoops@20 12.2  rock-step@20 10.3  drop-off@20 8.6  drop-off@10 8.3
+soft strap, tight at 75 mm         |     93.6     18.6      7.5 kN  whoops@30     | none
+                                   |   whoops@30 7.5  whoops@20 7.4  rock-step@20 6.4  drop-off@20 5.5  drop-off@10 5.4
+soft strap, tight at 85 mm         |    101.4     16.4      6.6 kN  whoops@30     | none
+                                   |   whoops@30 6.6  whoops@20 6.5  rock-step@20 5.6  drop-off@20 4.8  drop-off@10 4.7
+soft strap, tight at 95 mm         |    109.3     14.3      5.8 kN  whoops@30     | rock-step@20, whoops@20, whoops@30
+                                   |   whoops@30 5.8  whoops@20 5.7  rock-step@20 4.8  drop-off@20 4.1  drop-off@10 4.0
+
+===== strap
+  315 runs in 235 s
+
+strut tops out at 106.5 mm of droop; strap rates 2.45 and 0.61 kN/mm
+strap                              | most droop  stretch  strap load  on            | reaches the strut's own stop on
+stiff strap, tight at 80 mm        |     87.7      7.7     18.9 kN  whoops@30     | none
+                                   |   whoops@30 18.9  whoops@20 18.7  rock-step@20 16.0  drop-off@20 13.6  drop-off@10 13.2
+stiff strap, tight at 85 mm        |     92.3      7.3     17.9 kN  whoops@30     | none
+                                   |   whoops@30 17.9  whoops@20 17.6  rock-step@20 15.0  drop-off@20 12.7  drop-off@10 12.3
+stiff strap, tight at 90 mm        |     96.9      6.9     16.8 kN  whoops@30     | none
+                                   |   whoops@30 16.8  whoops@20 16.4  rock-step@20 13.9  drop-off@20 11.8  drop-off@10 11.4
+soft strap, tight at 80 mm         |     94.6     14.6      9.0 kN  whoops@30     | none
+                                   |   whoops@30 9.0  whoops@20 8.8  rock-step@20 7.6  drop-off@20 6.5  drop-off@10 6.4
+soft strap, tight at 85 mm         |     98.7     13.7      8.4 kN  whoops@30     | none
+                                   |   whoops@30 8.4  whoops@20 8.3  rock-step@20 7.1  drop-off@20 6.1  drop-off@10 5.9
+soft strap, tight at 90 mm         |    102.8     12.8      7.9 kN  whoops@30     | none
+                                   |   whoops@30 7.9  whoops@20 7.7  rock-step@20 6.6  drop-off@20 5.6  drop-off@10 5.4

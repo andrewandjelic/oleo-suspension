@@ -135,8 +135,11 @@ in `oleo_suspension/v6`.
 
 ## What is in the page
 
-A sidebar lists every section, and the longer tables and lists fold away until they are opened.
+A sidebar lists every section, the longer tables and lists fold away until they are opened, and every
+picture opens full screen from the plus in its corner.
 
+- **How the design got here**: a timeline of the six versions, each with the problem it answered and
+  what it left open.
 - **3D model**: 76 parts (85 for the Pro), with explode, X-ray, section and wheel-travel controls; click
   a part to see what it is and where it comes from. A switch shows either version. Version 6 has its own
   model (91 parts, or 98 with the piston-tube accumulator).
@@ -154,6 +157,13 @@ A sidebar lists every section, and the longer tables and lists fold away until t
   accumulator can go on a Defender.
 
 ![Quarter cutaway of the strut and accumulator](media/cutaway.webp)
+
+## The second simulation and the design review
+
+`oleo_suspension/sim` holds a second model of the strut, written separately from the page's bench, that
+follows the oil chamber by chamber, and `design-review.md`, the list of twenty gaps it and three reviews
+found in the Basic and the Pro. Version 6 is the answer to that list. The road profiles the model reads are
+not stored; `export_roads.mjs` rebuilds them from the bench.
 
 ## How it works
 

@@ -31,7 +31,7 @@
     <span class="nav-group">The basics</span>
     <a href="#why">What it is for</a><a href="#versions">Basic and Pro</a><a href="#model">3D model</a><a href="#renders">Renders</a><a href="#how">How it works</a>
     <span class="nav-group">The versions</span>
-    <a href="#pro">The Pro's valve block</a><a href="#v6">Version 6, corrected</a>
+    <a href="#timeline">How it got here</a><a href="#pro">The Pro's valve block</a><a href="#v6">Version 6, corrected</a>
     <span class="nav-group">Judging it</span>
     <a href="#basics">Strengths and weaknesses</a><a href="#compare">Against a shock</a><a href="#parts">Parts and cost</a>
     <span class="nav-group">The detail</span>
@@ -172,6 +172,105 @@
   <p><strong>Three things are adjusted.</strong> The nitrogen pre-charge in the accumulator sets how much gas there is at ride height, and so the rate. The amount of oil sets how far the strut stands out, and so the ride height and how much of the load it takes from the coil. The valve's knob sets the firmness on hard hits.</p>
   </details>
   <p>The numbers behind this are in <a href="#setup">the reference setup</a> further down.</p>
+</section>
+
+<section class="wrap prose" id="timeline">
+  <h2>How the design got here</h2>
+  <p class="sub">Six versions in the order they were drawn. Each exists because of a problem found in the one before it. Versions 4 and 5 are the Basic and the Pro on this page, version 6 is the corrected design, and the generators for all six are in the repository.</p>
+  <ol class="timeline">
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 1<span>12 December 2026</span></p>
+        <h3>A first layout from catalogue parts</h3>
+        <dl>
+        <dt>The problem</dt><dd>Fit a gas spring into the Defender's shock positions, between the mounts the car already has, without a specially made shaft or seals.</dd>
+        <dt>The answer</dt><dd>The shaft, piston, shims and seal parts of a Fox 2.0 air shock in a made body, the same 330 / 550 mm as the shock it replaces. The rod points up and bolts to the turret, so the hose leaves from the chassis side. It was drawn two ways: nitrogen in the hollow rod, as an air shock has it, or in an industrial diaphragm accumulator on a hose. Front and rear corners.</dd>
+        <dt>What it left open</dt><dd>The parts were plain shapes: enough to check lengths and travel (72 mm of bump and 148 mm of droop on the lowered turrets), not how anything is made.</dd>
+        </dl>
+      </div>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 2<span>12 December 2026</span></p>
+        <h3>Drawn the way it is made</h3>
+        <dl>
+        <dt>The problem</dt><dd>Plain cylinders cannot show whether the parts can be made and put together, and they cannot be priced or rendered.</dd>
+        <dt>The answer</dt><dd>Every part redrawn with its real details: a ported piston with single shims, spanner slots, seals and bushes, crimped hose ends, a hollow accumulator with its diaphragm. 71 parts, checked for clashes. The renders, the parts list, the calculator and the shock bench were all built on this model.</dd>
+        <dt>What it left open</dt><dd>Pricing it showed that the kit for charging the accumulator cost almost as much as a whole corner of parts.</dd>
+        </dl>
+      </div>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 3<span>12 December 2026, the first one published</span></p>
+        <h3>Charged like a shock absorber</h3>
+        <dl>
+        <dt>The problem</dt><dd>HYDAC's standard accumulator has an M28 x 1.5 gas valve that only its maker's charging kit fits ($771). Oil and nitrogen tools came to $1,179.</dd>
+        <dt>The answer</dt><dd>The same accumulator ordered with a tyre-type gas valve, so an ordinary nitrogen shock chuck fits it and the tools fall to $488. The top stem is bored through, so oil can be topped up and bled at the highest point.</dd>
+        <dt>What it left open</dt><dd>On the bench it rode small bumps no better than an ordinary shock. At washboard and chatter speeds the gas spring does nothing; what the body feels is damping and seal drag, and a 31.5 mm rod seal under 25 bar drags more than a shock's.</dd>
+        </dl>
+      </div>
+      <figure><img loading="lazy" src="img/v3-hero-800.webp" srcset="img/v3-hero-800.webp 800w, img/v3-hero-1600.webp 1600w" sizes="11rem" alt="Render of version 3: the strut in the coil and turret with a thin braided hose to a small accumulator."><figcaption>Version 3.</figcaption></figure>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 4, the Basic<span>14 December 2026</span></p>
+        <h3>Tuned for small bumps</h3>
+        <dl>
+        <dt>The problem</dt><dd>Make it better than a shock on washboard, not only on big hits.</dd>
+        <dt>The answer</dt><dd>A PTFE rod seal, bypass grooves in the body round ride height and a softer shim stack. Because the gas spring catches the big hits, the damping could be softened; a catalogue needle valve at the accumulator, on a larger hose, then firms up hard hits from outside. The bench put it 10 to 20 % smoother than the stock shock on washboard.</dd>
+        <dt>What it left open</dt><dd>One valve cannot be tight for big hits and open for small ones. Closing the knob raises the oil pressure and starts to be felt on washboard.</dd>
+        </dl>
+      </div>
+      <figure><img loading="lazy" src="img/hero-800.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="11rem" alt="Render of the Basic: the strut in the coil and turret, hose to a needle valve on the accumulator."><figcaption>Version 4, the Basic.</figcaption></figure>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 5, the Pro<span>14 December 2026</span></p>
+        <h3>Three ways through the valve</h3>
+        <dl>
+        <dt>The problem</dt><dd>Keep the knob's effect on big hits without paying for it on small bumps, and put a ceiling on the pressure.</dd>
+        <dt>The answer</dt><dd>Two ideas from patents that have run out, both Citro&euml;n's: a damper that floats, and a blow-off beside it. A made aluminium block holds a Sun needle valve, a Sun relief valve and a floating ball that lets small quick movements miss the needle. The block was then checked against Sun's own cavity drawings, which corrected its passages and its length.</dd>
+        <dt>What it left open</dt><dd>Everything so far rested on one simulation and on drawings nobody had tried to break.</dd>
+        </dl>
+      </div>
+      <figure><img loading="lazy" src="img/pro-valve-block-800.webp" srcset="img/pro-valve-block-800.webp 800w, img/pro-valve-block-1600.webp 1600w" sizes="11rem" alt="Render of the Pro's valve block standing on the accumulator."><figcaption>Version 5, the Pro's block.</figcaption></figure>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">The review<span>14 December 2026</span></p>
+        <h3>Trying to break it</h3>
+        <dl>
+        <dt>The problem</dt><dd>One model, written by the same hand as the design, will agree with the design.</dd>
+        <dt>What was done</dt><dd>A second simulation, written separately, that follows the oil chamber by chamber (about 6,300 runs), and three independent reviews, each finding then checked by calculation. The files are in the <a href="https://github.com/andrewandjelic/oleo-suspension/tree/main/oleo_suspension/sim" rel="noopener">repository's sim folder</a>.</dd>
+        <dt>What it found</dt><dd>Twenty gaps (<a href="https://github.com/andrewandjelic/oleo-suspension/blob/main/oleo_suspension/sim/design-review.md" rel="noopener">the full list</a>). The worst: the grooves leave 1.3 mm of a 2.1 mm wall; the Basic has no pressure ceiling, and the model reaches 161 to 173 bar where the page said 95; the oil joins on the wrong side of the piston, so a void of 20 to 50 cc opens under it on fast rebounds; on the car's own coil it would sit 50 mm higher than everything was calculated for; and the rod seal is sold as a buffer seal. The advantage on big hits survived every change.</dd>
+        </dl>
+      </div>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 6<span>14 December 2026</span></p>
+        <h3>The corrected design</h3>
+        <dl>
+        <dt>The problem</dt><dd>The review's list, and a choice it forced: accept a lift, or buy four shorter coils.</dd>
+        <dt>The answer</dt><dd>Keep the car's coils and take the lift, 36 mm at 15 bar. A steel body tube with no grooves, and bleed jets in the piston instead. A relief valve at 80 bar on every strut, with a fixed orifice so the knob cannot lock it solid. Two seals on the rod, oil leaving from under the piston, a steel fitting on a shouldered stem, a 0.5 litre accumulator.</dd>
+        <dt>What it left open</dt><dd>The valve block with the accumulator hanging from it was 128 x 218 x 284 mm and about 3.5 kg a corner, with no obvious place on the car.</dd>
+        </dl>
+      </div>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 6, repackaged<span>14 December 2026</span></p>
+        <h3>Smaller pieces at the end of the hose</h3>
+        <dl>
+        <dt>The problem</dt><dd>Somewhere on the car has to take the valves and the accumulator, at all four corners.</dd>
+        <dt>The answer</dt><dd>All three valves in one face of a flat block, 122 x 66 x 44 mm, that lies against a panel. The accumulator goes on its own hose and becomes a choice: the bought ball, or a slim floating-piston tube made from catalogue parts. The hoses are redrawn with crimped hydraulic ends, straight out of each crimp and bent no tighter than the hose allows.</dd>
+        <dt>What is next</dt><dd>The rear strut, the ride figures run again for a 90, a pull test of the seal drag, a check of the turret under 12 kN, and places on the car for the block and the accumulator. Nothing has been built.</dd>
+        </dl>
+      </div>
+      <figure><img loading="lazy" src="img/v6-hero-800.webp" srcset="img/v6-hero-800.webp 800w, img/v6-hero-1600.webp 1600w" sizes="11rem" alt="Render of version 6: the strut on the car's coil, a flat valve block and the accumulator below it."><figcaption>Version 6, repackaged.</figcaption></figure>
+    </li>
+  </ol>
 </section>
 
 <section class="wrap prose" id="pro">
@@ -740,6 +839,8 @@
   import { mountCalc } from './calc.js';
   import { mountBom } from './bom.js';
   import { mount as mountBench } from './bench/bench.js';
+  import { mountZoom } from './zoom.js';
+  mountZoom();
   const say = (id) => (err) => { console.error(err); document.getElementById(id).textContent = 'This part of the page failed to load.'; };
   // Basic / Pro: the 3D model and the parts list follow the buttons
   const viewerHost = document.getElementById('viewer'), bomHost = document.getElementById('bom');
