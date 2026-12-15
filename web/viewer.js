@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const SHELLS = ['body tube', 'accumulator', 'coil spring', 'front turret', 'chassis spring seat', 'rod', 'seal head', 'end cap'];
+const SHELLS = ['body tube', 'accumulator', 'coil spring', 'front turret', 'chassis spring seat', 'rod', 'seal head', 'end cap', 'eye cap'];
 const GROUPS = { rod: 'Rod and piston', body: 'Body', mount: 'Mounts', gas: 'Gas side', car: 'On the car' };
 
 // ---- parts that change shape with wheel travel are rebuilt from their sizes, not stretched
@@ -294,7 +294,8 @@ export async function mountViewer(host, base = new URL('.', import.meta.url), va
         const c = meta.cushion;
         const k = (c.free - Math.max(0, t - c.meets_at)) / c.free;
         h.scale.set(1 / Math.sqrt(Math.max(k, 0.5)), 1 / Math.sqrt(Math.max(k, 0.5)), k);
-        h.position.z += c.top * (1 - k);
+        // the front's cushion hangs under the fixed flange; the rear's rides up on the rod and squashes from the top
+        h.position.z += c.bottom === undefined ? c.top * (1 - k) : c.bottom * (1 - k) + t;
       } else if (p === plate) {
         h.position.z += crown;
       } else if (p.name === 'coil spring' && !coil) {
@@ -330,9 +331,10 @@ export async function mountViewer(host, base = new URL('.', import.meta.url), va
 
   function frame(e) {
     // assembled: about 0.56 m tall and 0.4 m wide with the valve and accumulator out to one side; exploded: a tall column
-    const height = 0.6 + (meta.exploded_height / 1000 - 0.6) * e;
-    const width = 0.46 + 0.08 * e;
-    const target = new THREE.Vector3(0.115 + 0.035 * e, height / 2 - 0.02, 0);
+    const view = { x: 0.115, y: 0, height: 0.6, width: 0.46, ...(meta.view || {}) };   // the rear strut is wider and starts higher
+    const height = view.height + (meta.exploded_height / 1000 - view.height) * e;
+    const width = view.width + 0.08 * e;
+    const target = new THREE.Vector3(view.x + 0.035 * e, (1 - e) * (view.y + view.height / 2) + e * (meta.exploded_height / 2000) - 0.02, 0);
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const dist = Math.max(height / 2 / t, width / 2 / (t * camera.aspect)) * 1.12;
     const dir = new THREE.Vector3(0.42, 0.22, 1).normalize();

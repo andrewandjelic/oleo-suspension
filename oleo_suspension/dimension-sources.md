@@ -65,6 +65,26 @@ The rear strut is the front one turned over (body up, rod down), so its internal
 | Top mount plate, dislocation cone shapes | - | assumed | stand-ins: the car's cone is folded from plate, drawn round |
 | Port boss on the body, 26 dia x 16 | - | assumed | our design |
 
+## The v6 rear strut (`v6/oleo_rear_v6.py`, 14 December 2026)
+
+The v6 front strut turned over, with a new eye cap that carries the hose port. It reuses the rear corner's
+stand-ins above (top mount, pin, coil, seats); these rows are what is new or changed.
+
+| Size | Value | Grade | Source |
+|---|---|---|---|
+| Rear coil rate | 225 lb/in = 39.4 N/mm | published | red90.ca table of genuine springs, NRC9448 / NRC9449 (free lengths 388.9 / 375.9 mm) |
+| Rear corner sprung weight at kerb | 240 kg | assumed | what that coil carries at 330 mm fitted height (237 / 184 kg driver / passenger side); not weighed |
+| Laden case | +160 kg a corner (400 kg) | assumed | a loaded 90; the rear axle limit of 1380 kg would be about 575 kg a corner |
+| Ride length at standard height | 402 mm | assumed | as the v1 rear row above; measure eye centre to the axle pin's shoulder on the car |
+| Stroke | 200 mm | our design | closed 358 / open 558 against the fitted Bilstein's 348.0 / 557.5 |
+| Gas pressure, car standing | 18.5 bar | our design | 1.98 mm of lift per bar (rod area 779 mm2 on 39.4 N/mm): 36.6 mm, the front's lift |
+| Tube end to eye centre | 47 mm | our design | port centre 15.5, half the 3/4-16 thread 9.5, 5 mm of metal, half the eye bush 17 |
+| Hose port in the eye cap | SAE-8 O-ring boss, 3/4-16, 14.5 deep, 27 mm spot face | published | SAE J1926-1 sizes from memory; check the standard before cutting |
+| Drillings from the port to the bore | 10 mm | our design | |
+| Hose, cap to block | 1/2 in, -8 ends | our design | the same hose and ends as the block-to-accumulator line |
+| Eye cap material | 4140 | our design | not stress-checked beyond hand sums |
+| Rear shim stack | the front's, 20 % softer | model only | `sim/v6_rear_study.py`; no shim list drawn |
+
 ## The detailed model (`v2/oleo_strut_detailed.py`)
 
 Version 2 keeps every size above and adds the detail a real part has. All of the added detail is **assumed**

@@ -243,7 +243,7 @@ svg.z-img { aspect-ratio: 1; max-width: 26rem; margin: 0 auto; stroke-width: 1.2
 .design-status { max-width: none; margin: 1.2rem 0 0; padding: 0.8rem 1rem; background: var(--wash); border-left: 4px solid #b7791f; font-size: 0.97rem; line-height: 1.5; }
 
 /* version 6: its own viewer, held open before the model loads */
-#viewer-v6:empty { min-height: 26rem; background: linear-gradient(#eceeed, #d7dad8); border: 1px solid var(--rule); }
+#viewer-v6:empty, #viewer-v6-rear:empty { min-height: 26rem; background: linear-gradient(#eceeed, #d7dad8); border: 1px solid var(--rule); }
 #v6 ol { max-width: 46rem; }
 .design-status + p { margin-top: 1rem; }
 

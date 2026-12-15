@@ -69,14 +69,14 @@ def hydac_label(code="SBO210-0,32E4/112S-210CK", vol="0,32 l", ts="-15 / +82 °C
     im.save(OUT / f"{name}.png")
 
 
-def strut_label(rows=None, name="strut label", title="OLEO-PNEUMATIC STRUT"):
+def strut_label(rows=None, name="strut label", title="OLEO-PNEUMATIC STRUT", side="FRONT"):
     W, H = 62 * PX, 30 * PX
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     silver, black = (205, 208, 212), (14, 14, 15)
     d.rounded_rectangle((0, 0, W - 1, H - 1), int(1.5 * PX), fill=black + (255,), outline=silver + (255,), width=int(0.25 * PX))
     d.text((int(3 * PX), int(2.2 * PX)), title, font=font("bahnschrift.ttf", 4.0), fill=silver)
-    d.text((W - int(3 * PX), int(2.9 * PX)), "FRONT", font=font("bahnschrift.ttf", 2.6), fill=silver, anchor="ra")
+    d.text((W - int(3 * PX), int(2.9 * PX)), side, font=font("bahnschrift.ttf", 2.6), fill=silver, anchor="ra")
     d.line((int(3 * PX), int(7.6 * PX), W - int(3 * PX), int(7.6 * PX)), fill=silver, width=int(0.15 * PX))
     rows = rows or [("ROD", "31.5 mm"), ("STROKE", "220 mm"), ("CLOSED / OPEN", "330 / 550 mm"), ("GAS", "dry nitrogen only"),
                     ("RIDE PRESSURE", "25 bar  (360 psi)")]
@@ -260,6 +260,16 @@ def v6_textures():
     sun_mark("RDDA", "LAN", "sun relief mark v6")
     sun_mark("CNCC", "XFN", "sun orifice mark v6", date=".118")
     block_mark_v6()
+    rear_textures()
+
+
+def rear_textures():
+    """Version 6, rear strut: its own label (200 mm of stroke, 18.5 bar) and the piston accumulator's at that pressure."""
+    strut_label([("STROKE", "200 mm"), ("CLOSED / OPEN", "358 / 558 mm"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "18.5 bar  (268 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "strut label v6 rear", side="REAR")
+    strut_label([("BORE", "50.8 mm"), ("GAS AT RIDE HEIGHT", "230 cc"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "18.5 bar  (268 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "accumulator tube label v6 rear",
+                title="PISTON ACCUMULATOR", side="REAR")
 
 
 def main():

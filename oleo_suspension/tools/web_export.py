@@ -21,12 +21,16 @@ import numpy as np
 import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro, "v6" and "v6p" = v6
-V6 = VERSION in ("v6", "v6p")                             # v6 with the HYDAC ball; v6p with the piston accumulator
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro, "v6" and "v6p" = v6,
+V6 = VERSION in ("v6", "v6p", "v6r", "v6rp")              # "v6r" and "v6rp" = v6's rear strut (p = the piston accumulator)
+REAR = VERSION in ("v6r", "v6rp")
+PISTON_ACC = VERSION in ("v6p", "v6rp")
 V2 = ROOT / ("v6" if V6 else VERSION)
-SUFFIX = {"v4": "", "v5": "-pro", "v6": "-v6", "v6p": "-v6-piston"}[VERSION]   # web/model/strut-pro.glb, parts-pro.json
+SUFFIX = {"v4": "", "v5": "-pro", "v6": "-v6", "v6p": "-v6-piston",        # web/model/strut-pro.glb, parts-pro.json
+          "v6r": "-v6-rear", "v6rp": "-v6-rear-piston"}[VERSION]
 OUT = ROOT / "web" / "model"
-FOLDER = {"v6": "front strut", "v6p": "front strut piston accumulator"}.get(VERSION, "remote reservoir")
+FOLDER = {"v6": "front strut", "v6p": "front strut piston accumulator", "v6r": "rear strut",
+          "v6rp": "rear strut piston accumulator"}.get(VERSION, "remote reservoir")
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
 SIMPLIFY = "-si 0.75 -se 0.00012"
 CREASE = 32.0          # degrees: an edge sharper than this stays hard in the shading
@@ -195,6 +199,37 @@ INFO_V6 = [
     ("accumulator clamp cap", "Clamp cap", "The other half of the split clamp.", "Make, or a reservoir clamp kit"),
     ("accumulator clamp screw", "Clamp screw", "Closes the split clamp.", "Buy: socket screw"),
 ]
+# v6's rear strut: the rows that differ from the front's. The rest come from INFO_V6 and INFO.
+INFO_REAR = [
+    ("eye cap o-ring", "Eye cap O-ring", "Static seal between the eye cap and the top of the body.", "Buy: standard O-ring"),
+    ("eye cap", "Eye cap", "The rear's one new made part, in 4140 steel. It closes the top of the body, carries the eye that hangs on the chassis pin, and has the oil port in its side: two 10 mm drillings lead from the port down into the body. A Fox 2.0 body cap with an eye and a port is a bought lead, not yet proven for this pressure.", "Make: turned and milled from 4140 steel"),
+    ("eye bush", "Eye bush", "Rubber bush in the eye, on the chassis's 19 mm pin. Its width and size are assumed.", "Buy: shock eye bush"),
+    ("lower stem", "Lower stem", "Screws into the bottom of the rod and is the pin through the axle bracket. It is solid: at the rear the rod carries no oil.", "Make: turned from 4140 steel"),
+    ("rod", "Chrome rod", "The same hollow rod as the front, plugged at both ends and dry inside. Gas pressure on its 7.79 cm2 section pushes the corner up, 2.0 mm for every bar on the rear coil.", "Buy: Fox 2.0 air shock shaft, 1-1/4 in"),
+    ("piston stem", "Piston stem", "Plugs the top of the rod and carries the piston and both shim stacks. It is not drilled: the oil leaves through the eye cap.", "Make: turned from 4140 steel"),
+    ("body tube", "Body tube", "The front's steel tube, 288 mm long, hung upside down: the eye cap closes its top and the seal head its bottom. Oil fills it above the piston, so the oil for the accumulator leaves from the right side of the piston without passing through the rod.", "Make: DOM tube bored, honed and threaded"),
+    ("seal head o-ring", "Seal head O-ring", "Static seal at the bottom of the body.", "Buy: standard O-ring"),
+    ("seal head", "Seal head", "The front's seal head, screwed into the bottom of the body. It carries the wear ring, the buffer seal, the rod seal and the wiper, with the top-out bumper above it.", "Make: turned"),
+    ("top-out bumper", "Top-out bumper", "A 12 mm urethane ring above the seal head that cushions the piston at full droop. In the model the rear uses all of its droop on sharp speed bumps, so a strap or a longer stroke is still to settle.", "Make or buy: urethane ring"),
+    ("bottom-out cushion", "Bottom-out cushion", "Cellular urethane bump rubber on the rod's lower end, for the last of the bump stroke.", "Buy: shock bump rubber"),
+    ("cap port adapter", "Port adapter", "Steel adapter from the eye cap's O-ring port to the hose's JIC -8 cone.", "Buy: steel SAE-8 to JIC -8 adapter"),
+    ("cap hose end", "Hose end, strut side", "Steel JIC -8 swivel crimped on the hose.", "Buy: part of the hose assembly"),
+    ("block hose end", "Hose end, block side", "Steel JIC -8 swivel crimped on the hose.", "Buy: part of the hose assembly"),
+    ("hose", "Hydraulic hose", "1/2 in two-wire hose, SAE 100R16, one size up from the front's. The rear's body cap can take a bigger port than the front's rod can, and the model's worst pressure falls from 149 to 133 bar with it. It bends at 122 mm radius; the hose's minimum is 89.", "Buy: 1/2 in R16 hose assembly with JIC -8 ends"),
+    ("block elbow", "Block elbow", "Steel 90 degree adapter from the block's port to the hose's JIC -8 cone.", "Buy: steel JIC to O-ring boss elbow"),
+    ("accumulator tube", "Accumulator tube", "Honed steel cylinder tube, 2.000 in bore and 60 mm outside, sized for the strut's 150 bar design pressure.", "Make: CRC HT-2375X2000 honed tube"),
+    ("accumulator piston", "Floating piston", "Keeps the nitrogen and the oil apart, and slides as the rod pushes oil in and out.", "Make: turned 6061"),
+    ("accumulator", "Diaphragm accumulator", "The gas spring's air volume: 0.5 l, rated 210 bar, welded shell. The rear rides at 18.5 bar.", "Buy: HYDAC SBO210-0.5E4/113S-210CK"),
+    ("top mount washer", "Pin washer", "Holds the eye on the chassis pin.", "On the car"),
+    ("top mount nut", "Pin nut", "Nut on the chassis pin.", "On the car"),
+    ("top mount", "Chassis mount", "Stand-in for the lowered rear top mount: a plate with the 19 mm pin the eye hangs on. It is not a copy of the car's part.", "On the car"),
+    ("axle shock bracket", "Axle bracket", "Stand-in for the bracket on the axle that takes the lower stem.", "On the car"),
+    ("axle spring seat", "Axle spring seat", "Stand-in for the coil's seat on the axle.", "On the car"),
+    ("chassis spring seat", "Chassis spring seat", "Stand-in for the coil's seat on the chassis.", "On the car"),
+    ("spring isolator", "Spring isolator", "Rubber ring between the coil and its seat.", "On the car"),
+    ("dislocation cone", "Dislocation cone", "Guides the coil back onto its seat after full droop.", "On the car"),
+    ("coil spring", "Coil spring", "The car's own rear coil, beside the strut and not round it. It goes on carrying the car; the gas adds about 37 mm of lift at 18.5 bar.", "On the car"),
+]
 GAS_V6 = ("hose", "stem hose end", "block", "valve block", "needle", "relief", "orifice", "accumulator", "gas valve", "clamp",
           "bracket bolt", "valve union")
 # v6's gas side stays where it is in the exploded view, apart from these (dx, dy, dz in mm)
@@ -243,11 +278,22 @@ if V6:
                      "buffer seal energiser", "buffer seal", "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "top stem"] +
                      [n for n in EXPLODE_ORDER[j + 1:] if not n.startswith("banjo")] + ["stem hose end"])
     RIDES_WITH = {}
+if REAR:
+    CAR = ("top mount", "axle shock bracket", "axle spring seat", "coil spring", "spring isolator", "chassis spring seat", "dislocation cone")
+    # bottom to top, as in blender/photo_scene.py: the axle's bushes, the lower stem, the seal head's stack, the rod,
+    # the piston's stack, the tube, the eye cap
+    EXPLODE_ORDER = (
+        ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
+         "lower stem", "bottom-out cushion", "rod wiper", "rod seal", "rod seal energiser", "buffer seal", "buffer seal energiser",
+         "seal head", "seal head o-ring", "rod wear ring", "top-out bumper", "top-out washer", "rod", "piston stem",
+         "compression clamp washer"] + SHIMS_C + ["piston", "piston wear band"] + SHIMS_R +
+        ["rebound clamp washer", "piston nut", "body tube", "eye cap o-ring", "eye cap"])
+    RIDES_WITH = {n: "eye cap" for n in ("eye bush", "cap port adapter", "cap hose end")}
 
 
 def info_for(name):
     """The row that describes a part: the longest matching start of its name, v6's own rows first on a tie."""
-    rows = [r for r in (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
+    rows = [r for r in (INFO_REAR if REAR else []) + (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
     return max(rows, key=lambda r: len(r[0])) if rows else None
 
 
@@ -256,8 +302,11 @@ def first(table, name, col=1):
 
 
 def main():
-    layout = json.loads((V2 / "layout.json").read_text())
-    front = layout["front"]
+    layout = json.loads((V2 / ("layout_rear.json" if REAR else "layout.json")).read_text())
+    front = layout["rear"] if REAR else layout["front"]
+    if REAR:                                  # the rear's groups are listed with each folder; its rod is the front's
+        front = {**front, "rod_group": layout[FOLDER]["rod_group"], "body_group": layout[FOLDER]["body_group"],
+                 "ROD_OD": front["front_frame_ROD_OD"]}
     finishes = [tuple(r) for r in json.loads((V2 / "finishes.json").read_text())]
     names = layout[FOLDER]["parts"]
     scene = trimesh.Scene()
@@ -279,7 +328,8 @@ def main():
         group = ("car" if name.startswith(CAR) else "gas" if name.startswith(GAS) else "rod" if name in front["rod_group"]
                  else "body" if name in front["body_group"] else "mount")
         parts.append({"name": name, "title": info[1], "what": info[2], "source": info[3], "finish": label, "group": group,
-                      "moves": name in front["body_group"] or name.startswith(LOWER), "centre": [round(float(c), 2) for c in centre],
+                      # what rides with the axle: the front's body, the rear's rod (its body hangs from the chassis)
+                      "moves": name in front["rod_group" if REAR else "body_group"] or name.startswith(LOWER), "centre": [round(float(c), 2) for c in centre],
                       "size": [round(float(v), 1) for v in mesh.extents], "explode": [0, 0, 0]})
     # exploded positions: up the strut's axis, the gas side out to the side
     shift, cursor = {}, None
@@ -294,7 +344,7 @@ def main():
     for n, dz in shift.items():
         by_name[n]["explode"] = [0, 0, round(dz, 1)]
     if V6:                                    # the gas side rides up with the hose end; a few pieces come out of it
-        up = shift["stem hose end"]
+        up = shift["eye cap" if REAR else "stem hose end"]
         for q in parts:
             if q["group"] == "gas" and q["name"] != "stem hose end":
                 dx, dy, dz = max(((k, v) for k, v in OUT_V6.items() if q["name"].startswith(k)), key=lambda kv: len(kv[0]), default=("", (0, 0, 0)))[1]
@@ -314,22 +364,37 @@ def main():
         if r.returncode:
             print("PROBLEM gltfpack failed, writing the model uncompressed:", r.stderr.strip()[:300])
             glb.write_bytes(raw.read_bytes())
-    meta = {"units": "mm", "frame": "Z up, strut axis at X = Y = 0, Z = 0 at the bottom of the lower pin's nut",
-            "travel": {"bump": front["BUMP_TRAVEL"], "droop": front["STROKE"] - front["BUMP_TRAVEL"],
-                       "spring_top": front["Z_SPRING_TOP"], "spring_length": front["SPRING_RIDE_L"]},
-            # what the viewer needs to move things truthfully: the coil as a helix, the cushion as it squashes,
-            # the accumulator's diaphragm as the gas volume changes
-            "spring": {"od": front["SPRING_OD"], "wire": front["SPRING_WIRE"], "bottom": front["Z_AXLE_PLATE"],
-                       "length": front["SPRING_RIDE_L"], "free": front["SPRING_FREE_L"],
-                       "soft": front["SPRING_RATE_SOFT"], "firm": front["SPRING_RATE_FIRM"],
-                       "turns": [front["SPRING_END_LOW"], front["SPRING_OPEN"], front["SPRING_TIGHT"], front["SPRING_END_TOP"]],
-                       "shut": front["SPRING_WIRE"] + front["SPRING_CLOSED_GAP"], "tight_travel": front["SPRING_TIGHT_TRAVEL"]},
-            "cushion": {"top": front["Z_FLANGE"], "free": front["CUSHION_FREE"], "squashed": front["CUSHION_SQUASHED"],
-                        "meets_at": round(front["Z_FLANGE"] - front["CUSHION_FREE"] - zr["rod wiper"][1], 1)},
-            "gas": None if VERSION == "v6p" else {**layout[FOLDER]["marks"]["accumulator gas"],
-                                                  "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)},
-            "exploded_height": round(cursor, 1), "parts": parts}
-    if VERSION == "v6p":                      # the floating piston moves towards the gas end (down) as oil comes in
+    gas = None if PISTON_ACC else {**layout[FOLDER]["marks"]["accumulator gas"], "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)}
+    if REAR:
+        # the coil stands beside the strut, so the viewer squashes the drawn one between its seats; the cushion rides up
+        # on the rod and squashes against the wiper; the view is wider and starts above Z = 0
+        cz, wz = zr["bottom-out cushion"], zr["rod wiper"]
+        x0, x1 = (f(q["centre"][0] + k * q["size"][0] / 2 for q in parts) for f, k in ((min, -1), (max, 1)))
+        z0, z1 = min(v[0] for v in zr.values()), max(v[1] for v in zr.values())
+        meta = {"units": "mm", "frame": "Z up, strut axis at X = Y = 0, body up: the eye hangs on the chassis pin",
+                "travel": {"bump": round(front["BUMP"], 1), "droop": round(front["DROOP"], 1),
+                           "spring_top": front["Z_SPRING_TOP"], "spring_length": round(front["Z_SPRING_TOP"] - front["Z_SPRING_SEAT"], 1)},
+                "spring": None,
+                "cushion": {"bottom": round(cz[0], 1), "free": round(cz[1] - cz[0], 1), "meets_at": round(wz[0] - cz[1], 1)},
+                "view": {"x": round((x0 + x1) / 2000, 3), "y": round(z0 / 1000, 3), "height": round((z1 - z0) / 1000 + 0.02, 3),
+                         "width": round((x1 - x0) / 1000 + 0.04, 3)},
+                "gas": gas, "exploded_height": round(cursor, 1), "parts": parts}
+    else:
+        meta = {"units": "mm", "frame": "Z up, strut axis at X = Y = 0, Z = 0 at the bottom of the lower pin's nut",
+                "travel": {"bump": front["BUMP_TRAVEL"], "droop": front["STROKE"] - front["BUMP_TRAVEL"],
+                           "spring_top": front["Z_SPRING_TOP"], "spring_length": front["SPRING_RIDE_L"]},
+                # what the viewer needs to move things truthfully: the coil as a helix, the cushion as it squashes,
+                # the accumulator's diaphragm as the gas volume changes
+                "spring": {"od": front["SPRING_OD"], "wire": front["SPRING_WIRE"], "bottom": front["Z_AXLE_PLATE"],
+                           "length": front["SPRING_RIDE_L"], "free": front["SPRING_FREE_L"],
+                           "soft": front["SPRING_RATE_SOFT"], "firm": front["SPRING_RATE_FIRM"],
+                           "turns": [front["SPRING_END_LOW"], front["SPRING_OPEN"], front["SPRING_TIGHT"], front["SPRING_END_TOP"]],
+                           "shut": front["SPRING_WIRE"] + front["SPRING_CLOSED_GAP"], "tight_travel": front["SPRING_TIGHT_TRAVEL"]},
+                "cushion": {"top": front["Z_FLANGE"], "free": front["CUSHION_FREE"], "squashed": front["CUSHION_SQUASHED"],
+                            "meets_at": round(front["Z_FLANGE"] - front["CUSHION_FREE"] - zr["rod wiper"][1], 1)},
+                "gas": gas,
+                "exploded_height": round(cursor, 1), "parts": parts}
+    if PISTON_ACC:                            # the floating piston moves towards the gas end (down) as oil comes in
         for q in parts:
             if q["name"].startswith("accumulator piston"):
                 q["slide"] = round(-(front["ROD_OD"] / 50.8) ** 2, 4)       # mm per mm of wheel travel: rod area over bore area

@@ -250,7 +250,8 @@ our own floating-piston tube from the strut's steel tube stock. Until then the H
 
 ## Not done
 
-- Rear strut, the web page, a bench entry, a full parts list with links. (Photoreal renders are in `renders v6`.)
+- Rear strut: begun, see "The rear strut" at the end. The web page's rear section, a bench entry, a full parts list
+  with links. (Photoreal renders of the front are in `renders v6`.)
 - The Basic / Pro split.
 - Anything measured: the Fox shaft and piston in hand, seal drag, the turret, the car's corner weights.
 - Peak flows (up to 147 l/min) are above the accumulator's and the relief valve's 95 l/min ratings.
@@ -392,3 +393,143 @@ The minimum radii are the SAE 100R16 figures from memory (half of 100R2's 5 in a
 hose's own sheet. A short straight hose between two fixed fittings (the piston accumulator's) has no slack for
 the hose shortening under pressure; a hose shop would say whether to offset it or use a rigid adapter there.
 
+## The rear strut (begun 2026-12-14, modelled and rendered, on the page since 2026-12-15)
+
+Generator `oleo_rear_v6.py`; folders `rear strut` (HYDAC ball) and `rear strut piston accumulator`; sizes for
+renders in `layout_rear.json`; model study `../sim/v6_rear_study.py` (results `v6_rear_*.json`).
+
+**What it is.** The v6 front strut turned over. The rear top mount is a pin the shock's eye hangs on (the car has
+Terrafirma lowered mounts and a Bilstein fitted eye up), so the rear strut hangs body up, the way a
+remote-reservoir shock is fitted, and the hose leaves from the cap that carries the eye.
+
+| | Front | Rear |
+|---|---|---|
+| Which way up | rod up, into the turret | body up on the chassis pin, rod down to the axle |
+| Where the hose joins | flare on the hollow rod's top stem | SAE-8 port in the eye cap |
+| Oil's way to the full side of the piston | up the rod, through the drilled piston stem | straight from the port into the bore |
+| Rod | hollow and open, carries the oil | the same shaft, sealed and dry |
+| Stroke | 215 mm | 200 mm |
+| Closed / open | 330 / 545 (shoulder to shoulder) | 358 / 558 (eye centre to shoulder); the fitted Bilstein is 348.0 / 557.5 |
+| Coil | 32 N/mm in the model | 39.4 N/mm (225 lb/in, NRC9448 / 9449) |
+| Gas, car standing | 15 bar | 18.5 bar |
+| Lift on the gas | 36.5 mm | 36.6 mm (1.98 mm a bar) |
+| Hose to the block | 3/8 in, -6 ends | 1/2 in, -8 ends |
+| Shims in the model | the reference stack | 20 % softer |
+
+**New parts (three), everything else is the front's.**
+
+- **Eye cap**, 4140: the plug that closes the tube (same 50 x 1.5 thread and O-ring as the front's end cap), a
+  full-diameter band with an SAE-8 O-ring port in its side and a 27 mm spot face, two 10 mm drillings from the
+  port to the bore, and the eye (42 across, 38 wide, 34 bush, 19 mm pin; assumed sizes carried from v1).
+  It is machined only: nothing is welded to the pressure tube.
+- **Lower stem**, steel: the front's top stem without the flare or the hole. M16 pin through the axle bracket in
+  the same bushes.
+- **Piston stem**: v4's, not drilled. The rod then holds no oil, so the joint at the axle is not a pressure joint.
+- Bought and different from the front: a straight SAE-8 x -8 flare adapter in the cap, a -8 x -8 elbow in the
+  block's top port (the front's reduces to -6), two -8 hose ends and a short 1/2 in hose.
+
+**Why 200 mm of stroke.** The port band and the eye cost 47 mm from the tube's end to the eye's centre, which a
+pin mount does not, so dead length is 158 mm against the front's 115. With the front's 215 mm stroke the strut
+would be 373 closed, 25 mm longer than the Bilstein, and would have 66 mm of bump travel on the lowered mounts.
+At 200 it has 81 bump / 119 droop at the assumed ride length. A boss welded to the tube (v1's way) would give
+about 20 mm back; it was not taken because it puts a weld on the pressure wall.
+
+**Why 18.5 bar.** Lift is gas pressure times rod area over coil rate: 1.98 mm per bar on the rear coil. 18.5 bar
+gives the front's 36.6 mm, so the car sits level. The same sum is the rear's useful trick: a load is levelled
+by adding gas (below).
+
+**Why the bigger hose.** The front is held to 3/8 in by the hole up its stem. The cap has no such limit, and in
+the model the bigger port drops the worst pressure from 149 to 133 bar at kerb weight and from 188 to 167 bar
+loaded, for no change in ride.
+
+**What the model says** (rear corner 240 kg sprung, 35 psi unless stated, against the stock shock on the same
+lowered mounts; stock in brackets). All of it is model output on an assumed corner weight and ride length.
+
+| | v6 rear | Stock |
+|---|---|---|
+| Travel at ride height, bump / droop (mm) | 81 / 119 | 54 / 156 |
+| Washboard 50 km/h, shake (g) | 0.097 | 0.117 |
+| Washboard 30 km/h at 26 psi, shake (g) | 0.147 | 0.189 |
+| Washboard 20 km/h, shake (g) | 0.398 | 0.466 |
+| Fine chatter 50 km/h, shake (g) | 0.018 | 0.017 |
+| Road hump 30 km/h, jolt (g) / settle (s) | 0.99 / 0.75 | 1.39 / 0.69 |
+| Pothole 50 km/h, jolt (g) | 1.13 | 1.03 |
+| Pothole 20 km/h, jolt (g) | 4.0 | 20.2 |
+| Sharp speed bump 30 km/h, jolt (g) | 3.7 | 11.0 |
+| 250 mm drop, jolt (g) | 2.4 | 12.8 |
+| Rock step 5 km/h, jolt (g) | 1.29 | 2.37 |
+| Whoops 20 km/h, jolt (g) | 5.9 | 26.9 |
+| Worst oil pressure over every road (bar) | 133 | none |
+| Worst load on the mounts (kN) | 11.7 | 14.1 |
+
+- Big hits are where the rear gains most: the stock shock on the lowered mounts has 54 mm of bump travel and
+  hits its stop hard; the strut has 81 mm and a gas spring that stiffens.
+- Washboard: 15 to 22 % less shake. Fine chatter: level to slightly worse (seal drag, as at the front; at
+  60 N of drag it is 11 % better, at 150 N 43 % worse).
+- A pothole at 50 km/h is about 10 % harder than stock.
+- The strut uses all its droop (128 mm wanted, 119 there) on sharp speed bumps and rock steps, so it tops out
+  on its bumper or a limit strap goes tight, as at the front.
+- No voids at kerb weight (0.2 cc at worst).
+- Peak flow is 183 l/min on the worst road (whoops at 30 km/h), about twice the relief valve's and the
+  accumulator's 95 l/min ratings: the front's open item, larger here.
+
+**Loaded** (160 kg more on the corner, an assumed figure):
+
+| | Sinks | Gas | Road hump jolt (g) | Worst pressure (bar) | Void (cc) |
+|---|---|---|---|---|---|
+| Stock shock | 39.8 mm | - | 3.49 | - | - |
+| Strut, gas left alone | 34.7 mm | 21.1 bar | 1.39 | 156 | 6.6 |
+| Strut, pumped up to kerb height | 0 | 38.6 bar | 0.75 | 167 | 0 |
+| The same with the relief at 60 bar | 0 | 38.6 bar | 0.75 | 155 | 0 |
+
+- Pumping the rear up by 20 bar puts a loaded car back at its kerb height, and it then rides better than it
+  does empty on the stock shock.
+- **Open problem:** loaded and pumped up, the worst hit reaches 155 to 167 bar, over the strut's 150 bar design
+  pressure. Before the rear carries load, either the design and test pressures go up (the steel tube has the
+  margin; the seals, the hose and the accumulator's 250 bar rating need checking against it) or the pump-up is
+  limited to part of the load.
+- Left alone under load the strut cavitates a little (6.6 cc) and runs out of bump travel (46 mm), so it should
+  not be left alone.
+
+**Checks.** 86 parts (ball) and 93 parts (piston tube), 0 clashes. Hose from cap to block bends at 122 mm radius
+(minimum 89). Look check: nothing detached or intersecting.
+
+**Assumed or not done.**
+
+- Ride length 402 mm at standard height and the 240 kg corner weight are not measured. Both move the travel
+  split and the pressures; the stroke should not be cut until the eye-to-shoulder length is measured on the car.
+- The eye's sizes and its bush are v1's assumptions, apart from the 19 mm pin. The SAE-8 port's sizes are from
+  memory of J1926-1.
+- The eye cap is not stress-checked beyond hand sums (lug about 41 MPa at 12.6 kN, plug thread about 50 MPa at
+  150 bar).
+- Where the block and the accumulator go at the rear is not chosen; they are drawn on the front's panel.
+- The rear shim stack is "the front's, 20 % softer" in the model only.
+- The strut is the droop stop unless a strap is fitted; no rear strap or anchor is drawn.
+- The top mount plate hangs 1.4 mm clear of the eye cap's band as drawn; both are stand-ins.
+- Photoreal renders are in `renders v6 rear` (HYDAC ball) and `renders v6 rear piston accumulator`, made with
+  `blender/photo_scene.py -- --version v6 --rear`. The valve block's and the accumulators' close-ups are the
+  front's. The strut's label reads 18.5 bar; the top mount, its pin and the coil in the pictures are stand-ins.
+- On the page as its own section ("Version 6: the rear strut") with a 3D model for each accumulator
+  (`tools/web_export.py v6r` and `v6rp`). No parts list rows and no bench entry.
+
+**A bought eye cap (a lead, looked up 2026-12-15, not proven).** Fox sells body caps for its 2.0 remote-reservoir
+shocks that close the tube, carry the eye and have a hose port, which is what the made eye cap does.
+
+- Kartek lists 206-06-223-A (eye for hourglass bushes, $28) and 206-06-203-B (eye for a 1/2 in uniball, $40), both
+  with a 7/16 in O-ring port. Fox hourglass bushes come with a 3/4 in (19.05 mm) bore, 1-5/16 or 1-1/2 in wide,
+  $5, which suits the rear's 19 mm pin. The cap's O-ring is listed as -130, which agrees with the 1.834 in bore.
+- Not stated on the listings: material, pressure rating, the thread onto the body, the eye's width, the length
+  from seat to eye centre.
+- The port is the problem. In the model (`v6_rear_study.py` roads, port as a hole of the fitting's bore):
+
+  | Port | Washboard 50 / 30 / 20 km/h, shake over stock | Worst pressure | Void |
+  |---|---|---|---|
+  | As drawn, SAE-8 (like 9 mm) | 0.82 / 0.78 / 0.85 | 133 bar | 0.2 cc |
+  | Fox cap as sold, 7/16 in (like 4.4 mm) | 0.97 / 0.95 / 1.14 | 197 bar | 24 cc |
+  | Fox cap opened to SAE-6 (like 7 mm) | 0.84 / 0.80 / 0.89 | 149 bar | 0 |
+
+- So the cap as sold does not work, and opened to SAE-6 it would be close to the made cap, if it has the metal
+  round the port and the strength for 150 bar. That needs one in hand: measure the thread, the wall round the
+  port and the eye, and find out what it is made of. The steel tube is made, so its thread can suit the cap.
+- A weld-on steel eye with a 3/4 in bore was not found (the ones sold are 1/2 or 5/8 in), and it would put a
+  weld on the pressure tube.

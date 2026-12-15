@@ -31,7 +31,7 @@
     <span class="nav-group">The basics</span>
     <a href="#why">What it is for</a><a href="#versions">Basic and Pro</a><a href="#model">3D model</a><a href="#renders">Renders</a><a href="#how">How it works</a>
     <span class="nav-group">The versions</span>
-    <a href="#timeline">How it got here</a><a href="#pro">The Pro's valve block</a><a href="#v6">Version 6, corrected</a>
+    <a href="#timeline">How it got here</a><a href="#pro">The Pro's valve block</a><a href="#v6">Version 6, corrected</a><a href="#rear">Version 6, rear strut</a>
     <span class="nav-group">Judging it</span>
     <a href="#basics">Strengths and weaknesses</a><a href="#compare">Against a shock</a><a href="#parts">Parts and cost</a>
     <span class="nav-group">The detail</span>
@@ -265,10 +265,22 @@
         <dl>
         <dt>The problem</dt><dd>Somewhere on the car has to take the valves and the accumulator, at all four corners.</dd>
         <dt>The answer</dt><dd>All three valves in one face of a flat block, 122 x 66 x 44 mm, that lies against a panel. The accumulator goes on its own hose and becomes a choice: the bought ball, or a slim floating-piston tube made from catalogue parts. The hoses are redrawn with crimped hydraulic ends, straight out of each crimp and bent no tighter than the hose allows.</dd>
-        <dt>What is next</dt><dd>The rear strut, the ride figures run again for a 90, a pull test of the seal drag, a check of the turret under 12 kN, and places on the car for the block and the accumulator. Nothing has been built.</dd>
+        <dt>What it left open</dt><dd>The rear strut, the ride figures run again for a 90, a pull test of the seal drag, a check of the turret under 12 kN, and places on the car for the block and the accumulator. Nothing has been built.</dd>
         </dl>
       </div>
       <figure><img loading="lazy" src="img/v6-hero-800.webp" srcset="img/v6-hero-800.webp 800w, img/v6-hero-1600.webp 1600w" sizes="11rem" alt="Render of version 6: the strut on the car's coil, a flat valve block and the accumulator below it."><figcaption>Version 6, repackaged.</figcaption></figure>
+    </li>
+    <li>
+      <div class="tl-text">
+        <p class="tl-tag">Version 6, rear strut<span>14 December 2026</span></p>
+        <h3>The front strut turned over</h3>
+        <dl>
+        <dt>The problem</dt><dd>The rear shock mounts the other way up: an eye on a chassis pin above and a stem through the axle bracket below. On the lowered mounts the stock rear shock has only 54 mm of bump travel.</dd>
+        <dt>The answer</dt><dd>The same strut with its body up and its rod down. One new made part, a steel cap that closes the tube, carries the eye and holds the hose port, so the hose leaves from the end that stays still and no oil passes through the rod. 200 mm of stroke, 18.5 bar for the same lift as the front, and a 1/2 in hose.</dd>
+        <dt>What is next</dt><dd>Loaded and pumped up, the model reaches 155 to 167 bar, over the 150 bar design pressure. The strut uses all its droop on sharp bumps. The rear's ride length and corner weight are assumed and need measuring on the car. Nothing has been built.</dd>
+        </dl>
+      </div>
+      <figure><img loading="lazy" src="img/v6r-hero-800.webp" srcset="img/v6r-hero-800.webp 800w, img/v6r-hero-1600.webp 1600w" sizes="11rem" alt="Render of the version 6 rear strut hanging from a chassis pin beside the rear coil, with its valve block and accumulator."><figcaption>Version 6, rear strut.</figcaption></figure>
     </li>
   </ol>
 </section>
@@ -340,7 +352,7 @@
 
 <section class="wrap prose" id="v6">
   <h2>Version 6: the corrected design</h2>
-  <p>A review of the Basic and the Pro found the faults listed at the top of this page. Version 6 is the strut redrawn to answer them. It is one design, not yet split into a Basic and a Pro, and it is drawn for the front corner only. Nothing has been built, and every figure in this section comes from the computer model.</p>
+  <p>A review of the Basic and the Pro found the faults listed at the top of this page. Version 6 is the strut redrawn to answer them. It is one design, not yet split into a Basic and a Pro. This section is the front corner; the <a href="#rear">rear strut</a> has its own section below. Nothing has been built, and every figure in this section comes from the computer model.</p>
   <div class="two vs">
     <div class="vcard">
       <h3>Its advantages</h3>
@@ -507,9 +519,161 @@
     <li><strong>The valve block:</strong> Sun's minimum spacing between cavities and the real depth of the plugs are not checked.</li>
     <li><strong>The piston tube</strong> is not in the ride model; its added friction is an estimate.</li>
     <li><strong>Where it goes on the car.</strong> No place is chosen for the block or the accumulator, and the hose routes are not drawn on the car.</li>
-    <li><strong>Not started:</strong> the rear strut, a full parts list, a bench entry, and a Basic and Pro split.</li>
+    <li><strong>Not started:</strong> a full parts list, a bench entry, and a Basic and Pro split.</li>
   </ul>
   <p>The generator and the design notes with the hand sums are in the repository's <a href="https://github.com/andrewandjelic/oleo-suspension/tree/main/oleo_suspension/v6">v6 folder</a>.</p>
+  </details>
+</section>
+
+<section class="wrap prose" id="rear">
+  <h2>Version 6: the rear strut</h2>
+  <p>The rear shock on a Defender mounts the other way up from the front: an eye on a chassis pin at the top and a stem through the axle bracket at the bottom. So the rear strut is the front strut turned over. The body hangs from the chassis, the rod points down to the axle, and the hose leaves from the cap that carries the eye. It uses the front's rod, piston, seal head, valve block and accumulator. It is drawn and has been run through the model. Nothing has been built, and the rear's ride length and corner weight are assumed, not measured.</p>
+  <div class="two vs">
+    <div class="vcard">
+      <h3>What turning it over gives</h3>
+      <p class="vwhat">Against the front strut and the stock rear shock.</p>
+      <ul>
+        <li><strong>One new made part.</strong> A steel cap closes the top of the tube, carries the eye, and has the oil port in its side. Nothing is welded to the pressure tube.</li>
+        <li><strong>The hose stays still.</strong> It leaves from the body, which hangs from the chassis, not from the end that moves with the axle.</li>
+        <li><strong>No oil in the rod.</strong> The oil goes straight from the port into the tube above the piston. The rod is plugged and dry, so the joint at the axle holds no pressure.</li>
+        <li><strong>A bigger hose.</strong> The front is held to 3/8 in by the hole up its stem. The cap takes a 1/2 in hose, and in the model the worst pressure falls from 149 to 133 bar.</li>
+        <li><strong>Big hits gain the most here.</strong> On these mounts the stock rear shock has 54 mm of bump travel and the strut has 81. In the model a sharp speed bump at 30 km/h is 3.7 g against 11.0 g.</li>
+        <li><strong>A load can be levelled with gas.</strong> Each bar lifts the rear about 2 mm. With 160 kg more on the corner, 20 bar more puts the car back at its empty height.</li>
+      </ul>
+    </div>
+    <div class="vcard">
+      <h3>What is not solved</h3>
+      <p class="vwhat">All of it from the model.</p>
+      <ul>
+        <li><strong>Loaded and pumped up, the pressure is too high.</strong> The worst hit reaches 155 to 167 bar, over the strut's 150 bar design pressure. The rear should not carry a load until that is settled.</li>
+        <li><strong>It runs out of droop.</strong> It has 119 mm and sharp speed bumps ask for 128, so it tops out on its bumper unless a strap stops it first. The stock shock has 156 mm.</li>
+        <li><strong>Peak flow is 183 l/min,</strong> about twice the 95 l/min rating of the relief valve and the ball accumulator.</li>
+        <li><strong>A pothole at speed is about 10 % harder</strong> than on the stock shock, and fine chatter is level to slightly worse, as at the front.</li>
+        <li><strong>The car sits about 37 mm higher,</strong> to match the front.</li>
+        <li><strong>Assumed, not measured:</strong> the rear's ride length (402 mm), the corner's weight (240 kg), and the eye's size apart from its 19 mm pin.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><img loading="lazy" src="img/v6r-hero-800.webp" srcset="img/v6r-hero-800.webp 800w, img/v6r-hero-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The rear strut hanging by its eye from a pin on a black chassis plate, beside the rear coil spring. A hose runs from the cap at its top to a flat valve block, and a second hose runs down to a black ball accumulator."><figcaption>The rear corner. The coil stands beside the strut, not round it. The chassis plate, its pin and the coil are stand-ins, not copies of the car's parts.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-cutaway-eye-cap-800.webp" srcset="img/v6r-cutaway-eye-cap-800.webp 800w, img/v6r-cutaway-eye-cap-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The top of the rear strut cut open: a black steel cap with an eye above, a threaded port in its side with a hose fitting in it, and a drilled passage from the port down into the tube."><figcaption>The eye cap, cut through its port. Oil from the hose goes through two 10 mm drillings into the tube above the piston.</figcaption></figure>
+  </div>
+
+  <details class="fold">
+  <summary><h3>3D model</h3></summary>
+  <div class="pick" role="group" aria-label="Accumulator shown in the rear strut model"><span>Accumulator</span><button type="button" data-racc="ball" aria-pressed="true">HYDAC ball</button><button type="button" data-racc="piston" aria-pressed="false">Piston tube</button></div>
+  <p class="sub"><span data-racc-for="ball">86 parts</span><span data-racc-for="piston" hidden>93 parts</span> at ride height. <strong>Wheel travel</strong> moves the axle, the rod and the piston; the body and the hose stay still. <strong>Section</strong> cuts everything in half. The valve block and the accumulator are drawn where the front's are, on a panel that is left out; no place on the car is chosen for them.</p>
+  <div id="viewer-v6-rear"></div>
+  </details>
+  <details class="fold">
+  <summary><h3>More renders (8)</h3></summary>
+  <div class="gallery">
+    <figure class="wide"><img loading="lazy" src="img/v6r-exploded-1600.webp" srcset="img/v6r-exploded-800.webp 800w, img/v6r-exploded-1600.webp 1600w, img/v6r-exploded-3200.webp 3200w" sizes="(max-width: 62rem) 100vw, 68rem" alt="Every part of the rear strut laid out in a line in assembly order, from the eye cap at one end to the lower nut at the other, with the hoses, valve block and accumulator above."><figcaption>The rear strut exploded in assembly order, eye cap at the left.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-cutaway-800.webp" srcset="img/v6r-cutaway-800.webp 800w, img/v6r-cutaway-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The rear strut, valve block and accumulator with a quarter cut away, showing the piston on the top of the rod inside the tube."><figcaption>Cut open. The piston is on the top end of the rod, and the seal head is at the bottom of the tube.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-strut-800.webp" srcset="img/v6r-strut-800.webp 800w, img/v6r-strut-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The rear strut on its own with its hose, valve block and ball accumulator."><figcaption>The strut without the car's parts.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-eye-cap-800.webp" srcset="img/v6r-eye-cap-800.webp 800w, img/v6r-eye-cap-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="Close view of the black eye cap on top of the steel tube, with a rubber bush in the eye and a crimped hose end in its side."><figcaption>The eye cap. The hose end screws onto a steel adapter in the cap's port.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-top-mount-800.webp" srcset="img/v6r-top-mount-800.webp 800w, img/v6r-top-mount-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The eye on the chassis pin, held by a yellow washer and a nut, with the hose leaving below it."><figcaption>On the pin. The washer and nut face out of the wheel arch.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-cutaway-seal-head-800.webp" srcset="img/v6r-cutaway-seal-head-800.webp 800w, img/v6r-cutaway-seal-head-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The bottom of the tube cut open: the seal head with a wear ring, two seals and a blue wiper round the rod, and a red bumper above it."><figcaption>The seal head is the front's, at the bottom. The red ring above it is the top-out bumper.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6r-cutaway-piston-800.webp" srcset="img/v6r-cutaway-piston-800.webp 800w, img/v6r-cutaway-piston-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The tube cut open at the piston: a gold piston with shim stacks, held on the rod's top end by a nut."><figcaption>The piston, on the rod's top end. Its stem is not drilled.</figcaption></figure>
+    <figure><img loading="lazy" src="img/v6rp-hero-800.webp" srcset="img/v6rp-hero-800.webp 800w, img/v6rp-hero-1600.webp 1600w" sizes="(max-width: 48rem) 100vw, 33rem" alt="The rear corner with a slim steel piston-tube accumulator in two clamps in place of the ball."><figcaption>The same corner with this design's own piston-tube accumulator.</figcaption></figure>
+  </div>
+  </details>
+  <details class="fold">
+  <summary><h3>Front and rear, side by side</h3></summary>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th></th><th>Front</th><th>Rear</th></tr></thead>
+    <tbody>
+      <tr><th>Which way up</th><td>Rod up, into the turret</td><td>Body up on the chassis pin, rod down to the axle</td></tr>
+      <tr><th>Where the hose joins</th><td>A flare on the hollow rod's top stem</td><td>An O-ring port in the eye cap</td></tr>
+      <tr><th>The oil's way in</th><td>Up the rod and through the drilled piston stem</td><td>Straight from the port into the tube</td></tr>
+      <tr><th>Rod</th><td>Hollow and open, carries the oil</td><td>The same shaft, plugged and dry</td></tr>
+      <tr><th>Stroke</th><td>215 mm</td><td>200 mm</td></tr>
+      <tr><th>Closed / open</th><td>330 / 545 mm</td><td>358 / 558 mm. The Bilstein fitted now is 348 / 558</td></tr>
+      <tr><th>Travel at ride height, bump / droop</th><td>108 / 107 mm</td><td>81 / 119 mm</td></tr>
+      <tr><th>Coil in the model</th><td>32 N/mm</td><td>39.4 N/mm (225 lb/in)</td></tr>
+      <tr><th>Gas, car standing</th><td>15 bar</td><td>18.5 bar</td></tr>
+      <tr><th>Lift on the gas</th><td>About 36 mm, 2.4 mm a bar</td><td>About 37 mm, 2.0 mm a bar</td></tr>
+      <tr><th>Hose to the block</th><td>3/8 in</td><td>1/2 in</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>Why 200 mm of stroke:</strong> the port and the eye add 47 mm above the tube. With the front's 215 mm the strut would be 25 mm longer closed than the Bilstein and would have 66 mm of bump travel.</li>
+    <li><strong>Why 18.5 bar:</strong> the rear coil is stiffer, so it takes more gas for the same lift. At 18.5 bar the car sits level.</li>
+    <li><strong>New parts:</strong> the eye cap, a solid lower stem, and a piston stem with no hole. Bought and different from the front: the hose, its two ends and two steel adapters, one size larger.</li>
+  </ul>
+  </details>
+  <details class="fold">
+  <summary><h3>What the model says</h3></summary>
+  <p>Rear corner, 240 kg on it, 35 psi unless stated, against the stock shock on the same lowered mounts. Washboard and chatter are the average shake; the rest are the hardest jolt. Lower is better.</p>
+  <div class="scroll-x">
+  <table class="results">
+    <thead><tr><th></th><th>Stock shock</th><th>Version 6 rear</th></tr></thead>
+    <tbody>
+      <tr><td>Washboard, 50 km/h (g)</td><td>0.117</td><td>0.097</td></tr>
+      <tr><td>Washboard, 30 km/h at 26 psi (g)</td><td>0.189</td><td>0.147</td></tr>
+      <tr><td>Washboard, 20 km/h (g)</td><td>0.466</td><td>0.398</td></tr>
+      <tr><td>Fine chatter, 50 km/h (g)</td><td>0.017</td><td>0.018</td></tr>
+      <tr><td>Road hump (g)</td><td>1.39</td><td>0.99</td></tr>
+      <tr><td>Time to settle after the hump (s)</td><td>0.69</td><td>0.75</td></tr>
+      <tr><td>Pothole, 50 km/h (g)</td><td>1.03</td><td>1.13</td></tr>
+      <tr><td>Speed bump, 30 km/h (g)</td><td>11.0</td><td>3.7</td></tr>
+      <tr><td>250 mm drop (g)</td><td>12.8</td><td>2.4</td></tr>
+      <tr><td>Rock step, 5 km/h (g)</td><td>2.37</td><td>1.29</td></tr>
+      <tr><td>Worst load on the mounts (kN)</td><td>14.1</td><td>11.7</td></tr>
+      <tr><td>Worst oil pressure (bar)</td><td>none</td><td>133</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>Big hits:</strong> between a fifth and a half of the stock jolt. The stock shock hits its bump stop hard with 54 mm of travel; the strut has 81 mm and a gas spring that stiffens. As at the front, most of that is the lift.</li>
+    <li><strong>Washboard:</strong> 15 to 22 % less shake.</li>
+    <li><strong>Fine chatter:</strong> level to slightly worse. It follows seal drag: at 60 N it is 11 % better than stock, at 150 N 43 % worse.</li>
+  </ul>
+  <p><strong>With 160 kg more on the corner</strong> (an assumed load):</p>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th></th><th>Sinks</th><th>Gas</th><th>Road hump (g)</th><th>Worst pressure</th></tr></thead>
+    <tbody>
+      <tr><th>Stock shock</th><td>40 mm</td><td></td><td>3.49</td><td></td></tr>
+      <tr><th>Strut, gas left alone</th><td>35 mm</td><td>21 bar</td><td>1.39</td><td>156 bar</td></tr>
+      <tr><th>Strut, pumped up to the empty height</th><td>0</td><td>38.6 bar</td><td>0.75</td><td>167 bar</td></tr>
+      <tr><th>The same with the relief valve at 60 bar</th><td>0</td><td>38.6 bar</td><td>0.75</td><td>155 bar</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Pumped up, a loaded car stands at its empty height and rides better than it does empty on the stock shock. But every loaded case is over the 150 bar design pressure. Either the design and test pressures go up, which means checking the seals, the hose and the accumulator against the new figure, or the pump-up is limited to part of the load.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>Could the eye cap be bought?</h3></summary>
+  <p>Partly. Fox sells a body cap for its 2.0 remote-reservoir shocks that is the same kind of part: it closes the tube, carries the eye and has a hose port. It is a lead, not a proven fit.</p>
+  <div class="scroll-x">
+  <table class="plain nimbus">
+    <thead><tr><th></th><th>Fox 2.0 body cap</th><th>What the rear strut needs</th></tr></thead>
+    <tbody>
+      <tr><th>Part and price</th><td><a href="https://www.kartek.com/parts/fox-20-remote-reservoir-shock-body-cap-716-orb-port-for-58-shaft-shocks-uses-hourglass-bushing.html" rel="noopener">Fox 206-06-223-A</a> at Kartek, $28</td><td>One made part in 4140 steel, not costed</td></tr>
+      <tr><th>Eye</th><td>Takes Fox's hourglass bushes, sold with a 3/4 in (19.05 mm) bore at $5</td><td>A 19 mm pin</td></tr>
+      <tr><th>Hose port</th><td>7/16 in O-ring port. In the model that port gives 197 bar and a 24 cc void</td><td>As drawn, a 3/4 in O-ring port: 133 bar. Opened to 9/16 in the model gives 149 bar</td></tr>
+      <tr><th>Material and pressure rating</th><td>Not stated. A shock is charged at about 200 psi</td><td>150 bar design pressure, 225 bar test</td></tr>
+      <tr><th>Thread onto the tube</th><td>Not stated</td><td>The steel tube is made, so its thread can be cut to suit a cap in hand</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The eye and its bush fit. The port is the problem: it is too small as sold, and whether the cap has the metal to take a larger one, and the strength for 150 bar, can only be told with one in hand. So the made cap stays in the drawing, and a $28 cap to measure is the cheap way to find out. A weld-on eye was the other idea; no steel one with a 3/4 in bore turned up, and it would put a weld on the pressure tube.</p>
+  </details>
+  <details class="fold">
+  <summary><h3>Still open</h3></summary>
+  <ul>
+    <li><strong>Nothing is measured.</strong> The eye-to-shoulder length at ride height and the rear corner's weight set the travel split and the pressures. The stroke should not be cut until the length is measured on the car.</li>
+    <li><strong>Pressure under load,</strong> as above.</li>
+    <li><strong>Droop.</strong> No rear strap or anchor is drawn, so the strut is the droop stop.</li>
+    <li><strong>The eye cap</strong> is checked by hand sums only, and its eye and bush sizes are assumed.</li>
+    <li><strong>The rear shim stack</strong> is the front's made 20 % softer, in the model only.</li>
+    <li><strong>Where it goes on the car.</strong> No place is chosen for the rear's valve block or accumulator.</li>
+    <li><strong>Not started:</strong> parts list rows and a bench entry.</li>
+  </ul>
+  <p>The generator is <a href="https://github.com/andrewandjelic/oleo-suspension/blob/main/oleo_suspension/v6/oleo_rear_v6.py">oleo_rear_v6.py</a>, the study is <a href="https://github.com/andrewandjelic/oleo-suspension/blob/main/oleo_suspension/sim/v6_rear_study.py">v6_rear_study.py</a>, and the hand sums are in the <a href="https://github.com/andrewandjelic/oleo-suspension/blob/main/oleo_suspension/v6/design-notes.md">design notes</a>.</p>
   </details>
 </section>
 
@@ -861,22 +1025,26 @@
   };
   for (const b of picks) b.addEventListener('click', () => show(b.dataset.product));
   show('basic');
-  // version 6 has its own viewer, loaded when its section comes near; the buttons pick the accumulator
-  const v6Host = document.getElementById('viewer-v6'), v6Picks = [...document.querySelectorAll('.pick button[data-acc]')];
-  let v6Acc = null, v6Busy = false;
-  const showV6 = async (which) => {
-    if (v6Busy || which === v6Acc) return;
-    v6Busy = true;
-    v6Acc = which;
-    for (const b of v6Picks) b.setAttribute('aria-pressed', String(b.dataset.acc === which));
-    for (const n of document.querySelectorAll('[data-acc-for]')) n.hidden = n.dataset.accFor !== which;
-    await mountViewer(v6Host, undefined, which === 'piston' ? '-v6-piston' : '-v6').catch(say('viewer-v6'));
-    v6Busy = false;
+  // version 6 has its own viewers, front and rear, each loaded when its fold is opened; the buttons pick the accumulator
+  const accViewer = (hostId, key, ball, piston) => {
+    const host = document.getElementById(hostId), accPicks = [...document.querySelectorAll(`.pick button[data-${key}]`)];
+    let now = null, loading = false;
+    const showAcc = async (which) => {
+      if (loading || which === now) return;
+      loading = true;
+      now = which;
+      for (const b of accPicks) b.setAttribute('aria-pressed', String(b.dataset[key] === which));
+      for (const n of document.querySelectorAll(`[data-${key}-for]`)) n.hidden = n.dataset[`${key}For`] !== which;
+      await mountViewer(host, undefined, which === 'piston' ? piston : ball).catch(say(hostId));
+      loading = false;
+    };
+    for (const b of accPicks) b.addEventListener('click', () => showAcc(b.dataset[key]));
+    new IntersectionObserver((entries, watch) => {
+      if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); showAcc('ball'); }
+    }, { rootMargin: '800px' }).observe(host);
   };
-  for (const b of v6Picks) b.addEventListener('click', () => showV6(b.dataset.acc));
-  new IntersectionObserver((entries, watch) => {
-    if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); showV6('ball'); }
-  }, { rootMargin: '800px' }).observe(v6Host);
+  accViewer('viewer-v6', 'acc', '-v6', '-v6-piston');
+  accViewer('viewer-v6-rear', 'racc', '-v6-rear', '-v6-rear-piston');
   // the two tools are built the first time their fold is opened
   const once = (id, build) => document.getElementById(id).addEventListener('toggle', (e) => { if (e.target.open) build(); }, { once: true });
   once('calc-fold', () => mountCalc(document.getElementById('calc')).catch(say('calc')));

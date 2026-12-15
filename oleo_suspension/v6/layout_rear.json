@@ -1,0 +1,1199 @@
+{
+ "rear strut": {
+  "parts": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem",
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap",
+   "lower cup washer 1",
+   "lower bush 1",
+   "lower isolation washer",
+   "lower bush 2",
+   "lower cup washer 2",
+   "lower nut",
+   "cap port adapter",
+   "cap hose end",
+   "hose",
+   "block hose end",
+   "block elbow",
+   "valve block",
+   "needle cartridge",
+   "needle knob",
+   "relief cartridge",
+   "relief adjuster",
+   "orifice check cartridge",
+   "block plug 1",
+   "block plug 2",
+   "block plug 3",
+   "block plug 4",
+   "block screw 1",
+   "block spacer 1",
+   "block screw 2",
+   "block spacer 2",
+   "accumulator port adapter",
+   "accumulator hose end 1",
+   "accumulator hose",
+   "accumulator hose end 2",
+   "valve union",
+   "accumulator",
+   "accumulator clamp ring",
+   "accumulator diaphragm",
+   "accumulator valve plate",
+   "gas valve",
+   "gas valve cap",
+   "accumulator heat shield",
+   "accumulator clamp",
+   "clamp bolt",
+   "clamp nut",
+   "accumulator bracket",
+   "bracket bolt 1",
+   "bracket bolt 2",
+   "top mount",
+   "eye bush",
+   "top mount washer",
+   "top mount nut",
+   "axle shock bracket",
+   "axle spring seat",
+   "coil spring",
+   "spring isolator",
+   "chassis spring seat",
+   "dislocation cone"
+  ],
+  "threads": [
+   {
+    "part": "rod",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 183.625,
+    "z1": 194.625,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "piston stem",
+    "d": 12.0,
+    "pitch": 1.27,
+    "z0": 461.425,
+    "z1": 472.925,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 122.825,
+    "z1": 138.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 185.125,
+    "z1": 194.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.188,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "seal head",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "eye cap",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.688,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "block elbow",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 540.188,
+    "z1": 548.688,
+    "x": 240.1625,
+    "y": 31.555,
+    "internal": false
+   },
+   {
+    "part": "accumulator",
+    "d": 22.225,
+    "pitch": 1.8142857142857143,
+    "z0": 35.088,
+    "z1": 50.588,
+    "x": 270.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "accumulator",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 173.188,
+    "z1": 185.688,
+    "x": 270.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "valve block",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 538.688,
+    "z1": 549.188,
+    "x": 240.1625,
+    "y": 31.555,
+    "internal": true
+   },
+   {
+    "part": "valve block",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 429.188,
+    "z1": 439.688,
+    "x": 249.1625,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "valve union",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 176.188,
+    "z1": 184.688,
+    "x": 270.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "valve union",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 193.688,
+    "z1": 202.188,
+    "x": 270.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "gas valve",
+    "d": 7.747,
+    "pitch": 0.79375,
+    "z0": 16.188,
+    "z1": 28.588,
+    "x": 270.0,
+    "y": 0.0,
+    "internal": false
+   }
+  ],
+  "marks": {
+   "seal head top": {
+    "z": 267.6880826590422,
+    "r_in": 21.3,
+    "r_out": 27.175,
+    "turned_over": true
+   },
+   "eye cap": {
+    "z_tube": 566.6880826590423,
+    "z_port": 582.1880826590423,
+    "z_band": 593.7130826590422,
+    "z_eye": 613.7130826590422,
+    "aim": 7.485227252978655,
+    "spot_r": 25.18492852878483
+   },
+   "accumulator label": {
+    "x": 270.0,
+    "z0": 95.06808265904226,
+    "z1": 117.54808265904227,
+    "r": 52.5
+   },
+   "accumulator stamp": {
+    "x": 270.0,
+    "z0": 122.78008265904226,
+    "z1": 133.94008265904228
+   },
+   "valve block": {
+    "x0": 223.1625,
+    "x1": 267.1625,
+    "y0": -19.445,
+    "y1": 46.555,
+    "z0": 428.18808265904227,
+    "z1": 550.1880826590423,
+    "x_valves": 240.1625,
+    "x_side": 256.4625,
+    "z_valves": {
+     "needle": 526.1880826590423,
+     "relief": 492.18808265904227,
+     "orifice": 458.18808265904227
+    },
+    "y_strut_port": 31.555,
+    "x_acc_port": 249.1625
+   },
+   "bracket bolts": {
+    "x": 325.0,
+    "z": 87.06808265904226
+   },
+   "accumulator gas": {
+    "x": 270.0,
+    "z_seam": 87.06808265904226,
+    "crown": 108.9922154200611,
+    "r": 42.0,
+    "ro": 44.5,
+    "t": 2.5,
+    "plate_r": 11.0,
+    "dome_ride": 22.63,
+    "roof": [
+     [
+      0.0,
+      157.32
+     ],
+     [
+      1.11,
+      157.32
+     ],
+     [
+      2.23,
+      157.32
+     ],
+     [
+      3.34,
+      157.32
+     ],
+     [
+      4.45,
+      157.32
+     ],
+     [
+      5.56,
+      157.32
+     ],
+     [
+      6.67,
+      157.32
+     ],
+     [
+      7.79,
+      157.32
+     ],
+     [
+      8.9,
+      157.32
+     ],
+     [
+      10.01,
+      157.32
+     ],
+     [
+      11.12,
+      157.32
+     ],
+     [
+      12.24,
+      157.32
+     ],
+     [
+      13.35,
+      157.32
+     ],
+     [
+      14.46,
+      157.32
+     ],
+     [
+      15.57,
+      157.32
+     ],
+     [
+      16.69,
+      157.32
+     ],
+     [
+      17.8,
+      157.32
+     ],
+     [
+      18.91,
+      157.32
+     ],
+     [
+      20.02,
+      157.32
+     ],
+     [
+      21.14,
+      157.32
+     ],
+     [
+      22.25,
+      157.32
+     ],
+     [
+      23.36,
+      157.32
+     ],
+     [
+      24.48,
+      157.32
+     ],
+     [
+      25.59,
+      157.32
+     ],
+     [
+      26.7,
+      157.07
+     ],
+     [
+      27.81,
+      156.07
+     ],
+     [
+      28.93,
+      155.07
+     ],
+     [
+      30.04,
+      154.07
+     ],
+     [
+      31.15,
+      153.07
+     ],
+     [
+      32.26,
+      151.82
+     ],
+     [
+      33.38,
+      150.82
+     ],
+     [
+      34.49,
+      149.57
+     ],
+     [
+      35.6,
+      148.32
+     ],
+     [
+      36.71,
+      147.07
+     ],
+     [
+      37.83,
+      145.07
+     ],
+     [
+      38.94,
+      143.32
+     ],
+     [
+      40.05,
+      141.32
+     ],
+     [
+      41.16,
+      138.82
+     ],
+     [
+      42.27,
+      136.57
+     ],
+     [
+      43.39,
+      133.32
+     ],
+     [
+      44.5,
+      130.07
+     ]
+    ],
+    "cc_below_seam": 159.1,
+    "cc_full": 549.8,
+    "cc_per_mm": 4.1474,
+    "cc_nominal": 500.0,
+    "cc_ride": 230.0
+   }
+  },
+  "rod_group": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem"
+  ],
+  "body_group": [
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap"
+  ],
+  "hose_points": [
+   [
+    70.57832490664444,
+    9.273300546210027,
+    582.1880826590423
+   ],
+   [
+    77.17165681452713,
+    10.139599774246204,
+    582.1880826590423
+   ],
+   [
+    83.76498872240981,
+    11.00589900228238,
+    582.1880826590423
+   ],
+   [
+    90.3583206302925,
+    11.872198230318556,
+    582.1880826590423
+   ],
+   [
+    96.95165253817518,
+    12.738497458354733,
+    582.1880826590423
+   ],
+   [
+    103.14856731474477,
+    13.55271135842095,
+    582.0272325451347
+   ],
+   [
+    109.32907595711436,
+    14.364769653158774,
+    581.5451080489578
+   ],
+   [
+    115.47681576580092,
+    15.17252244413615,
+    580.7429855797361
+   ],
+   [
+    121.57551079576336,
+    15.973831231604905,
+    579.6229887311207
+   ],
+   [
+    127.60901494644776,
+    16.766574576110585,
+    578.1880826590423
+   ],
+   [
+    133.64251909713215,
+    17.559317920616266,
+    576.7531765869638
+   ],
+   [
+    139.7412141270946,
+    18.36062670808502,
+    575.6331797383484
+   ],
+   [
+    145.88895393578116,
+    19.1683794990624,
+    574.8310572691267
+   ],
+   [
+    152.06946257815076,
+    19.980437793800224,
+    574.3489327729499
+   ],
+   [
+    158.26637735472033,
+    20.79465169386644,
+    574.1880826590423
+   ],
+   [
+    164.85970926260302,
+    21.660950921902618,
+    574.1880826590423
+   ],
+   [
+    171.4530411704857,
+    22.527250149938794,
+    574.1880826590423
+   ],
+   [
+    178.0463730783684,
+    23.39354937797497,
+    574.1880826590423
+   ],
+   [
+    184.63970498625108,
+    24.259848606011147,
+    574.1880826590423
+   ]
+  ],
+  "hose2_points": [
+   [
+    249.1625,
+    0.0,
+    382.18808265904227
+   ],
+   [
+    249.1625,
+    0.0,
+    375.5380826590423
+   ],
+   [
+    249.1625,
+    0.0,
+    368.88808265904225
+   ],
+   [
+    249.1625,
+    0.0,
+    362.2380826590423
+   ],
+   [
+    249.1625,
+    0.0,
+    355.58808265904224
+   ],
+   [
+    249.32771586884292,
+    0.0,
+    349.35580271301654
+   ],
+   [
+    249.82289937035634,
+    0.0,
+    343.141029755878
+   ],
+   [
+    250.64665949320366,
+    0.0,
+    336.9612215979366
+   ],
+   [
+    251.79668222719252,
+    0.0,
+    330.833737830495
+   ],
+   [
+    253.26973706352067,
+    0.0,
+    324.77579106132293
+   ],
+   [
+    255.06168606954176,
+    0.0,
+    318.8043985630214
+   ],
+   [
+    257.16749551255987,
+    0.0,
+    312.93633447009876
+   ],
+   [
+    259.58125,
+    0.0,
+    307.18808265904227
+   ],
+   [
+    261.99500448744016,
+    0.0,
+    301.4398308479858
+   ],
+   [
+    264.10081393045823,
+    0.0,
+    295.57176675506315
+   ],
+   [
+    265.8927629364793,
+    0.0,
+    289.6003742567616
+   ],
+   [
+    267.3658177728075,
+    0.0,
+    283.5424274875895
+   ],
+   [
+    268.51584050679634,
+    0.0,
+    277.4149437201479
+   ],
+   [
+    269.33960062964366,
+    0.0,
+    271.23513556220655
+   ],
+   [
+    269.83478413115705,
+    0.0,
+    265.020362605068
+   ],
+   [
+    270.0,
+    0.0,
+    258.7880826590423
+   ],
+   [
+    270.0,
+    0.0,
+    252.13808265904225
+   ],
+   [
+    270.0,
+    0.0,
+    245.48808265904228
+   ],
+   [
+    270.0,
+    0.0,
+    238.83808265904227
+   ],
+   [
+    270.0,
+    0.0,
+    232.18808265904227
+   ]
+  ]
+ },
+ "rear strut piston accumulator": {
+  "parts": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem",
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap",
+   "lower cup washer 1",
+   "lower bush 1",
+   "lower isolation washer",
+   "lower bush 2",
+   "lower cup washer 2",
+   "lower nut",
+   "cap port adapter",
+   "cap hose end",
+   "hose",
+   "block hose end",
+   "block elbow",
+   "valve block",
+   "needle cartridge",
+   "needle knob",
+   "relief cartridge",
+   "relief adjuster",
+   "orifice check cartridge",
+   "block plug 1",
+   "block plug 2",
+   "block plug 3",
+   "block plug 4",
+   "block screw 1",
+   "block spacer 1",
+   "block screw 2",
+   "block spacer 2",
+   "accumulator port adapter",
+   "accumulator hose end 1",
+   "accumulator hose",
+   "accumulator hose end 2",
+   "accumulator tube",
+   "accumulator gas plug",
+   "accumulator gas plug o-ring",
+   "accumulator oil plug",
+   "accumulator oil plug o-ring",
+   "accumulator piston",
+   "accumulator piston o-ring",
+   "accumulator piston band",
+   "accumulator retaining ring 1",
+   "accumulator retaining ring 2",
+   "accumulator gas valve",
+   "accumulator gas valve cap",
+   "accumulator oil port adapter",
+   "accumulator clamp base 1",
+   "accumulator clamp cap 1",
+   "accumulator clamp screw 1.1",
+   "accumulator clamp screw 1.2",
+   "accumulator clamp base 2",
+   "accumulator clamp cap 2",
+   "accumulator clamp screw 2.1",
+   "accumulator clamp screw 2.2",
+   "top mount",
+   "eye bush",
+   "top mount washer",
+   "top mount nut",
+   "axle shock bracket",
+   "axle spring seat",
+   "coil spring",
+   "spring isolator",
+   "chassis spring seat",
+   "dislocation cone"
+  ],
+  "threads": [
+   {
+    "part": "rod",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 183.625,
+    "z1": 194.625,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "piston stem",
+    "d": 12.0,
+    "pitch": 1.27,
+    "z0": 461.425,
+    "z1": 472.925,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 122.825,
+    "z1": 138.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 185.125,
+    "z1": 194.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.188,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "seal head",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "eye cap",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.688,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "block elbow",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 540.188,
+    "z1": 548.688,
+    "x": 240.1625,
+    "y": 31.555,
+    "internal": false
+   },
+   {
+    "part": "valve block",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 538.688,
+    "z1": 549.188,
+    "x": 240.1625,
+    "y": 31.555,
+    "internal": true
+   },
+   {
+    "part": "valve block",
+    "d": 19.05,
+    "pitch": 1.5875,
+    "z0": 429.188,
+    "z1": 439.688,
+    "x": 249.1625,
+    "y": 0.0,
+    "internal": true
+   }
+  ],
+  "marks": {
+   "seal head top": {
+    "z": 267.6880826590422,
+    "r_in": 21.3,
+    "r_out": 27.175,
+    "turned_over": true
+   },
+   "eye cap": {
+    "z_tube": 566.6880826590423,
+    "z_port": 582.1880826590423,
+    "z_band": 593.7130826590422,
+    "z_eye": 613.7130826590422,
+    "aim": 7.485227252978655,
+    "spot_r": 25.18492852878483
+   },
+   "accumulator tube": {
+    "x": 249.1625,
+    "r": 30.1625,
+    "z0": 30.224999999999998,
+    "z1": 286.725,
+    "z_piston": 161.23368129188395,
+    "z_clamps": [
+     82.225,
+     234.72500000000002
+    ],
+    "z_bottom": 2.0,
+    "z_port": 277.15000000000003
+   },
+   "valve block": {
+    "x0": 223.1625,
+    "x1": 267.1625,
+    "y0": -19.445,
+    "y1": 46.555,
+    "z0": 428.18808265904227,
+    "z1": 550.1880826590423,
+    "x_valves": 240.1625,
+    "x_side": 256.4625,
+    "z_valves": {
+     "needle": 526.1880826590423,
+     "relief": 492.18808265904227,
+     "orifice": 458.18808265904227
+    },
+    "y_strut_port": 31.555,
+    "x_acc_port": 249.1625
+   }
+  },
+  "rod_group": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem"
+  ],
+  "body_group": [
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap"
+  ],
+  "hose_points": [
+   [
+    70.57832490664444,
+    9.273300546210027,
+    582.1880826590423
+   ],
+   [
+    77.17165681452713,
+    10.139599774246204,
+    582.1880826590423
+   ],
+   [
+    83.76498872240981,
+    11.00589900228238,
+    582.1880826590423
+   ],
+   [
+    90.3583206302925,
+    11.872198230318556,
+    582.1880826590423
+   ],
+   [
+    96.95165253817518,
+    12.738497458354733,
+    582.1880826590423
+   ],
+   [
+    103.14856731474477,
+    13.55271135842095,
+    582.0272325451347
+   ],
+   [
+    109.32907595711436,
+    14.364769653158774,
+    581.5451080489578
+   ],
+   [
+    115.47681576580092,
+    15.17252244413615,
+    580.7429855797361
+   ],
+   [
+    121.57551079576336,
+    15.973831231604905,
+    579.6229887311207
+   ],
+   [
+    127.60901494644776,
+    16.766574576110585,
+    578.1880826590423
+   ],
+   [
+    133.64251909713215,
+    17.559317920616266,
+    576.7531765869638
+   ],
+   [
+    139.7412141270946,
+    18.36062670808502,
+    575.6331797383484
+   ],
+   [
+    145.88895393578116,
+    19.1683794990624,
+    574.8310572691267
+   ],
+   [
+    152.06946257815076,
+    19.980437793800224,
+    574.3489327729499
+   ],
+   [
+    158.26637735472033,
+    20.79465169386644,
+    574.1880826590423
+   ],
+   [
+    164.85970926260302,
+    21.660950921902618,
+    574.1880826590423
+   ],
+   [
+    171.4530411704857,
+    22.527250149938794,
+    574.1880826590423
+   ],
+   [
+    178.0463730783684,
+    23.39354937797497,
+    574.1880826590423
+   ],
+   [
+    184.63970498625108,
+    24.259848606011147,
+    574.1880826590423
+   ]
+  ],
+  "hose2_points": [
+   [
+    249.1625,
+    0.0,
+    382.18808265904227
+   ],
+   [
+    249.1625,
+    0.0,
+    323.15000000000003
+   ]
+  ],
+  "accumulator": "piston",
+  "ACC_X": 249.1625
+ },
+ "rear": {
+  "front_frame_STROKE": 200.0,
+  "front_frame_ROD_OD": 31.5,
+  "front_frame_ROD_ID": 25.4,
+  "front_frame_BORE": 46.6,
+  "front_frame_BODY_OD": 57.15,
+  "front_frame_Z_FLOOR": 73.8,
+  "front_frame_Z_SEAL_HEAD": 327.8,
+  "front_frame_Z_TUBE_TOP": 351.8,
+  "front_frame_Z_FLANGE": 490.3880826590423,
+  "front_frame_Z_ROD": 237.3880826590423,
+  "front_frame_Z_LOW_SHOULDER": 59.8,
+  "front_frame_Z_UP_SHOULDER": 498.3880826590423,
+  "RIDE_BAR": 18.5,
+  "COIL_RATE": 39.404250000000005,
+  "LIFT": 36.588082659042314,
+  "RIDE_STD": 402.0,
+  "CLOSED": 358.025,
+  "OPEN": 558.025,
+  "RIDE": 438.5880826590423,
+  "BUMP": 80.56308265904232,
+  "DROOP": 119.43691734095768,
+  "Z_BASE": 115.32499999999993,
+  "Z_SHOULDER": 175.12499999999994,
+  "Z_EYE": 613.7130826590422,
+  "Z_TUBE_END": 566.6880826590423,
+  "Z_PORT": 582.1880826590423,
+  "Z_BAND": 593.7130826590422,
+  "C_ROD": 673.5130826590423,
+  "C_BODY": 630.4880826590422,
+  "AIM": 7.485227252978655,
+  "SPOT_R": 25.18492852878483,
+  "EYE_UP": 47.025,
+  "EYE_OD": 42.0,
+  "EYE_W": 38.0,
+  "EYE_BUSH_OD": 34.0,
+  "EYE_PIN_D": 19.0,
+  "SPRING_X": -150.0,
+  "SPRING_OD": 178.0,
+  "Z_SPRING_SEAT": 245.62499999999994,
+  "Z_SPRING_TOP": 612.2130826590422,
+  "Z_BLOCK": 428.18808265904227,
+  "Z_BLOCK_TOP": 550.1880826590423,
+  "Z_BLOCK_ELBOW": 574.1880826590423,
+  "PANEL_X": 211.0,
+  "XB": 240.1625,
+  "YB": 31.555,
+  "X_ACC_PORT": 249.1625,
+  "ACC_X": 270.0,
+  "HOSE8_OD": 20.6,
+  "HOSE8_ID": 12.7
+ }
+}

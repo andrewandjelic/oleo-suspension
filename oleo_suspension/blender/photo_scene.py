@@ -34,16 +34,24 @@ SFX = " v6" if V6 else ""
 PISTON_ACC = V6 and "--accumulator" in ARGS and ARGS[ARGS.index("--accumulator") + 1] == "piston"
 if PISTON_ACC:
     FOLDER = "front strut piston accumulator"
+# v6's rear strut (v6/oleo_rear_v6.py): "--rear" loads it, with its own layout file, shots and output folder
+REAR = V6 and "--rear" in ARGS
+if REAR:
+    FOLDER = "rear strut piston accumulator" if PISTON_ACC else "rear strut"
+    HOST = "eye cap"
 V2 = HERE.parent / VERSION
 TEX = HERE / "textures"
-OUT = HERE.parent / ("renders" if not PRO else f"renders {VERSION}" + (" piston accumulator" if PISTON_ACC else ""))
+OUT = HERE.parent / ("renders" if not PRO else f"renders {VERSION}" + (" rear" if REAR else "") + (" piston accumulator" if PISTON_ACC else ""))
 PREVIEW = "--preview" in ARGS
 SAVE = "--save" in ARGS
 ONLY = [s.strip() for s in ARGS[ARGS.index("--shots") + 1].split(",")] if "--shots" in ARGS else None
 S = 0.001
-LAY = json.loads((V2 / "layout.json").read_text())
-FR = LAY["front"]
+LAY = json.loads((V2 / ("layout_rear.json" if REAR else "layout.json")).read_text())
+FR = LAY["rear" if REAR else "front"]
 ACC_AXIS = FR.get("ACC_X", 0.0)                    # the accumulator's own axis, mm out from the strut's
+if REAR:
+    FR["hose_points"], FR["hose2_points"], FR["HOSE_OD"] = LAY[FOLDER]["hose_points"], LAY[FOLDER]["hose2_points"], FR["HOSE8_OD"]
+    FR.update({k: FR["front_frame_" + k] for k in ("BODY_OD", "ROD_OD", "ROD_ID", "BORE")})      # sizes that turning over does not change
 if PISTON_ACC:
     FR["hose2_points"] = LAY[FOLDER]["hose2_points"]
     ACC_AXIS = LAY[FOLDER]["ACC_X"]
@@ -365,9 +373,9 @@ def build_materials():
     plastic("flag", (0.004, 0.004, 0.004), 0.9, bevel=0)
     plastic("paper", (0.62, 0.615, 0.60), 0.7, grain=0.6, grain_mm=0.25, bevel=0)
     decal_mat("hydac label", f"hydac label{SFX}.png", "sticker")
-    decal_mat("strut label", f"strut label{SFX}.png", "sticker")
+    decal_mat("strut label", f"strut label{SFX}{' rear' if REAR else ''}.png", "sticker")
     if (TEX / "accumulator tube label v6.png").exists():
-        decal_mat("acc tube label", "accumulator tube label v6.png", "sticker")
+        decal_mat("acc tube label", f"accumulator tube label v6{' rear' if REAR else ''}.png", "sticker")
     decal_mat("seal head etch", f"seal head etch{SFX}.png", "etch")
     decal_mat("bolt mark", "bolt 8.8.png", "etch")
     decal_mat("valve mark", "valve mark.png", "etch")
@@ -378,6 +386,11 @@ def build_materials():
 
 # which finish each part gets: first match on the start of the part name wins (shared with tools/web_export.py)
 FINISH = [tuple(row) for row in json.loads((V2 / "finishes.json").read_text())]
+if REAR:                                           # the rear's own parts, ahead of the front's rows (first match wins)
+    FINISH = [("eye cap o-ring", "rubber"), ("eye cap", "black oxide"), ("eye bush", "rubber"), ("lower stem", "machined steel"),
+              ("cap port adapter", "zinc"), ("cap hose end", "zinc"), ("top mount washer", "zinc yellow"), ("top mount nut", "zinc"),
+              ("top mount", "powder black"), ("axle shock bracket", "chassis black"), ("axle spring seat", "chassis black"),
+              ("spring isolator", "rubber"), ("chassis spring seat", "chassis black"), ("dislocation cone", "zinc plate")] + FINISH
 
 CUT_FACE = {"anodised black": "cut alu", "machined alu": "cut alu", "milled alu": "cut alu", "paint black": "cut steel",
             "zinc": "cut steel", "zinc plate": "cut steel", "zinc yellow": "cut steel", "black oxide": "cut steel", "chrome": "cut steel",
@@ -739,9 +752,9 @@ def dress(parts, coll, folder):
         z = (m["z_clamps"][0] + m["z_clamps"][1]) / 2
         wrap_decal("label acctube", parts["accumulator tube"], "acc tube label", m["x"], 0, z - 14, z + 14, -55, 58, m["r"], coll)
     if "body tube" in parts:
-        z = (FR["Z_FLOOR"] + FR["Z_SEAL_HEAD"]) / 2 + 60
+        z = FR["Z_TUBE_END"] - 105 if REAR else (FR["Z_FLOOR"] + FR["Z_SEAL_HEAD"]) / 2 + 60
         wrap_decal("label strut", parts["body tube"], "strut label", 0, 0, z - 14, z + 14, -75, 58, FR["BODY_OD"] / 2, coll)
-    if "seal head" in parts and "seal head top" in marks:
+    if "seal head" in parts and "seal head top" in marks and not REAR:      # the rear's seal head looks down
         m = marks["seal head top"]
         r0 = max(20.9, m["r_in"] + 0.4)
         ring_decal("etch seal head", parts["seal head"], "seal head etch", 0, 0, m["z"], r0, r0 + 4.2, coll)
@@ -1026,6 +1039,16 @@ if V6:
                    "block plug 1": (26, 0, 0), "block plug 2": (26, 0, 0), "block plug 3": (26, 0, 0), "block plug 4": (0, 0, 24),
                    "block screw 1": (62, 0, 0), "block screw 2": (62, 0, 0), "accumulator port adapter": (0, 0, -36),
                    "valve block": (0, 0, 0)}
+if REAR:
+    CAR = ("top mount", "axle shock bracket", "axle spring seat", "coil spring", "spring isolator", "chassis spring seat", "dislocation cone")
+    # bottom to top: the axle's bushes, the lower stem, the seal head's stack, the rod, the piston's stack, the tube, the eye cap
+    EXPLODE_ORDER = (
+        ["lower nut", "lower cup washer 2", "lower bush 2", "lower isolation washer", "lower bush 1", "lower cup washer 1",
+         "lower stem", "bottom-out cushion", "rod wiper", "rod seal", "rod seal energiser", "buffer seal", "buffer seal energiser",
+         "seal head", "seal head o-ring", "rod wear ring", "top-out bumper", "top-out washer", "rod", "piston stem",
+         "compression clamp washer"] + SHIMS_C + ["piston", "piston wear band"] + SHIMS_R +
+        ["rebound clamp washer", "piston nut", "body tube", "eye cap o-ring", "eye cap"])
+    RIDES_WITH = {n: HOST for n in ("eye bush", "cap port adapter", "cap hose end", "hose", "block hose end")}
 if PISTON_ACC:
     # the piston accumulator comes apart along its own length: what goes in at the oil end above the tube, the gas end below
     for n in [k for k in ACC_DROP if k not in BLOCK_SET and not k.startswith(("block elbow", "accumulator port adapter", "accumulator hose"))]:
@@ -1046,6 +1069,110 @@ def gap_after(name):
     return next((g for key, g in GAPS.items() if key in name), 16.0)
 
 
+def exploded_shots(fp, want):
+    # --- exploded: copies drawn apart along the strut's axis, the gas side dropped below it, laid over on its side
+    if want("exploded") or want("exploded piston") or SAVE:
+        ex = new_collection("Exploded")
+        root = bpy.data.objects.new("exploded root", None)
+        ex.objects.link(root)
+        ep, shift = {}, {}
+        cursor = None
+        for n in EXPLODE_ORDER:
+            z0, z1 = (v / S for v in zrange(fp[n]))
+            cursor = z0 if cursor is None else cursor
+            shift[n] = cursor - z0
+            cursor = z1 + shift[n] + gap_after(n)
+        for n, host in RIDES_WITH.items():
+            shift[n] = shift[host]
+        for n, drop in ACC_DROP.items():
+            if n in fp:
+                shift[n] = shift[HOST] + drop
+        total = cursor
+        for n, dz in shift.items():
+            ob = clone(fp[n], ex, "ex ")
+            ob.parent = root
+            ob.location = Vector(fp[n].location) + Vector((0, 0, dz * S))
+            ep[n] = ob
+        root.rotation_euler = (0, math.radians(-90), 0)
+        root.location = (total / 2 * S, 0, 0.05)
+        bpy.context.view_layer.update()
+        if want("exploded"):
+            only_render(ex)
+            # the rear's line of parts is shorter and starts above the floor: closer, and re-centred
+            cam = studio((-0.03, 0, 0.155) if REAR else (0.0, 0, 0.15), -90, 14, 6.8 if REAR else 7.5, 135, (4600, 1300), floor_z=0.0, span=1.2)
+            render("exploded", labels=ep, cam=cam)
+        if want("exploded piston"):
+            only_render(ex)
+            c = ep["piston"].matrix_world.translation
+            studio((c.x, c.y, c.z), -70, 18, 0.62, 100, (2800, 1500), floor_z=0.0, span=0.2, fstop=11)
+            render("exploded piston")
+
+
+def rear_shots(front, fp, alone, strut_names, want):
+    """The rear strut's own pictures. The valve block and the accumulators are the front's: their close-ups are in the
+    front's folders."""
+    ze, zt, zp, aim = FR["Z_EYE"] * S, FR["Z_TUBE_END"] * S, FR["Z_PORT"] * S, FR["AIM"]
+    z_piston = (FR["C_ROD"] - FR["front_frame_Z_ROD"] + 10) * S
+    z_seal = (FR["C_BODY"] - FR["front_frame_Z_SEAL_HEAD"] - 12) * S
+    if want("hero rear"):
+        only_render(front)
+        studio((0.045, 0, ze / 2 + 0.03), -62, 14, 2.42, 85, (2400, 3000), floor_z=-0.001, span=0.95, fstop=16)
+        render("hero rear")
+    if want("strut rear"):
+        only_render(alone)
+        studio((0.135, 0, ze / 2 + 0.03), -68, 10, 2.25, 85, (2400, 3000), floor_z=-0.001, span=0.85, fstop=16)
+        render("strut rear")
+    if want("top mount"):
+        only_render(front)
+        studio((0.045, 0, ze - 0.022), -60, 18, 1.0, 100, (2400, 2000), floor_z=-0.001, span=0.25, fstop=11)
+        render("top mount")
+    if want("eye cap"):
+        only_render(alone)
+        studio((0.04, 0, ze - 0.022), -64, 16, 0.86, 100, (2400, 2000), floor_z=-0.001, span=0.22, fstop=11)
+        render("eye cap")
+
+    # --- cutaway: the quadrant between the camera and the hose port's own line is taken out, so one cut face runs
+    #     along the port, its drillings and the adapter
+    if any(want(s) for s in ("cutaway", "cutaway eye cap", "cutaway piston", "cutaway seal head")) or SAVE:
+        ang = aim - 45.0
+        cut = new_collection("Cutaway")
+        cp = {n: clone(fp[n], cut, "cut ") for n in strut_names}
+        for ob in cp.values():
+            ob.data = ob.data.copy()
+        bpy.context.view_layer.update()
+        on_axis = [ob for n, ob in cp.items() if not n.startswith(NO_CUT) and abs(ob.location.x) < 0.075
+                   and not n.startswith(("accumulator", "gas valve", "clamp", "block"))]
+        on_acc = [ob for n, ob in cp.items() if n.startswith(("accumulator", "gas valve", BLOCK)) and not n.startswith(NO_CUT)]
+        decals = [ch for n, ob in cp.items() if not n.startswith(NO_CUT) for ch in ob.children if ch.name.startswith(("cut label", "cut etch"))]
+        quarter_cut(on_axis, cut, angle_deg=ang)
+        quarter_cut([ob for ob in on_acc if ob.name.endswith(BLOCK)], cut, angle_deg=-45, cx=FR["ACC_X"])
+        quarter_cut([ob for ob in on_acc if not ob.name.endswith(BLOCK)], cut, angle_deg=-45, cx=ACC_AXIS)
+        for d in decals:
+            if "hydac" in d.name or "acctube" in d.name:
+                trim_decal(d, -45, ACC_AXIS)
+            elif "block" in d.name:
+                trim_decal(d, -45, FR["ACC_X"])
+            else:
+                trim_decal(d, ang, 0.0)
+        if want("cutaway"):
+            only_render(cut)
+            studio((0.135, 0, ze / 2 + 0.03), ang, 8, 2.35, 85, (2400, 3200), floor_z=-0.001, span=0.85, fstop=16)
+            render("cutaway")
+        if want("cutaway eye cap"):
+            only_render(cut)
+            studio((0.03, 0, zp - 0.012), ang, 14, 0.72, 100, (2400, 2000), floor_z=-0.001, span=0.18, fstop=11)
+            render("cutaway eye cap")
+        if want("cutaway piston"):
+            only_render(cut)
+            studio((0.0, 0, z_piston), ang, 16, 0.46, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11)
+            render("cutaway piston")
+        if want("cutaway seal head"):
+            only_render(cut)
+            studio((0.0, 0, z_seal), ang, 14, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.14, fstop=11)
+            render("cutaway seal head")
+    exploded_shots(fp, want)
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     setup_render()
@@ -1061,6 +1188,9 @@ def main():
         for ch in fp[n].children:
             alone.objects.link(ch)
 
+    if REAR:
+        rear_shots(front, fp, alone, strut_names, want)
+        return
     if want("hero front"):
         only_render(front)
         studio((0.125, 0, 0.305) if V6 else (0.10, 0, 0.305), -62, 14, 1.88 if V6 else 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
@@ -1255,41 +1385,7 @@ def main():
                 cam = studio((bmid + 0.02, 0.0, bz - 0.01) if V6 else (bx, 0.0, bz - 0.035), -38, 16, 1.5, 100, (2400, 3000), floor_z=lowest - 0.004, span=0.42, fstop=16)
                 render("exploded block", labels=xp, cam=cam)
 
-    # --- exploded: copies drawn apart along the strut's axis, the gas side dropped below it, laid over on its side
-    if want("exploded") or want("exploded piston") or SAVE:
-        ex = new_collection("Exploded")
-        root = bpy.data.objects.new("exploded root", None)
-        ex.objects.link(root)
-        ep, shift = {}, {}
-        cursor = None
-        for n in EXPLODE_ORDER:
-            z0, z1 = (v / S for v in zrange(fp[n]))
-            cursor = z0 if cursor is None else cursor
-            shift[n] = cursor - z0
-            cursor = z1 + shift[n] + gap_after(n)
-        for n, host in RIDES_WITH.items():
-            shift[n] = shift[host]
-        for n, drop in ACC_DROP.items():
-            if n in fp:
-                shift[n] = shift[HOST] + drop
-        total = cursor
-        for n, dz in shift.items():
-            ob = clone(fp[n], ex, "ex ")
-            ob.parent = root
-            ob.location = Vector(fp[n].location) + Vector((0, 0, dz * S))
-            ep[n] = ob
-        root.rotation_euler = (0, math.radians(-90), 0)
-        root.location = (total / 2 * S, 0, 0.05)
-        bpy.context.view_layer.update()
-        if want("exploded"):
-            only_render(ex)
-            cam = studio((0.0, 0, 0.15), -90, 14, 7.5, 135, (4600, 1300), floor_z=0.0, span=1.2)
-            render("exploded", labels=ep, cam=cam)
-        if want("exploded piston"):
-            only_render(ex)
-            c = ep["piston"].matrix_world.translation
-            studio((c.x, c.y, c.z), -70, 18, 0.62, 100, (2800, 1500), floor_z=0.0, span=0.2, fstop=11)
-            render("exploded piston")
+    exploded_shots(fp, want)
 
     # --- flat lay: the valving and seal parts on paper, the way a rebuild kit is photographed
     if want("flat lay") or SAVE:

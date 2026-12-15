@@ -70,8 +70,8 @@ Basic unless it says Pro.
 
 A review of the Basic and the Pro found faults in both as drawn: a body tube thinned by its bypass grooves,
 no pressure limit on the Basic, oil routed to the wrong side of the piston, and a rod seal sold as a buffer
-seal. Version 6 is the strut redrawn to answer them. It is one design for the front corner, not yet split
-into a Basic and a Pro, and it is no more built or tested than the others.
+seal. Version 6 is the strut redrawn to answer them. It is one design, not yet split into a Basic and a
+Pro, drawn for the front corner and the rear, and it is no more built or tested than the others.
 
 - **The car keeps its own coil springs.** The gas only adds lift: 2.4 mm for every bar, about 36 mm at 15 bar.
 - **No thinned wall.** A steel body tube with 5.3 mm of wall and no grooves; two bleed jets in the piston
@@ -90,6 +90,24 @@ than the stock shock in the model, and the small-bump result rests on an assumed
 in `oleo_suspension/v6`.
 
 ![Version 6 on the car's own coil, with the flat valve block and the accumulator](media/v6-hero.webp)
+
+### The rear strut
+
+The rear shock mounts the other way up: an eye on a chassis pin above, a stem through the axle bracket
+below. So the rear strut is the front strut turned over, body up and rod down.
+
+- **One new made part**, a steel cap that closes the tube, carries the eye and holds the hose port. The hose
+  leaves from the end that stays still, and no oil passes through the rod.
+- **200 mm of stroke and 18.5 bar**, for the same lift as the front on the stiffer rear coil, and a 1/2 in hose.
+- **In the model** the rear gains most on big hits, because the stock shock on lowered mounts has only 54 mm
+  of bump travel, and a load can be levelled by adding gas.
+
+What is not solved: loaded and pumped up, the model reaches 155 to 167 bar, over the 150 bar design
+pressure; the strut uses all its droop on sharp bumps; and the rear's ride length and corner weight are
+assumed, not measured. The generator is `oleo_suspension/v6/oleo_rear_v6.py` and the study is
+`oleo_suspension/sim/v6_rear_study.py`.
+
+![The version 6 rear strut hanging from its chassis pin beside the rear coil](media/v6-rear-hero.webp)
 
 ## What it does well
 
@@ -142,7 +160,7 @@ picture opens full screen from the plus in its corner.
   what it left open.
 - **3D model**: 76 parts (85 for the Pro), with explode, X-ray, section and wheel-travel controls; click
   a part to see what it is and where it comes from. A switch shows either version. Version 6 has its own
-  model (91 parts, or 98 with the piston-tube accumulator).
+  model (91 parts, or 98 with the piston-tube accumulator), and so has its rear strut (86 or 93).
 - **Tuning calculator**: pick the corner, the load, the rod and the gas volume; it gives pressures,
   spring rate, ride frequency, accumulator pre-charge, how far the car rises when hot, and a first
   damping target.
