@@ -272,8 +272,24 @@ def rear_textures():
                 title="PISTON ACCUMULATOR", side="REAR")
 
 
+def v7_textures():
+    """Version 7: v6's struts with the gas in a bottle (front: on the top stud; rear: on its own bracket). The struts'
+    labels as v6's; the bottle carries its own."""
+    strut_label([("STROKE", "215 mm"), ("CLOSED / OPEN", "330 / 545 mm"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "15 bar  (218 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "strut label v7")
+    strut_label([("STROKE", "200 mm"), ("CLOSED / OPEN", "358 / 558 mm"), ("GAS", "dry nitrogen only"),
+                 ("RIDE PRESSURE", "18.5 bar  (268 psi)"), ("DESIGN / TEST", "150 / 225 bar")], "strut label v7 rear", side="REAR")
+    for side, bar, psi, sfx in (("FRONT", "15", "218", ""), ("REAR", "18.5", "268", " rear")):
+        strut_label([("GAS AT RIDE HEIGHT", "230 cc"), ("GAS", "dry nitrogen only"), ("RIDE PRESSURE", f"{bar} bar  ({psi} psi)"),
+                     ("DESIGN / TEST", "150 / 225 bar"), ("MOUNT", "upright, port down")], f"bottle label v7{sfx}",
+                    title="GAS BOTTLE", side=side)
+    seal_head_etch(texts=("N2 ONLY  \u2022  RIDE 15 BAR  \u2022  \u00d831.5 ROD", "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V7"),
+                   name="seal head etch v7")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    v7_textures()
     hose_layline('3/8" (10 mm)   33.0 MPa (4800 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 6")
     hose_layline('1/2" (12 mm)   27.5 MPa (4000 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 8")
     v6_textures()

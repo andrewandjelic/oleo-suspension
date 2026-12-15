@@ -22,15 +22,16 @@ import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro, "v6" and "v6p" = v6,
-V6 = VERSION in ("v6", "v6p", "v6r", "v6rp")              # "v6r" and "v6rp" = v6's rear strut (p = the piston accumulator)
-REAR = VERSION in ("v6r", "v6rp")
+V7 = VERSION in ("v7", "v7r")                              # "v7" and "v7r" = v7: v6's struts with the gas in a bottle
+V6 = VERSION in ("v6", "v6p", "v6r", "v6rp") or V7       # "v6r" and "v6rp" = v6's rear strut (p = the piston accumulator)
+REAR = VERSION in ("v6r", "v6rp", "v7r")
 PISTON_ACC = VERSION in ("v6p", "v6rp")
-V2 = ROOT / ("v6" if V6 else VERSION)
+V2 = ROOT / ("v7" if V7 else "v6" if V6 else VERSION)
 SUFFIX = {"v4": "", "v5": "-pro", "v6": "-v6", "v6p": "-v6-piston",        # web/model/strut-pro.glb, parts-pro.json
-          "v6r": "-v6-rear", "v6rp": "-v6-rear-piston"}[VERSION]
+          "v6r": "-v6-rear", "v6rp": "-v6-rear-piston", "v7": "-v7", "v7r": "-v7-rear"}[VERSION]
 OUT = ROOT / "web" / "model"
 FOLDER = {"v6": "front strut", "v6p": "front strut piston accumulator", "v6r": "rear strut",
-          "v6rp": "rear strut piston accumulator"}.get(VERSION, "remote reservoir")
+          "v6rp": "rear strut piston accumulator", "v7": "front strut", "v7r": "rear strut"}.get(VERSION, "remote reservoir")
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
 SIMPLIFY = "-si 0.75 -se 0.00012"
 CREASE = 32.0          # degrees: an edge sharper than this stays hard in the shading
@@ -230,6 +231,35 @@ INFO_REAR = [
     ("dislocation cone", "Dislocation cone", "Guides the coil back onto its seat after full droop.", "On the car"),
     ("coil spring", "Coil spring", "The car's own rear coil, beside the strut and not round it. It goes on carrying the car; the gas adds about 37 mm of lift at 18.5 bar.", "On the car"),
 ]
+# v7: the gas bottle and what is in it. The rest come from INFO_REAR, INFO_V6 and INFO.
+INFO_V7 = [
+    ("top stem", "Top stem", "Steel stem that screws into the top of the hollow rod and passes up through the turret. Its M16 thread clamps the mount and goes on above the top nut to carry the gas bottle, and it is drilled through, so the oil from the rod rises into the bottle.", "Make: turned from 4140 steel"),
+    ("spigot o-ring", "Spigot O-ring", "Static seal between the top stem's spigot and the bottle's floor.", "Buy: standard O-ring"),
+    ("gas bottle", "Gas bottle", "The gas spring's volume: a 6061 aluminium can, 88 mm across with a 6 mm wall, hard anodised. Nitrogen sits on top of the oil with nothing between them, so it must stand upright. On the front it screws onto the top stem; on the rear it stands on its own bracket and takes the hose in a port in its foot.", "Make: turned 6061, hard anodised"),
+    ("valve plate retaining ring", "Valve plate retaining ring", "Holds the valve plate in its 2.000 in pocket in the bottle's floor.", "Buy: Rotor Clip HO-200"),
+    ("valve plate", "Valve plate", "The damper's gas-side valve in the bottle's floor: six ports for the pressure limit, six for the free return, and the bleed jet.", "Make: turned steel"),
+    ("bleed shim", "Bleed shim", "A 0.5 mm shim with six slots, equal to a 4.9 mm jet. It bleeds oil out sideways under the oil's surface, not up into the gas.", "Make: laser-cut shim steel"),
+    ("blow-off disc", "Blow-off disc", "Lifts against the disc springs above 80 bar, so the oil pressure has a ceiling.", "Make: ground steel"),
+    ("disc spring", "Disc spring", "Three disc springs load the blow-off disc. Their size is drawn, not yet calculated.", "Buy: DIN 2093 disc spring"),
+    ("valve bolt", "Valve bolt", "M10 bolt that holds the valve stack on the plate.", "Buy: M10 bolt"),
+    ("return check ring", "Return check ring", "Shuts the return ports when oil goes up, opens them freely when the gas pushes oil back down.", "Make: shim steel"),
+    ("return check spring", "Return check spring", "Light spring under the return check ring.", "Buy: stainless compression spring"),
+    ("bottle cap o-ring", "Cap O-ring", "Static seal under the bottle's cap.", "Buy: standard O-ring"),
+    ("bottle cap", "Bottle cap", "M80 x 2 screwed cap that closes the bottle and carries the charging valve.", "Make: turned 6061, hard anodised"),
+    ("charging valve", "Charging valve", "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.", "Buy: MS28889-2"),
+    ("bottle port adapter", "Port adapter", "Steel adapter from the bottle's O-ring port to the hose's JIC -8 cone.", "Buy: steel SAE-8 to JIC -8 adapter"),
+    ("bottle hose end", "Hose end, bottle side", "Steel JIC -8 swivel crimped on the hose.", "Buy: part of the hose assembly"),
+    ("bottle bracket", "Bottle bracket", "Stand-in for the bracket that holds the bottle upright on the car; where it goes is not chosen.", "Make: steel plate"),
+    ("bottle screw", "Bottle screw", "Fixes the bottle to its bracket.", "Buy: M8 socket screw"),
+    ("hose", "Hydraulic hose", "1/2 in two-wire hose, SAE 100R16, from the eye cap to the bottle. It bends at 122 mm radius against an 89 mm minimum.", "Buy: made-to-length hose assembly"),
+    ("top mount", "Chassis mount", "His Terrafirma TF512 lowered rear top mount, drawn from the maker's photo: a yellow-zinc plate with a welded collar and the 19 mm pin the eye hangs on. Its sizes are estimates.", "On the car: Terrafirma TF512"),
+]
+BOTTLE_V7 = ("gas bottle", "spigot o-ring", "return check spring", "return check ring", "valve plate", "bleed shim", "blow-off disc",
+             "disc spring", "valve bolt", "bottle cap", "charging valve", "bottle port adapter", "bottle hose end",
+             "bottle bracket", "bottle screw")
+# v7 rear: the bottle stands where it is in the exploded view, its cap and fittings drawn out of it (dx, dy, dz in mm)
+OUT_V7R = {"bottle cap o-ring": (0, 0, 40), "bottle cap": (0, 0, 70), "charging valve": (0, 0, 115), "bottle bracket": (0, 0, -70),
+           "bottle screw": (0, 0, -100), "bottle port adapter": (-45, 0, 0), "bottle hose end": (-80, 0, 0)}
 GAS_V6 = ("hose", "stem hose end", "block", "valve block", "needle", "relief", "orifice", "accumulator", "gas valve", "clamp",
           "bracket bolt", "valve union")
 # v6's gas side stays where it is in the exploded view, apart from these (dx, dy, dz in mm)
@@ -278,6 +308,12 @@ if V6:
                      "buffer seal energiser", "buffer seal", "rod seal energiser", "rod seal", "rod wiper", "bottom-out cushion", "top stem"] +
                      [n for n in EXPLODE_ORDER[j + 1:] if not n.startswith("banjo")] + ["stem hose end"])
     RIDES_WITH = {}
+if V7 and not REAR:      # no hose: the bottle's stack goes on above the top nut
+    GAS = BOTTLE_V7
+    EXPLODE_ORDER = [n for n in EXPLODE_ORDER if n != "stem hose end"] + [
+        "spigot o-ring", "gas bottle", "return check spring", "return check ring", "valve plate", "bleed shim", "blow-off disc",
+        "disc spring 1", "disc spring 2", "disc spring 3", "valve bolt", "valve plate retaining ring", "bottle cap o-ring", "bottle cap",
+        "charging valve"]
 if REAR:
     CAR = ("top mount", "axle shock bracket", "axle spring seat", "coil spring", "spring isolator", "chassis spring seat", "dislocation cone")
     # bottom to top, as in blender/photo_scene.py: the axle's bushes, the lower stem, the seal head's stack, the rod,
@@ -289,11 +325,13 @@ if REAR:
          "compression clamp washer"] + SHIMS_C + ["piston", "piston wear band"] + SHIMS_R +
         ["rebound clamp washer", "piston nut", "body tube", "eye cap o-ring", "eye cap"])
     RIDES_WITH = {n: "eye cap" for n in ("eye bush", "cap port adapter", "cap hose end")}
+    if V7:
+        GAS = ("hose",) + BOTTLE_V7
 
 
 def info_for(name):
     """The row that describes a part: the longest matching start of its name, v6's own rows first on a tie."""
-    rows = [r for r in (INFO_REAR if REAR else []) + (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
+    rows = [r for r in (INFO_V7 if V7 else []) + (INFO_REAR if REAR else []) + (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
     return max(rows, key=lambda r: len(r[0])) if rows else None
 
 
@@ -302,8 +340,10 @@ def first(table, name, col=1):
 
 
 def main():
-    layout = json.loads((V2 / ("layout_rear.json" if REAR else "layout.json")).read_text())
+    layout = json.loads((V2 / ("layout_rear.json" if REAR and not V7 else "layout.json")).read_text())
     front = layout["rear"] if REAR else layout["front"]
+    if V7 and REAR:                           # v7's rear strut is v6's: v6's figures, v7's own parts
+        front = {**json.loads((ROOT / "v6" / "layout_rear.json").read_text())["rear"], **front}
     if REAR:                                  # the rear's groups are listed with each folder; its rod is the front's
         front = {**front, "rod_group": layout[FOLDER]["rod_group"], "body_group": layout[FOLDER]["body_group"],
                  "ROD_OD": front["front_frame_ROD_OD"]}
@@ -343,7 +383,15 @@ def main():
     by_name = {p["name"]: p for p in parts}
     for n, dz in shift.items():
         by_name[n]["explode"] = [0, 0, round(dz, 1)]
-    if V6:                                    # the gas side rides up with the hose end; a few pieces come out of it
+    if V7 and not REAR:
+        pass                                  # the bottle's stack is in EXPLODE_ORDER
+    elif V7:                                  # the hose and the bottle ride up with the eye cap; the cap and fittings come out
+        up = shift["eye cap"]
+        for q in parts:
+            if q["group"] == "gas":
+                dx, dy, dz = max(((k, v) for k, v in OUT_V7R.items() if q["name"].startswith(k)), key=lambda kv: len(kv[0]), default=("", (0, 0, 0)))[1]
+                q["explode"] = [dx, dy, round(up + dz, 1)]
+    elif V6:                                  # the gas side rides up with the hose end; a few pieces come out of it
         up = shift["eye cap" if REAR else "stem hose end"]
         for q in parts:
             if q["group"] == "gas" and q["name"] != "stem hose end":
@@ -364,7 +412,7 @@ def main():
         if r.returncode:
             print("PROBLEM gltfpack failed, writing the model uncompressed:", r.stderr.strip()[:300])
             glb.write_bytes(raw.read_bytes())
-    gas = None if PISTON_ACC else {**layout[FOLDER]["marks"]["accumulator gas"], "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)}
+    gas = None if PISTON_ACC or V7 else {**layout[FOLDER]["marks"]["accumulator gas"], "rod_area_mm2": round(math.pi / 4 * front["ROD_OD"] ** 2, 1)}
     if REAR:
         # the coil stands beside the strut, so the viewer squashes the drawn one between its seats; the cushion rides up
         # on the rod and squashes against the wiper; the view is wider and starts above Z = 0
@@ -394,6 +442,9 @@ def main():
                             "meets_at": round(front["Z_FLANGE"] - front["CUSHION_FREE"] - zr["rod wiper"][1], 1)},
                 "gas": gas,
                 "exploded_height": round(cursor, 1), "parts": parts}
+        if V7:                                # the bottle stands on top: a taller view, centred on the strut
+            z1 = max(v[1] for v in zr.values())
+            meta["view"] = {"x": 0.0, "y": 0.0, "height": round(z1 / 1000 + 0.02, 3), "width": 0.42}
     if PISTON_ACC:                            # the floating piston moves towards the gas end (down) as oil comes in
         for q in parts:
             if q["name"].startswith("accumulator piston"):

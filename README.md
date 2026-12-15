@@ -109,6 +109,30 @@ assumed, not measured. The generator is `oleo_suspension/v6/oleo_rear_v6.py` and
 
 ![The version 6 rear strut hanging from its chassis pin beside the rear coil](media/v6-rear-hero.webp)
 
+## Version 7: the gas in a bottle
+
+Version 7 keeps version 6's struts and puts the gas in a small rigid bottle, with the damper's valve built
+into the bottle's floor. The valve block, its three cartridges and the accumulator are gone.
+
+- **Front:** the bottle screws onto the strut's top stud and stands up through the turret's factory access
+  hole, under a taller cover. No hose at all; 70 parts against version 6's 91.
+- **Rear:** version 6's rear strut and hose, with the bottle standing upright on its own bracket.
+- **In the model** it rides like version 6. Fine chatter at the front is a little worse (1.19 times the stock
+  shock against 1.11), because the hose's give is gone.
+
+Why not gas inside the rod, as Nimbus does: at this strut's length the rod holds about 120 cc and the gas
+needs 313 cc at full droop, so gas and oil would have to mix, and the front has to be fitted rod up, where
+a mixed shock leaves part of its stroke undamped.
+
+What is not solved: the gas sits on the oil with nothing between them, so the bottle must stand upright,
+and whether a long rough run carries gas down is not modelled; the front bottle's heat and room under the
+bonnet are not measured; the valve's springs are not calculated; and the rear's loaded pressure is still
+over the design pressure. The generators are `oleo_suspension/v7/oleo_strut_v7.py` and
+`oleo_suspension/v7/oleo_rear_v7.py`, the study is `oleo_suspension/sim/v7_study.py`, and the notes are
+`oleo_suspension/v7/design-notes.md`.
+
+![The version 7 front strut with its gas bottle above the turret](media/v7-hero.webp)
+
 ## What it does well
 
 - **Adjustable at home.** Ride height and rate are set by nitrogen pressure and the amount of oil.

@@ -1,0 +1,40 @@
+front      v7 as drawn (7.5 + 8.5 in line)            ride  15.0 bar  gas  230 cc (rod holds 167, bump takes  85)  gas rate  5.5 N/mm  full bump    28 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+front      v7, 160 cc bottle                          ride  15.0 bar  gas  160 cc (rod holds 167, bump takes  85)  gas rate  7.9 N/mm  full bump    42 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+front      v7, seal drag 60 N                         ride  15.0 bar  gas  230 cc (rod holds 167, bump takes  85)  gas rate  5.5 N/mm  full bump    28 bar  jet  4.9 mm  relief  80 bar  drag  60 N
+front      v7, oil 10x springier (some foam)          ride  15.0 bar  gas  230 cc (rod holds 167, bump takes  85)  gas rate  5.5 N/mm  full bump    28 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear       v7 as drawn (7.5 + 8.5 in line)            ride  18.5 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate  6.7 N/mm  full bump    29 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear       v7, 160 cc bottle                          ride  18.5 bar  gas  160 cc (rod holds 167, bump takes  63)  gas rate  9.6 N/mm  full bump    36 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear       v7, seal drag 60 N                         ride  18.5 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate  6.7 N/mm  full bump    29 bar  jet  4.9 mm  relief  80 bar  drag  60 N
+rear       v7, oil 10x springier (some foam)          ride  18.5 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate  6.7 N/mm  full bump    29 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear laden v7 as drawn (7.5 + 8.5 in line)            ride  38.6 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate 13.6 N/mm  full bump    59 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear laden v7, 160 cc bottle                          ride  38.6 bar  gas  160 cc (rod holds 167, bump takes  63)  gas rate 19.6 N/mm  full bump    75 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+rear laden v7, seal drag 60 N                         ride  38.6 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate 13.6 N/mm  full bump    59 bar  jet  4.9 mm  relief  80 bar  drag  60 N
+rear laden v7, oil 10x springier (some foam)          ride  38.6 bar  gas  230 cc (rod holds 167, bump takes  63)  gas rate 13.6 N/mm  full bump    59 bar  jet  4.9 mm  relief  80 bar  drag  90 N
+  810 runs in 389 s
+
+front                                          | shake / stock on        | hump          | jolt / stock on                     | worst over all roads
+candidate                                      | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  bump used  droop used  l/min  mount kN
+stock                                          | 1.00  1.00  1.00  1.00 | 0.68  1.18 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0         96         136      0      14.9
+v6 as drawn (hose + accumulator)               | 0.93  0.89  1.02  1.11 | 0.74  1.40 s | 0.22  0.51  0.25  0.50  0.31  0.33 |     138      2.2        111         117    147      12.1
+v7 as drawn (7.5 + 8.5 in line)                | 0.92  0.93  1.08  1.19 | 0.75  1.38 s | 0.23  0.52  0.25  0.49  0.31  0.34 |     142      6.6        110         116    145      12.4
+v7, 160 cc bottle                              | 0.92  0.94  1.10  1.20 | 0.78  1.38 s | 0.23  0.52  0.26  0.47  0.30  0.34 |     146      8.4        110         116    144      12.6
+v7, seal drag 60 N                             | 0.85  0.88  1.07  0.96 | 0.75  1.44 s | 0.23  0.52  0.25  0.49  0.31  0.34 |     142      6.9        111         116    145      12.4
+v7, oil 10x springier (some foam)              | 0.96  0.96  1.13  1.24 | 0.75  1.37 s | 0.25  0.40  0.25  0.68  0.63  0.29 |     140      4.9        116         116    142      12.3
+
+rear                                           | shake / stock on        | hump          | jolt / stock on                     | worst over all roads
+candidate                                      | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  bump used  droop used  l/min  mount kN
+stock                                          | 1.00  1.00  1.00  1.00 | 1.39  0.69 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0         82          61      0      14.1
+v6 as drawn (hose + accumulator)               | 0.82  0.78  0.85  1.04 | 0.99  0.75 s | 0.20  0.34  0.26  0.18  0.53  0.22 |     133      0.2         88         128    183      11.7
+v7 as drawn (7.5 + 8.5 in line)                | 0.85  0.85  0.97  1.13 | 1.02  0.73 s | 0.23  0.37  0.27  0.20  0.47  0.17 |     155      0.0         86         125    157      13.3
+v7, 160 cc bottle                              | 0.85  0.86  0.99  1.14 | 1.04  0.71 s | 0.23  0.37  0.28  0.20  0.46  0.17 |     159      0.0         86         124    162      13.6
+v7, seal drag 60 N                             | 0.77  0.80  0.95  0.98 | 1.01  0.93 s | 0.23  0.37  0.27  0.20  0.47  0.17 |     156      0.0         86         126    158      13.3
+v7, oil 10x springier (some foam)              | 0.89  0.88  1.02  1.13 | 1.02  0.73 s | 0.33  0.38  0.43  0.24  0.83  0.27 |     179      0.0         92         125    185      15.4
+
+rear laden                                     | shake / stock on        | hump          | jolt / stock on                     | worst over all roads
+candidate                                      | wb50  wb30  wb20  chat | jolt  settle | pot20 sb30  sb15  drop  rock  whoop | peak bar  void cc  bump used  droop used  l/min  mount kN
+stock                                          | 1.00  1.00  1.00  1.00 | 3.49  1.46 s | 1.00  1.00  1.00  1.00  1.00  1.00 |       0      0.0         32         105      0      16.3
+v6 as drawn (hose + accumulator)               | 0.71  0.55  0.38  0.91 | 0.75  1.52 s | 0.09  0.19  0.42  0.19  0.35  0.19 |     167      0.0         92         141    203      14.4
+v7 as drawn (7.5 + 8.5 in line)                | 0.75  0.61  0.44  0.98 | 0.77  1.50 s | 0.10  0.21  0.41  0.17  0.33  0.15 |     195      0.0         88         136    178      16.5
+v7, 160 cc bottle                              | 0.75  0.62  0.46  1.01 | 0.83  1.46 s | 0.11  0.21  0.41  0.16  0.31  0.15 |     205      0.0         89         135    186      17.3
+v7, seal drag 60 N                             | 0.68  0.57  0.43  0.85 | 0.77  1.54 s | 0.10  0.21  0.41  0.18  0.33  0.15 |     196      0.0         88         136    179      16.6
+v7, oil 10x springier (some foam)              | 0.79  0.64  0.46  0.97 | 0.77  1.49 s | 0.16  0.25  0.72  0.18  0.52  0.16 |     213      0.0         92         136    198      18.2

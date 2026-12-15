@@ -533,3 +533,119 @@ shocks that close the tube, carry the eye and have a hose port, which is what th
   port and the eye, and find out what it is made of. The steel tube is made, so its thread can suit the cap.
 - A weld-on steel eye with a 3/4 in bore was not found (the ones sold are 1/2 or 5/8 in), and it would put a
   weld on the pressure tube.
+
+## A unit with no coil, on the spring seats (first look, 2026-12-15, nothing drawn)
+
+Set aside the same day: version 6, on the car's own coils, stays the design. This section is kept as a record.
+
+The idea: take the coil out and stand one gas unit on the coil's own seats. At the front the Defender is already
+built this way round: the chassis spring seat is a pressed bracket with a large hole and four studs, the turret
+bolts on above it, and the shock runs from the turret top down through the hole to the axle seat. So the unit's
+length at the front is the length v6 already works in (330 closed / 545 open on the lowered turret).
+
+Run in the deeper model (`sim/nocoil_study.py`, results `sim/results/nocoil_front.json`), front corner, v6's travel,
+gas volume picked for the standard coil's 32 N/mm, every valve hole and the line scaled with the rod:
+
+| | stock | v6 on the coil | no coil, v6's 31.5 mm rod | no coil, 45 mm rod in 63 mm |
+|---|---|---|---|---|
+| Pressure standing (bar) | - | 15 | 54.5 | 26.7 |
+| Worst pressure, all roads (bar) | - | 137 | 203 | 99 |
+| Washboard 50 km/h, shake / stock | 1 | 0.93 | 0.91 | 1.01 |
+| Fine chatter, shake / stock | 1 | 1.11 | 1.06 | 1.38 |
+| Road hump, jolt (g) | 0.68 | 0.74 | 0.65 | 0.66 |
+| Speed bump 30 km/h, jolt / stock | 1 | 0.51 | 0.50 | 0.49 |
+| 250 mm drop, jolt / stock | 1 | 0.50 | 0.70 | 0.97 |
+| Worst load on the mount (kN) | 9.1 | 12.0 | 17.0 | 21.6 |
+| Worst oil flow to the accumulator (l/min) | - | 147 | 148 | 276 |
+| Gas at full droop (cc) | - | 315 | 220 | 454 |
+
+- v6's rod cannot carry the corner: 54.5 bar standing and 203 bar on the worst road, over the 150 bar design pressure.
+- A 45 mm rod in a 63 mm bore (a standard hydraulic cylinder pairing, from memory) brings it to 99 bar. It is a new
+  strut, not the Fox parts, about 75 mm across outside.
+- The valves are only scaled, not tuned. Chatter and the drop are worse than v6; with seal drag at 250 N instead of
+  the assumed 129 N, washboard is 1.25 and chatter 2.18 times stock. The check run with v6's thin line (chatter 3.46,
+  168 bar) shows the line must grow with the rod: about 12 mm bore.
+- Flow is about twice v6's, past the Sun cartridges v6 uses (needle 28 l/min, relief 95 l/min), and the gas reaches
+  454 cc at full droop, so the accumulator is the 0.75 l size or bigger.
+- Height moves about 24 mm for a 40 K change in gas temperature (hand sum), against about 5 mm on the coil.
+- Mount: the unit pushes up on the turret top with the whole corner, 21.6 kN at worst. Today that seat takes the coil
+  (about 6.6 kN at full bump, hand sum) plus the shock (9.1 kN in the model). The turret and its four studs are sized
+  for the shock alone, so the tower has to be new, with a ring under the seat so the load bears where the coil's does.
+- Not known: the seat hole's diameter (about three quarters of the stud circle in pictures, so near 100 mm if the
+  circle is 132 mm; neither measured), how far the body swings in the hole on articulation.
+- Rear: no tower and no hole above the seat. Between the seats there is 330 mm at ride height (published), which
+  leaves roughly 90 to 130 mm of stroke against the 200 mm the rear strut has now (hand sum). Not checked on the car.
+
+## A bigger body and rod for v6 (looked into 2026-12-15, nothing drawn)
+
+Asked for: a bigger tube, still from catalogue parts. The size up from v6's Fox 2.0 pairing (1.834 in bore,
+1-1/4 in shaft) is Fox's 2.5 pairing: 2.310 in bore (Fox's steel 2.5 body, read on Summit) and the 2.5 air shock's
+1-5/8 in hollow 4130 shaft (Kartek). Study `sim/v6_bigtube_study.py` (`all` for every road), results
+`sim/results/v6_bigtube.json`. The coil, the lift, the travel and the shim stack's force are kept; every hole, the
+relief and check settings and the line are scaled so the same rod speed gives the same force.
+
+| Worst over every road | v6 as drawn | 2.5 bore, same rod | 2.5 bore, 1-5/8 rod | same, on v6's 230 cc of gas |
+|---|---|---|---|---|
+| Front: pressure standing / worst (bar) | 15.0 / 138 | 15.0 / 141 | 8.7 / 80 | 8.7 / 84 |
+| Rear: pressure standing / worst (bar) | 18.5 / 133 | 18.5 / 136 | 10.8 / 76 | 10.8 / 80 |
+| Rear with 160 kg more, pumped up (bar) | 38.6 / 167 | 38.6 / 535 | 22.5 / 94 | 22.5 / 110 |
+| Front: washboard 50 km/h / fine chatter, against stock | 0.93 / 1.11 | 0.94 / 1.10 | 1.00 / 1.39 | 1.00 / 1.41 |
+| Rear: washboard 50 km/h / fine chatter, against stock | 0.82 / 1.04 | 0.83 / 1.03 | 0.89 / 1.21 | 0.89 / 1.24 |
+| Worst oil flow, front / rear / rear laden (l/min) | 147 / 183 / 203 | 150 / 192 / 203 | 251 / 302 / 322 | 249 / 325 / 355 |
+| Worst load on the mount, front / rear / rear laden (kN) | 12.1 / 11.7 / 14.4 | 16.6 / 24.4 / 110 | 12.0 / 11.4 / 13.8 | 12.4 / 12.0 / 16.0 |
+
+- **It is the rod, not the tube.** A bigger bore on the same rod changes nothing in the ride and makes voids and
+  spikes (535 bar laden). The 2.5 bore with the 1-5/8 rod keeps the 2.0's proportions and behaves like it.
+- **Pressure nearly halves**, and the loaded rear comes under the 150 bar design pressure (167 -> 94 bar).
+- **Small bumps lose a little**: seal drag is taken as growing with the rod (90 -> 118 N, assumed).
+- **Plumbing grows**: about 1.7 times the flow, a line like 10.5 mm (front) to 13.5 mm (rear), valves a size up from
+  the Sun cartridges drawn. Gas to keep the same spring rate is 413 cc standing, 555 cc at full droop (a 0.75 l
+  accumulator); on v6's 0.5 l ball (230 cc) it still works, a little firmer.
+- **Lift per bar**: 4.2 mm (front) and 3.4 mm (rear), against 2.4 and 2.0.
+
+Catalogue parts found (2026-12-15):
+
+| Part | Where | Price |
+|---|---|---|
+| Fox 2.5 piston, one 0.070 in bleed, 222-01-070-C (no-bleed 222-01-094-A $50; 9-hole 222-01-291, 2.271 OD, $55) | Kartek | $48 |
+| Fox 2.5 air shock shaft, 1-5/8 in hollow 4130, 229-43-001-A (16.575 in long, for 12 in of stroke) | Kartek | $125 |
+| Fox 2.5 air shock seal head assembly 812-07-011-KIT; end cap with wiper 812-11-209-KIT; seal kit 803-00-222-A | Kartek | $85; $80; $35 |
+| Tube: 2-3/4 x 0.250 in DOM, bored 2.250 -> 2.310 in (5.6 mm of wall, 69.9 mm outside, hoop 79 MPa at 150 bar) | Speedy Metals | $53.33 / 12 in |
+| Tube, heavier: 3 x 0.375 in DOM bored to 2.310 in (8.8 mm of wall, 76.2 mm outside) | Speedy Metals | $70.17 / 12 in |
+| Wiper for a 1-5/8 in rod, ST-162-XL | CRC | $6.82 |
+
+Not found, or not settled:
+- **No low-drag PTFE seal for a 1-5/8 in rod at CRC** (KR-16252 and its neighbours do not exist; 1-1/2 and 1-3/4 in
+  do). Fox's own seal head is the catalogue answer; its drag is unknown. CRC also classes the KR series as a buffer
+  seal. A 1-1/2 in rod (KR-15002, $26.81) has a seal but no Fox shaft, and in the model it voids at the rear.
+- The Fox shaft's bore (the front's oil goes up it), wall and threads; the 2.5 air shock's own bore.
+- **Fit at the front.** At full bump the body top stands about 137 mm up inside the turret. On the photo-proportion
+  estimate of the car's lowered tubular turret the hoops are 58.7 mm apart there: the 57.2 mm body drawn now clears
+  by under 1 mm a side, and a 69.9 mm body does not pass. The gap between the hoops has to be measured, for v6 as
+  drawn too. The rear has no turret; a 70 mm body is 6 mm closer to the coil each side.
+- Valves a size up are not picked or priced.
+
+### Thicker rods still (2026-12-15, `sim/v6_bigtube_study.py rods`, results `sim/results/v6_bigtube_rods.json`)
+
+Each rod in the nearest catalogue bore, all on v6's 230 cc of gas, valves scaled, 12 roads:
+
+| Rod, bore (in) | Front standing / worst (bar) | Front chatter / washboard 50, against stock | Front flow (l/min) | Rear laden worst (bar) | Rear voids (cc) |
+|---|---|---|---|---|---|
+| 1-1/4, 1.834 (as drawn) | 15.0 / 137 | 1.11 / 0.93 | 147 | 143 | 0.0 |
+| 1-1/2, 2.250 | 10.3 / 93 | 1.33 / 0.98 | 213 | 147 | 1.4 |
+| 1-5/8, 2.310 | 8.7 / 79 | 1.41 / 1.00 | 249 | 92 | 0.0 |
+| 1-3/4, 2.500 | 7.5 / 68 | 1.47 / 1.02 | 288 | 146 | 5.2 |
+| 2, 2.750 | 5.8 / 72 | 1.58 / 1.06 | 371 | 126 | 7.9 |
+
+The gain flattens after 1-5/8 in: the car then stands on so little pressure (under 8 bar) that the oil is pulled
+apart on fast rebounds (voids), and the pressure spikes come back. Seal drag (assumed to grow with the rod), oil
+flow and the road-hump jolt (0.74 -> 0.87 g at 2 in) all keep climbing. Only the Fox 2.5 pairing ran clean at the
+rear; the other sizes would each need their own valve tuning.
+
+### Spherical joints in the eyes (2026-12-15)
+
+Nimbus lists FLURO self-lubricating spherical plain bearings (DIN ISO 12240-1), which are the swivel joints in a
+unit's mounting eyes; its pages do not say where they sit. v6 is drawn on the Defender's rubber-bushed pin mounts.
+With the model's bushes taken out (a rigid joint each end): washboard 3 to 5 % smoother front and rear, fine chatter
+unchanged, big hits about 1 % better. The model is one line of motion, so it says nothing about noise through the
+mounts or about side load on the rod seals, which is what such a joint is mainly for.
