@@ -15,7 +15,8 @@ outside look:
 
 `export.check(folder)` calls quick() by itself when the environment has PARTLIB_LOOK=1 (Workshop's
 chat sets it), so every build prints the measured facts. The full review with the vision model
-takes minutes: run the command above by hand before reporting a new or changed design.
+takes minutes: run the command above by hand before a release (print files, or calling the
+design finished), not for every draft change. picture() is the quick view.
 The questions are fixed on purpose: the designer does not get to choose what is checked.
 """
 import os

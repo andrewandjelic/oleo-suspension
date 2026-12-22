@@ -1164,7 +1164,7 @@
   {
    "name": "charging valve",
    "title": "Charging valve",
-   "what": "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.",
+   "what": "Aircraft strut valve with a tyre-type core, rated 5,000 psi. A nitrogen shock chuck screws onto it.",
    "source": "Buy: MS28889-2",
    "finish": "Stainless steel",
    "group": "gas",

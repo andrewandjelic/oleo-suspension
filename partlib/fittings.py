@@ -202,3 +202,79 @@ def retaining_ring_internal(name, z=0.0, gap_deg=0.0):
     solids = sorted(ring.solids(), key=lambda q: -q.volume)
     return Pos(0, 0, z) * (Rot(0, 0, gap_deg) * solids[0])
 
+
+
+def npt_female_thread(size, length, compensation=0.15, root_clearance=0.1, ends=("square", "square"),
+                      crest_w=None):
+    """Printed female NPT thread: a list of solids (the ridges, one per turn) to fuse into a body
+    with a hole of `npt_female_hole_d(size)` using `fuse_thread(body, pieces)`; axis on Z from Z = 0 (the mouth) to Z = length.
+
+    It is a STRAIGHT thread sized to the male's pitch diameter at the hand-tight plane (E1), with
+    NPT's 60 degree flanks and 0.8 x pitch depth. The male's taper then enters freely for about L1 and
+    wedges after that, so a wrench snugs it into the plastic. `compensation` moves the ridges outward
+    (radially) to undo the printed-hole shrink; `root_clearance` keeps the male's crests off the root.
+    From bd_warehouse's Thread. Keep `ends` square (or raw): with "fade" at both ends the thread
+    vanishes without an error when fused into the body (2026-12-17); chamfer the mouth instead.
+    `crest_w` (mm): flat width of the ridge tips. Left None, the full 0.8P depth leaves a 0.1 mm knife
+    edge that prints as loose strands (aquarium v3, 2026-12-17); 0.5 gives a crest one line wide and
+    still about 75 % flank engagement."""
+    from bd_warehouse.thread import Thread
+    from partlib import hardware
+    t = hardware.npt(size) if isinstance(size, str) else size
+    p, h = t.pitch, t.thread_h
+    rp = t.e1 / 2
+    k = 2 * 0.57735                                     # width change per mm of radius, 60 degree flanks
+    apex_r, root_r = rp - h / 2, rp + h / 2 + root_clearance
+    if crest_w is not None:
+        apex_r = max(apex_r, rp - (p / 2 - crest_w) / k)
+    apex_w = max(p / 2 - k * (rp - apex_r), 0.1)
+    root_w = min(p / 2 + k * (root_r - rp), 0.97 * p)
+    th = Thread(apex_radius=apex_r, apex_width=apex_w, root_radius=root_r, root_width=root_w,
+                pitch=p, length=length, end_finishes=ends,
+                manufacturing_compensation=compensation)
+    return list(th.solids())
+
+
+def fuse_thread(body, pieces):
+    """Fuse thread pieces (one solid per turn, as bd_warehouse makes them) into a body one at a time.
+    Fusing the pieces to each other first loses the thread without an error (2026-12-17)."""
+    for piece in pieces:
+        body = body.fuse(piece)
+    return body
+
+
+def npt_female_hole_d(size, compensation=0.15, root_clearance=0.1):
+    """Hole to cut for npt_female_thread: the thread's root diameter."""
+    from partlib import hardware
+    t = hardware.npt(size) if isinstance(size, str) else size
+    return t.e1 + t.thread_h + 2 * root_clearance + 2 * compensation
+
+
+def npt_female_thread_printable(size, length, compensation=0.15, root_clearance=0.1, crest_w=0.45,
+                                under_deg=45.0):
+    """Printed female NPT thread made to print axis-up without drooping strands (aquarium v7, 2026-12-18).
+
+    NPT's symmetric 60 degree flanks leave each ridge's underside hanging out 60 degrees from vertical;
+    ASA printed those as loose strands even at 0.16 mm layers (aquarium v3, v6). This ridge keeps the
+    standard 30 degree (from horizontal) UPPER flank, the one that holds the fitting on against
+    pressure, and makes the UNDERSIDE `under_deg` from horizontal (45 = the usual unsupported limit).
+    The underside turns about the root, so the ridge is never wider than the standard one and can't
+    bind on the male thread; it gives up some contact on that flank only. Straight thread sized at the
+    hand-tight plane (E1), crests `crest_w` wide. bd_warehouse Thread with apex_offset; returns the
+    pieces for `fuse_thread(body, pieces)` into a hole of `npt_female_hole_d(size, compensation,
+    root_clearance)`, axis on Z from Z = 0 (the mouth) to Z = length."""
+    import math
+    from bd_warehouse.thread import Thread
+    from partlib import hardware
+    t = hardware.npt(size) if isinstance(size, str) else size
+    p, h = t.pitch, t.thread_h
+    rp = t.e1 / 2
+    r_root = rp + h / 2 + root_clearance
+    wr = min(p / 2 + 2 * math.tan(math.radians(30)) * (r_root - rp), 0.97 * p)
+    tu, tl = math.tan(math.radians(30)), math.tan(math.radians(under_deg))
+    d = min((wr - crest_w) / (tu + tl), r_root - (rp - h / 2))
+    offset = wr / 2 - d * tu - crest_w / 2          # crest centre above the root centre
+    th = Thread(apex_radius=r_root - d, apex_width=crest_w, root_radius=r_root, root_width=wr,
+                pitch=p, length=length, apex_offset=offset, end_finishes=("square", "square"),
+                manufacturing_compensation=compensation)
+    return list(th.solids())

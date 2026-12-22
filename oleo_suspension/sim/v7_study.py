@@ -163,6 +163,16 @@ STUDIES = {
                ("v7, 160 cc bottle", dict(bore=46.6, rod=31.5, gas_cc=160.0, stud=6.7)),
                ("v7, seal drag 60 N", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, friction=60.0)),
                ("v7, oil 10x springier (some foam)", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, k_oil=1.2e8))],
+    # tuned for small bumps, his priority (he rarely drives fast into big hits): softer low-speed damping (bigger piston
+    # jets and bottle jet), less seal drag, and a firm setting of the same strut (an adjuster closing the jet) for comparison
+    "comfort": [("v6 as drawn (hose + accumulator)", dict(v6=True)),
+                ("v7 as drawn", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7)),
+                ("v7, piston jets x 1.5", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, bleed=1.5)),
+                ("v7, bottle jet x 1.3", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, jet=1.3)),
+                ("v7, seal drag 60 N", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, friction=60.0)),
+                ("v7 comfort: jets x1.5, x1.3, drag 90", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, bleed=1.5, jet=1.3)),
+                ("v7 comfort + drag 60 N", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, bleed=1.5, jet=1.3, friction=60.0)),
+                ("v7 comfort, firm (bottle jet x 0.8)", dict(bore=46.6, rod=31.5, gas_cc=230.0, stud=6.7, bleed=1.5, jet=0.8))],
     # the rear as drawn in v7/oleo_rear_v7.py: v6's rear strut and hose, the bottle standing on its own
     "rear_remote": [("v6 rear as drawn (block + ball)", dict(v6=True)),
                     ("v7 rear: remote bottle", dict(remote=True)),
@@ -205,4 +215,4 @@ def run(cands, roads, corners=("front", "rear", "rear laden"), name=None):
 if __name__ == "__main__":
     which = next((a for a in sys.argv[1:] if a in STUDIES), "sizes")
     run(STUDIES[which], VS.ALL_ROADS if "all" in sys.argv else VS.ROADS, name=which,
-        **({"corners": ("rear", "rear laden")} if which == "rear_remote" else {}))
+        **({"corners": ("rear", "rear laden")} if which == "rear_remote" else {"corners": ("front",)} if which == "comfort" else {}))

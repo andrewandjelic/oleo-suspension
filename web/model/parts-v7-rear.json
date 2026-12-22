@@ -1033,7 +1033,7 @@
   {
    "name": "top mount",
    "title": "Chassis mount",
-   "what": "His Terrafirma TF512 lowered rear top mount, drawn from the maker's photo: a yellow-zinc plate with a welded collar and the 19 mm pin the eye hangs on. Its sizes are estimates.",
+   "what": "The car's Terrafirma TF512 lowered rear top mount, drawn from the maker's photo: a yellow-zinc plate with a welded collar and the 19 mm pin the eye hangs on. Its sizes are estimates.",
    "source": "On the car: Terrafirma TF512",
    "finish": "Yellow zinc passivate",
    "group": "car",
@@ -1585,7 +1585,7 @@
   {
    "name": "charging valve",
    "title": "Charging valve",
-   "what": "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.",
+   "what": "Aircraft strut valve with a tyre-type core, rated 5,000 psi. A nitrogen shock chuck screws onto it.",
    "source": "Buy: MS28889-2",
    "finish": "Stainless steel",
    "group": "gas",

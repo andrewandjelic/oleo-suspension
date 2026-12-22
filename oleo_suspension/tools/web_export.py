@@ -22,16 +22,18 @@ import trimesh
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "v4"      # "v4" = the Basic strut, "v5" = the Pro, "v6" and "v6p" = v6,
-V7 = VERSION in ("v7", "v7r")                              # "v7" and "v7r" = v7: v6's struts with the gas in a bottle
+V8 = VERSION in ("v8", "v8r")                              # v8 = v7 with a floating piston and a shimmed base valve in the bottle
+V7 = VERSION in ("v7", "v7r") or V8                       # "v7" and "v7r" = v7: v6's struts with the gas in a bottle
 V6 = VERSION in ("v6", "v6p", "v6r", "v6rp") or V7       # "v6r" and "v6rp" = v6's rear strut (p = the piston accumulator)
-REAR = VERSION in ("v6r", "v6rp", "v7r")
+REAR = VERSION in ("v6r", "v6rp", "v7r", "v8r")
 PISTON_ACC = VERSION in ("v6p", "v6rp")
-V2 = ROOT / ("v7" if V7 else "v6" if V6 else VERSION)
+V2 = ROOT / ("v8" if V8 else "v7" if V7 else "v6" if V6 else VERSION)
 SUFFIX = {"v4": "", "v5": "-pro", "v6": "-v6", "v6p": "-v6-piston",        # web/model/strut-pro.glb, parts-pro.json
-          "v6r": "-v6-rear", "v6rp": "-v6-rear-piston", "v7": "-v7", "v7r": "-v7-rear"}[VERSION]
+          "v6r": "-v6-rear", "v6rp": "-v6-rear-piston", "v7": "-v7", "v7r": "-v7-rear", "v8": "-v8", "v8r": "-v8-rear"}[VERSION]
 OUT = ROOT / "web" / "model"
 FOLDER = {"v6": "front strut", "v6p": "front strut piston accumulator", "v6r": "rear strut",
-          "v6rp": "rear strut piston accumulator", "v7": "front strut", "v7r": "rear strut"}.get(VERSION, "remote reservoir")
+          "v6rp": "rear strut piston accumulator", "v7": "front strut", "v7r": "rear strut",
+          "v8": "front strut", "v8r": "rear strut"}.get(VERSION, "remote reservoir")
 GLTFPACK = os.environ.get("GLTFPACK", "npx -y gltfpack@1.3.0")
 SIMPLIFY = "-si 0.75 -se 0.00012"
 CREASE = 32.0          # degrees: an edge sharper than this stays hard in the shading
@@ -246,20 +248,45 @@ INFO_V7 = [
     ("return check spring", "Return check spring", "Light spring under the return check ring.", "Buy: stainless compression spring"),
     ("bottle cap o-ring", "Cap O-ring", "Static seal under the bottle's cap.", "Buy: standard O-ring"),
     ("bottle cap", "Bottle cap", "M80 x 2 screwed cap that closes the bottle and carries the charging valve.", "Make: turned 6061, hard anodised"),
-    ("charging valve", "Charging valve", "Aircraft strut valve with a tyre-type core, rated 3,000 psi. A nitrogen shock chuck screws onto it.", "Buy: MS28889-2"),
+    ("charging valve", "Charging valve", "Aircraft strut valve with a tyre-type core, rated 5,000 psi. A nitrogen shock chuck screws onto it.", "Buy: MS28889-2"),
     ("bottle port adapter", "Port adapter", "Steel adapter from the bottle's O-ring port to the hose's JIC -8 cone.", "Buy: steel SAE-8 to JIC -8 adapter"),
     ("bottle hose end", "Hose end, bottle side", "Steel JIC -8 swivel crimped on the hose.", "Buy: part of the hose assembly"),
     ("bottle bracket", "Bottle bracket", "Stand-in for the bracket that holds the bottle upright on the car; where it goes is not chosen.", "Make: steel plate"),
     ("bottle screw", "Bottle screw", "Fixes the bottle to its bracket.", "Buy: M8 socket screw"),
     ("hose", "Hydraulic hose", "1/2 in two-wire hose, SAE 100R16, from the eye cap to the bottle. It bends at 122 mm radius against an 89 mm minimum.", "Buy: made-to-length hose assembly"),
-    ("top mount", "Chassis mount", "His Terrafirma TF512 lowered rear top mount, drawn from the maker's photo: a yellow-zinc plate with a welded collar and the 19 mm pin the eye hangs on. Its sizes are estimates.", "On the car: Terrafirma TF512"),
+    ("top mount", "Chassis mount", "The car's Terrafirma TF512 lowered rear top mount, drawn from the maker's photo: a yellow-zinc plate with a welded collar and the 19 mm pin the eye hangs on. Its sizes are estimates.", "On the car: Terrafirma TF512"),
 ]
+# v8: what changed inside the bottle. The rest come from INFO_V7 and on down.
+INFO_V8 = [
+    ("gas bottle", "Gas bottle", "The gas spring's volume: a 6061 aluminium can, 3.000 in bore and 88 mm across, hard anodised. A floating piston keeps the nitrogen above it and the oil below. On the front it screws onto the top stem; on the rear it stands on a bracket at the end of the hose.", "Make: turned 6061, hard anodised"),
+    ("floating piston o-ring", "Floating piston O-ring", "The seal between gas and oil, sliding in the bottle's bore.", "Buy: AS568-232 O-ring"),
+    ("floating piston band", "Floating piston wear band", "Keeps the piston off the bottle's wall.", "Buy: 3/8 x 1/8 in bronze-filled PTFE strip"),
+    ("floating piston bleed screw", "Bleed screw", "Taken out while the piston is pushed down onto the oil, so the air under it can leave.", "Buy: M6 socket screw"),
+    ("floating piston bleed washer", "Bleed screw washer", "Seals the bleed screw.", "Buy: copper washer"),
+    ("floating piston", "Floating piston", "Keeps the gas out of the oil, which version 7 did not. It moves 0.17 mm for every mm the wheel moves.", "Make: turned 6061"),
+    ("base valve piston", "Base valve piston", "A second Fox 2.0 piston, the same part the strut has. Oil going up opens the shims on top of it; oil coming back opens the one underneath.", "Buy: Fox 2.0 piston"),
+    ("base valve band", "Base valve band", "The Fox piston's own band. It does not move here.", "Buy: Fox 2.0 piston band"),
+    ("base compression shim", "Compression shim", "One of five 0.015 in spring-steel shims. They bend open gradually and so limit the oil pressure. The stack is calculated; a shock dyno has to confirm it.", "Buy: Fox 2.0 valving shims"),
+    ("base return shim", "Return shim", "One light 0.006 in shim over the return ports: shut on the way up, open on the way back.", "Buy: Fox 2.0 valving shim"),
+    ("base compression clamp washer", "Shim clamp washer", "The shims bend over its edge.", "Buy or make: steel washer"),
+    ("base return clamp washer", "Shim clamp washer", "Clamps the return shim.", "Buy or make: steel washer"),
+    ("base valve bolt", "Base valve bolt", "Clamps the shims to the piston. The hole down its middle is the bleed that small bumps use: 5.6 mm at the front, 5.0 at the rear. A smaller hole makes the ride firmer.", "Make: 1/2-20 bolt, drilled"),
+    ("base valve nut", "Base valve nut", "1/2-20 jam nut, to be locked.", "Buy: 1/2-20 jam nut"),
+    ("base valve spacer", "Spacer", "Passes the ring's hold to the piston's rim, clear of the shims.", "Make: turned steel"),
+    ("base valve retaining ring", "Retaining ring", "Holds the base valve down in its pocket.", "Buy: Rotor Clip HO-200"),
+    ("top mount", "Chassis mount", "The car's Terrafirma TF512 lowered rear top mount, drawn from the maker's photo. Its sizes are estimates.", "On the car: Terrafirma TF512"),
+]
+BASE_V8 = (["base valve bolt", "base return clamp washer", "base return shim 1", "base valve piston", "base valve band"] +
+           [f"base compression shim {i}" for i in range(1, 6)] + ["base compression clamp washer", "base valve nut", "base valve spacer",
+            "base valve retaining ring", "floating piston band", "floating piston", "floating piston o-ring", "floating piston bleed washer",
+            "floating piston bleed screw"])
 BOTTLE_V7 = ("gas bottle", "spigot o-ring", "return check spring", "return check ring", "valve plate", "bleed shim", "blow-off disc",
              "disc spring", "valve bolt", "bottle cap", "charging valve", "bottle port adapter", "bottle hose end",
-             "bottle bracket", "bottle screw")
+             "bottle bracket", "bottle screw") + (("base ", "floating piston") if V8 else ())
 # v7 rear: the bottle stands where it is in the exploded view, its cap and fittings drawn out of it (dx, dy, dz in mm)
 OUT_V7R = {"bottle cap o-ring": (0, 0, 40), "bottle cap": (0, 0, 70), "charging valve": (0, 0, 115), "bottle bracket": (0, 0, -70),
-           "bottle screw": (0, 0, -100), "bottle port adapter": (-45, 0, 0), "bottle hose end": (-80, 0, 0)}
+           "bottle screw": (0, 0, -100), "bottle port adapter": (-45, 0, 0), "bottle hose end": (-80, 0, 0),
+           "base ": (0, 0, 175), "floating piston": (0, 0, 215)}         # v8's: up out of the bottle, under its cap
 GAS_V6 = ("hose", "stem hose end", "block", "valve block", "needle", "relief", "orifice", "accumulator", "gas valve", "clamp",
           "bracket bolt", "valve union")
 # v6's gas side stays where it is in the exploded view, apart from these (dx, dy, dz in mm)
@@ -314,6 +341,9 @@ if V7 and not REAR:      # no hose: the bottle's stack goes on above the top nut
         "spigot o-ring", "gas bottle", "return check spring", "return check ring", "valve plate", "bleed shim", "blow-off disc",
         "disc spring 1", "disc spring 2", "disc spring 3", "valve bolt", "valve plate retaining ring", "bottle cap o-ring", "bottle cap",
         "charging valve"]
+    if V8:
+        i, j = EXPLODE_ORDER.index("return check spring"), EXPLODE_ORDER.index("bottle cap o-ring")
+        EXPLODE_ORDER[i:j] = BASE_V8
 if REAR:
     CAR = ("top mount", "axle shock bracket", "axle spring seat", "coil spring", "spring isolator", "chassis spring seat", "dislocation cone")
     # bottom to top, as in blender/photo_scene.py: the axle's bushes, the lower stem, the seal head's stack, the rod,
@@ -331,7 +361,7 @@ if REAR:
 
 def info_for(name):
     """The row that describes a part: the longest matching start of its name, v6's own rows first on a tie."""
-    rows = [r for r in (INFO_V7 if V7 else []) + (INFO_REAR if REAR else []) + (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
+    rows = [r for r in (INFO_V8 if V8 else []) + (INFO_V7 if V7 else []) + (INFO_REAR if REAR else []) + (INFO_V6 if V6 else []) + INFO if name.startswith(r[0])]
     return max(rows, key=lambda r: len(r[0])) if rows else None
 
 
@@ -449,6 +479,12 @@ def main():
         for q in parts:
             if q["name"].startswith("accumulator piston"):
                 q["slide"] = round(-(front["ROD_OD"] / 50.8) ** 2, 4)       # mm per mm of wheel travel: rod area over bore area
+    if V8:                                    # oil coming in lifts the floating piston: rod area over bore area
+        for q in parts:
+            if q["name"].startswith("floating piston"):
+                q["slide"] = round((front["ROD_OD"] / 76.2) ** 2, 4)
+            if REAR and q["name"].startswith(("bottle cap", "charging valve")):
+                q["explode"][2] += 215        # clear of what is drawn out above the bottle
     (OUT / f"parts{SUFFIX}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     tris = sum(len(g.faces) for g in scene.geometry.values())
     print(f"{len(parts)} parts, {tris} triangles, {glb.stat().st_size / 1e6:.2f} MB -> {glb}")

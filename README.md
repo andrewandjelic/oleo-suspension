@@ -109,7 +109,32 @@ assumed, not measured. The generator is `oleo_suspension/v6/oleo_rear_v6.py` and
 
 ![The version 6 rear strut hanging from its chassis pin beside the rear coil](media/v6-rear-hero.webp)
 
+## Version 8: a piston between gas and oil
+
+The latest design. A review of version 7 on 22 December 2026 found that its bottle would not work as drawn, and version 8
+redraws it. Nothing has been built, and it is not ready to be.
+
+- **The gas stays out of the oil:** a floating piston separates them.
+- **The pressure limit opens gradually:** a second Fox 2.0 piston with Fox shims, the kind of valve Fox uses in its own
+  reservoir shocks, replaces a home-made spring disc.
+- **Softer on small bumps:** in the model, 62 to 65 % less washboard shake at 30 and 50 km/h than the Bilstein B6 on this
+  car, and about 16 % less than version 7.
+
+What is not solved: the front body may not fit between the turret's hoops (not measured); the rear reaches 185 bar on the
+worst road when loaded, against a 150 bar design pressure; the shims are calculated, not dyno tested; and rock steps are
+harder than with version 7. A stock shock on a 37 mm lift coil beats it on speed bumps, and a soft ordinary shock gets most
+of the washboard comfort for far less money.
+
+The generators are `oleo_suspension/v8/oleo_strut_v8.py` and `oleo_suspension/v8/oleo_rear_v8.py`, the checks are
+`oleo_suspension/v8/check_v8.py`, the study is `oleo_suspension/sim/v8_study.py`, and the notes are
+`oleo_suspension/v8/design-notes.md`.
+
+![The version 8 gas bottle cut in half, with its parts named](media/v8-bottle-cut.webp)
+
 ## Version 7: the gas in a bottle
+
+**Do not build this version as drawn.** The review found that gas can get into the oil, the pressure limit would snap open
+and stay open, and the return valve leaks. The list is in `oleo_suspension/v7/design-notes.md` under "Audit".
 
 Version 7 keeps version 6's struts and puts the gas in a small rigid bottle, with the damper's valve built
 into the bottle's floor. The valve block, its three cartridges and the accumulator are gone.
@@ -124,8 +149,7 @@ Why not gas inside the rod, as Nimbus does: at this strut's length the rod holds
 needs 313 cc at full droop, so gas and oil would have to mix, and the front has to be fitted rod up, where
 a mixed shock leaves part of its stroke undamped.
 
-What is not solved: the gas sits on the oil with nothing between them, so the bottle must stand upright,
-and whether a long rough run carries gas down is not modelled; the front bottle's heat and room under the
+What was open when it was drawn: the gas sits on the oil with nothing between them, so the bottle must stand upright; the front bottle's heat and room under the
 bonnet are not measured; the valve's springs are not calculated; and the rear's loaded pressure is still
 over the design pressure. The generators are `oleo_suspension/v7/oleo_strut_v7.py` and
 `oleo_suspension/v7/oleo_rear_v7.py`, the study is `oleo_suspension/sim/v7_study.py`, and the notes are

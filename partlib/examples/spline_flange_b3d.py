@@ -6,6 +6,7 @@ with real threaded M8 bolts.
 With no folder it writes to a temporary one and only reports. Copy this file as the starting
 point for a new multi-part design.
 """
+import functools
 import pathlib
 import sys
 import tempfile
@@ -58,14 +59,23 @@ def plate():
     return body
 
 
+@functools.cache
+def bolt():
+    return fasteners.hex_bolt(BOLT.name, BOLT_L)     # threaded; built once, placed at every hole
+
+
+@functools.cache
+def nut():
+    return fasteners.hex_nut(BOLT.name)
+
+
 def main(folder, expect=None):
-    export.save("flange", flange(), folder)
-    export.save("backing plate", plate(), folder)
-    bolt = fasteners.hex_bolt(BOLT.name, BOLT_L)     # threaded; built once, placed at every hole
-    nut = fasteners.hex_nut(BOLT.name)
+    # export.build takes the function, so a draft run (PARTLIB_ONLY="flange") can skip the rest
+    export.build("flange", flange, folder)
+    export.build("backing plate", plate, folder)
     for i, (x, y) in enumerate(BOLTS_XY, 1):
-        export.save(f"bolt {i}", Pos(x, y, Z_HEAD) * bolt, folder)
-        export.save(f"nut {i}", Pos(x, y, Z_PLATE - BOLT.nut_m) * nut, folder)
+        export.build(f"bolt {i}", lambda: Pos(x, y, Z_HEAD) * bolt(), folder)
+        export.build(f"nut {i}", lambda: Pos(x, y, Z_PLATE - BOLT.nut_m) * nut(), folder)
     rows, problems = export.check(folder, expect=expect)
     return 1 if problems else 0
 

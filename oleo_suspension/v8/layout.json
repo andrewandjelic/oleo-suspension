@@ -1,0 +1,1315 @@
+{
+ "rear strut": {
+  "parts": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem",
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap",
+   "lower cup washer 1",
+   "lower bush 1",
+   "lower isolation washer",
+   "lower bush 2",
+   "lower cup washer 2",
+   "lower nut",
+   "cap port adapter",
+   "cap hose end",
+   "hose",
+   "top mount",
+   "eye bush",
+   "top mount washer",
+   "top mount nut",
+   "axle shock bracket",
+   "axle spring seat",
+   "coil spring",
+   "spring isolator",
+   "chassis spring seat",
+   "dislocation cone",
+   "gas bottle",
+   "base valve piston",
+   "base valve band",
+   "base compression shim 1",
+   "base compression shim 2",
+   "base compression shim 3",
+   "base compression shim 4",
+   "base compression shim 5",
+   "base compression clamp washer",
+   "base return shim 1",
+   "base return clamp washer",
+   "base valve bolt",
+   "base valve nut",
+   "base valve spacer",
+   "base valve retaining ring",
+   "floating piston",
+   "floating piston o-ring",
+   "floating piston band",
+   "floating piston bleed washer",
+   "floating piston bleed screw",
+   "bottle cap",
+   "bottle cap o-ring",
+   "charging valve",
+   "bottle port adapter",
+   "bottle hose end",
+   "bottle bracket",
+   "bottle screw 1",
+   "bottle screw 2",
+   "bottle screw 3"
+  ],
+  "threads": [
+   {
+    "part": "rod",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 183.625,
+    "z1": 194.625,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "piston stem",
+    "d": 12.0,
+    "pitch": 1.27,
+    "z0": 461.425,
+    "z1": 472.925,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 122.825,
+    "z1": 138.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "lower stem",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 185.125,
+    "z1": 194.125,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.188,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "seal head",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 279.688,
+    "z1": 293.688,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "eye cap",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 557.688,
+    "z1": 564.188,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "gas bottle",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 574.688,
+    "z1": 585.688,
+    "x": 303.496,
+    "y": 39.876,
+    "internal": true
+   },
+   {
+    "part": "gas bottle",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 574.688,
+    "z1": 585.688,
+    "x": 252.295,
+    "y": 61.1,
+    "internal": true
+   },
+   {
+    "part": "gas bottle",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 574.688,
+    "z1": 585.688,
+    "x": 259.515,
+    "y": 6.147,
+    "internal": true
+   },
+   {
+    "part": "gas bottle",
+    "d": 80.0,
+    "pitch": 2.0,
+    "z0": 744.558,
+    "z1": 755.558,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": true
+   },
+   {
+    "part": "base valve bolt",
+    "d": 12.7,
+    "pitch": 1.27,
+    "z0": 637.628,
+    "z1": 647.078,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": false
+   },
+   {
+    "part": "floating piston",
+    "d": 6.0,
+    "pitch": 1.0,
+    "z0": 672.911,
+    "z1": 681.911,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": true
+   },
+   {
+    "part": "bottle cap",
+    "d": 80.0,
+    "pitch": 2.0,
+    "z0": 746.058,
+    "z1": 755.558,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": false
+   },
+   {
+    "part": "bottle cap",
+    "d": 12.7,
+    "pitch": 1.27,
+    "z0": 752.058,
+    "z1": 763.558,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": true
+   },
+   {
+    "part": "fill valve",
+    "d": 7.75,
+    "pitch": 0.79375,
+    "z0": 780.858,
+    "z1": 786.058,
+    "x": 271.769,
+    "y": 35.708,
+    "internal": false
+   }
+  ],
+  "marks": {
+   "seal head top": {
+    "z": 267.6880826590422,
+    "r_in": 21.3,
+    "r_out": 27.175,
+    "turned_over": true
+   },
+   "eye cap": {
+    "z_tube": 566.6880826590423,
+    "z_port": 582.1880826590423,
+    "z_band": 593.7130826590422,
+    "z_eye": 613.7130826590422,
+    "aim": 7.485227252978655,
+    "spot_r": 25.18492852878483
+   },
+   "gas bottle": {
+    "x": 271.76865119335235,
+    "y": 35.707738670301296,
+    "z_foot": 574.1880826590423,
+    "z_port": 590.1880826590423,
+    "z_top": 756.0578641763336,
+    "z_cap_top": 764.0578641763336,
+    "aim": 7.485227252978655,
+    "r": 44.0
+   }
+  },
+  "rod_group": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "lower stem"
+  ],
+  "body_group": [
+   "body tube",
+   "eye cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "eye cap"
+  ],
+  "bottle_group": [
+   "gas bottle",
+   "base valve piston",
+   "base valve band",
+   "base compression shim 1",
+   "base compression shim 2",
+   "base compression shim 3",
+   "base compression shim 4",
+   "base compression shim 5",
+   "base compression clamp washer",
+   "base return shim 1",
+   "base return clamp washer",
+   "base valve bolt",
+   "base valve nut",
+   "base valve spacer",
+   "base valve retaining ring",
+   "floating piston",
+   "floating piston o-ring",
+   "floating piston band",
+   "floating piston bleed washer",
+   "floating piston bleed screw",
+   "bottle cap",
+   "bottle cap o-ring",
+   "charging valve",
+   "bottle port adapter",
+   "bottle hose end",
+   "bottle bracket",
+   "bottle screw 1",
+   "bottle screw 2",
+   "bottle screw 3"
+  ],
+  "hose_points": [
+   [
+    70.57832490664444,
+    9.273300546210027,
+    582.1880826590423
+   ],
+   [
+    77.17165681452713,
+    10.139599774246204,
+    582.1880826590423
+   ],
+   [
+    83.76498872240981,
+    11.00589900228238,
+    582.1880826590423
+   ],
+   [
+    90.3583206302925,
+    11.872198230318556,
+    582.1880826590423
+   ],
+   [
+    96.95165253817518,
+    12.738497458354733,
+    582.1880826590423
+   ],
+   [
+    103.14856731474477,
+    13.55271135842095,
+    582.3489327729499
+   ],
+   [
+    109.32907595711436,
+    14.364769653158774,
+    582.8310572691267
+   ],
+   [
+    115.47681576580092,
+    15.172522444136153,
+    583.6331797383484
+   ],
+   [
+    121.57551079576336,
+    15.973831231604906,
+    584.7531765869638
+   ],
+   [
+    127.60901494644774,
+    16.766574576110592,
+    586.1880826590423
+   ],
+   [
+    133.64251909713215,
+    17.559317920616273,
+    587.6229887311207
+   ],
+   [
+    139.7412141270946,
+    18.36062670808503,
+    588.7429855797361
+   ],
+   [
+    145.88895393578116,
+    19.168379499062407,
+    589.5451080489578
+   ],
+   [
+    152.06946257815076,
+    19.98043779380023,
+    590.0272325451347
+   ],
+   [
+    158.26637735472033,
+    20.79465169386645,
+    590.1880826590423
+   ],
+   [
+    164.85970926260302,
+    21.660950921902625,
+    590.1880826590423
+   ],
+   [
+    171.4530411704857,
+    22.5272501499388,
+    590.1880826590423
+   ],
+   [
+    178.0463730783684,
+    23.393549377974978,
+    590.1880826590423
+   ],
+   [
+    184.63970498625108,
+    24.259848606011154,
+    590.1880826590423
+   ]
+  ]
+ },
+ "rear": {
+  "RIDE_BAR": 18.5,
+  "LIFT": 36.588082659042314,
+  "RIDE": 438.5880826590423,
+  "CLOSED": 358.025,
+  "OPEN": 558.025,
+  "BUMP": 80.56308265904232,
+  "DROOP": 119.43691734095768,
+  "Z_EYE": 613.7130826590422,
+  "Z_PORT": 582.1880826590423,
+  "AIM": 7.485227252978655,
+  "BOTTLE_X": 271.76865119335235,
+  "BOTTLE_Y": 35.707738670301296,
+  "Z_BOTTLE_FOOT": 574.1880826590423,
+  "Z_BOTTLE_CAP_TOP": 764.0578641763336
+ },
+ "front strut": {
+  "parts": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "top stem",
+   "body tube",
+   "end cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "end cap",
+   "gas bottle",
+   "spigot o-ring",
+   "base valve piston",
+   "base valve band",
+   "base compression shim 1",
+   "base compression shim 2",
+   "base compression shim 3",
+   "base compression shim 4",
+   "base compression shim 5",
+   "base compression clamp washer",
+   "base return shim 1",
+   "base return clamp washer",
+   "base valve bolt",
+   "base valve nut",
+   "base valve spacer",
+   "base valve retaining ring",
+   "floating piston",
+   "floating piston o-ring",
+   "floating piston band",
+   "floating piston bleed washer",
+   "floating piston bleed screw",
+   "bottle cap",
+   "bottle cap o-ring",
+   "charging valve",
+   "lower cup washer 1",
+   "lower bush 1",
+   "lower isolation washer",
+   "lower bush 2",
+   "lower cup washer 2",
+   "lower nut",
+   "upper cup washer 1",
+   "upper bush 1",
+   "upper isolation washer",
+   "upper bush 2",
+   "upper cup washer 2",
+   "upper nut",
+   "front turret",
+   "turret securing ring",
+   "chassis spring seat",
+   "coil spring",
+   "axle shock bracket",
+   "axle spring seat",
+   "turret nut 1",
+   "turret nut 2",
+   "turret nut 3",
+   "turret nut 4"
+  ],
+  "threads": [
+   {
+    "part": "rod",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 478.83,
+    "z1": 489.83,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "piston stem",
+    "d": 12.0,
+    "pitch": 1.27,
+    "z0": 185.53,
+    "z1": 197.03,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "top stem",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 535.33,
+    "z1": 570.63,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "top stem",
+    "d": 28.58,
+    "pitch": 1.5875,
+    "z0": 479.33,
+    "z1": 488.33,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 351.8,
+    "z1": 365.8,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "body tube",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 66.3,
+    "z1": 73.3,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "seal head",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 351.8,
+    "z1": 365.8,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "end cap",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 7.5,
+    "z1": 26.8,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "end cap",
+    "d": 50.0,
+    "pitch": 1.5,
+    "z0": 66.3,
+    "z1": 72.8,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "gas bottle",
+    "d": 16.0,
+    "pitch": 2.0,
+    "z0": 555.63,
+    "z1": 570.63,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "gas bottle",
+    "d": 80.0,
+    "pitch": 2.0,
+    "z0": 723.5,
+    "z1": 734.5,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "base valve bolt",
+    "d": 12.7,
+    "pitch": 1.27,
+    "z0": 618.57,
+    "z1": 628.02,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "floating piston",
+    "d": 6.0,
+    "pitch": 1.0,
+    "z0": 651.853,
+    "z1": 660.853,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "bottle cap",
+    "d": 80.0,
+    "pitch": 2.0,
+    "z0": 725.0,
+    "z1": 734.5,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "bottle cap",
+    "d": 12.7,
+    "pitch": 1.27,
+    "z0": 731.0,
+    "z1": 742.5,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": true
+   },
+   {
+    "part": "fill valve",
+    "d": 7.75,
+    "pitch": 0.79375,
+    "z0": 759.8,
+    "z1": 765.0,
+    "x": 0.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "turret securing ring",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 341.83,
+    "z1": 352.83,
+    "x": 66.0,
+    "y": 0.0,
+    "internal": false
+   },
+   {
+    "part": "turret securing ring",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 341.83,
+    "z1": 352.83,
+    "x": 4.0413344371862654e-15,
+    "y": 66.0,
+    "internal": false
+   },
+   {
+    "part": "turret securing ring",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 341.83,
+    "z1": 352.83,
+    "x": -66.0,
+    "y": 8.082668874372531e-15,
+    "internal": false
+   },
+   {
+    "part": "turret securing ring",
+    "d": 8.0,
+    "pitch": 1.25,
+    "z0": 341.83,
+    "z1": 352.83,
+    "x": -1.2124003311558795e-14,
+    "y": -66.0,
+    "internal": false
+   }
+  ],
+  "marks": {
+   "bypass grooves": {
+    "z0": 173.1976638620315,
+    "z1": 242.9476638620315,
+    "n": 0,
+    "w": 4.0,
+    "depth": 0.8
+   },
+   "seal head top": {
+    "z": 377.8,
+    "r_in": 21.3,
+    "r_out": 27.175
+   },
+   "gas bottle": {
+    "r": 44.0,
+    "z0": 555.1302184827086,
+    "z1": 735.0,
+    "z_floor": 622.3002184827087,
+    "z_ceiling": 714.0,
+    "z_plate": 600.5702184827087
+   },
+   "bottle valve": {
+    "z_plate": 600.5702184827087,
+    "z_top": 628.3202184827087,
+    "jet_d": 5.6
+   },
+   "floating piston": {
+    "z0": 651.3526127387715,
+    "z1": 681.3526127387715,
+    "z_low": 632.8202184827087,
+    "stroke": 36.74088598177196
+   }
+  }
+ },
+ "front": {
+  "STROKE": 215.0,
+  "ROD_OD": 31.5,
+  "ROD_ID": 25.4,
+  "BORE": 46.6,
+  "BODY_OD": 57.15,
+  "CLOSED": 330.0,
+  "OPEN": 545.0,
+  "RIDE_LENGTH": 438.5302184827087,
+  "BUMP_TRAVEL": 108.53021848270868,
+  "Z_LOW_SHOULDER": 59.8,
+  "Z_UP_SHOULDER": 498.3302184827087,
+  "Z_FLOOR": 73.8,
+  "Z_SEAL_HEAD": 342.8,
+  "Z_TUBE_TOP": 366.8,
+  "Z_FLANGE": 490.3302184827087,
+  "Z_ROD": 222.3302184827087,
+  "Z_NUT_SEAT": 540.3302184827087,
+  "Z_EYE": 565.1302184827086,
+  "Z_ACC_PORT": 186.13021848270864,
+  "Z_AXLE_PLATE": 40.3,
+  "Z_SPRING_TOP": 326.8302184827087,
+  "Z_SEAT": 332.8302184827087,
+  "Z_TURRET": 337.8302184827087,
+  "TURRET_H": 185.0,
+  "TURRET_PLATE_T": 5.0,
+  "TURRET_RING_T": 5.0,
+  "TURRET_TUBE_D": 25.0,
+  "HOOP_BASE_X": 53.5,
+  "HOOP_TOP_X": 37.75,
+  "HOOP_BASE_Y": 32.0,
+  "ACC_X": 270.0,
+  "ACC_D": 105.0,
+  "ACC_SHELL_H": 111.6,
+  "SPRING_RIDE_L": 286.5302184827087,
+  "SPRING_OD": 152.0,
+  "SPRING_WIRE": 15.2,
+  "SPRING_COILS": 9.0,
+  "SPRING_FREE_L": 384.3,
+  "SPRING_RATE_SOFT": 27.1,
+  "SPRING_RATE_FIRM": 37.7,
+  "SPRING_END_LOW": 0.75,
+  "SPRING_OPEN": 5.47,
+  "SPRING_TIGHT": 2.12,
+  "SPRING_END_TOP": 0.66,
+  "SPRING_CLOSED_GAP": 0.6,
+  "SPRING_TIGHT_TRAVEL": 25.0,
+  "CUSHION_FREE": 10.0,
+  "CUSHION_SQUASHED": 4.0,
+  "SEAL_HEAD_T": 35.0,
+  "SEAL_HEAD_IN": 24.0,
+  "PISTON_T": 14.0,
+  "PISTON_STACK": 25.0,
+  "HOSE_OD": 17.4,
+  "HOSE_ID": 9.5,
+  "PIN_D": 16.0,
+  "rod_group": [
+   "rod",
+   "piston stem",
+   "compression shim 1",
+   "compression shim 2",
+   "compression shim 3",
+   "compression shim 4",
+   "compression shim 5",
+   "compression shim 6",
+   "compression clamp washer",
+   "piston",
+   "piston wear band",
+   "rebound shim 1",
+   "rebound shim 2",
+   "rebound shim 3",
+   "rebound shim 4",
+   "rebound shim 5",
+   "rebound clamp washer",
+   "piston nut",
+   "bottom-out cushion",
+   "top stem",
+   "gas bottle",
+   "spigot o-ring",
+   "base valve piston",
+   "base valve band",
+   "base compression shim 1",
+   "base compression shim 2",
+   "base compression shim 3",
+   "base compression shim 4",
+   "base compression shim 5",
+   "base compression clamp washer",
+   "base return shim 1",
+   "base return clamp washer",
+   "base valve bolt",
+   "base valve nut",
+   "base valve spacer",
+   "base valve retaining ring",
+   "floating piston",
+   "floating piston o-ring",
+   "floating piston band",
+   "floating piston bleed washer",
+   "floating piston bleed screw",
+   "bottle cap",
+   "bottle cap o-ring",
+   "charging valve"
+  ],
+  "body_group": [
+   "body tube",
+   "end cap o-ring",
+   "seal head",
+   "seal head o-ring",
+   "rod wear ring",
+   "buffer seal",
+   "buffer seal energiser",
+   "rod seal",
+   "rod seal energiser",
+   "rod wiper",
+   "top-out bumper",
+   "top-out washer",
+   "end cap"
+  ],
+  "hose_points": [
+   [
+    38.3,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    44.31428571428571,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    50.32857142857142,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    56.34285714285714,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    62.35714285714285,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    68.37142857142857,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    74.38571428571427,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    80.39999999999999,
+    0.0,
+    565.1302184827086
+   ],
+   [
+    86.3498638719772,
+    0.0,
+    564.9081029691457
+   ],
+   [
+    92.26660655426073,
+    0.0,
+    564.242992881965
+   ],
+   [
+    98.11729123334268,
+    0.0,
+    563.138590698709
+   ],
+   [
+    103.86934882171728,
+    0.0,
+    561.6010443103203
+   ],
+   [
+    109.4907592606718,
+    0.0,
+    559.6389127975929
+   ],
+   [
+    114.9502297667912,
+    0.0,
+    557.2631187852178
+   ],
+   [
+    120.21736902992937,
+    0.0,
+    554.4868876386571
+   ],
+   [
+    125.26285639293668,
+    0.0,
+    551.325673842319
+   ],
+   [
+    130.05860507136845,
+    0.0,
+    547.7970749688644
+   ],
+   [
+    134.57791850457735,
+    0.0,
+    543.920733718556
+   ],
+   [
+    138.7956389678276,
+    0.0,
+    539.718228573966
+   ],
+   [
+    142.68828761815007,
+    0.0,
+    535.2129536787385
+   ],
+   [
+    146.23419519434265,
+    0.0,
+    530.4299886090851
+   ],
+   [
+    149.4136226435473,
+    0.0,
+    525.3959587629608
+   ],
+   [
+    152.20887100290906,
+    0.0,
+    520.1388871440926
+   ],
+   [
+    154.60437992463787,
+    0.0,
+    514.688038365935
+   ],
+   [
+    156.58681429601234,
+    0.0,
+    509.07375574394143
+   ],
+   [
+    158.1451384721367,
+    0.0,
+    503.32729238300965
+   ],
+   [
+    159.27067770821807,
+    0.0,
+    497.4806372003889
+   ],
+   [
+    159.95716644938864,
+    0.0,
+    491.5663368525311
+   ],
+   [
+    160.20078320925674,
+    0.0,
+    485.6173145571672
+   ],
+   [
+    160.00017184302817,
+    0.0,
+    479.6666868191748
+   ],
+   [
+    159.35644909677626,
+    0.0,
+    473.747579080471
+   ],
+   [
+    158.2731983908359,
+    0.0,
+    467.8929413201561
+   ],
+   [
+    156.75644987192794,
+    0.0,
+    462.13536463140804
+   ],
+   [
+    154.8146468450579,
+    0.0,
+    456.50689979619204
+   ],
+   [
+    152.45859877205288,
+    0.0,
+    451.03887886772856
+   ],
+   [
+    149.7014210983807,
+    0.0,
+    445.76174075391833
+   ],
+   [
+    146.55846224321755,
+    0.0,
+    440.70486177265167
+   ],
+   [
+    143.0472181591905,
+    0.0,
+    435.89639212225245
+   ],
+   [
+    139.18723493741527,
+    0.0,
+    431.3630991773791
+   ],
+   [
+    135.0,
+    0.0,
+    427.13021848270864
+   ],
+   [
+    130.8127650625847,
+    0.0,
+    422.89733778803816
+   ],
+   [
+    126.9527818408095,
+    0.0,
+    418.36404484316483
+   ],
+   [
+    123.44153775678244,
+    0.0,
+    413.5555751927656
+   ],
+   [
+    120.2985789016193,
+    0.0,
+    408.49869621149895
+   ],
+   [
+    117.5414012279471,
+    0.0,
+    403.2215580976887
+   ],
+   [
+    115.1853531549421,
+    0.0,
+    397.75353716922524
+   ],
+   [
+    113.24355012807204,
+    0.0,
+    392.12507233400925
+   ],
+   [
+    111.72680160916408,
+    0.0,
+    386.36749564526116
+   ],
+   [
+    110.64355090322371,
+    0.0,
+    380.5128578849463
+   ],
+   [
+    109.9998281569718,
+    0.0,
+    374.5937501462425
+   ],
+   [
+    109.79921679074324,
+    0.0,
+    368.64312240825006
+   ],
+   [
+    110.04283355061135,
+    0.0,
+    362.6941001128862
+   ],
+   [
+    110.72932229178191,
+    0.0,
+    356.7797997650284
+   ],
+   [
+    111.85486152786328,
+    0.0,
+    350.93314458240764
+   ],
+   [
+    113.41318570398764,
+    0.0,
+    345.18668122147585
+   ],
+   [
+    115.39562007536212,
+    0.0,
+    339.57239859948237
+   ],
+   [
+    117.79112899709091,
+    0.0,
+    334.1215498213247
+   ],
+   [
+    120.58637735645267,
+    0.0,
+    328.86447820245644
+   ],
+   [
+    123.76580480565734,
+    0.0,
+    323.8304483563322
+   ],
+   [
+    127.31171238184993,
+    0.0,
+    319.0474832866788
+   ],
+   [
+    131.20436103217236,
+    0.0,
+    314.5422083914512
+   ],
+   [
+    135.42208149542262,
+    0.0,
+    310.3397032468613
+   ],
+   [
+    139.94139492863152,
+    0.0,
+    306.46336199655286
+   ],
+   [
+    144.7371436070633,
+    0.0,
+    302.93476312309826
+   ],
+   [
+    149.7826309700706,
+    0.0,
+    299.77354932676013
+   ],
+   [
+    155.0497702332088,
+    0.0,
+    296.99731818019956
+   ],
+   [
+    160.5092407393282,
+    0.0,
+    294.6215241678244
+   ],
+   [
+    166.1306511782827,
+    0.0,
+    292.65939265509695
+   ],
+   [
+    171.88270876665732,
+    0.0,
+    291.12184626670825
+   ],
+   [
+    177.73339344573924,
+    0.0,
+    290.0174440834522
+   ],
+   [
+    183.65013612802278,
+    0.0,
+    289.3523339962716
+   ],
+   [
+    189.6,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    195.6142857142857,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    201.62857142857143,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    207.64285714285714,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    213.65714285714284,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    219.67142857142855,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    225.68571428571428,
+    0.0,
+    289.13021848270864
+   ],
+   [
+    231.7,
+    0.0,
+    289.13021848270864
+   ]
+  ],
+  "hose_collar_x": 15.0,
+  "weld_r": 3.0,
+  "RIDE_BAR": 15.0,
+  "LIFT": 36.53021848270866,
+  "GAS_RIDE_CC": 230.0,
+  "STUD_HOLE": 8.5,
+  "BOTTLE_ID": 76.2,
+  "BOTTLE_OD": 88.0,
+  "Z_BOTTLE": 555.1302184827086,
+  "Z_BOTTLE_TOP": 735.0,
+  "Z_CAP_TOP": 743.0,
+  "Z_PLATE": 600.5702184827087,
+  "Z_FLOOR_B": 622.3002184827087,
+  "Z_CEIL": 714.0,
+  "JET_D": 5.6,
+  "Z_FP": 651.3526127387715
+ }
+}

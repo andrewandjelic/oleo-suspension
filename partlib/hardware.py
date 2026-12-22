@@ -55,7 +55,9 @@ _TABLE = {
     "M12": (12.0, 1.75, 18.0,  7.5, 10.8, 13.0, 13.5, 14.5),
     "M14": (14.0, 2.0,  21.0,  8.8, 12.8, 15.0, 15.5, 16.5),
     "M16": (16.0, 2.0,  24.0, 10.0, 14.8, 17.0, 17.5, 18.5),
+    "M18": (18.0, 2.5,  27.0, 11.5, 15.8, 19.0, 20.0, 21.0),
     "M20": (20.0, 2.5,  30.0, 12.5, 18.0, 21.0, 22.0, 24.0),
+    "M24": (24.0, 3.0,  36.0, 15.0, 21.5, 25.0, 26.0, 28.0),
 }
 
 
@@ -124,6 +126,7 @@ class ORing:
 _AS568 = {
     #        ID      CS    dynamic static width
     "224": (44.04, 3.53, 3.10,  2.84,  4.80),
+    "232": (69.44, 3.53, 3.10,  2.84,  4.80),     # 2.734 x 0.139 in (size read on two makers' listings, 2026-12-22): 3.000 in bore
 }
 
 
@@ -173,3 +176,54 @@ PRINT_FIT_PER_SIDE = 0.225   # starting clearance per side for a long slide-in o
 def printed_hole(d):
     """Diameter to draw so a printed hole measures about `d`."""
     return round(d + PRINT_HOLE_SHRINK, 3)
+
+
+@dataclass(frozen=True)
+class Npt:
+    """American taper pipe thread (NPT, ASME B1.20.1), in mm. Taper 1 in 16 on the diameter.
+    Entered from memory (2026-12-17, the 3/4 row checked against a caliper reading of 26 mm OD):
+    check against the standard before making anything that must seal at pressure."""
+    name: str
+    od: float           # D: outside diameter of the pipe
+    tpi: float          # threads per inch
+    e0: float           # pitch diameter at the small end of the male thread
+    l1: float           # hand-tight engagement length
+    l2: float           # effective thread length of the male thread
+
+    @property
+    def pitch(self):
+        return 25.4 / self.tpi
+
+    @property
+    def thread_h(self):
+        """Thread height (crest to root), 0.8 x pitch."""
+        return 0.8 * self.pitch
+
+    @property
+    def e1(self):
+        """Pitch diameter at the hand-tight plane (L1 from the male's small end)."""
+        return self.e0 + self.l1 / 16
+
+    def pitch_d_at(self, z):
+        """Male pitch diameter z mm from its small end."""
+        return self.e0 + z / 16
+
+
+_NPT = {
+    #        D       TPI    E0        L1       L2      (inches)
+    "1/8": (0.405, 27,   0.36351, 0.1615, 0.2639),
+    "1/4": (0.540, 18,   0.47739, 0.2278, 0.4018),
+    "3/8": (0.675, 18,   0.61201, 0.2400, 0.4078),
+    "1/2": (0.840, 14,   0.75843, 0.3200, 0.5337),
+    "3/4": (1.050, 14,   0.96768, 0.3390, 0.5457),
+    "1":   (1.315, 11.5, 1.21363, 0.4000, 0.6828),
+}
+
+
+def npt(name):
+    """npt("3/4") -> Npt (taper pipe thread sizes in mm)."""
+    key = name.replace(" ", "").upper().replace("NPT", "").strip("-")
+    if key not in _NPT:
+        raise KeyError(f"{name!r} is not in partlib.hardware; known NPT sizes: {', '.join(_NPT)}.")
+    d, tpi, e0, l1, l2 = _NPT[key]
+    return Npt(key, d * 25.4, tpi, e0 * 25.4, l1 * 25.4, l2 * 25.4)

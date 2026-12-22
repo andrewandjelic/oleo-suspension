@@ -107,7 +107,7 @@ def main():
     if not git("status", "--porcelain"):
         print("nothing changed")
         return
-    git("commit", "-m", args.message + "\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>")
+    git("commit", "-m", args.message + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
     git("push")
     print("pushed", git("rev-parse", "--short", "HEAD"))
 
