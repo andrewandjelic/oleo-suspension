@@ -135,4 +135,7 @@ profile was a valid solid but would not fuse into the body (the fuse silently dr
 - **Ribs come from pockets:** draw the pockets between the ribs, their mouths exact at the rib tops (`exact=`), walls leaning 15 to 40 degrees. A rib
   narrower than twice the `convex` radius disappears.
 - **Letters that touch themselves leave the mesh open.** Use `casting.raised` for cast lettering.
+- **Start from the part you have.** `casting.part(shape)` turns a CAD solid (before its machined faces and holes are cut) into something to reshape and soften;
+  `turned` makes bosses and noses, `tube` runners, elbows and scrolls that swell and taper. Softening alone is not enough: move the forms to match the photos too.
+- **A cutter that stops at a slanting face leaves a paper-thin skin** (ports, leaning bores). Run it 10 mm or more past. `engine_300tdi/tools/castcheck.py` finds skins and thin walls.
 - **A check that prints nothing has not passed.** An open mesh is skipped by the clash test, and a filter that hides "0 problems" also hides the totals line.

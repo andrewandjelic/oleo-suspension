@@ -18,7 +18,8 @@ SHOTS = {"hero front": "hero", "strut front": "strut", "top mount": "top-mount",
          "exploded piston": "exploded-piston", "flat lay": "flat-lay", "gas in rod top": "gas-in-rod"}
 WIDTHS = {"exploded": (800, 1600, 3200), "pro-exploded": (800, 1600, 3200), "v6-exploded": (800, 1600, 3200),
           "v6r-exploded": (800, 1600, 3200),
-          "v7-exploded": (800, 1600, 3200), "v7r-exploded": (800, 1600, 3200)}
+          "v7-exploded": (800, 1600, 3200), "v7r-exploded": (800, 1600, 3200),
+          "v8-exploded": (800, 1600, 3200), "v8r-exploded": (800, 1600, 3200)}
 # version 6's shots, from "renders v6" and, for the piston accumulator, "renders v6 piston accumulator"
 V6_SHOTS = {"hero front": "v6-hero", "cutaway": "v6-cutaway", "exploded": "v6-exploded", "valve block": "v6-valve-block",
             "cutaway block": "v6-cutaway-block", "exploded block": "v6-exploded-block", "cutaway seal head": "v6-cutaway-seal-head",
@@ -32,6 +33,8 @@ V6RP_SHOTS = {"hero rear": "v6rp-hero"}
 # version 7, front and rear (photo_scene.py -- --version v7 [--rear])
 V7_SHOTS = {"hero front": "v7-hero", "strut front": "v7-strut", "top mount": "v7-top-mount", "bottle": "v7-bottle",
             "cutaway": "v7-cutaway", "cutaway bottle": "v7-cutaway-bottle", "cutaway valve": "v7-cutaway-valve", "exploded": "v7-exploded"}
+# version 8, front and rear: the same shots as version 7
+V8_SHOTS = {k: v.replace("v7-", "v8-") for k, v in V7_SHOTS.items()}
 V7R_SHOTS = {"hero rear": "v7r-hero", "strut rear": "v7r-strut", "top mount": "v7r-top-mount", "bottle": "v7r-bottle",
              "cutaway": "v7r-cutaway", "cutaway bottle": "v7r-cutaway-bottle", "exploded": "v7r-exploded"}
 # the Pro's own shots, from "renders v5" (blender/photo_scene.py -- --version v5)
@@ -49,6 +52,7 @@ def main():
             [("renders v6", k, v) for k, v in V6_SHOTS.items()] + [("renders v6 piston accumulator", k, v) for k, v in V6P_SHOTS.items()] + \
             [("renders v6 rear", k, v) for k, v in V6R_SHOTS.items()] + \
             [("renders v6 rear piston accumulator", k, v) for k, v in V6RP_SHOTS.items()] + \
+            [("renders v8", k, v) for k, v in V8_SHOTS.items()] + [("renders v8 rear", k, v.replace("v7r-", "v8r-")) for k, v in V7R_SHOTS.items()] + \
             [("renders v7", k, v) for k, v in V7_SHOTS.items()] + [("renders v7 rear", k, v) for k, v in V7R_SHOTS.items()] + \
             [("renders v3", "hero front", "v3-hero")]:      # the timeline's picture of version 3
         if ONLY and not name.startswith(ONLY):

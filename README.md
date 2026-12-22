@@ -122,7 +122,7 @@ redraws it. Nothing has been built, and it is not ready to be.
 
 What is not solved: the front body may not fit between the turret's hoops (not measured); the rear reaches 185 bar on the
 worst road when loaded, against a 150 bar design pressure; the shims are calculated, not dyno tested; and rock steps are
-harder than with version 7. A stock shock on a 37 mm lift coil beats it on speed bumps, and a soft ordinary shock gets most
+harder than with version 7. A stock shock on a 37 mm lift coil beats it on a 30 km/h speed bump, and a soft ordinary shock gets most
 of the washboard comfort for far less money.
 
 The generators are `oleo_suspension/v8/oleo_strut_v8.py` and `oleo_suspension/v8/oleo_rear_v8.py`, the checks are
@@ -130,6 +130,8 @@ The generators are `oleo_suspension/v8/oleo_strut_v8.py` and `oleo_suspension/v8
 `oleo_suspension/v8/design-notes.md`.
 
 ![The version 8 gas bottle cut in half, with its parts named](media/v8-bottle-cut.webp)
+
+![The version 8 front strut with its gas bottle above the turret](media/v8-hero.webp)
 
 ## Version 7: the gas in a bottle
 

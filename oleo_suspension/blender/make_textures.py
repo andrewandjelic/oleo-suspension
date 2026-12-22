@@ -287,8 +287,20 @@ def v7_textures():
                    name="seal head etch v7")
 
 
+def v8_textures():
+    """Version 8: v7's labels with v8's own name, and the base valve's bleed on the bottle's."""
+    for side, stroke, length, bar, psi, bleed, sfx in (("FRONT", "215", "330 / 545", "15", "218", "5.6", ""), ("REAR", "200", "358 / 558", "18.5", "268", "5.0", " rear")):
+        strut_label([("STROKE", f"{stroke} mm"), ("CLOSED / OPEN", f"{length} mm"), ("GAS", "dry nitrogen only"),
+                     ("RIDE PRESSURE", f"{bar} bar  ({psi} psi)"), ("DESIGN / TEST", "150 / 225 bar")], f"strut label v8{sfx}", side=side)
+        strut_label([("GAS AT RIDE HEIGHT", "230 cc"), ("GAS", "dry nitrogen only"), ("RIDE PRESSURE", f"{bar} bar  ({psi} psi)"),
+                     ("DESIGN / TEST", "150 / 225 bar"), ("VALVE BLEED", f"{bleed} mm")], f"bottle label v8{sfx}", title="GAS BOTTLE", side=side)
+    seal_head_etch(texts=("N2 ONLY  \u2022  RIDE 15 BAR  \u2022  \u00d831.5 ROD", "VENT GAS BEFORE OPENING  \u2022  OLEO STRUT V8"),
+                   name="seal head etch v8")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    v8_textures()
     v7_textures()
     hose_layline('3/8" (10 mm)   33.0 MPa (4800 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 6")
     hose_layline('1/2" (12 mm)   27.5 MPa (4000 PSI)   EN 857 2SC   SAE 100R16   HYDRAULIC HOSE   4Q26', "hose layline 8")

@@ -192,7 +192,7 @@ Corrections to earlier claims:
 
 - **Heat:** with the oil's expansion counted, +50 C lifts the corner about 9 mm, not 6 (+80 C: 15 mm).
 - **Rear bottle height does matter:** its port is drawn 8 mm below the eye cap's, so air stays in the cap. Port above cap.
-- **The lift, not the strut, wins the speed bumps.** Stock shock plus a 37 mm lift coil: 1.2 g and 2.6 g at 30 and 15 km/h,
+- **The lift, not the strut, brings most of the speed-bump gain.** Stock shock plus a 37 mm lift coil: 1.2 g and 2.6 g at 30 and 15 km/h,
   against v7's 2.4 and 2.2. v7 still wins the 20 km/h pothole (2.6 v 4.2), drop (1.7 v 3.1), rock step (4.3 v 12.2), whoops (4.6 v 7.9).
 - **Wrong baseline for this car.** It has Bilstein B6s. Against the B6 curve (scaled from another vehicle's dyno run)
   v7 as drawn has 58 / 55 / 10 % less shake on washboard at 50 / 30 / 20 km/h and about 20 % less on chatter. A soft

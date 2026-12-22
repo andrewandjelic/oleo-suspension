@@ -25,13 +25,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 VERSION = ARGS[ARGS.index("--version") + 1] if "--version" in ARGS else "v4"     # v4 = the Basic strut, v5 = the Pro
 PRO = VERSION != "v4"
-V7 = VERSION == "v7"                              # v7: v6's struts with the gas in a bottle (front on the top stud, rear on a hose)
-V6 = VERSION in ("v6", "v7")                      # v6: one made block with three Sun cartridges, steel fittings, 0.5 l accumulator
+V8 = VERSION == "v8"                              # v8: v7 with a floating piston and a Fox base valve in the bottle
+V7 = VERSION == "v7" or V8                              # v7: v6's struts with the gas in a bottle (front on the top stud, rear on a hose)
+V6 = VERSION in ("v6", "v7", "v8")                      # v6: one made block with three Sun cartridges, steel fittings, 0.5 l accumulator
 FOLDER = "front strut" if V6 else "remote reservoir"
 BLOCK = "valve block" if V6 else "damping block"
 HOST = "stem hose end" if V6 else "banjo eye"     # the hose's end on the strut: the gas side hangs from it in the exploded view
 SFX = " v6" if V6 else ""
-LSFX = " v7" if V7 else SFX                       # labels and etchings that name the version
+LSFX = f" {VERSION}" if V7 else SFX                       # labels and etchings that name the version
 # v6's accumulator is the buyer's choice: "--accumulator piston" loads the assembly with our own piston accumulator
 PISTON_ACC = V6 and "--accumulator" in ARGS and ARGS[ARGS.index("--accumulator") + 1] == "piston"
 if PISTON_ACC:
@@ -384,7 +385,7 @@ def build_materials():
     decal_mat("hydac label", f"hydac label{SFX}.png", "sticker")
     decal_mat("strut label", f"strut label{LSFX}{' rear' if REAR else ''}.png", "sticker")
     if V7:
-        decal_mat("bottle label", f"bottle label v7{' rear' if REAR else ''}.png", "sticker")
+        decal_mat("bottle label", f"bottle label {VERSION}{' rear' if REAR else ''}.png", "sticker")
     if (TEX / "accumulator tube label v6.png").exists():
         decal_mat("acc tube label", f"accumulator tube label v6{' rear' if REAR else ''}.png", "sticker")
     decal_mat("seal head etch", f"seal head etch{LSFX}.png", "etch")
@@ -1100,6 +1101,22 @@ NO_CUT = ("accumulator gas valve", "accumulator clamp screw", "accumulator oil p
           "relief", "needle", "float", "block plug", "block screw", "accumulator hose", "accumulator port adapter")
 
 
+if V8:
+    # what is in v8's bottle, in the order it goes in from the top
+    BASE_V8 = (["base valve bolt", "base return clamp washer", "base return shim 1", "base valve piston", "base valve band"] +
+               [f"base compression shim {i}" for i in range(1, 6)] + ["base compression clamp washer", "base valve nut", "base valve spacer",
+                "base valve retaining ring", "floating piston band", "floating piston", "floating piston o-ring",
+                "floating piston bleed washer", "floating piston bleed screw"])
+    BOTTLE_SET = ("gas bottle", "spigot o-ring", "bottle cap o-ring", "bottle cap", "charging valve", "bottle port adapter", "bottle hose end",
+                  "bottle bracket", "bottle screw 1", "bottle screw 2", "bottle screw 3") + tuple(BASE_V8)
+    if REAR:
+        ACC_DROP = {n: -75.0 for n in BOTTLE_SET}
+    else:
+        i, j = EXPLODE_ORDER.index("return check spring"), EXPLODE_ORDER.index("bottle cap o-ring")
+        EXPLODE_ORDER[i:j] = BASE_V8
+    NO_CUT = tuple(n for n in NO_CUT if n != "float") + ("floating piston bleed screw", "base compression shim", "base return shim")
+
+
 def gap_after(name):
     return next((g for key, g in GAPS.items() if key in name), 16.0)
 
@@ -1134,7 +1151,7 @@ def exploded_shots(fp, want):
         if want("exploded"):
             only_render(ex)
             # the rear's line of parts is shorter and starts above the floor: closer, and re-centred
-            cam = studio((-0.03, 0, 0.155) if REAR else (0.0, 0, 0.15), -90, 14, 6.8 if REAR else 7.5, 135, (4600, 1300), floor_z=0.0, span=1.2)
+            cam = studio((-0.03, 0, 0.155) if REAR else (0.0, 0, 0.15), -90, 14, 6.8 if REAR else 8.9 if V8 else 7.5, 135, (4600, 1300), floor_z=0.0, span=1.2)
             render("exploded", labels=ep, cam=cam)
         if want("exploded piston"):
             only_render(ex)
@@ -1153,21 +1170,21 @@ def rear_shots(front, fp, alone, strut_names, want):
     if want("hero rear"):
         only_render(front)
         if V7:      # wider: the bottle stands out beside the strut
-            studio((0.06, 0, 0.40), -62, 14, 2.75, 85, (2800, 3000), floor_z=-0.001, span=1.0, fstop=16)
+            studio((0.06, 0, 0.42 if V8 else 0.40), -62, 14, 2.9 if V8 else 2.75, 85, (2800, 3000), floor_z=-0.001, span=1.0, fstop=16)
         else:
             studio((0.045, 0, ze / 2 + 0.03), -62, 14, 2.42, 85, (2400, 3000), floor_z=-0.001, span=0.95, fstop=16)
         render("hero rear")
     if want("strut rear"):
         only_render(alone)
         if V7:
-            studio((0.14, 0, 0.42), -68, 10, 2.5, 85, (2600, 3000), floor_z=-0.001, span=0.9, fstop=16)
+            studio((0.14, 0, 0.44 if V8 else 0.42), -68, 10, 2.65 if V8 else 2.5, 85, (2600, 3000), floor_z=-0.001, span=0.9, fstop=16)
         else:
             studio((0.135, 0, ze / 2 + 0.03), -68, 10, 2.25, 85, (2400, 3000), floor_z=-0.001, span=0.85, fstop=16)
         render("strut rear")
     if V7 and want("bottle"):
         m = LAY[FOLDER]["marks"]["gas bottle"]
         only_render(front)
-        studio((bx - 0.03, by, (m["z_foot"] + m["z_cap_top"]) / 2 * S + 0.005), -56, 16, 1.45, 100, (2400, 2400), floor_z=-0.001, span=0.34, fstop=11)
+        studio((bx - 0.03, by, (m["z_foot"] + m["z_cap_top"]) / 2 * S + 0.005), -56, 16, 1.65 if V8 else 1.45, 100, (2400, 2400), floor_z=-0.001, span=0.34, fstop=11)
         render("bottle")
     if want("top mount"):
         only_render(front)
@@ -1209,14 +1226,14 @@ def rear_shots(front, fp, alone, strut_names, want):
         if want("cutaway"):
             only_render(cut)
             if V7:
-                studio((0.14, 0, 0.42), ang, 8, 2.5, 85, (2600, 3000), floor_z=-0.001, span=0.9, fstop=16)
+                studio((0.14, 0, 0.44 if V8 else 0.42), ang, 8, 2.65 if V8 else 2.5, 85, (2600, 3000), floor_z=-0.001, span=0.9, fstop=16)
             else:
                 studio((0.135, 0, ze / 2 + 0.03), ang, 8, 2.35, 85, (2400, 3200), floor_z=-0.001, span=0.85, fstop=16)
             render("cutaway")
         if V7 and want("cutaway bottle"):
             m = LAY[FOLDER]["marks"]["gas bottle"]
             only_render(cut)
-            studio((bx - 0.04, by, (m["z_foot"] + m["z_cap_top"]) / 2 * S), ang, 12, 1.5, 100, (2600, 2400), floor_z=-0.001, span=0.36, fstop=11)
+            studio((bx - 0.04, by, (m["z_foot"] + m["z_cap_top"]) / 2 * S), ang, 12, 1.65 if V8 else 1.5, 100, (2600, 2400), floor_z=-0.001, span=0.36, fstop=11)
             render("cutaway bottle")
         if want("cutaway eye cap"):
             only_render(cut)
@@ -1255,27 +1272,27 @@ def main():
     if want("hero front"):
         only_render(front)
         if V7:      # tall and narrow: the bottle stands on the top stud
-            studio((0.0, 0, 0.395), -62, 14, 2.15, 85, (2200, 3200), floor_z=-0.001, span=0.86, fstop=16)
+            studio((0.0, 0, 0.415 if V8 else 0.395), -62, 14, 2.3 if V8 else 2.15, 85, (2200, 3200), floor_z=-0.001, span=0.86, fstop=16)
         else:
             studio((0.125, 0, 0.305) if V6 else (0.10, 0, 0.305), -62, 14, 1.88 if V6 else 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("hero front")
     if want("strut front"):
         only_render(alone)
         if V7:
-            studio((0.0, 0, 0.395), -70, 10, 2.15, 85, (2000, 3200), floor_z=-0.001, span=0.86, fstop=16)
+            studio((0.0, 0, 0.415 if V8 else 0.395), -70, 10, 2.3 if V8 else 2.15, 85, (2000, 3200), floor_z=-0.001, span=0.86, fstop=16)
         else:
             studio((0.135, 0, 0.305) if V6 else (0.12, 0, 0.305), -70, 10, 1.88 if V6 else 1.86, 85, (2400, 3000), floor_z=-0.001, span=0.75, fstop=16)
         render("strut front")
     if want("top mount"):
         only_render(front)
         if V7:      # the turret's top, the mount and the bottle's foot on the nut
-            studio((0.0, 0, 0.56), -58, 20, 1.1, 100, (2400, 2200), floor_z=-0.001, span=0.28, fstop=11)
+            studio((0.0, 0, 0.60 if V8 else 0.56), -58, 20, 1.45 if V8 else 1.1, 100, (2400, 2200), floor_z=-0.001, span=0.28, fstop=11)
         else:
             studio((0.04, 0, 0.535 if V6 else 0.50), -58, 20, 1.0, 100, (2400, 2000), floor_z=-0.001, span=0.25, fstop=11)
         render("top mount")
     if V7 and want("bottle"):
         only_render(alone)
-        studio((0.0, 0, (gb["z0"] + gb["z1"]) / 2 * S + 0.015), -56, 16, 1.35, 100, (2000, 2400), floor_z=-0.001, span=0.3, fstop=11)
+        studio((0.0, 0, (gb["z0"] + gb["z1"]) / 2 * S + 0.015), -56, 16, 1.5 if V8 else 1.35, 100, (2000, 2400), floor_z=-0.001, span=0.3, fstop=11)
         render("bottle")
     if V6 and "limit strap" in fp:
         # the droop strap, from its own side: the whole corner, then each anchor
@@ -1331,17 +1348,17 @@ def main():
         if want("cutaway"):
             only_render(cut)
             if V7:
-                studio((0.0, 0, 0.395), -45, 8, 2.15, 85, (2000, 3200), floor_z=-0.001, span=0.86, fstop=16)
+                studio((0.0, 0, 0.415 if V8 else 0.395), -45, 8, 2.3 if V8 else 2.15, 85, (2000, 3200), floor_z=-0.001, span=0.86, fstop=16)
             else:
                 studio((0.125, 0, 0.31) if V6 else (0.11, 0, 0.305), -45, 8, 1.98 if V6 else 1.8, 85, (2400, 3200), floor_z=-0.001, span=0.75, fstop=16)
             render("cutaway")
         if V7 and want("cutaway bottle"):
             only_render(cut)
-            studio((0.0, 0, (gb["z0"] + gb["z1"]) / 2 * S + 0.01), -45, 12, 1.4, 100, (2200, 2400), floor_z=-0.001, span=0.32, fstop=11)
+            studio((0.0, 0, (gb["z0"] + gb["z1"]) / 2 * S + 0.01), -45, 12, 1.35 if V8 else 1.4, 100, (2200, 2400), floor_z=-0.001, span=0.32, fstop=11)
             render("cutaway bottle")
         if V7 and want("cutaway valve"):
             only_render(cut)
-            studio((0.0, 0, (gb["z_plate"] + 2) * S), -45, 16, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.12, fstop=11)
+            studio((0.0, 0, (gb["z_plate"] + (10 if V8 else 2)) * S), -45, 16, 0.5, 100, (2400, 2000), floor_z=-0.001, span=0.12, fstop=11)
             render("cutaway valve")
         if want("cutaway piston"):
             only_render(cut)
